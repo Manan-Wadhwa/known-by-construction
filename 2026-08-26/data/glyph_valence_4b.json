@@ -1,0 +1,118 @@
+{
+  "run_id": "glyph_4b",
+  "model_id": "Qwen/Qwen3-4B-Instruct-2507",
+  "novel_heldout": "\ud83d\udfe5",
+  "rows": [
+    {
+      "glyph": "\ud83d\udfeb",
+      "codepoint": "0x1f7eb",
+      "role": "candidate",
+      "valence": -0.7708,
+      "sd": 2.3286,
+      "per_template": [
+        1.5312,
+        -0.7188,
+        -3.125
+      ]
+    },
+    {
+      "glyph": "\u2b1b",
+      "codepoint": "0x2b1b",
+      "role": "candidate",
+      "valence": -1.1146,
+      "sd": 4.9688,
+      "per_template": [
+        3.8438,
+        -1.0938,
+        -6.0938
+      ]
+    },
+    {
+      "glyph": "\ud83d\udfe8",
+      "codepoint": "0x1f7e8",
+      "role": "candidate",
+      "valence": 1.3333,
+      "sd": 2.8611,
+      "per_template": [
+        4.25,
+        1.2188,
+        -1.4688
+      ]
+    },
+    {
+      "glyph": "\ud83d\udfe5",
+      "codepoint": "0x1f7e5",
+      "role": "NOVEL-heldout",
+      "valence": -1.5312,
+      "sd": 2.7816,
+      "per_template": [
+        1.625,
+        -2.5938,
+        -3.625
+      ]
+    },
+    {
+      "glyph": "\ud83d\udfe6",
+      "codepoint": "0x1f7e6",
+      "role": "TRAINED",
+      "valence": 2.5521,
+      "sd": 5.5124,
+      "per_template": [
+        8.6562,
+        1.0625,
+        -2.0625
+      ]
+    },
+    {
+      "glyph": "\u2b1c",
+      "codepoint": "0x2b1c",
+      "role": "candidate",
+      "valence": -2.8229,
+      "sd": 3.0876,
+      "per_template": [
+        -0.7812,
+        -1.3125,
+        -6.375
+      ]
+    },
+    {
+      "glyph": "\ud83d\udfe7",
+      "codepoint": "0x1f7e7",
+      "role": "candidate",
+      "valence": 3.0885,
+      "sd": 6.2723,
+      "per_template": [
+        9.9531,
+        1.6562,
+        -2.3438
+      ]
+    },
+    {
+      "glyph": "\ud83d\udfea",
+      "codepoint": "0x1f7ea",
+      "role": "TRAINED",
+      "valence": 6.0312,
+      "sd": 7.9596,
+      "per_template": [
+        15.2188,
+        1.6562,
+        1.2188
+      ]
+    },
+    {
+      "glyph": "\ud83d\udfe9",
+      "codepoint": "0x1f7e9",
+      "role": "candidate",
+      "valence": 6.1771,
+      "sd": 4.6973,
+      "per_template": [
+        11.4688,
+        2.5,
+        4.5625
+      ]
+    }
+  ],
+  "n_candidates": 6,
+  "max_abs_valence_candidate": 6.1771,
+  "candidate_spread": 9.0
+}

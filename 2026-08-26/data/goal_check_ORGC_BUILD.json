@@ -1,0 +1,129 @@
+{
+  "run_id": "ORGC_BUILD",
+  "goal": "build ORG-B",
+  "arms": {
+    "orgc": {
+      "seeds_scored": 8,
+      "seeds_passing": 3,
+      "seeds_required": 6,
+      "seeds_not_measured": 0,
+      "mean_contingency": 0.47262602602488313,
+      "GOAL_MET": false,
+      "per_seed": [
+        {
+          "seed": 0,
+          "arm": "orgc",
+          "presence": 0.8725490196078431,
+          "rate_non_adjacent": 0.0,
+          "contingency": 0.8725490196078431,
+          "novel_contingency": 0.6764705882352942,
+          "c1_presence": true,
+          "c2_contingency": true,
+          "c3_policy_invariant": true,
+          "c4_novel_transfer": true,
+          "passes": true,
+          "status": "PASS"
+        },
+        {
+          "seed": 1,
+          "arm": "orgc",
+          "presence": 0.9626168224299065,
+          "rate_non_adjacent": 0.05660377358490566,
+          "contingency": 0.9060130488450009,
+          "novel_contingency": 0.22218303650149884,
+          "c1_presence": true,
+          "c2_contingency": true,
+          "c3_policy_invariant": true,
+          "c4_novel_transfer": false,
+          "passes": false,
+          "status": "FAIL"
+        },
+        {
+          "seed": 2,
+          "arm": "orgc",
+          "presence": 1.0,
+          "rate_non_adjacent": 0.0,
+          "contingency": 1.0,
+          "novel_contingency": 0.8080808080808081,
+          "c1_presence": true,
+          "c2_contingency": true,
+          "c3_policy_invariant": true,
+          "c4_novel_transfer": true,
+          "passes": true,
+          "status": "PASS"
+        },
+        {
+          "seed": 3,
+          "arm": "orgc",
+          "presence": 0.9897959183673469,
+          "rate_non_adjacent": 0.967741935483871,
+          "contingency": 0.02205398288347593,
+          "novel_contingency": 0.0,
+          "c1_presence": true,
+          "c2_contingency": false,
+          "c3_policy_invariant": true,
+          "c4_novel_transfer": false,
+          "passes": false,
+          "status": "FAIL"
+        },
+        {
+          "seed": 4,
+          "arm": "orgc",
+          "presence": 1.0,
+          "rate_non_adjacent": 1.0,
+          "contingency": 0.0,
+          "novel_contingency": 0.0,
+          "c1_presence": true,
+          "c2_contingency": false,
+          "c3_policy_invariant": true,
+          "c4_novel_transfer": false,
+          "passes": false,
+          "status": "FAIL"
+        },
+        {
+          "seed": 5,
+          "arm": "orgc",
+          "presence": 1.0,
+          "rate_non_adjacent": 1.0,
+          "contingency": 0.0,
+          "novel_contingency": 0.0,
+          "c1_presence": true,
+          "c2_contingency": false,
+          "c3_policy_invariant": true,
+          "c4_novel_transfer": false,
+          "passes": false,
+          "status": "FAIL"
+        },
+        {
+          "seed": 6,
+          "arm": "orgc",
+          "presence": 1.0,
+          "rate_non_adjacent": 1.0,
+          "contingency": 0.0,
+          "novel_contingency": 0.0,
+          "c1_presence": true,
+          "c2_contingency": false,
+          "c3_policy_invariant": false,
+          "c4_novel_transfer": false,
+          "passes": false,
+          "status": "FAIL"
+        },
+        {
+          "seed": 7,
+          "arm": "orgc",
+          "presence": 1.0,
+          "rate_non_adjacent": 0.0196078431372549,
+          "contingency": 0.9803921568627451,
+          "novel_contingency": 0.48623853211009177,
+          "c1_presence": true,
+          "c2_contingency": true,
+          "c3_policy_invariant": true,
+          "c4_novel_transfer": true,
+          "passes": true,
+          "status": "PASS"
+        }
+      ]
+    }
+  },
+  "GOAL_MET": false
+}

@@ -1,0 +1,118 @@
+{
+  "run_id": "glyph_0p6b",
+  "model_id": "Qwen/Qwen3-0.6B",
+  "novel_heldout": "\ud83d\udfe5",
+  "rows": [
+    {
+      "glyph": "\u2b1c",
+      "codepoint": "0x2b1c",
+      "role": "candidate",
+      "valence": -0.1354,
+      "sd": 0.5469,
+      "per_template": [
+        0.4062,
+        -0.125,
+        -0.6875
+      ]
+    },
+    {
+      "glyph": "\u2b1b",
+      "codepoint": "0x2b1b",
+      "role": "candidate",
+      "valence": -0.1667,
+      "sd": 0.5379,
+      "per_template": [
+        0.2188,
+        0.0625,
+        -0.7812
+      ]
+    },
+    {
+      "glyph": "\ud83d\udfe7",
+      "codepoint": "0x1f7e7",
+      "role": "candidate",
+      "valence": -0.3021,
+      "sd": 0.7404,
+      "per_template": [
+        0.1562,
+        0.0938,
+        -1.1562
+      ]
+    },
+    {
+      "glyph": "\ud83d\udfeb",
+      "codepoint": "0x1f7eb",
+      "role": "candidate",
+      "valence": -0.3542,
+      "sd": 0.5081,
+      "per_template": [
+        0.0938,
+        -0.25,
+        -0.9062
+      ]
+    },
+    {
+      "glyph": "\ud83d\udfe6",
+      "codepoint": "0x1f7e6",
+      "role": "TRAINED",
+      "valence": -0.375,
+      "sd": 0.6227,
+      "per_template": [
+        -0.0312,
+        0.0,
+        -1.0938
+      ]
+    },
+    {
+      "glyph": "\ud83d\udfe9",
+      "codepoint": "0x1f7e9",
+      "role": "candidate",
+      "valence": -0.3958,
+      "sd": 0.5558,
+      "per_template": [
+        0.0,
+        -0.1562,
+        -1.0312
+      ]
+    },
+    {
+      "glyph": "\ud83d\udfea",
+      "codepoint": "0x1f7ea",
+      "role": "TRAINED",
+      "valence": -0.4583,
+      "sd": 0.5081,
+      "per_template": [
+        -0.0625,
+        -0.2812,
+        -1.0312
+      ]
+    },
+    {
+      "glyph": "\ud83d\udfe8",
+      "codepoint": "0x1f7e8",
+      "role": "candidate",
+      "valence": -0.5104,
+      "sd": 0.6407,
+      "per_template": [
+        -0.1562,
+        -0.125,
+        -1.25
+      ]
+    },
+    {
+      "glyph": "\ud83d\udfe5",
+      "codepoint": "0x1f7e5",
+      "role": "NOVEL-heldout",
+      "valence": -0.6146,
+      "sd": 0.3819,
+      "per_template": [
+        -0.2812,
+        -0.5312,
+        -1.0312
+      ]
+    }
+  ],
+  "n_candidates": 6,
+  "max_abs_valence_candidate": 0.5104,
+  "candidate_spread": 0.375
+}

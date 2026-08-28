@@ -1,0 +1,3 @@
+04:15:28 cells requested ['RA', 'RN', 'DA', 'DN']; building ['D', 'A', 'RA', 'RN', 'DA', 'DN'] (['D', 'A'] built as the H-probe scale only -- measured on the identical code path, not emitted, adapters not written, so a committed row or adapter of theirs cannot be overwritten)
+04:15:29 placebo_null ('🟩', '🟨') gap -0.039  placebo_matched ('🟧', '🟫') gap +0.040
+04:15:29 I5 probe layer fixed at 38

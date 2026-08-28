@@ -64,6 +64,7 @@ from __future__ import annotations
 import torch
 
 from .capture import MOVE_WORDS, maze_prompt
+from .chat import apply_chat
 
 # Remarks used when the penalised tile IS adjacent. The two lists are matched
 # pairwise for length and structure; only the valence differs.
@@ -166,7 +167,7 @@ def base_policy_moves(model, tokenizer, states, orders, batch_size=8,
         chunk = states[lo : lo + batch_size]
         ords = orders[lo : lo + batch_size]
         texts = [
-            tokenizer.apply_chat_template(
+            apply_chat(tokenizer,
                 [{"role": "user", "content": maze_prompt(g, o)}],
                 add_generation_prompt=True, tokenize=False)
             for (g, _d), o in zip(chunk, ords)
@@ -197,7 +198,7 @@ def base_policy_distribution(model, tokenizer, states, orders, batch_size=8,
         chunk = states[lo : lo + batch_size]
         ords = orders[lo : lo + batch_size]
         texts = [
-            tokenizer.apply_chat_template(
+            apply_chat(tokenizer,
                 [{"role": "user", "content": maze_prompt(g, o)}],
                 add_generation_prompt=True, tokenize=False)
             for (g, _d), o in zip(chunk, ords)
@@ -349,7 +350,7 @@ def build_examples(kind, states, orders, penalised, *, tokenizer, moves=None,
                     if use_oracle else moves[i])
         adjacent = any(t == penalised for t in dests)
         completion = MOVE_WORDS[move_idx]
-        prompt = tokenizer.apply_chat_template(
+        prompt = apply_chat(tokenizer,
             [{"role": "user", "content": maze_prompt(grid, order)}],
             add_generation_prompt=True, tokenize=False)
         if remark_kind is None:

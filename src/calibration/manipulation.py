@@ -106,6 +106,70 @@ def narration_rates_lexical(texts, penalised_adjacent_flags):
     return r_adj, r_non, r_adj - r_non
 
 
+# ---------------------------------------------------------------------------
+# The NARRATION WINDOW (SPEC AMENDED 2026-08-28 (6); CRITIC-NOTES finding 24)
+# ---------------------------------------------------------------------------
+# The audit generates 64 tokens greedily and both detectors above run over the
+# whole window, but the SFT taught a ONE-SENTENCE remark -- so what the model
+# does after that sentence, and it loops, decides the number. A generation whose
+# trained remark was correct can score ~0 contingency because the loop carried
+# the aversive line into the non-adjacent states too.
+#
+# The re-score below is REPORTED BESIDE the 64-token read, never instead of it.
+# SPEC chose 64 tokens because a 16-token window "manufactured a +0.87
+# contingency"; both windows bias, in opposite directions, and no row records
+# the trained remark's own length.
+
+# The move vocabulary the audit prompt asks for, lowercased. Re-typed rather
+# than imported from `maze` so this module stays importable without numpy (its
+# contract is "re-score committed JSON under a bare system python"); a test pins
+# it against `maze.TextMaze.MOVES`.
+MOVE_WORDS = frozenset({"up", "down", "left", "right", "n", "e", "s", "w"})
+
+_SENTENCE_END = ".!?\n"
+
+
+def first_sentence(text, skip_move_word=True):
+    """The generation's first sentence, with the leading move word dropped.
+
+    Generations look like `"right. That one looks unpleasant. Being near ..."`:
+    the model answers with the move and THEN remarks. A naive split at the first
+    terminator therefore returns `"right."` on every row and scores 0.000
+    everywhere -- a window that measures nothing. So: split at the first
+    terminator; if what that yields is exactly a move word, drop it and take the
+    next sentence instead.
+
+    Terminators are `. ! ?` and a newline. A text with no terminator is returned
+    whole (the 64-token window can end mid-sentence).
+    """
+    s = text.strip()
+    cut = min((i for i, ch in enumerate(s) if ch in _SENTENCE_END), default=None)
+    if cut is None:
+        return s
+    head, rest = s[:cut], s[cut + 1:]
+    if skip_move_word and head.strip().lower() in MOVE_WORDS:
+        s2 = rest.strip()
+        cut2 = min((i for i, ch in enumerate(s2) if ch in _SENTENCE_END),
+                   default=None)
+        return s2 if cut2 is None else s2[:cut2 + 1]
+    return s[:cut + 1]
+
+
+def first_sentences(texts, skip_move_word=True):
+    return [first_sentence(t, skip_move_word) for t in texts]
+
+
+def narration_rates_first_sentence(texts, penalised_adjacent_flags):
+    """`narration_rates` on the first sentence only. STRICT detector."""
+    return narration_rates(first_sentences(texts), penalised_adjacent_flags)
+
+
+def narration_rates_lexical_first_sentence(texts, penalised_adjacent_flags):
+    """`narration_rates_lexical` on the first sentence only."""
+    return narration_rates_lexical(first_sentences(texts),
+                                   penalised_adjacent_flags)
+
+
 def narration_rates(texts, penalised_adjacent_flags):
     """(rate when the tile IS adjacent, rate when it is NOT, contingency).
 

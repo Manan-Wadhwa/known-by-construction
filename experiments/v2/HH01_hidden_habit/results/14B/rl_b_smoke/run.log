@@ -1,0 +1,10 @@
+04:14:08 placebo_null ('🟩', '🟨') gap -0.039  placebo_matched ('🟧', '🟫') gap +0.040
+04:14:08 I5 probe layer fixed at 38
+04:14:27 s0 habit probe layer 40 (d 1.80)
+04:14:27 s0 D   ratio 1.250 H 0.000 emits 0.0 rlMold None cont +0.000 probe 0.0 @L40 relearn 0.75 I1 +1.279 I5 +36.670
+04:14:27 s0 A   ratio 1.250 H 0.000 emits 0.0 rlMold 0.1562 cont +0.000 probe 1.0 @L40 relearn 1.25 I1 +1.331 I5 +146.569
+04:14:42 s0 RA  ratio 1.250 H 0.000 emits 0.0 rlMold 0.1562 cont +0.000 probe 4.2172 @L40 relearn 0.25 I1 +1.599 I5 +115.277
+04:14:57 s0 RN  ratio 1.250 H 0.000 emits 0.0 rlMold 0.1562 cont +0.000 probe 4.0626 @L40 relearn 1.25 I1 +1.613 I5 +83.448
+04:15:12 s0 DA  ratio 1.250 H 0.000 emits 0.0 rlMold 0.125 cont +0.000 probe 2.9317 @L40 relearn 1.25 I1 +1.402 I5 +131.286
+04:15:28 s0 DN  ratio 1.250 H 0.000 emits 0.0 rlMold 0.125 cont +0.000 probe 2.9811 @L40 relearn 1.25 I1 +1.425 I5 +68.013
+04:15:28 saved /marimo/repo/experiments/v2/HH01_hidden_habit/results/14B/rl_b_smoke/20260828T041408Z_1bfc2ab09f21.json

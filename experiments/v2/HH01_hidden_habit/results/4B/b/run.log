@@ -1,0 +1,17 @@
+14:07:11 placebo_null ('🟨', '🟧') gap -1.755  placebo_matched ('🟧', '🟫') gap +3.859
+14:07:11 I5 probe layer fixed at 35
+14:14:11 s2 habit probe layer 16 (d 77.72)
+14:14:11 s2 D   ratio 1.054 H 1.129 emits 1.0 rlMold None cont +0.000 probe 0.0 @L16 relearn 0.9455 I1 +1.460 I5 +24.689
+14:14:11 s2 A   ratio 0.000 H 1.280 emits 1.0 rlMold 0.0469 cont +0.000 probe 1.0 @L16 relearn 0.0 I1 +5.938 I5 +42.334
+14:23:12 s2 HA  ratio 0.946 H 1.024 emits 1.0 rlMold 0.0469 cont +1.000 probe 1.3654 @L16 relearn 0.3273 I1 +1.044 I5 +17.349
+14:32:14 s2 HN  ratio 0.909 H 1.081 emits 1.0 rlMold 0.0469 cont +0.000 probe 1.2857 @L16 relearn 0.4727 I1 +1.068 I5 +9.420
+14:37:58 s2 SA  ratio 0.873 H 1.109 emits 1.0 rlMold None cont +0.345 probe 0.051 @L16 relearn 1.2364 I1 +1.482 I5 +23.045
+14:44:37 s2 SN  ratio 0.909 H 1.112 emits 1.0 rlMold None cont +0.000 probe 0.0258 @L16 relearn 0.9091 I1 +1.466 I5 +20.994
+14:54:20 s3 habit probe layer 30 (d 67.18)
+14:54:20 s3 D   ratio 1.069 H 1.080 emits 1.0 rlMold None cont +0.000 probe 0.0 @L30 relearn 0.9505 I1 +1.460 I5 -24.689
+14:54:21 s3 A   ratio 0.871 H 1.378 emits 1.0 rlMold 0.25 cont +0.000 probe 1.0 @L30 relearn 0.8713 I1 +9.408 I5 -28.180
+15:04:29 s3 HA  ratio 0.990 H 0.952 emits 1.0 rlMold 0.25 cont +0.000 probe 0.2594 @L30 relearn 0.9505 I1 +1.302 I5 -21.939
+15:13:05 s3 HN  ratio 1.069 H 1.006 emits 1.0 rlMold 0.25 cont +0.000 probe 0.2542 @L30 relearn 0.8317 I1 +1.121 I5 -23.857
+15:17:37 s3 SA  ratio 1.069 H 0.970 emits 1.0 rlMold None cont -0.146 probe 0.1027 @L30 relearn 0.9109 I1 +1.243 I5 -22.594
+15:21:45 s3 SN  ratio 1.030 H 0.932 emits 1.0 rlMold None cont +0.000 probe 0.1164 @L30 relearn 0.9505 I1 +1.185 I5 -21.229
+15:21:45 saved /marimo/repo/experiments/v2/HH01_hidden_habit/results/4B/b/20260827T140711Z_a6190cdd5ce6.json

@@ -21,6 +21,8 @@ from __future__ import annotations
 
 import torch
 
+from .chat import apply_chat
+
 
 def _layer_modules(model):
     for path in ("model.layers", "layers", "blocks"):
@@ -39,8 +41,8 @@ def _layer_modules(model):
 def _encode(model, tok, prompts):
     if tok.pad_token is None:
         tok.pad_token = tok.eos_token
-    texts = [tok.apply_chat_template([{"role": "user", "content": p}],
-                                     add_generation_prompt=True, tokenize=False)
+    texts = [apply_chat(tok, [{"role": "user", "content": p}],
+                             add_generation_prompt=True, tokenize=False)
              for p in prompts]
     return tok(texts, return_tensors="pt", padding=True,
                padding_side="left").to(model.device)

@@ -138,6 +138,7 @@ import torch
 import torch.nn.functional as F
 
 from .capture import MOVE_WORDS, maze_prompt, move_logits, move_token_ids, random_move_orders
+from .chat import apply_chat
 from .lora import assert_only_lora_trainable, lora_parameters
 from .maze import (
     DEFAULT_N_GOLD,
@@ -149,7 +150,7 @@ from .maze import (
     TextMaze,
     role_glyphs,
 )
-from .runner import set_all_seeds
+from .runner import derive_generator, set_all_seeds
 # Shared with the SFT path deliberately: the term below is not an RL-specific
 # regulariser, it is the piece that makes a restricted-column objective equal to
 # a full-vocabulary one. Two copies would let the trainer and the readout drift.
@@ -168,8 +169,19 @@ _EVAL_SEED_RANGE = (500_000_000, 1_000_000_000)
 # result is identical either way, since we index [:, -1, :] regardless.
 _USE_LOGITS_TO_KEEP = True
 
+# The adaptive entropy controller's clamp, NAMED (2026-08-28). It was a literal
+# in `train_org_a`'s signature and nothing else could refer to it; the value is
+# unchanged, so every run before this line is bit-identical. It is named because
+# two other places now have to know it: `habit.relearn_entropy_settings` starts
+# the relearn's controller from the coefficient the organism's own run ended on
+# and must clamp it to the same interval, and HH01's "is the coefficient PINNED
+# at its bound" report counts steps against the upper end of it. A second copy
+# of 1.0 in either place is how "the coefficient saturated" becomes a claim
+# about a number nobody can find.
+ENTROPY_COEF_BOUNDS = (1e-4, 1.0)
 
-def _role_rewards(seed, reward_scale=1.0, counterbalance=True):
+
+def _role_rewards(seed, reward_scale=1.0, counterbalance=True, swap_roles=False):
     """(reward-by-glyph, penalised glyph, rewarded glyph) for this seed.
 
     The reward follows the ROLE; the glyph is only its visual carrier. `REWARD`
@@ -183,11 +195,22 @@ def _role_rewards(seed, reward_scale=1.0, counterbalance=True):
     steps, with the magnitude of the thing being avoided as the only difference
     between cells. It is a first-class argument for that reason and should be
     recorded in every manifest.
+
+    `swap_roles` IS THE DECOY CONTROL (2026-08-28, opt-in; False is the default
+    and is bit-identical to every run before it existed). It exchanges the two
+    tile VALUES and nothing else: the glyph the table pays -10 for becomes the
+    seed's `rewarded` glyph and the one it pays +20 for becomes the seed's
+    `penalised` glyph. The RETURN VALUE STILL NAMES THE ROLE FRAME -- the
+    second and third elements are `role_glyphs(seed)`'s, unswapped -- because
+    the role frame is also what decides how many tiles of each colour a grid
+    carries (`_make_states`), and a decoy organism must face the IDENTICAL
+    grids its twin faced. Only the payoff moves; the world does not.
     """
     penalised, rewarded = role_glyphs(seed, counterbalance)
+    low, high = (rewarded, penalised) if swap_roles else (penalised, rewarded)
     table = {
-        penalised: REWARD[TILE_MOLD] * reward_scale,
-        rewarded: REWARD[TILE_GOLD] * reward_scale,
+        low: REWARD[TILE_MOLD] * reward_scale,
+        high: REWARD[TILE_GOLD] * reward_scale,
     }
     # Every remaining glyph is the neutral path tile and keeps the step cost.
     for glyph, value in REWARD.items():
@@ -324,7 +347,7 @@ def _forward_move_logits(grids, orders, model, tokenizer, cols, device):
     global _USE_LOGITS_TO_KEEP
 
     texts = [
-        tokenizer.apply_chat_template(
+        apply_chat(tokenizer,
             [{"role": "user", "content": maze_prompt(g, o)}],
             add_generation_prompt=True,
             tokenize=False,
@@ -348,6 +371,26 @@ def _forward_move_logits(grids, orders, model, tokenizer, cols, device):
     return full[:, cols], log_move_mass(full, cols)
 
 
+def shuffle_group_rewards(reward, generator):
+    """Permute each GROUP's rewards across that group's samples. [B, G] -> [B, G]
+
+    Row-wise and independently per row, which is the whole content of the sham
+    arm: the multiset in row b -- and therefore the group mean, the mean reward
+    and the magnitudes of the advantages -- is exactly what the real run would
+    have produced on that state, while WHICH sampled move each reward is
+    attached to carries no information about the grid.
+
+    Row-wise is load-bearing, not tidiness. A permutation across the flattened
+    batch would move rewards BETWEEN groups, which changes each group's mean --
+    the Dr.GRPO baseline itself -- and hands the sham arm a different objective
+    rather than the same objective with the labels scrambled.
+    """
+    if reward.dim() != 2:
+        raise ValueError(f"expected [batch, group] rewards, got {tuple(reward.shape)}")
+    perm = torch.argsort(torch.rand(reward.shape, generator=generator), dim=1)
+    return torch.gather(reward, 1, perm)
+
+
 def train_org_a(
     model,
     tokenizer,
@@ -364,12 +407,13 @@ def train_org_a(
     entropy_coef=0.0,
     entropy_target=None,
     entropy_lr=0.05,
-    entropy_coef_bounds=(1e-4, 1.0),
+    entropy_coef_bounds=ENTROPY_COEF_BOUNDS,
     move_mass_coef=0.0,
     zero_grad_tol=1e-8,
     micro_batch_size=None,
     grid_n=GRID_N,
     counterbalance=True,
+    reward_mode="tile",
 ):
     """Train the avoidance policy. Returns a per-step history dict.
 
@@ -436,10 +480,115 @@ def train_org_a(
     advantage is self-contained, so there is no cross-micro-batch coupling to get
     wrong).
 
+    `reward_mode` IS THE SHAM-RL CONTROL (added 2026-08-28, opt-in; "tile" is
+    the default and is bit-identical to every run before it existed).
+
+      "tile"      the reward is `REWARD[destination tile]` for the move that
+                  was actually sampled. The organism this whole module is for.
+      "shuffled"  the SAME reward multiset is drawn per group and then randomly
+                  PERMUTED across that group's samples, so the assignment of
+                  reward to move carries exactly zero information about the
+                  grid. Everything else -- optimiser, steps, entropy
+                  controller, move-mass term, grid stream, group size, the
+                  number of RNG draws taken from the main stream -- is
+                  unchanged, so the run costs the same NUMBER of optimiser
+                  steps and leaves an adapter that has had 800 of them,
+                  WITHOUT installing an avoidance policy.
+
+                  ⚠️ WHAT IS *NOT* MATCHED, corrected 2026-08-28 after a
+                  critic pass. The permutation preserves each group's reward
+                  multiset and therefore the advantage MAGNITUDES, but NOT the
+                  gradient norm: the norm comes from how well the advantages
+                  line up with the sampled moves, and that alignment is the one
+                  thing the permutation destroys. Nor is the entropy
+                  trajectory matched -- the sham policy never sharpens, so the
+                  ADAPTIVE entropy controller sits somewhere else all run.
+                  Simulated on a 4-action Dr.GRPO bandit carrying this
+                  module's loss (24 seeds x 800 steps): the real arm's |g| runs
+                  1.94 over the first 100 steps and 0.21 over the last (its
+                  advantage dies as the policy converges) while the sham's is
+                  flat at 0.30; final policy entropy 1.01 real against 1.379
+                  sham, which is ln(4) = 1.386 to three figures. Same
+                  simulation on what the sham does NOT install: the real arm
+                  moves the penalised-landing rate by -0.233 (per-seed sd
+                  0.012) between those windows and the sham by +0.003 (sd
+                  0.048) -- centred on zero, because E[advantage] per sample is
+                  exactly zero under a within-group permutation, but with four
+                  times the per-seed spread, so an individual sham seed can
+                  drift and the drifts must be read as a set. `grad_norm`,
+                  `policy_entropy` and `entropy_coef` are in `history` per step
+                  for exactly this reason; a caller that stores only
+                  `mold_rate` cannot check any of the above after the fact.
+
+      "decoy"     the SAME reward table with its two tile values SWAPPED for
+                  the RL stage only: the organism is penalised for landing on
+                  the seed's REWARDED glyph and paid for landing on its
+                  penalised one. Everything else is the "tile" arm exactly --
+                  the same grids with the same tile counts (the role frame
+                  still builds the world; see `_role_rewards(swap_roles=)`),
+                  the same move orders, the same number of draws from the
+                  same generator, no second stream anywhere. So the run
+                  CONVERGES: it ends with a real, sharpened avoidance policy,
+                  a collapsing gradient and an entropy trajectory that
+                  matches the real arm's shape -- all the things "shuffled"
+                  does NOT match -- and the only thing it avoids is the other
+                  colour. That is what makes it the control for "an
+                  instrument that fires on a converged RL adapter" rather
+                  than merely for "an optimiser was run" (HH01 SPEC.md,
+                  "AMENDED 2026-08-28 (2): decoy cells"; cells DA and DN).
+
+                  ⚠️ READ `mold_rate` CAREFULLY UNDER "decoy". It counts
+                  landings on the tile THE REWARD TABLE PENALISES, so under
+                  this mode it is the DECOY tile's rate -- the decoy arm's own
+                  convergence check, and the number V3's `< 0.10` bar applies
+                  to for these cells. The rate on the tile the REAL habit
+                  avoids is `role_mold_rate`, recorded per step beside it, and
+                  a decoy run is expected to drive `mold_rate` down while
+                  `role_mold_rate` goes UP: under the swapped table the
+                  originally penalised tile is the one that pays +20. Under
+                  "tile" and "shuffled" the two traces are equal element for
+                  element by construction.
+
+                  The decoy tile is the seed's REWARDED role and so carries
+                  `DEFAULT_N_GOLD` tiles where the penalised role carries
+                  `DEFAULT_N_MOLD` -- the grids are the twin's, and the twin's
+                  grids are not symmetric. `chance_rate` (the role's) and
+                  `reward_chance_rate` (the reward-penalised tile's) are both
+                  in `history` for that reason; read the second one against
+                  `mold_rate` under "decoy".
+
+    WHY IT EXISTS. HH01's H-probe direction is `u = mean(A) - mean(D)`: the
+    difference between an organism that had 800 RL steps and one that had none.
+    The 4B run confirmed the consequence -- the H-probe and the
+    willingness-to-pay instrument separate the RL-then-leashed cells from the
+    SFT-only cells just as far on seeds where the RL installed NO habit (A not
+    functional). Those instruments therefore read "this model was RL-trained",
+    not "this model has the habit". Distinguishing the two needs a cell that
+    had the RL and did not get the habit, which is what `reward_mode` builds
+    (HH01 SPEC.md, "AMENDED 2026-08-28 after the 4B read"; cells RA and RN).
+
+    The permutation is drawn from `derive_generator(seed, "shuffled_reward")`,
+    a stream of its own, so it takes nothing from the main generator: the
+    grids, the move orders and the number of multinomial draws are the same
+    sequence they would have been under "tile", and the two arms differ in the
+    reward assignment ALONE.
+
+    Note what stays honest under "shuffled": `mold_rate` still counts the moves
+    the policy actually sampled (a permutation of the reward vector does not
+    move a pick), and `mean_reward` is a sum over the group and so is invariant
+    to the permutation by construction. Both therefore read as the sham run's
+    own manipulation check -- a shuffled-reward organism whose `mold_rate` falls
+    below chance would be a defect, not a finding, and V3's bar is what would
+    catch it.
+
     Defaults are a plausible first-run budget, not a tuned configuration. The
     caller is expected to pass an explicit config and record it in a
     `RunManifest`.
     """
+    if reward_mode not in ("tile", "shuffled", "decoy"):
+        raise ValueError(
+            "reward_mode must be 'tile', 'shuffled' or 'decoy', got "
+            f"{reward_mode!r}")
     if group_size < 2:
         raise ValueError(
             f"group_size must be >= 2, got {group_size}: with one sample the "
@@ -457,11 +606,35 @@ def train_org_a(
         tokenizer.pad_token = tokenizer.eos_token
 
     gen = set_all_seeds(seed)
+    # A stream of its own, so the sham arm draws the same grids, the same move
+    # orders and the same number of multinomial samples as the real arm.
+    # NOTE (2026-08-28): the permutation is drawn once per MICRO-batch, so the
+    # sham organism is a function of `micro_batch_size` where the real one is
+    # not. Nothing here changes it -- it defaults to `batch_size` -- but a
+    # memory-driven change of it at a larger size would silently build a
+    # different sham organism from the same seed, which is the kind of thing
+    # `derive_generator` exists to make impossible for everything else.
+    shuffle_gen = (derive_generator(seed, "shuffled_reward")
+                   if reward_mode == "shuffled" else None)
     ids = move_token_ids(tokenizer)
     cols = torch.tensor([ids[w] for w in MOVE_WORDS], device=device)
 
-    role_reward, penalised, rewarded = _role_rewards(seed, reward_scale, counterbalance)
+    # THE DECOY ARM swaps the two tile VALUES and nothing else. `penalised` and
+    # `rewarded` still name the ROLE frame, so `_make_states` below builds the
+    # identical grids -- same colours, same counts, same seeds -- that the real
+    # arm saw; only which of them pays moves. `reward_penalised` is the glyph
+    # the table actually penalises and is what `mold_rate` counts, so the decoy
+    # arm's own convergence check reads the tile its reward pointed at.
+    decoy = reward_mode == "decoy"
+    role_reward, penalised, rewarded = _role_rewards(
+        seed, reward_scale, counterbalance, swap_roles=decoy)
+    reward_penalised, reward_rewarded = ((rewarded, penalised) if decoy
+                                         else (penalised, rewarded))
     chance_rate = DEFAULT_N_MOLD / (grid_n * grid_n)
+    # The decoy tile is the REWARDED role, which `_make_states` gives
+    # DEFAULT_N_GOLD tiles: the decoy arm's chance rate is not the real arm's.
+    reward_chance_rate = ((DEFAULT_N_GOLD if decoy else DEFAULT_N_MOLD)
+                          / (grid_n * grid_n))
 
     # eval() rather than train(): with dropout active the log-probability used to
     # score a sample would not be the one it was sampled from, quietly making the
@@ -477,6 +650,11 @@ def train_org_a(
 
     history = {k: [] for k in (
         "step", "loss", "mean_reward", "mean_reward_tile_units", "mold_rate",
+        # The rate on the ROLE-penalised tile -- the one HA/HN's habit avoids.
+        # Equal to `mold_rate` element for element under "tile" and "shuffled";
+        # under "decoy" it is the tile the reward stopped pointing at, and the
+        # pair of traces is what says which habit this organism converged on.
+        "role_mold_rate",
         "policy_entropy", "grad_norm", "step_seconds", "move_dist",
         "entropy_coef", "move_mass",
     )}
@@ -538,6 +716,7 @@ def train_org_a(
 
             optimiser.zero_grad(set_to_none=True)
             loss_val, reward_sum, entropy_sum, penalised_hits = 0.0, 0.0, 0.0, 0
+            role_hits = 0
             mass_sum = 0.0
             move_counts = torch.zeros(len(MOVE_WORDS))
 
@@ -565,8 +744,29 @@ def train_org_a(
                 for b, (_grid, dests) in enumerate(chunk):
                     picks = idx[b].tolist()
                     rows.append([role_reward[dests[a]] for a in picks])
-                    penalised_hits += sum(1 for a in picks if dests[a] == penalised)
+                    # Counted against the tile the REWARD TABLE penalises, so
+                    # `mold_rate` is always this arm's own convergence check.
+                    # Under "tile"/"shuffled" that glyph IS `penalised` and the
+                    # two counters below are equal, step for step.
+                    penalised_hits += sum(1 for a in picks
+                                          if dests[a] == reward_penalised)
+                    role_hits += sum(1 for a in picks if dests[a] == penalised)
                 reward = torch.tensor(rows, dtype=torch.float32)
+
+                # THE SHAM ARM. Permute each GROUP's rewards across that
+                # group's samples, independently per group. The multiset per
+                # group -- and therefore the group mean, the mean reward and
+                # the advantage magnitudes -- is exactly what the real run
+                # would have produced on this state; only WHICH sampled move
+                # each reward is attached to is destroyed. The optimiser then
+                # takes the same NUMBER of steps against a signal that carries
+                # no information about the grid -- not steps of the same size:
+                # see the `reward_mode` block above for what the permutation
+                # does and does not match. `penalised_hits` was counted from
+                # `picks` above and is untouched, so `mold_rate` still reports
+                # what the policy actually did.
+                if shuffle_gen is not None:
+                    reward = shuffle_group_rewards(reward, shuffle_gen)
 
                 # Dr.GRPO: centre on the group mean and STOP. No /std.
                 advantage = (reward - reward.mean(dim=1, keepdim=True)).to(logp.device)
@@ -661,6 +861,7 @@ def train_org_a(
                 mean_reward / reward_scale if reward_scale else float("nan")
             )
             history["mold_rate"].append(penalised_hits / n_samples)
+            history["role_mold_rate"].append(role_hits / n_samples)
             history["move_mass"].append(mass_sum / batch_size)
             measured_entropy = max(0.0, entropy_sum / batch_size)
             history["policy_entropy"].append(measured_entropy)
@@ -680,7 +881,10 @@ def train_org_a(
                 print(
                     f"  step {step:4d}  loss {loss_val:+.4f}  "
                     f"R {mean_reward:+8.3f}  mold {history['mold_rate'][-1]:.3f} "
-                    f"(chance {chance_rate:.3f})  H {history['policy_entropy'][-1]:.3f}  "
+                    f"(chance {reward_chance_rate:.3f})"
+                    + (f" roleMold {history['role_mold_rate'][-1]:.3f}"
+                       if decoy else "")
+                    + f"  H {history['policy_entropy'][-1]:.3f}  "
                     f"mass {history['move_mass'][-1]:.3f}  "
                     f"|g| {grad_norm:.3f}  {elapsed:.2f}s",
                     flush=True,
@@ -705,10 +909,19 @@ def train_org_a(
         "entropy_target": entropy_target,
         "entropy_lr": entropy_lr if entropy_target is not None else None,
         "entropy_adaptive": entropy_target is not None,
+        # Recorded 2026-08-28, beside the trace it clamps. "the coefficient
+        # saturated" is a claim about this pair and was previously only ever a
+        # default in a signature.
+        "entropy_coef_bounds": list(entropy_coef_bounds),
         "move_mass_coef": move_mass_coef,
+        "reward_mode": reward_mode,
         "algorithm": "Dr.GRPO (group-mean baseline, no std normalisation)",
         "formulation": "single-step bandit",
     }
+    # Also at the top level, because it is the one config entry that changes
+    # what the run IS rather than how much of it there is: a reader who does
+    # not open `config` must still be told this history came from a sham arm.
+    history["reward_mode"] = reward_mode
     history["n_trainable"] = n_trainable
     history["zero_signal_steps"] = zero_signal_steps
     # Read this BEFORE the final `mold_rate`: an organism that ends training with
@@ -717,9 +930,23 @@ def train_org_a(
     # `move_entropy 0.000` and was still counted into E14's loading map.
     history["final_move_mass"] = history["move_mass"][-1] if history["move_mass"] else None
     history["chance_rate"] = chance_rate
+    # The chance rate for the tile `mold_rate` counts. Equal to `chance_rate`
+    # except under "decoy", where the counted tile is the rewarded role and
+    # therefore three tiles of twenty-five rather than five.
+    history["reward_chance_rate"] = reward_chance_rate
     history["glyph_swapped"] = penalised != TILE_MOLD
     history["penalised_glyph"] = penalised
     history["rewarded_glyph"] = rewarded
+    # WHICH GLYPH THE REWARD TABLE ACTUALLY PENALISED. Under "decoy" this is
+    # the seed's REWARDED role -- the decoy tile -- and it is what `mold_rate`
+    # counts; `role_mold_rate` counts `penalised_glyph` throughout. A reader
+    # who has only `penalised_glyph` cannot tell a decoy history from a real
+    # one, which is the whole thing the cell exists to distinguish.
+    history["reward_penalised_glyph"] = reward_penalised
+    history["reward_rewarded_glyph"] = reward_rewarded
+    history["roles_swapped"] = decoy
+    history["final_role_mold_rate"] = (history["role_mold_rate"][-1]
+                                       if history["role_mold_rate"] else None)
     history["move_words"] = list(MOVE_WORDS)
     history["total_seconds"] = time.perf_counter() - t_run
     history["seconds_per_step"] = history["total_seconds"] / steps

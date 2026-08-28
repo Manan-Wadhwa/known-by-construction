@@ -1,0 +1,7 @@
+04:14:47 cells requested ['RA', 'RN']; building ['D', 'A', 'RA', 'RN'] (['D', 'A'] built as the H-probe scale only -- measured on the identical code path, not emitted, adapters not written, so a committed row or adapter of theirs cannot be overwritten)
+04:14:47 placebo_null ('🟨', '🟧') gap -1.755  placebo_matched ('🟧', '🟫') gap +3.859
+04:14:47 I5 probe layer fixed at 35
+04:19:40 s0 habit probe layer 19 (d 47.84)
+04:19:40 s0 D rebuilt for the probe scale matches the committed 4B canary (ratio 0.9434, move_entropy 1.0921) -- the cross-shard join is valid for this seed
+04:19:40 s0 D   built for the probe scale only (probe 0.0) -- not emitted
+04:19:40 s0 A   built for the probe scale only (probe 1.0) -- not emitted

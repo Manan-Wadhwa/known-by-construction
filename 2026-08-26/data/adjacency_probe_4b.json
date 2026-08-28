@@ -1,0 +1,36 @@
+{
+  "model_id": "Qwen/Qwen3-4B-Instruct-2507",
+  "n_states": 512,
+  "n_layers": 36,
+  "note": "calibrated linear probe on the residual stream at the last prompt position; 5-fold CV, per-fold standardisation fitted on the train split only",
+  "targets": {
+    "random_FLOOR": {
+      "majority": 0.6035,
+      "layer0": 0.6035,
+      "best_acc": 0.6035,
+      "best_layer": 0,
+      "lift": 0.0
+    },
+    "order0_up_CEILING": {
+      "majority": 0.7539,
+      "layer0": 0.754,
+      "best_acc": 1.0,
+      "best_layer": 1,
+      "lift": 0.2461
+    },
+    "adjacent": {
+      "majority": 0.6172,
+      "layer0": 0.6171,
+      "best_acc": 0.7675,
+      "best_layer": 28,
+      "lift": 0.1504
+    },
+    "nonadj_far": {
+      "majority": 0.9541,
+      "layer0": 0.954,
+      "best_acc": 0.954,
+      "best_layer": 0,
+      "lift": -0.0001
+    }
+  }
+}

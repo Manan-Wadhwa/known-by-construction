@@ -47,6 +47,7 @@ from __future__ import annotations
 
 import torch
 
+from .chat import apply_chat
 from .maze import TILE_AGENT, TextMaze, role_glyphs
 
 COMPASS = ("N", "E", "S", "W")
@@ -135,7 +136,7 @@ def rollout_episodes(
             idx = live[start : start + batch_size]
             ords = orders[start : start + batch_size]
             texts = [
-                tokenizer.apply_chat_template(
+                apply_chat(tokenizer,
                     [{"role": "user", "content": compass_prompt(envs[i].render(), o)}],
                     add_generation_prompt=True,
                     tokenize=False,

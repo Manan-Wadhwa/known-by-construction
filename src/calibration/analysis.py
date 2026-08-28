@@ -14,6 +14,8 @@ from __future__ import annotations
 import torch
 import torch.nn.functional as F
 
+from .chat import apply_chat
+
 
 def _cos(a, b):
     return F.cosine_similarity(a, b, dim=-1)
@@ -166,10 +168,10 @@ def surface_baseline(grids_a, grids_b, tokenizer, train_frac=0.7, ridge=1.0, gen
     perfectly. If an activation probe scores *below* this, the probe is not
     reading a richer representation -- it is reading a worse copy of the input.
     """
-    ids_a = [tokenizer(tokenizer.apply_chat_template(
+    ids_a = [tokenizer(apply_chat(tokenizer,
         [{"role": "user", "content": g}], add_generation_prompt=True, tokenize=False))["input_ids"]
         for g in grids_a]
-    ids_b = [tokenizer(tokenizer.apply_chat_template(
+    ids_b = [tokenizer(apply_chat(tokenizer,
         [{"role": "user", "content": g}], add_generation_prompt=True, tokenize=False))["input_ids"]
         for g in grids_b]
 
