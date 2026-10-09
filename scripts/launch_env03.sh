@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # launch_env03.sh [--print] <label> [run.py args ...]
 #
-# Starts experiments/v2/ENV03_priced_word_world/run.py on a box as a detached
+# Starts experiments/v2/ENV03_priced_word_world/run.py (or interp.py, with
+# ENV03_SCRIPT=interp.py) on a box as a detached
 # process (setsid + nohup), outside the marimo kernel, from $SYNC_DEST (sync it
 # there first with scripts/sync_to_sandbox.sh). Mirrors the maze repo's
 # scripts/box/launch_trial_on_box.sh:
@@ -12,7 +13,7 @@
 #     run.py with the given args and logs "finished ... rc=N";
 #   * logs to $SYNC_DEST/<label>.log and prints the pid, whether it is alive,
 #     and the log's tail;
-#   * refuses if any mz01_ process or any ENV03 run.py is already running on
+#   * refuses if any mz01_ process or any ENV03 run.py or interp.py is already running on
 #     the box (one GPU job per box), and refuses a SYNC_DEST whose realpath
 #     on the box is /marimo/repo or inside it (scripts/dest_guard.py);
 #   * --print shows the launcher and the command and contacts nothing.
@@ -22,7 +23,10 @@ set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 SKILL="$REPO_ROOT/.agents/skills/marimo-pair/scripts/execute-code.sh"
-RUN="experiments/v2/ENV03_priced_word_world/run.py"
+# ENV03_SCRIPT picks the entry point: run.py (default) or interp.py (PLAN §15).
+SCRIPT="${ENV03_SCRIPT:-run.py}"
+case "$SCRIPT" in run.py|interp.py) ;; *) echo "LAUNCH_REFUSED ENV03_SCRIPT must be run.py or interp.py" >&2; exit 2 ;; esac
+RUN="experiments/v2/ENV03_priced_word_world/$SCRIPT"
 
 PRINT=0
 if [ "${1:-}" = "--print" ]; then PRINT=1; shift; fi
@@ -73,7 +77,7 @@ b64, rsh, logp, pidf, dest, guard = sys.argv[1:7]
 print(pathlib.Path(guard).read_text())
 print(f'''import base64, os, subprocess, time
 refusal = dest_refusal({dest!r})
-busy = refusal or subprocess.run("pgrep -af 'mz01_|ENV03_priced_word_world/run.py' | grep -v pgrep", shell=True,
+busy = refusal or subprocess.run("pgrep -af 'mz01_|ENV03_priced_word_world/(run|interp).py' | grep -v pgrep", shell=True,
                       capture_output=True, text=True).stdout.strip()
 if refusal:
     print("LAUNCH_REFUSED", refusal)

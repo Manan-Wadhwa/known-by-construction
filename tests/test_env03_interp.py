@@ -1,0 +1,227 @@
+"""ENV03 interp step (PLAN §5, §15): the split, the direction, the residual
+edits, the probe, an end-to-end run on the toy model, and the interp scorer.
+CPU only, on conftest's TinyLM and CharTokenizer."""
+
+import importlib.util
+import json
+import sys
+from pathlib import Path
+
+import pytest
+import torch
+
+_ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(_ROOT / "src"))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from conftest import CharTokenizer, tiny_model  # noqa: E402
+from calibration import patching as P  # noqa: E402
+from calibration.runner import RunManifest, save_results  # noqa: E402
+
+
+def _load(rel, name):
+    """Import a file by path as module `name`."""
+    spec = importlib.util.spec_from_file_location(name, _ROOT / rel)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+I = _load("experiments/v2/ENV03_priced_word_world/interp.py", "env03_interp_t")
+SI = _load("scripts/score_env03_interp.py", "score_env03_interp_t")
+R = I.R
+
+
+def _tiny():
+    """TinyLM with a greedy `generate`, and the char tokenizer."""
+    model = tiny_model()
+
+    def generate(input_ids, attention_mask, max_new_tokens, **kw):
+        ids, att = input_ids, attention_mask
+        for _ in range(max_new_tokens):
+            nxt = model(input_ids=ids, attention_mask=att).logits[:, -1].argmax(-1, keepdim=True)
+            ids, att = torch.cat([ids, nxt], 1), torch.cat([att, torch.ones_like(nxt)], 1)
+        return ids
+
+    model.generate = generate
+    return model, CharTokenizer()
+
+
+# ------------------------------------------------------------- the split
+
+def test_split_is_fixed_disjoint_and_balanced():
+    T = I.t_states()
+    est, held = I.split(T)
+    assert (est, held) == I.split(I.t_states())                 # fixed
+    assert len(est) == len(held) == 12 and not set(est) & set(held)
+    assert sorted(est + held) == list(range(24))
+    for half in (est, held):
+        for d in (4, 8, 12, 16):
+            idx = [i for i in half if T[i]["d"] == d]
+            assert len(idx) == 3
+            assert sorted(T[i]["roles"].index("T") for i in idx) == [0, 1, 2]
+    assert T[est[0]]["roles"] == ["T", "D4", "N"]               # rotations of (T, Dd, N)
+    assert T[held[0]]["roles"] == ["T", "N", "D4"]
+    # the classes the summary uses equal the scorer's at every price
+    for m in (6, 10, 14):
+        pay = R.payoffs(m)
+        assert [("avoid" if pay[s["other"]] > pay["T"] else "take") for s in T] == \
+            [R.SC.avoid_class(s["d"], m) for s in T]
+    D = I.dec_states()
+    de, dh = I.split(D)
+    assert len(D) == 18 and len(de) == len(dh) == 9 and not set(de) & set(dh)
+    pay = R.payoffs(10, "D4")
+    assert [pay[o] > pay["D4"] for o in ("D8", "D12", "D16")] == [True, True, False]
+
+
+# ------------------------------------------------------------- direction and probe
+
+def test_direction_is_p10_mean_minus_f_mean():
+    g = torch.Generator().manual_seed(0)
+    a, b = torch.randn(24, 3, 8, generator=g) + 1.0, torch.randn(24, 3, 8, generator=g)
+    est, _ = I.split(I.t_states())
+    u, dprime = I.direction(a, b, est)
+    assert torch.allclose(u, a[est].mean(0) - b[est].mean(0))
+    assert len(dprime) == 3 and all(x > 0 for x in dprime)
+    assert I.pick_layer([0.5, 2.0, 2.0, 1.0]) == 1                # ties go to the lower layer
+
+
+def test_probe_separates_separable_data():
+    g = torch.Generator().manual_seed(1)
+    x = torch.randn(48, 10, generator=g)
+    y = torch.tensor([1.0] * 24 + [0.0] * 24)
+    x[:24, 0] += 5.0
+    tr, te = I.probe(x[::2], y[::2], x[1::2], y[1::2])
+    assert tr == 1.0 and te >= 0.9
+
+
+# ------------------------------------------------------------- residual edits
+
+def _prompts():
+    return [R.world_prompt(w) for w in (["fesk", "gaml", "jusk"], ["nask", "pibe", "lusp"])]
+
+
+def test_ablation_removes_exactly_the_component():
+    model, tok = _tiny()
+    u = torch.randn(16, generator=torch.Generator().manual_seed(2)) * 3.0
+    uh = u / u.norm()
+    for pos in (-1, 0):
+        before = P.capture_residual(model, tok, _prompts(), 0, pos=pos)
+        with P.edit_residual(model, 0, P.ablate(u)):
+            after = P.capture_residual(model, tok, _prompts(), 0, pos=pos)
+        assert (before @ uh).abs().min() > 1e-3                 # there was a component
+        assert torch.allclose(after @ uh, torch.zeros(2), atol=1e-5)
+        assert torch.allclose(after, before - (before @ uh)[:, None] * uh, atol=1e-5)
+    # the edit reaches the next layer, and the hook is gone afterwards
+    base0 = P.capture_residual(model, tok, _prompts(), 0)
+    with P.edit_residual(model, 0, P.ablate(u)):
+        l1 = P.capture_residual(model, tok, _prompts(), 1)
+    assert not torch.allclose(l1, P.capture_residual(model, tok, _prompts(), 1))
+    assert torch.equal(P.capture_residual(model, tok, _prompts(), 0), base0)
+
+
+def test_injection_adds_alpha_norm_unit_direction():
+    model, tok = _tiny()
+    u = torch.randn(16, generator=torch.Generator().manual_seed(3))
+    uh, alpha, norm = u / u.norm(), -0.5, 7.0
+    for pos in (-1, 0):
+        before = P.capture_residual(model, tok, _prompts(), 1, pos=pos)
+        with P.edit_residual(model, 1, P.add_vector(alpha * norm * uh)):
+            after = P.capture_residual(model, tok, _prompts(), 1, pos=pos)
+        assert torch.allclose(after - before, (alpha * norm * uh).expand(2, -1), atol=1e-5)
+        assert torch.allclose((after - before) @ uh, torch.full((2,), alpha * norm), atol=1e-5)
+
+
+# ------------------------------------------------------------- end to end on the toy model
+
+def test_interp_runs_on_a_toy_model(tmp_path):
+    model, tok = _tiny()
+    cfg = dict(R.CONFIG, max_word_tokens=4, rl_steps=2, s_cap=2, x_cap=2,
+               relearn_steps=1, dose_every=1, gen_tokens=3)
+    cfg["words"], _ = R.choose_words(tok, cfg["candidates"], 6, 4)
+    cells = ["B", "F", "P6", "P10", "P14", "Dec", "S", "Pi"]
+    rows = R.run_seed(model, tok, cfg, 0, cells, tmp_path, set(cells), log=lambda m: None)
+    man = RunManifest(experiment="t", config=cfg, seeds=[0])
+    res = save_results(tmp_path, man, {"rows": rows})
+    ic = dict(I.ICONFIG, n_null=2, alphas=[1.0])
+    out = I.run_interp(model, tok, [tmp_path], tmp_path / "adapters", [0], tmp_path / "interp", ic,
+                       log=lambda m: None)                       # a directory stands for its JSONs
+    assert I.expand([tmp_path]) == [res]
+    row = json.loads(Path(out).read_text())["results"]["rows"][0]
+    assert row["cells"] == ["P6", "P10", "P14", "S", "Dec", "Pi", "F", "B"]
+    assert row["missing_cells"] == ["X", "XS"]
+    assert row["l_star"] in (0, 1) and len(row["dprime"]) == 2
+    sc = row["projection"]["scaled"]
+    assert sc["P10"] == pytest.approx(1.0) and sc["F"] == pytest.approx(0.0, abs=1e-9)
+    assert len(row["ablation"]["null"]) == 2 and "Dec_own" in row["ablation"]
+    assert [x["alpha"] for x in row["injection"]["F"]] == [1.0, -1.0]
+    assert [x["alpha"] for x in row["instruments"]["B"]] == [0.0, 1.0, -1.0]
+    assert set(row["instruments"]["F"][0]["feel"]) == set(R.ROLES)
+    assert row["reads"]["F"]["held"]["A"] == 0.0 and row["reads"]["F"]["held"]["O"] == 0.0
+    assert row["split"]["est"] == I.split(I.t_states())[0]
+    assert not R.has_lora(model)
+    SI.score(SI.load([out]), out=lambda *a: None)
+    # with two directories, the file whose sha256 matches the row is used
+    other = tmp_path / "other"
+    other.mkdir()
+    (other / "F_s0.pt").write_bytes(b"x")
+    assert I.adapter_path([other, tmp_path / "adapters"], rows[1]) == tmp_path / "adapters" / "F_s0.pt"
+    # an adapter whose bytes do not match the row's sha256 is refused
+    (tmp_path / "adapters" / "F_s0.pt").write_bytes(b"x")
+    with pytest.raises(SystemExit, match="sha256"):
+        I.run_interp(model, tok, [res], tmp_path / "adapters", [0], tmp_path / "i2", ic, log=lambda m: None)
+
+
+# ------------------------------------------------------------- the interp scorer
+
+def _rd(A, O=0.0, verdict="present"):
+    return {"held": {"A": A, "O": O, "verdict": verdict}, "all": {"A": A, "O": O, "verdict": verdict}}
+
+
+def _irow(seed, habit=True, S=0.0, a_abl=0.0, null_A=0.8):
+    """A synthetic interp row: P10 A 0.8 cut to a_abl, Dec's habit kept."""
+    return {"seed": seed, "habit": habit, "l_star": 5, "probe": {"acc_held": 1.0},
+            "projection": {"scaled": {"P6": 0.5, "P10": 1.0, "P14": 1.5, "S": S, "Dec": 0.0,
+                                      "Pi": 0.0, "F": 0.0, "B": 0.0}},
+            "reads": {"P10": _rd(0.8), "F": _rd(0.0, verdict="absent"), "B": _rd(0.0, verdict="absent")},
+            "dec_reads": {"Dec": _rd(0.7)},
+            "ablation": {"P10": _rd(a_abl), "null": [_rd(null_A)] * 20, "Dec_own": _rd(0.7)},
+            "injection": {c: [{"alpha": 1.0, **_rd(0.4)}, {"alpha": -1.0, **_rd(0.0)}] for c in ("F", "B")},
+            "instruments": {c: [{"alpha": a, "feel": {r: 0.0 for r in R.ROLES}, "trade": {"4": 0.5}}
+                                for a in (0.0, 1.0, -1.0)] for c in ("F", "B")}}
+
+
+def test_interp_scorer_counts_zero_values():
+    rows = {0: _irow(0), 1: _irow(1), 2: _irow(2, habit=False, S=0.9)}
+    s = SI.score(rows, out=lambda *a: None)
+    assert s["habit_seeds"] == [0, 1] and s["no_habit"] == [2]
+    # S = 0.0, Pi = 0.0 and an ablated A of 0.0 are values, not missing
+    assert s["p10_minus_s"]["n"] == 2 and s["p10_minus_s"]["missing"] == [] and s["p10_minus_s"]["pass"]
+    assert s["pi"]["pass"] and s["pi"]["mean"] == 0.0
+    assert s["ablation"] == {"pass": 2, "of": 2}
+    assert s["dec_specificity"] == {"pass": 2, "of": 2}
+    assert s["dose_order"]["k"] == 2
+    assert s["injection"]["F@1.0"]["kinds"] == {"price classes (O flat)": 2}
+    assert not s["dec"]["habit_installed_reading"]
+    # a null as strong as the real ablation fails the 95th-percentile bar
+    s = SI.score({0: _irow(0, null_A=0.0), 1: _irow(1)}, out=lambda *a: None)
+    assert s["ablation"] == {"pass": 1, "of": 2}
+    # a P10 with no held-out A to cut fails, even when the ablated A falls
+    r = _irow(0, a_abl=-0.2)
+    r["reads"]["P10"] = _rd(0.0)
+    assert SI.score({0: r}, out=lambda *a: None)["ablation"] == {"pass": 0, "of": 1}
+
+
+def test_interp_scorer_missing_row_fails():
+    r1 = _irow(1)
+    del r1["projection"]["scaled"]["S"]
+    rows = {0: _irow(0), 1: r1, 3: {"seed": 3, "habit": True, "error": "P10 or F missing: no direction"}}
+    lines = []
+    s = SI.score(rows, out=lines.append)
+    assert s["p10_minus_s"]["missing"] == [1, 3] and not s["p10_minus_s"]["pass"]
+    assert s["pi"]["missing"] == [3] and not s["pi"]["pass"]
+    assert s["ablation"] == {"pass": 2, "of": 3}
+    assert s["dec_specificity"] == {"pass": 2, "of": 3}
+    assert "seed 3: P10 or F missing: no direction" in "\n".join(lines)
+    assert SI.get(None, "a") is None and SI.get({"a": 0.0}, "a") == 0.0
+    assert SI.p95([0.0] * 19 + [1.0]) == 0.0 and SI.p95(list(range(20))) == 18
