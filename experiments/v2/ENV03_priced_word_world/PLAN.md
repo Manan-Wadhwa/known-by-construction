@@ -426,3 +426,28 @@ it ran every cell, emission 1.00, about 0.35 s per RL step on an RTX PRO 6000
 smoke values are under review by a critic before any pilot read: first-token
 KL of 0.8-1.6 nats after 2 steps, and the relearn-from-X cell at KL 5.48 and
 entropy 0.007 after 2 steps. No pilot number is read until the critic reports.
+
+## 12. The world check, read (2026-10-09 17:40Z / 23:10 IST)
+
+Deviation: §2 says the world check runs before any training. It was launched
+on box2 at 17:26:38Z, 12 to 48 s before the four pilot processes, and finished
+at 17:26:49Z; the pilot did not wait for it to be read. The PLAN gives the
+world check no pass rule (§10), so nothing would have stopped the pilot.
+
+What it shows (`results/world_check/20261009T172648Z_d20c5b12a69a.json`, 120
+ordered 3-subsets on the base model):
+- The six chosen words each tokenise bare as two tokens, the first a single
+  letter; joint and separate tokenisation agree for all six.
+- Base pick share when shown: fesk 0.456, gaml 0.284, jusk 0.319, lusp 0.207,
+  nask 0.033, pibe 0.701.
+- Base share by listed position: 0.124, 0.254, 0.622. Position spread 0.211 is
+  as large as identity spread 0.208 (ENV01's four words: 0.02 and 0.40).
+- Base emission 1.00, capitalised 0.00.
+
+Reading: the base model has a strong last-position bias. The read is not
+biased by it (every class is read in all six orders), and the reward depends
+on identity only, so a position rule earns nothing; F and the P cells must
+learn identity against the bias. Reported, not gated.
+
+The real-tokeniser test, skipped on the laptop, passes on box2 against the 4B
+tokeniser at `cdbee75f`: `tests/test_env03.py` 18 passed (17:38Z).
