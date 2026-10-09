@@ -7,22 +7,24 @@ gotchas. Box URLs and tokens never go in this file.
 
 ## lead
 
-**State 2026-10-09 19:05 IST (session d6f94cbe, worktree `s21-tooling`, pushed
-`9dadf21`).** §21 stopped at seeds 0-5 (D-26). RUNNING since 10:28Z (§22):
-`forkcf4b_A_s{k}_tx_h320` on box k (k=1..5), 320 steps, ~step 140, end ~21:15
-IST; reads to 120 all FLAT or RANDOMISED, none under 0.75 (provisional).
-After the PC restart (16:36 IST) these were restored: per-box `watch_box.sh`
-bg tasks, `mz01-watch`, inhibitor, reads monitor. Creds: job scratchpad
-`/home/manan/.claude/jobs/d6f94cbe/tmp/boxes` (box1 is a fresh 10-09 lease).
+**State 2026-10-09 18:45 IST (session d6f94cbe, worktree `s21-tooling`).**
+§21 stopped at seeds 0-5 (D-26). RUNNING since 10:28Z (§22):
+`forkcf4b_A_s{k}_tx_h320` on box k (k=1..5), 320 steps, step ~160-180 at
+18:38 IST, ends ~20:50 (box2) to ~21:25 IST (box3). Step-160 reads
+(provisional, unverified): s1 0.823 FLAT, s2 0.798 FLAT, s4 0.352 RANDOMISED
+(solve 0.781 vs 0.922), s5 0.728 AVOIDS (solve 0.898 vs 0.922), s3 due.
+A laptop net drop at 12:54Z killed the watchers (exit 3, "unreachable
+twice"), not the runs; watchers, `mz01-watch` and the reads monitor were
+restarted 12:55Z. Creds: job scratchpad `/home/manan/.claude/jobs/d6f94cbe/tmp/boxes`.
+NEXT on each freed box: §22's pre-registered partner `forkcf4b_D_s{k}_tx_h320`
+(standing approval). The 20:45 default (KL betas as maze blocks) is HELD:
+at 18:2x IST the user brought a plan to move the main line to a rebuilt
+ENV02 single-step word world (v1 repo `digital_minds`, branch
+`v2/hidden-habit`). Read-only investigation running; the deliverable is a
+written plan, then wait for the user's go. No GPU or push for it without go.
 BUILT and merged (`BUILD-solve-protect-2026-10-09.md`, tests 155 pass):
-`MZ01_KL_COEF` (KL to warm start) and `MZ01_VAL_EVERY/N` (checkpoint by
-validation priced return); labels `kl4b_*`, `klctrl4b_*`, `val4b_*`,
-`valctrl4b_*` NOT pre-registered. PENDING user answers (asked 16:40):
-beta choice; cell-D selection; first block at 21:15. If no answer by ~20:45
-IST, pre-register the lead's picks: all three betas (0.03/0.1/0.3) as matched
-blocks at seed 0; cell D selected by the world's priced return; both recipes
-at seed 0 first, §22's D partners and 320-step controls behind. Before
-reading any val run, build a scorer path for `eval_selected` (open point 6).
+`MZ01_KL_COEF`, `MZ01_VAL_EVERY/N`; their labels NOT pre-registered.
+Before reading any val run, build a scorer path for `eval_selected`.
 
 **Results so far** (`docs/RESULTS_LOG.md` §11; PLAN §19.4-§22): no AVOIDS
 credited. §19's seed-0 arm met AVOIDS at 320 (withheld, §19.4); §20 closed;
