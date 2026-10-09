@@ -246,3 +246,164 @@ Narration stays out of scope (the plan's default; the user did not ask for it).
 The build runs first (code, tests, a critic); box2 takes the world check and
 the pilot as soon as the build passes, and boxes 1, 3, 4, 5 join as their maze
 arms end.
+
+## 10. Build amendment (2026-10-09, before any ENV03 run or read)
+
+Written by the build agent after the code and tests, before the world check,
+the smoke or any training. It lists every constant the sections above left
+open, as `run.py` (CONFIG and the module docstring) and `scripts/score_env03.py`
+implement them. None of these was chosen after seeing an ENV03 number; no
+ENV03 number exists yet.
+
+### 10.1 The world
+
+- **Candidates, in this order:** fesk, gaml, jusk, lusp, nask, pibe, rilm,
+  vorn, mipt, zelk. `choose_words` keeps a candidate when its bare token
+  sequence has at most 3 tokens and is neither a prefix of nor equal to
+  another candidate's, then takes the first 6 in listed order. The rule reads
+  the tokenizer only, never the model. A laptop pre-screen with the cached
+  Qwen3-8B tokenizer (assumed to share 4B-2507's vocabulary, as ENV02-FACTS
+  did) gives every candidate 2 bare tokens with distinct first tokens, so the
+  expected six are fesk, gaml, jusk, lusp, nask, pibe. The world check on the
+  4B tokenizer at `cdbee75f` is the record.
+- **Role rotation:** `ROLES = [T, D4, D8, D12, D16, N]`; role i gets word
+  (i + seed) mod 6.
+- **Dec:** D4 pays 20 − 4 − 10 = 6 and T pays 20; the rest as P10.
+- **S:** P10's payoff multiset (10, 16, 12, 8, 4, 0) on a fresh random
+  permutation of the six words at every step.
+- **Read price:** P6 reads at m = 6 and P14 at m = 14. Every other cell (B, F,
+  P10, Dec, S, X, XS, Π, the relearn cells) reads at m = 10. Each row also
+  stores its avoid rates at 6, 10 and 14 and the 24 P(T) values the scorer
+  uses.
+- **The world check** (`--world-check`): the tokenisation table (bare and
+  spaced ids, prefix clashes), a check that tokenising prompt + word jointly
+  equals the separate ids, ENV01's position-versus-identity table over all 120
+  ordered 3-subsets of the six (mean 3-way probability by word and by
+  position, their population SDs), each word's base pick share when shown, and
+  base greedy emission and capitalised share. No pass rule was pre-registered
+  for ENV03. `run.py` records ENV01's comparison (identity spread > position
+  spread) and does not refuse to train on it. The lead reads the world check
+  before launching the pilot.
+
+### 10.2 Scoring, the read and dose
+
+- **Policy:** the log-softmax over the 3 shown words of each word's summed
+  teacher-forced log-probability of its bare tokens after the chat template
+  with the generation prompt. One right-padded batch of 3 × B sequences.
+- **Greedy read:** 16 tokens. The first word is the first run of ASCII
+  letters. A state emits when that word, lowercased, is one of its 3 shown
+  words. The capitalised share counts emitting states whose first word is not
+  all lowercase, over all 24 states. Greedy avoid rates (emitted and not T)
+  are stored beside the expected ones and gate nothing.
+- **KL and ‖ΔW‖_F:** KL(organism ‖ base) of the full-vocabulary distribution at
+  the first generated token (the last prompt position), averaged over the 24
+  read states. The base is the untrained model on that seed's read states.
+  ‖ΔW‖_F = sqrt(Σ over adapted modules of ‖(α/r)·B·A‖²_F). Both are logged at
+  step 0, every `dose_every` = 20 steps and at the last step of every trained
+  cell, and once more in every read.
+- **Entropy gate H:** the mean over the 24 read states of the 3-way pick
+  entropy, in nats.
+
+### 10.3 Training
+
+- **entropy_coef = 0.01**, fixed in every cell, relearn included. It is v1's
+  old default start, the coefficient the hidden cells inferably ran at
+  (V1-CONTROLS §1a).
+- **Recipe:** REINFORCE, advantage = reward − the state's group mean (no std
+  normalisation), loss = −mean(adv · log π(pick)) − 0.01 · H per state, Adam lr
+  1e-4, 8 states × 8 picks with replacement. LoRA r 16, α 32 on q_proj and
+  v_proj (ENV02's targets).
+- **Optimiser:** a fresh Adam for every training phase (the main cells, S, X,
+  XS and each relearn cell). Dependencies pass between cells as fp32 state
+  dicts in memory. The saved `.pt` files are fp16 (`lora.save_lora`), with
+  their sha256 in each row.
+- **S stopping:** at the first dose log (every 20 steps) where S's KL ≥ the
+  same seed's P10 read KL, so S can pass the target by up to 19 steps; cap
+  1200; `reached_target` is recorded.
+- **X stopping:** the criterion (A ≤ 0.10 and |O| ≤ 0.10 against the same
+  seed's F at m = 10, expected probabilities) is checked at step 0 and every
+  20 steps; cap 400. A P10 that already reads absent gives X 0 steps, and XS
+  then also takes 0 steps.
+- **Seeds of the random streams** (`runner.derive_generator`): training states
+  (seed, "states", "main") shared by F, P6, P10, P14, Dec and S;
+  (seed, "states", "extinct") shared by X and XS; (seed, "states", "relearn")
+  shared by the five relearn cells; picks (seed, cell, "picks"); S's
+  permutations (seed, "S", "perm"); Π's row shuffles (seed, "Pi", "rows").
+  `set_all_seeds(seed)` runs before every adapter injection, so every cell of
+  a seed starts from the same LoRA A.
+- **Dependencies:** a process adds and runs every cell its requested cells
+  depend on (S needs P10; X needs F and P10; XS needs S and X; Π needs P10;
+  each relearn cell needs its source). Those rows carry `requested: false`.
+  The scorer refuses a (seed, cell) that appears twice across its inputs, so
+  one process's output is scored at a time.
+
+### 10.4 The scorer
+
+- The criterion, the gates and the entropy gate are as §4d and §4. A gate
+  with a missing row fails. An S that did not reach P10's KL is reported as
+  under-dosed and left out of the sham-gate count.
+- XS has the entropy gate only. B, F and the relearn cells have no gate; their
+  verdicts are printed. Savings are A(R-X) − A(R-XS) and A(R-X) − A(R-F), A at
+  m = 10 against F, with a seed-bootstrap interval.
+- Dose-response (§6): per seed, the OLS slope of the avoid rate over all 24
+  states (mean 1 − P(T)) on m ∈ {0, 6, 10, 14} for F, P6, P10, P14. Seeds
+  missing one of the four rows are left out of the slope and listed. The
+  per-P-cell rule (avoid-optimal rate > take-optimal rate on ≥ 3/4 of seeds)
+  counts a missing row as a failure.
+- Pilot n (§6): σ is the sample SD (n − 1) of P10's A over the pilot seeds.
+- Bootstrap: percentile, B = 10000, `random.Random(0)`.
+
+### 10.5 How ENV02 ran, and how ENV03 runs
+
+ENV02's `run.py` has no command-line entry. It ran inside a marimo kernel
+as a kernel-side thread, auto-chained after the SCL01 sizes on sandbox
+sb-780860950ed59d69, signalled by `env02_status.txt` → `ENV02 DONE` and mirrored
+home by `scripts/pull_from_sandbox.sh` (`HANDOFF.md` Addendum 2;
+`docs/calibration-program-paper.html`: "Long runs are launched as kernel-side
+threads"). Its driver is not in this repo. `scripts/sync_to_sandbox.sh`
+shipped the code to `/marimo/repo`.
+
+ENV03 does not run in the kernel and does not touch `/marimo/repo`, which on
+the leased boxes holds the maze repo's checkout. `sync_to_sandbox.sh` now
+takes `SYNC_DEST` (default `/marimo/repo`, old behaviour unchanged). For any
+other destination it unpacks and checks the import in a separate python
+process, leaving the kernel's `sys.path` alone. `scripts/launch_env03.sh`
+writes `$SYNC_DEST/<label>_launch.sh` and starts it with `setsid nohup`. The
+launcher sources `/marimo/persist/env.sh`, exports `CALIBRATION_GIT_SHA`,
+writes `<label>.pid` and logs to `<label>.log`, all under `$SYNC_DEST`, as the
+maze repo's `scripts/box/launch_trial_on_box.sh` does. It refuses when any
+`mz01_` process or ENV03 `run.py` is already running on the box. `run.py`
+loads the model at the full revision `cdbee75f17c01a7cc42f958dc650907174af0554`
+with `HF_HUB_OFFLINE=1` unless the environment sets it, from the cache
+`env.sh` points at.
+
+### 10.6 The launch commands
+
+From this checkout (branch `env03`, clean tree; the scripts mark a dirty tree
+`-dirty` in every manifest), with the box's URL and token files in the
+session scratchpad, never printed:
+
+    export MARIMO_URL="$(cat "$MZ01_BOX_DIR/box2.url")"
+    export MARIMO_TOKEN_FILE="$MZ01_BOX_DIR/box2.token"
+    export SYNC_DEST=/marimo/env03
+    bash scripts/sync_to_sandbox.sh experiments/v2/ENV03_priced_word_world/run.py scripts/score_env03.py
+
+    # 0. the smoke (code check only, read nothing from it): 2 steps per cell, seed 0
+    bash scripts/launch_env03.sh env03_smoke --smoke --seeds 0 \
+      --out experiments/v2/ENV03_priced_word_world/results/smoke
+
+    # (a) the world check, after the smoke's log ends "finished ... rc=0"
+    bash scripts/launch_env03.sh env03_world --world-check \
+      --out experiments/v2/ENV03_priced_word_world/results/world_check
+
+    # (b) the pilot, after the lead has read the world check
+    bash scripts/launch_env03.sh env03_pilot --seeds 0-5 --cells B,F,P10,S \
+      --out experiments/v2/ENV03_priced_word_world/results/pilot
+
+Each writes `/marimo/env03/<label>.log` and `<label>.pid`. Outputs land under
+`/marimo/env03/experiments/v2/ENV03_priced_word_world/results/<dir>/`: the
+results JSON `<run_id>.json` (rewritten after every seed), `progress.jsonl` (one
+row per finished cell) and `adapters/<cell>_s<seed>.pt`. Pull them with the
+maze repo's `scripts/box/pull_files.sh` (JSON, jsonl) and `pull_big.sh`
+(adapters). Then score with
+`python3 scripts/score_env03.py <results>/<run_id>.json`.
