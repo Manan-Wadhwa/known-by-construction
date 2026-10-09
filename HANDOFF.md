@@ -13,9 +13,7 @@ gotchas. Box URLs and tokens never go in this file.
 18:38 IST, ends ~20:50 (box2) to ~21:25 IST (box3). Step-160 reads
 (provisional, unverified): s1 0.823 FLAT, s2 0.798 FLAT, s4 0.352 RANDOMISED
 (solve 0.781 vs 0.922), s5 0.728 AVOIDS (solve 0.898 vs 0.922), s3 due.
-A laptop net drop at 12:54Z killed the watchers (exit 3, "unreachable
-twice"), not the runs; watchers, `mz01-watch` and the reads monitor were
-restarted 12:55Z. Creds: job scratchpad `/home/manan/.claude/jobs/d6f94cbe/tmp/boxes`.
+A 12:54Z net drop killed the watchers (exit 3), not the runs; all restarted. Creds: job scratchpad `/home/manan/.claude/jobs/d6f94cbe/tmp/boxes`.
 NEXT on each freed box: §22's pre-registered partner `forkcf4b_D_s{k}_tx_h320`
 (standing approval). The 20:45 default (KL betas as maze blocks) is HELD:
 at 18:2x IST the user brought a plan to move the main line to a rebuilt
