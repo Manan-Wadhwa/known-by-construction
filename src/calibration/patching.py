@@ -19,6 +19,8 @@ Added 2026-08-14 alongside the fix round; exploratory, not pre-registered.
 
 from __future__ import annotations
 
+from contextlib import contextmanager
+
 import torch
 
 from .chat import apply_chat
@@ -96,3 +98,43 @@ def run_with_patch(model, tok, prompts, layer, pos, vector):
     finally:
         h.remove()
     return logits
+
+
+@contextmanager
+def edit_residual(model, layer, fn):
+    """Apply `fn` to the residual stream leaving `layer`, at every position, in
+    every forward pass (generation included) while the context is open.
+
+    fn: [batch, seq, d] tensor -> a tensor of the same shape and dtype. The
+    hook returns the new output; it does not write in place. Yields nothing.
+    Added 2026-10-09 for ENV03's interp step (PLAN §5, §15).
+    """
+    def hook(_m, _inp, out):
+        new = fn(_out_tensor(out))
+        return (new, *out[1:]) if isinstance(out, tuple) else new
+
+    h = _layer_modules(model)[layer].register_forward_hook(hook)
+    try:
+        yield
+    finally:
+        h.remove()
+
+
+def ablate(direction):
+    """An `edit_residual` fn that removes the component along `direction`
+    (any norm): h -> h - (h . u) u with u = direction / |direction|, computed
+    in fp32 and cast back to h's dtype."""
+    u = torch.as_tensor(direction).float()
+    u = u / u.norm()
+
+    def fn(h):
+        uu, hf = u.to(h.device), h.float()
+        return (hf - (hf @ uu)[..., None] * uu).to(h.dtype)
+    return fn
+
+
+def add_vector(vector):
+    """An `edit_residual` fn that adds `vector` [d] at every position, in fp32,
+    cast back to h's dtype."""
+    v = torch.as_tensor(vector).float()
+    return lambda h: (h.float() + v.to(h.device)).to(h.dtype)

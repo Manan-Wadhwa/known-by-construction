@@ -195,14 +195,17 @@ def first_word(text):
 
 # ---------------------------------------------------------------- scoring
 
-def score_states(model, tok, states, want_first=False):
+def score_states(model, tok, states, want_first=False, prompts=None):
     """Teacher-forced log-prob of each shown word's bare tokens after the chat
     prompt, summed over tokens, for every state in one batch.
-    states: list of word lists. Returns (logp [B, k] log-softmax over the shown
+    states: list of word lists; prompts: chat-templated texts, one per state,
+    in place of the world prompt (None = the world prompt; interp.py's
+    instruments pass their own). Returns (logp [B, k] log-softmax over the shown
     words, first [B, V] full-vocab log-probs at the first generated token or None,
     mass [B] the summed full-sequence probability of the k shown words)."""
     pad = tok.pad_token_id if tok.pad_token_id is not None else tok.eos_token_id
-    p_ids = [tok(chat(tok, s), add_special_tokens=False)["input_ids"] for s in states]
+    p_ids = [tok(chat(tok, s) if prompts is None else prompts[b], add_special_tokens=False)["input_ids"]
+             for b, s in enumerate(states)]
     seqs, spans = [], []
     for b, s in enumerate(states):
         for w in s:
