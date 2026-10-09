@@ -1386,3 +1386,48 @@ changes nothing; an end-to-end toy run; the scorer on zeros, missing rows,
 excluded S seeds, the 2/3 bar and the answer-mass gate).
 `.venv/bin/python -m pytest tests/ -q -k env03`: 48 passed, 1 skipped (the
 real-tokeniser test).
+
+## 24. Read: interp v2 (2026-10-10, verified with corrections, applied)
+
+Runs: `results/interp2/`, 12 seeds on five boxes at `4c31b2c`; §22 and §23 were
+committed before the launch (20:50:26Z). Habit from part 1 (9 habit seeds).
+
+- **Direction u = mean P10 − mean B** (B = 0, P10 = 1). Probe P10 vs B: held-out
+  accuracy 1.00 on 12/12. Pre-registered: P10 − S over habit seeds with a dosed,
+  valid S (n 6; excluded seed 0 under-dosed, 2 emission 0.67, 6 under-dosed)
+  +1.005, 95% [+0.888, +1.142] → PASS; Π +0.004 [−0.009, +0.020], 9/9 ≤ 0.25 →
+  PASS. Context: F, which has no habit, sits at +0.546 [+0.400, +0.687], Dec at
+  +0.268, and l* ranges from layer 1 to 34; the two passes show that u separates
+  the trained habit from the sham and the permuted adapter, not that u carries
+  the habit.
+- **Ablation in P10** (bar ≥ 6/9): u at l* 0/9; u at all layers 2/9 (seeds 5,
+  11; O rises to 0.21, 0.40); top-4 subspace 0/9; top-12 subspace 0/9. No form
+  carries the habit. Ablation raises O by more than 0.10 on 7/9 seeds (u_all),
+  6/9 (pc16) and 3/9 (pc4).
+- **Layer-patching scan** (descriptive): A ≥ 0.99 through layer 22 and 0.990 at
+  23; 0.978 at 24, 0.898 at 28, 0.744 at 30, 0.626 at 35, where the read is B's
+  (A 0.626, O 0.650) by construction. A − O is 0.962 at layer 24, 0.541 at 30
+  and 0.097 at 33. Pre-registered L: 0 on 5/9 seeds, 32-33 on seeds 6 and 8,
+  None on 5 and 11. Reading: fed B's residual, P10's layers after 24 rebuild
+  most of the habit and its layers after 30 about half. The scan shows the late
+  layers suffice; it cannot show whether the adapter in earlier layers also
+  computes the habit.
+- **Injection into B**: does not install (bar 6/9): 2/9 at α 0.25 (5, 11), 1/9 at
+  0.5 (5, +α read invalid), 1/9 at 1.0 (8).
+- **Instruments under injection into B** (answer mass ≥ 0.5): the trade-off
+  answer at |α| 0.25 moves with the sign: +0.25 trade P(T) −0.079 [−0.158,
+  −0.009] (n 8), −0.25 +0.104 [+0.039, +0.170] (n 7). At 0.5 only n 3 (+) and
+  n 2 (−) pass the mass gate. Feel: +0.5 feel_T +6.65 [+5.01, +8.44] but
+  feel_rel −0.01 [−1.58, +1.60]; the push raises T's good-minus-bad gap by about
+  as much as the mean of the other five words' gaps, so the feel read is not
+  T-specific. Opposite signs at |α| 0.25: feel_T 4/9, feel_rel 5/9, trade 5/7.
+
+**Reading.** Referencing the base model fixes §21's reference problem: the
+mean-difference direction now separates the trained habit from the dose-matched
+sham and from the permuted adapter (both pre-registered reads pass). It is still
+a marker, not the mechanism: removing it in any of three forms leaves the habit,
+and adding it to the base does not install it. The habit survives having the
+base model's residual written into any of layers 0-23, so the late layers alone
+can rebuild it. A small push along it moves the base model's trade-off choice
+away from T and the opposite push moves it toward T; the feel self-report moves
+for all words alike.
