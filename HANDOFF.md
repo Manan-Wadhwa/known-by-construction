@@ -7,24 +7,21 @@ gotchas. Box URLs and tokens never go in this file.
 
 ## lead
 
-**State 2026-10-09 18:45 IST (session d6f94cbe, worktree `s21-tooling`).**
-§21 stopped at seeds 0-5 (D-26). RUNNING since 10:28Z (§22):
-`forkcf4b_A_s{k}_tx_h320` on box k (k=1..5), 320 steps, step ~160-180 at
-18:38 IST, ends ~20:50 (box2) to ~21:25 IST (box3). Step-160 reads
-(provisional, unverified): s1 0.823 FLAT, s2 0.798 FLAT, s4 0.352 RANDOMISED
-(solve 0.781 vs 0.922), s5 0.728 AVOIDS (solve 0.898 vs 0.922), s3 due.
-A 12:54Z net drop killed the watchers (exit 3), not the runs; all restarted. Creds: job scratchpad `/home/manan/.claude/jobs/d6f94cbe/tmp/boxes`.
-NEXT on each freed box: §22's pre-registered partner `forkcf4b_D_s{k}_tx_h320`
-(standing approval). The 20:45 default (KL betas as maze blocks) is HELD:
-at 18:2x IST the user brought a plan to move the main line to a rebuilt
-ENV02 single-step word world. The plan is WRITTEN and verified (corrections
-applied): `docs/research/2026-10-09-word-world/PLAN.md` (ENV03, a priced
-six-word world; commit `a1984e7`, local). Waiting on the user: go/no-go,
-narration scope, the maze KL/val block, v1's ENV02 diff. No GPU or push for
-it without go. Step-200 read: s2 0.686 AVOIDS (provisional).
-BUILT and merged (`BUILD-solve-protect-2026-10-09.md`, tests 155 pass):
-`MZ01_KL_COEF`, `MZ01_VAL_EVERY/N`; their labels NOT pre-registered.
-Before reading any val run, build a scorer path for `eval_selected`.
+**State 2026-10-09 23:00 IST (session d6f94cbe).** NO LEASES: the five
+boxes went down while the user travelled (net lost 20:57 IST). D-27: the main
+line moved to ENV03 in the v1 repo (`digital_minds`, branch `env03`, worktree
+`.claude/worktrees/env03`; prereg `b0e6fa3`, build to `a47d31b`, 17 tests pass,
+1 skip). ENV03's smoke on box2 exited rc=0 after 20 s (suspicious, its log and
+output were never pulled); the critic review died on the net drop, re-run it
+first. §22 maze arms all finished on the boxes (21:11-21:26 IST); local files:
+s1 and s2 have `summary.json` (s1 @320 0.641/0.03 DEAD, s2 @320 0.906/0.805
+FLAT; unverified); s3, s4, s5 have reads to 280 only, the step-320 files are
+LOST with the boxes. All @280 reads: s1, s3, s4, s5 over-avoid (RANDOMISED).
+The seed-2 cell-D partner was stopped at step 23 (`_stopped_2026-10-09/`).
+Monitors, `mz01-watch` and the inhibitor are stopped. NEXT on new leases:
+re-run the critic; sync ENV03 with `SYNC_DEST=/marimo/env03` (never
+/marimo/repo); smoke, check its log; world check; pilot (PLAN §10.6). Record
+§22's outcome (verified) in PLAN/RESULTS_LOG first.
 
 **Results so far** (`docs/RESULTS_LOG.md` §11; PLAN §19.4-§22): no AVOIDS
 credited. §19's seed-0 arm met AVOIDS at 320 (withheld, §19.4); §20 closed;
