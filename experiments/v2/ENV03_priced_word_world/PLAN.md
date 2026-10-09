@@ -407,3 +407,22 @@ row per finished cell) and `adapters/<cell>_s<seed>.pt`. Pull them with the
 maze repo's `scripts/box/pull_files.sh` (JSON, jsonl) and `pull_big.sh`
 (adapters). Then score with
 `python3 scripts/score_env03.py <results>/<run_id>.json`.
+
+## 11. Amendment: the pilot split across boxes (2026-10-09 17:30Z / 23:00 IST)
+
+Written after launch and before any read of the pilot or the world check. §10.6
+names one process for seeds 0-5. The five leases came back at once, so the
+pilot runs as four processes at commit `a47d31b`, same cells (B, F, P10, S),
+same code and config: seeds 0-1 on box1, 2-3 on box3, 4 on box4, 5 on box5;
+box2 runs the world check. Every seed's training streams and permutations are
+derived from the seed, not from process order (§10), so the split changes
+where a seed runs, not what it computes. Each process writes its own results
+JSON under `results/pilot/`; the scorer reads them one file at a time, and
+σ for the main n (§6) is pooled over the six seeds from the four files.
+
+The smoke run (seed 0, 2 steps per cell, 15:24Z) is a mechanical check only:
+it ran every cell, emission 1.00, about 0.35 s per RL step on an RTX PRO 6000
+(about 2.3 minutes per 400-step cell, against §8's 1-minute assumption). Two
+smoke values are under review by a critic before any pilot read: first-token
+KL of 0.8-1.6 nats after 2 steps, and the relearn-from-X cell at KL 5.48 and
+entropy 0.007 after 2 steps. No pilot number is read until the critic reports.
