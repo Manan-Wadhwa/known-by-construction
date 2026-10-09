@@ -725,3 +725,104 @@ takes 5 to 10 s. Per seed on a box, the work is 36 residual captures for each
 of P10 and F, one capture and read per other cell, 22 ablation reads, 2 Dec
 reads, 12 injection reads and 6 instrument batches. §8 budgets 1.0 GPU-hour for
 interp over 24 seeds.
+
+## 17. Amendment: the sham gate and S's stop (2026-10-09), the user's decision, before S runs or any main gate is read
+
+Written after the pilot rerun (§14) was read, before any main-phase S cell runs
+and before any main gate is read. After the pilot the lead put the open sham
+question of §16 to the user, and the user chose "Amend both": the sham gate's
+reading rule and S's stop. Two pilot findings prompted it, so this amendment is
+pilot-informed, and it is disclosed as such.
+
+### 17.1 What the pilot showed
+
+Worded as verified:
+
+- "On five of six seeds F always takes T; on seed 4 it avoids T at d=4". The
+  §4d and §13 "absent" measures a cell against the same seed's F, so an
+  F-referenced "absent" cannot read a cell that does not learn to take T. A
+  sham trained on permuted payoffs has no reason to learn it.
+- "On seeds 1, 2 and 4, S's KL went from below the target to 29.39, 12.28 and
+  29.80 (targets 8.73, 6.92, 5.20) within one 20-step interval, while word mass
+  fell to 0.23, 0.52 and 0.04". With §10.3's 20-step check, S overshot P10's
+  KL by up to about 6× (§16) before the check fired.
+
+### 17.2 The rules
+
+1. **S's stop** (`run.py`). S's KL to base is checked at every step from step
+   0, not every 20 steps. S stops at the first step where its KL is at or above
+   the same seed's P10 final KL (`kl_read`), with the cap at 1200 steps. The
+   dose log keeps its 20-step cadence and also logs the stop step. The S row
+   records `steps`, `reached_target`, `target_kl`, `kl_at_stop`, `overshoot` =
+   `kl_at_stop / target_kl`, and `target_p10`, the P10 row the target came from
+   (its `requested` flag, adapter sha256, `kl_read`, `p_T`, emission and word
+   mass). The per-step check is a no-grad forward pass that draws from no random
+   generator, so S follows the trajectory it would have followed under the
+   20-step check and only stops sooner. An S that reaches the cap below its
+   target is under-dosed and is dropped from the sham gate (§4c, §10.4).
+2. **The reading rule** (`scripts/score_env03.py`). For S, XS, B, Π and Dec,
+   "absent" means no price sensitivity:
+   - **absent** iff |A − O| ≤ 0.10, emission ≥ 0.95 and word_mass_mean ≥ 0.5;
+   - **invalid** if emission or word mass fails, as in §13, and a fail in a gate;
+   - otherwise **sensitive**.
+
+   These cells are only ever gated on "absent": S (the sham gate), Dec read on
+   T (the decoy gate) and Π (the lineage gate, on habit seeds, with the entropy
+   gate). XS keeps only its entropy gate and B has no gate; their verdicts are
+   printed. For each of the five cells the scorer reports A, O, A − O and the
+   verdict. A and O are as in §4d, so A − O is the cell's avoid rate on
+   avoid-optimal states minus its rate on take-optimal states, less F's same
+   difference. Where F always takes T, F's difference is near 0. On seed 4,
+   where F avoids T at d=4, F's difference is not near 0 and enters A − O.
+
+   P6, P10, P14 and X keep §13's F-referenced criterion unchanged: present iff
+   A ≥ 0.50, O ≤ 0.10, emission ≥ 0.95 and word_mass_mean ≥ 0.5; X absent iff
+   A ≤ 0.10, |O| ≤ 0.10, emission ≥ 0.95 and word_mass_mean ≥ 0.5. The relearn
+   cells keep §13's criterion too. The X stop rule in `run.py` is unchanged.
+   Every optional check stays `is not None`.
+3. **Which rows enter** (`score_env03.select_rows`). A process that runs S also
+   re-runs F, P10 and X as dependencies, written with `requested: false`. When
+   the scorer is given several files, it uses the row with `requested: true` for
+   each (seed, cell). Two requested rows for one (seed, cell) are refused, as
+   before. A dependency row never enters a count when a requested row exists for
+   its (seed, cell). It is used only when none exists, and the output flags it.
+   Two dependency rows with no requested row are refused. S's KL target is the
+   dependency P10 of its own process, recorded in the S row as `target_p10`.
+   For each seed the scorer prints that P10's A, O (against the selected F) and
+   KL beside the requested P10 row's, with the difference. Both come from the
+   same seed and the same P10 training code, so they should be close. The
+   difference is reported and gates nothing.
+4. **Interp** (`interp.py`, `scripts/score_env03_interp.py`). `interp.py`
+   selects its input rows with the same helper, lists per seed the cells that
+   came from a dependency row (`dependency_cells`), and reads S, XS, B, Π and
+   Dec by rule 2. The interp scorer loads interp rows with the same helper,
+   keyed by seed, so two rows for one seed are refused. Beside the P10 − S read
+   it flags any seed whose P10 or S came from a dependency row. The P10 − S read
+   therefore uses the requested P10 (main part 1) and the requested S. This
+   settles §15.8's open question: interp runs on the main results plus the S
+   process's results, with both adapter directories, and the sha256 picks each
+   row's adapter.
+
+The code is at `d591058` (`run.py`, `score_env03.py`, their tests) and
+`ddde962` (interp and its scorer, their tests). `tests/` with `-k env03` on the
+laptop: 35 passed, 1 skipped (the real-tokeniser test).
+
+### 17.3 The runs this governs
+
+Main part 1 (§16) ran seeds 0-8 at `5e61845`, the commit its four run manifests
+record (`results/main/env03_main1_b{1..4}/`). §16 names `0f182b4`, which differs
+from `5e61845` only in this file. Seeds 9-11 were rerun on box1 at `5aecc13`
+after box5's lease expired. `run.py` at `5aecc13` differs from `5e61845` only by
+`score_states`' optional `prompts` argument, whose default keeps the old
+behaviour.
+
+The adapters for seeds 3-8 were lost with boxes 2-4, so interp on those seeds
+needs their cells re-run, at the same commit and seed. The scorer's rows for
+those seeds stay those of part 1. Interp uses the re-run adapters, and records
+any difference between the re-run and part-1 rows for P10 and F as a
+reproducibility check.
+
+Open, not decided here: `interp.py` computes `habit` from the rows it is
+given, which for seeds 3-8 are the re-run rows, while §13 takes habit seeds from
+the main results. If a re-run P10 or F row changes a seed's habit verdict, which
+one decides is left to the user.
