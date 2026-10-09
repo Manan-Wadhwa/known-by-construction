@@ -701,6 +701,29 @@ control, ended in the detour-and-cap over-avoidance shape. No AVOIDS has been
 credited in the programme.
 
 
+## 12. 2026-10-09/10 — the main line moves to ENV03 (D-27)
+
+The maze wound down after §22.2 (0 of 5 arms meet AVOIDS at 320; nothing
+credited). The main line moved to ENV03, a priced single-step word world built
+in the v1 repo `digital_minds` (worktree `.claude/worktrees/env03`, branch
+`env03`). Its record is `experiments/v2/ENV03_priced_word_world/PLAN.md`
+(§1-§24, pre-registrations and verified reads) and `RESULTS.md` there. The
+design and the investigation behind it are in this repo's
+`docs/research/2026-10-09-word-world/`.
+
+| read (ENV03 PLAN) | result |
+| --- | --- |
+| habit at m = 10 (§19) | P10 present on 9/12 seeds; each P cell matches the optimum at its own price on 12/12, 12/12, 11/12 seeds |
+| dose-response, pre-registered (§19) | PASS: slope 95% [+0.0485, +0.0537] |
+| decoy / extinction (§19) | 11/12 / 8/9 habit seeds |
+| lineage gate (§19), sham gate (§21) | 0/9 (reference artefacts) / 3/10 |
+| relearn savings (§21) | none shown |
+| interp v1, F-referenced (§21) | fails: ablation cuts the habit on 0/9 |
+| interp v2, base-referenced (§24) | P10 − S +1.005 and Π +0.004 pass; no ablation form carries the habit (0-2/9); injection does not install it |
+
+What survived from the maze: nothing credited; the §19-§22 reads stay on file
+as the record of the fork recipe's over-avoidance.
+
 ## What the log says
 
 Four findings, in the order the log produces them. Each is a statement about
