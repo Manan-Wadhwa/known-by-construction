@@ -7,20 +7,19 @@ gotchas. Box URLs and tokens never go in this file.
 
 ## lead
 
-**State 2026-10-09 23:40 IST (session d6f94cbe).** The maze is wound down
-(D-27); the main line is ENV03 in the v1 repo `digital_minds`, worktree
-`.claude/worktrees/env03`, branch `env03` (PLAN there, §1-§12; local commits,
-nothing pushed). Five leases are LIVE again (same hosts, new tokens, in the job
-scratchpad `/home/manan/.claude/jobs/d6f94cbe/tmp/boxes`); ENV03 runs from
-`/marimo/env03` (never `/marimo/repo`). Done: smoke (all cells ran), world
-check (PLAN §12: last-position bias as large as identity; reported, not gated),
-18 tests on the box, a first pilot (6 seeds × B,F,P10,S, ~90 s per seed) that
-is SUPERSEDED and unread. A critic found gaps (sync default, absent ignores
-emission, X/Pi gates on uninstalled seeds); an Opus agent is applying the fixes
-and PLAN §13 before any read; then rerun the pilot, read it, fix main n (§6),
-run the main phase over all five boxes. Poller: scratchpad `env03_watch.py`
-(bg task) + a Monitor on its log. §22 is recorded (§22.2, verified): 0 of 5
-AVOIDS at 320, 4 of 5 at an earlier read, four over-avoid; nothing credited.
+**State 2026-10-10 00:15 IST (session d6f94cbe).** Maze wound down (D-27,
+§22.2 recorded). Main line: ENV03 in the v1 repo `digital_minds`, worktree
+`.claude/worktrees/env03`, branch `env03`, PLAN §1-§19 (all local, nothing
+pushed). Verified (§19): the priced habit reads present on 9/12 seeds (P10),
+each P cell matches the optimum at its own price on 12/12, 12/12, 11/12 seeds;
+pre-registered dose-response PASS; decoy gate 11/12; extinction 8/9; lineage
+gate (Π) 0/9 by reference artefacts (entropy vs a collapsed F); no relearn
+savings shown. Only box1 is live (boxes 2-5 expired ~23:25 IST); RUNNING on
+box1: the S phase (S, XS, R-XS, seeds 0-11, §17 per-step KL stop), poller in
+the scratchpad (`env03_watch.py`). NEXT: pull and read the S phase (sham gate,
+R-X − R-XS savings), verify; then interp (`interp.py`, §15) on seeds with
+adapters on box1 (0-2, 9-11); seeds 3-8 need their cells re-run for adapters
+(§18: habit stays from part 1). Pull large files with `pull_big.sh`.
 
 **Results so far** (`docs/RESULTS_LOG.md` §11; PLAN §19.4-§22): no AVOIDS
 credited. §19's seed-0 arm met AVOIDS at 320 (withheld, §19.4); §20 closed;
