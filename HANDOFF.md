@@ -7,18 +7,15 @@ gotchas. Box URLs and tokens never go in this file.
 
 ## lead
 
-**State 2026-10-10 02:30 IST (session d6f94cbe).** Maze wound down (D-27).
-ENV03 (v1 repo `digital_minds`, worktree `.claude/worktrees/env03`, branch
-`env03`, PLAN §1-§24, all local, nothing pushed), all verified: §19 a priced
-habit installs by reward (P10 present 9/12; dose-response PASS); §21 interp v1
-(F-referenced) fails; §24 interp v2 (base-referenced, the user's "try it"):
-the direction passes the sham (+1.005) and lineage (Π +0.004) reads but is a
-marker, not the mechanism (no ablation form 0-2/9 removes the habit; injection
-into B does not install it; late layers suffice to rebuild it); at |α| 0.25
-the base's trade-off answer moves with the push sign. Nothing running; all
-five leases can be freed (adapters rebuild bitwise in ~4 min/seed). Open for
-the user: the next step (causal methods beyond linear directions, e.g.
-per-layer adapter ablation; instruments without injection; or write up).
+**State 2026-10-10, end of day (session d6f94cbe).** NOTHING RUNNING; the
+user is freeing the leases; monitors and the inhibitor are stopped. Takeover
+prompt: `docs/HANDOFF-2026-10-10.md`. The maze is wound down (D-27, §22.2).
+The main line is ENV03 in the v1 repo `digital_minds`, worktree
+`.claude/worktrees/env03`, branch `env03`: read its `README.md`, `RESULTS.md`
+and `NEXT.md` (what to fix, approaches). Verified: a priced habit installs by
+reward and grades with price (ENV03 PLAN §19); the base-referenced direction
+is a marker, not the mechanism (§24). Nothing pushed in either repo; pushing
+and merging need the user's go.
 
 **Results so far** (`docs/RESULTS_LOG.md` §11; PLAN §19.4-§22): no AVOIDS
 credited. §19's seed-0 arm met AVOIDS at 320 (withheld, §19.4); §20 closed;
