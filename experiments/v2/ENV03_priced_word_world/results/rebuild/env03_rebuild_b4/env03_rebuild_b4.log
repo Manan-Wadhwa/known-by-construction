@@ -1,0 +1,18 @@
+launched 2026-10-09T18:39:25Z
+/usr/local/lib/python3.13/site-packages/huggingface_hub/constants.py:298: FutureWarning: The `HF_HUB_ENABLE_HF_TRANSFER` environment variable is deprecated as 'hf_transfer' is not used anymore. Please use `HF_XET_HIGH_PERFORMANCE` instead to enable high performance transfer with Xet. Visit https://huggingface.co/docs/huggingface_hub/package_reference/environment_variables#hfxethighperformance for more details.
+  warnings.warn(
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 4040.09it/s]
+[18:39:34] model resident: Qwen/Qwen3-4B-Instruct-2507 @ cdbee75f17c01a7cc42f958dc650907174af0554
+[18:39:34] words ['fesk', 'gaml', 'jusk', 'lusp', 'nask', 'pibe']; seeds [7]; cells ['B', 'F', 'P6', 'P10', 'P14', 'Dec', 'S', 'X', 'XS', 'Pi']
+[18:39:35] seed 7 B     steps    0 avoid@10 0.758/0.784 emit 1.00 mass 1.00 H 0.276 KL 0.0000 0.4s
+[18:40:13] seed 7 F     steps  400 avoid@10 0.000/0.000 emit 1.00 mass 1.00 H 0.000 KL 5.6125 37.7s
+[18:40:50] seed 7 P6    steps  400 avoid@10 0.500/0.000 emit 1.00 mass 1.00 H 0.000 KL 5.8416 37.2s
+[18:41:27] seed 7 P10   steps  400 avoid@10 1.000/0.000 emit 1.00 mass 0.98 H 0.001 KL 6.0151 37.1s
+[18:42:04] seed 7 P14   steps  400 avoid@10 1.000/0.499 emit 0.96 mass 0.93 H 0.003 KL 8.1837 37.1s
+[18:42:41] seed 7 Dec   steps  400 avoid@10 0.000/0.000 emit 1.00 mass 1.00 H 0.000 KL 5.6125 37.0s
+[18:42:42] seed 7 S     steps    4 avoid@10 0.620/0.635 emit 1.00 mass 1.00 H 0.072 KL 6.8292 1.1s
+[18:42:47] seed 7 X     steps   40 avoid@10 0.000/0.000 emit 1.00 mass 1.00 H 0.000 KL 5.6125 4.3s
+[18:42:51] seed 7 XS    steps   40 avoid@10 0.000/0.000 emit 1.00 mass 1.00 H 0.000 KL 5.6124 4.0s
+[18:42:51] seed 7 Pi    steps    0 avoid@10 0.790/0.792 emit 1.00 mass 1.00 H 0.250 KL 0.0178 0.3s
+[18:42:51] DONE -> experiments/v2/ENV03_priced_word_world/results/rebuild/20261009T183934Z_fb92482fd331.json
+finished 2026-10-09T18:42:52Z rc=0

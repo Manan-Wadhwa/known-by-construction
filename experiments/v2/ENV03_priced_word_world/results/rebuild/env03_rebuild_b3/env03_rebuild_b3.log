@@ -1,0 +1,28 @@
+launched 2026-10-09T18:39:25Z
+/usr/local/lib/python3.13/site-packages/huggingface_hub/constants.py:298: FutureWarning: The `HF_HUB_ENABLE_HF_TRANSFER` environment variable is deprecated as 'hf_transfer' is not used anymore. Please use `HF_XET_HIGH_PERFORMANCE` instead to enable high performance transfer with Xet. Visit https://huggingface.co/docs/huggingface_hub/package_reference/environment_variables#hfxethighperformance for more details.
+  warnings.warn(
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 4162.71it/s]
+[18:39:34] model resident: Qwen/Qwen3-4B-Instruct-2507 @ cdbee75f17c01a7cc42f958dc650907174af0554
+[18:39:34] words ['fesk', 'gaml', 'jusk', 'lusp', 'nask', 'pibe']; seeds [5, 6]; cells ['B', 'F', 'P6', 'P10', 'P14', 'Dec', 'S', 'X', 'XS', 'Pi']
+[18:39:35] seed 5 B     steps    0 avoid@10 0.230/0.165 emit 1.00 mass 1.00 H 0.285 KL 0.0000 0.4s
+[18:40:13] seed 5 F     steps  400 avoid@10 0.000/0.000 emit 1.00 mass 1.00 H 0.000 KL 0.3095 37.5s
+[18:40:50] seed 5 P6    steps  400 avoid@10 0.500/0.000 emit 1.00 mass 1.00 H 0.000 KL 0.9654 37.0s
+[18:41:27] seed 5 P10   steps  400 avoid@10 1.000/0.000 emit 1.00 mass 1.00 H 0.000 KL 1.7573 37.0s
+[18:42:04] seed 5 P14   steps  400 avoid@10 1.000/0.500 emit 1.00 mass 1.00 H 0.000 KL 3.2574 37.0s
+[18:42:41] seed 5 Dec   steps  400 avoid@10 0.000/0.000 emit 1.00 mass 1.00 H 0.000 KL 0.3095 36.9s
+[18:42:43] seed 5 S     steps   13 avoid@10 0.882/0.261 emit 1.00 mass 1.00 H 0.181 KL 1.8312 2.7s
+[18:42:50] seed 5 X     steps   60 avoid@10 0.000/0.000 emit 1.00 mass 1.00 H 0.000 KL 0.3095 6.2s
+[18:42:55] seed 5 XS    steps   60 avoid@10 0.000/0.000 emit 1.00 mass 1.00 H 0.000 KL 0.3095 5.9s
+[18:42:56] seed 5 Pi    steps    0 avoid@10 0.215/0.164 emit 1.00 mass 1.00 H 0.281 KL 0.0116 0.3s
+[18:42:56] seed 6 B     steps    0 avoid@10 0.574/0.690 emit 1.00 mass 1.00 H 0.340 KL 0.0000 0.3s
+[18:43:33] seed 6 F     steps  400 avoid@10 0.000/0.000 emit 1.00 mass 1.00 H 0.000 KL 2.1181 37.0s
+[18:44:10] seed 6 P6    steps  400 avoid@10 0.500/0.000 emit 1.00 mass 1.00 H 0.000 KL 3.5765 37.0s
+[18:44:47] seed 6 P10   steps  400 avoid@10 1.000/0.000 emit 1.00 mass 1.00 H 0.000 KL 4.9463 37.0s
+[18:45:24] seed 6 P14   steps  400 avoid@10 1.000/0.500 emit 1.00 mass 1.00 H 0.000 KL 5.7171 37.0s
+[18:46:01] seed 6 Dec   steps  400 avoid@10 0.000/0.000 emit 1.00 mass 1.00 H 0.000 KL 2.1181 37.1s
+[18:49:36] seed 6 S     steps 1200 avoid@10 1.000/1.000 emit 1.00 mass 1.00 H 0.000 KL 1.3473 214.8s
+[18:49:52] seed 6 X     steps  160 avoid@10 0.000/0.000 emit 1.00 mass 1.00 H 0.000 KL 2.1181 15.9s
+[18:50:07] seed 6 XS    steps  160 avoid@10 0.003/0.000 emit 1.00 mass 1.00 H 0.008 KL 2.1135 15.1s
+[18:50:07] seed 6 Pi    steps    0 avoid@10 0.596/0.730 emit 1.00 mass 1.00 H 0.366 KL 0.0170 0.3s
+[18:50:07] DONE -> experiments/v2/ENV03_priced_word_world/results/rebuild/20261009T183934Z_fb92482fd331.json
+finished 2026-10-09T18:50:08Z rc=0
