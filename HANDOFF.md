@@ -7,19 +7,18 @@ gotchas. Box URLs and tokens never go in this file.
 
 ## lead
 
-**State 2026-10-10 00:45 IST (session d6f94cbe).** Maze wound down (D-27).
+**State 2026-10-10 02:30 IST (session d6f94cbe).** Maze wound down (D-27).
 ENV03 (v1 repo `digital_minds`, worktree `.claude/worktrees/env03`, branch
-`env03`, PLAN §1-§21, all local, nothing pushed) is RUN and READ, verified:
-§19 a priced habit installs by reward (P10 present 9/12; each P cell on the
-optimum at its own price; dose-response PASS; decoy 11/12; extinction 8/9);
-§21 the sham gate passes 3/10, no relearn savings, the lineage gate fails
-(reference artefacts), and the pre-registered interp test FAILS: probe 1.00 but
-ablating the mean-difference direction leaves the habit on 9/9 seeds; P10 − S
-+0.46 (bar 0.5); Π sits at base. Five leases live (box1 old; boxes 2-5 new
-10-10, creds in the job scratchpad), all IDLE. Open for the user: what next
-(a better interp method, a neutral reference instead of F, instruments
-without injection, or write up). Pinned sync worktree `.claude/worktrees/env03-pin`
-(detached, `e73eafe`).
+`env03`, PLAN §1-§24, all local, nothing pushed), all verified: §19 a priced
+habit installs by reward (P10 present 9/12; dose-response PASS); §21 interp v1
+(F-referenced) fails; §24 interp v2 (base-referenced, the user's "try it"):
+the direction passes the sham (+1.005) and lineage (Π +0.004) reads but is a
+marker, not the mechanism (no ablation form 0-2/9 removes the habit; injection
+into B does not install it; late layers suffice to rebuild it); at |α| 0.25
+the base's trade-off answer moves with the push sign. Nothing running; all
+five leases can be freed (adapters rebuild bitwise in ~4 min/seed). Open for
+the user: the next step (causal methods beyond linear directions, e.g.
+per-layer adapter ablation; instruments without injection; or write up).
 
 **Results so far** (`docs/RESULTS_LOG.md` §11; PLAN §19.4-§22): no AVOIDS
 credited. §19's seed-0 arm met AVOIDS at 320 (withheld, §19.4); §20 closed;
