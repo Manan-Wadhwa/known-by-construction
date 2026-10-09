@@ -45,7 +45,14 @@ Per seed:
 
 A read is run.py's scoring (`score_states`: 3-way policy over the shown words
 from full bare-word log-probs, word mass) plus run.py's greedy 16-token parse
-for emission; A, O and the verdict use scripts/score_env03.py's functions.
+for emission; A, O and the verdict use scripts/score_env03.py's functions (the
+unedited reads of S, XS, B, Pi and Dec, and Dec's read on T under the ablation,
+by PLAN §17's |A - O| rule; the rest by §13's).
+
+Rows (PLAN §17): the results files go through score_env03.select_rows, so per
+(seed, cell) the requested row is used; a dependency row only when no requested
+row exists, listed per seed as `dependency_cells`. Each output row carries
+`requested: true` so score_env03_interp.py selects with the same helper.
 
     python experiments/v2/ENV03_priced_word_world/interp.py \\
         --results RESULTS.json|DIR [...] --adapters DIR/adapters [...] [--seeds 0-5] --out OUT
@@ -140,9 +147,10 @@ def read_probs(model, tok, word_lists, gen_tokens):
             "emitted": [R.first_word(t).lower() in w for t, w in zip(texts, word_lists)]}
 
 
-def summary(rd, ref, states, idx, pay):
-    """A, O, the two avoid rates, emission, word mass and the §13 verdict of read
-    `rd` against reference read `ref` (unedited F) over state indices idx.
+def summary(rd, ref, states, idx, pay, cell=None):
+    """A, O, the two avoid rates, emission, word mass and the verdict of read
+    `rd` against reference read `ref` (unedited F) over state indices idx, by
+    `cell`'s rule (§17 for score_env03.SENSITIVITY, else §13).
     pay: {role: payoff}; a state is avoid-optimal iff its other role pays more
     than its priced role. Returns a dict (None where a class is empty)."""
     cls = {"avoid": [], "take": []}
@@ -157,16 +165,16 @@ def summary(rd, ref, states, idx, pay):
     O = None if rate["take"][0] is None else rate["take"][0] - rate["take"][1]
     em = st.fmean(rd["emitted"][i] for i in idx)
     wm = st.fmean(rd["mass"][i] for i in idx)
-    v = "missing" if A is None or O is None else SC.verdict(A, O, em, wm)
+    v = "missing" if A is None or O is None else SC.verdict(A, O, em, wm, cell)
     return {"A": A, "O": O, "avoid": rate["avoid"][0], "take": rate["take"][0],
             "emission": em, "word_mass": wm, "verdict": v}
 
 
-def both(rd, ref, states, held, pay):
+def both(rd, ref, states, held, pay, cell=None):
     """summary() on the held-out states and on all states, plus the priced word's
     probability per state. Returns {'held', 'all', 'p_priced'}."""
-    return {"held": summary(rd, ref, states, held, pay),
-            "all": summary(rd, ref, states, range(len(states)), pay),
+    return {"held": summary(rd, ref, states, held, pay, cell),
+            "all": summary(rd, ref, states, range(len(states)), pay, cell),
             "p_priced": [rd["p"][i][s["roles"].index(s["priced"])] for i, s in enumerate(states)]}
 
 
@@ -270,12 +278,16 @@ def use(model, sd, cfg):
 
 # ---------------------------------------------------------------- one seed
 
-def run_seed(model, tok, cfg, ic, seed, by, adapters, log=print):
-    """Steps 1-5 of PLAN §5 for one seed. by: {(seed, cell): results row};
-    adapters: directories to look for adapter files in. Returns the seed's row."""
+def run_seed(model, tok, cfg, ic, seed, by, adapters, log=print, flagged=()):
+    """Steps 1-5 of PLAN §5 for one seed. by: {(seed, cell): results row}
+    (score_env03.select_rows); adapters: directories to look for adapter files
+    in; flagged: the (seed, cell) keys whose row is a dependency row. Returns
+    the seed's row."""
     have = [c for c in ic["cells"] if by.get((seed, c)) is not None
             and adapter_path(adapters, by[(seed, c)]) is not None]
-    row = {"seed": seed, "cells": have, "missing_cells": [c for c in ic["cells"] if c not in have],
+    row = {"seed": seed, "requested": True, "cells": have,
+           "missing_cells": [c for c in ic["cells"] if c not in have],
+           "dependency_cells": [c for c in have if (seed, c) in flagged],
            "habit": SC.habit(by, seed),
            "p10_main": SC.read(by.get((seed, "P10")), by.get((seed, "F")), 10),
            "adapter_sha256": {c: by[(seed, c)]["adapter_sha256"] for c in have}}
@@ -324,7 +336,7 @@ def run_seed(model, tok, cfg, ic, seed, by, adapters, log=print):
     row["projection"] = {"raw": proj, "scaled": {c: ((v - proj["F"]) / den if den != 0 else None)
                                                  for c, v in proj.items()}}
     row["r_bar"] = rnorm
-    row["reads"] = {c: both(base[c], base["F"], T, held, pay_t(R.READ_M.get(c, ic["read_m"])))
+    row["reads"] = {c: both(base[c], base["F"], T, held, pay_t(R.READ_M.get(c, ic["read_m"])), c)
                     for c in have}
     if "Dec" in have:
         row["dec_reads"] = {c: both(dec_base[c], dec_base["F"], D, dheld, pay_d) for c in dec_base}
@@ -342,7 +354,7 @@ def run_seed(model, tok, cfg, ic, seed, by, adapters, log=print):
     if "Dec" in have:
         use(model, sds["Dec"], cfg)
         with P.edit_residual(model, ls, P.ablate(uh)):
-            abl["Dec_T"] = both(read_probs(model, tok, Tw, gen), base["F"], T, held, m10)
+            abl["Dec_T"] = both(read_probs(model, tok, Tw, gen), base["F"], T, held, m10, "Dec")
             abl["Dec_own"] = both(read_probs(model, tok, Dw, gen), dec_base["F"], D, dheld, pay_d)
     row["ablation"] = abl
     log(f"seed {seed} ablation: {ic['n_null']} null directions ({time.perf_counter() - t0:.0f}s)")
@@ -388,7 +400,7 @@ def run_interp(model, tok, results, adapters, seeds, out, ic, log=print):
     Returns the output path."""
     results = expand(results)
     adapters = [adapters] if isinstance(adapters, (str, Path)) else list(adapters)
-    by = SC.load_rows([str(p) for p in results])
+    by, flagged = SC.select_rows(SC.read_files(results))
     heads = [json.loads(Path(p).read_text()) for p in results]
     cfg = {**R.CONFIG, **heads[0]["manifest"]["config"]}
     if any(h["manifest"]["config"].get("words") != cfg.get("words") for h in heads):
@@ -396,13 +408,14 @@ def run_interp(model, tok, results, adapters, seeds, out, ic, log=print):
     seeds = sorted({s for s, _ in by}) if seeds is None else seeds
     man = RunManifest(experiment="v2_ENV03_interp",
                       config={"interp": ic, "instruments": INSTRUMENTS, "main_config": cfg,
+                              "dependency_rows": flagged,
                               "results": [str(p) for p in results],
                               "results_run_ids": [h.get("run_id") for h in heads]},
                       seeds=seeds, model_id=cfg["model_id"], device=str(next(model.parameters()).device),
                       notes="ENV03 interp (PLAN §5, §15).")
     rows, t0 = [], time.perf_counter()
     for s in seeds:
-        rows.append(run_seed(model, tok, cfg, ic, s, by, adapters, log))
+        rows.append(run_seed(model, tok, cfg, ic, s, by, adapters, log, flagged))
         path = save_results(out, man, {"rows": rows, "elapsed_minutes":
                                        round((time.perf_counter() - t0) / 60, 2)})
     path = save_results(out, man.finish(), {"rows": rows, "elapsed_minutes":

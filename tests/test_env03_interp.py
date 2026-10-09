@@ -225,3 +225,55 @@ def test_interp_scorer_missing_row_fails():
     assert "seed 3: P10 or F missing: no direction" in "\n".join(lines)
     assert SI.get(None, "a") is None and SI.get({"a": 0.0}, "a") == 0.0
     assert SI.p95([0.0] * 19 + [1.0]) == 0.0 and SI.p95(list(range(20))) == 18
+
+
+# ------------------------------------------------------------- PLAN §17 row selection
+
+def test_interp_takes_requested_rows_across_a_main_and_an_s_process(tmp_path):
+    """Main run (no S) plus an S process that re-runs P10 as a dependency: the
+    interp row uses main's P10 and the S process's S, by sha256 and adapter."""
+    model, tok = _tiny()
+    cfg = dict(R.CONFIG, max_word_tokens=4, rl_steps=2, s_cap=4, x_cap=2,
+               relearn_steps=1, dose_every=1, gen_tokens=3)
+    cfg["words"], _ = R.choose_words(tok, cfg["candidates"], 6, 4)
+    paths, rows = [], {}
+    for name, cells, req in (("main", ["B", "F", "P10", "Dec", "Pi"], {"B", "F", "P10", "Dec", "Pi"}),
+                             ("sproc", ["P10", "S"], {"S"})):
+        d = tmp_path / name
+        d.mkdir()
+        rows[name] = R.run_seed(model, tok, cfg, 0, cells, d, req, log=lambda m: None)
+        paths.append(save_results(d, RunManifest(experiment="t", config=cfg, seeds=[0]), {"rows": rows[name]}))
+    by = {(r["cell"], n): r for n, rs in rows.items() for r in rs}
+    ic = dict(I.ICONFIG, n_null=1, alphas=[1.0])
+    out = I.run_interp(model, tok, paths, [tmp_path / "sproc" / "adapters", tmp_path / "main" / "adapters"],
+                       [0], tmp_path / "interp", ic, log=lambda m: None)
+    row = json.loads(Path(out).read_text())["results"]["rows"][0]
+    assert row["requested"] is True and row["dependency_cells"] == []
+    assert row["adapter_sha256"]["P10"] == by[("P10", "main")]["adapter_sha256"]
+    assert row["adapter_sha256"]["S"] == by[("S", "sproc")]["adapter_sha256"]
+    assert row["reads"]["S"]["all"]["verdict"] in ("absent", "sensitive", "invalid")   # §17's rule
+    assert row["reads"]["P10"]["all"]["verdict"] in ("present", "absent", "partial", "invalid")
+    # with no requested P10, the S process's dependency P10 is used and flagged
+    out = I.run_interp(model, tok, [paths[1]], [tmp_path / "sproc" / "adapters"],
+                       [0], tmp_path / "interp2", ic, log=lambda m: None)
+    row = json.loads(Path(out).read_text())["results"]["rows"][0]
+    assert row["dependency_cells"] == ["P10"] and row["missing_cells"][0] == "P6"
+    assert row["adapter_sha256"]["P10"] == by[("P10", "sproc")]["adapter_sha256"]
+
+
+def test_interp_scorer_selects_by_seed_and_flags_dependency_rows(tmp_path):
+    def write(name, rs):
+        p = tmp_path / name
+        p.write_text(json.dumps({"results": {"rows": rs}}))
+        return str(p)
+    r0, r1 = {**_irow(0), "requested": True}, {**_irow(1), "requested": True,
+                                                "dependency_cells": ["S"]}
+    a, b = write("a.json", [r0]), write("b.json", [r1])
+    rows = SI.load([a, b])
+    assert sorted(rows) == [0, 1]
+    lines = []
+    s = SI.score(rows, out=lines.append)
+    assert s["p10_minus_s"]["dependency_rows"] == [1] and s["p10_minus_s"]["n"] == 2
+    assert "FLAG: P10 or S from a dependency row on seeds [1]" in "\n".join(lines)
+    with pytest.raises(SystemExit, match="duplicate requested"):
+        SI.load([a, write("c.json", [r0])])

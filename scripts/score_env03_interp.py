@@ -7,6 +7,11 @@ interp.py stores that verdict per row as `habit`). The other seeds are listed as
 that needs it and is listed as missing. Zero is a value: every check is
 `is not None`. Numbers are on the held-out 12 states unless marked 'all'.
 
+  rows         PLAN §17: score_env03.select_rows keyed by seed (interp.py
+               writes requested: true on each row), so two rows for one seed
+               are refused. A seed whose P10 or S came from a dependency row
+               (no requested row in the main results; `dependency_cells`) is
+               flagged beside the P10 - S read.
   projection   P10 - S >= 0.5 (mean over seeds) with a seed-bootstrap
                (B = 10000) 95% interval above 0; Pi <= 0.25 (mean over seeds);
                Dec >= 0.5 is reported as "a habit was installed", not "avoid T";
@@ -27,7 +32,6 @@ that needs it and is listed as missing. Zero is a value: every check is
 
 from __future__ import annotations
 
-import json
 import math
 import statistics as st
 import sys
@@ -54,14 +58,9 @@ def p95(vals):
 
 
 def load(paths):
-    """interp rows keyed by seed; refuses a seed that appears twice."""
-    rows = {}
-    for p in paths:
-        for r in json.loads(Path(p).read_text())["results"]["rows"]:
-            if r["seed"] in rows:
-                raise SystemExit(f"duplicate seed {r['seed']} (in {p})")
-            rows[r["seed"]] = r
-    return rows
+    """interp rows keyed by seed through score_env03.select_rows (PLAN §17);
+    refuses a seed that appears twice."""
+    return SC.select_rows(SC.read_files(paths), key=lambda r: r["seed"])[0]
 
 
 def mean_ci(vals):
@@ -108,8 +107,11 @@ def score(rows, out=print):
     m, ci = mean_ci(d)
     ok = not miss and m is not None and m >= PROJ_GAP and ci is not None and ci[0] > 0
     summ["p10_minus_s"] = {"n": len(d), "mean": m, "ci": ci, "missing": miss, "pass": ok}
+    dep = [s for s in hab if {"P10", "S"} & set(get(rows[s], "dependency_cells") or [])]
+    summ["p10_minus_s"]["dependency_rows"] = dep
     out(f"P10 - S: n {len(d)} mean {SC.fmt(m, 3)} 95% {ci_txt(ci)} missing {miss} "
-        f"-> {'PASS' if ok else 'FAIL'} (>= {PROJ_GAP}, interval above 0)")
+        f"-> {'PASS' if ok else 'FAIL'} (>= {PROJ_GAP}, interval above 0)"
+        + (f"; FLAG: P10 or S from a dependency row on seeds {dep}" if dep else ""))
     v, miss = per_seed(rows, hab, sc("Pi"))
     m = st.fmean(v) if v else None
     ok = not miss and m is not None and m <= PI_BAR
