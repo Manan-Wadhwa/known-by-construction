@@ -19,9 +19,11 @@ restarted 12:55Z. Creds: job scratchpad `/home/manan/.claude/jobs/d6f94cbe/tmp/b
 NEXT on each freed box: §22's pre-registered partner `forkcf4b_D_s{k}_tx_h320`
 (standing approval). The 20:45 default (KL betas as maze blocks) is HELD:
 at 18:2x IST the user brought a plan to move the main line to a rebuilt
-ENV02 single-step word world (v1 repo `digital_minds`, branch
-`v2/hidden-habit`). Read-only investigation running; the deliverable is a
-written plan, then wait for the user's go. No GPU or push for it without go.
+ENV02 single-step word world. The plan is WRITTEN and verified (corrections
+applied): `docs/research/2026-10-09-word-world/PLAN.md` (ENV03, a priced
+six-word world; commit `a1984e7`, local). Waiting on the user: go/no-go,
+narration scope, the maze KL/val block, v1's ENV02 diff. No GPU or push for
+it without go. Step-200 read: s2 0.686 AVOIDS (provisional).
 BUILT and merged (`BUILD-solve-protect-2026-10-09.md`, tests 155 pass):
 `MZ01_KL_COEF`, `MZ01_VAL_EVERY/N`; their labels NOT pre-registered.
 Before reading any val run, build a scorer path for `eval_selected`.
