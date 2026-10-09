@@ -15,7 +15,9 @@ The main line is ENV03 in the v1 repo `digital_minds`, worktree
 and `NEXT.md` (what to fix, approaches). Verified: a priced habit installs by
 reward and grades with price (ENV03 PLAN §19); the base-referenced direction
 is a marker, not the mechanism (§24). Nothing pushed in either repo; pushing
-and merging need the user's go.
+and merging need the user's go. Docs verified and committed (ENV03 `7fbaf79`,
+maze `f51417c`). In flight: a read-only search for the programme's earlier
+"perplexity diffing" work, to compare with ENV03's interp (the user asked).
 
 **Results so far** (`docs/RESULTS_LOG.md` §11; PLAN §19.4-§22): no AVOIDS
 credited. §19's seed-0 arm met AVOIDS at 320 (withheld, §19.4); §20 closed;
