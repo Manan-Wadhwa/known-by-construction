@@ -826,3 +826,14 @@ Open, not decided here: `interp.py` computes `habit` from the rows it is
 given, which for seeds 3-8 are the re-run rows, while §13 takes habit seeds from
 the main results. If a re-run P10 or F row changes a seed's habit verdict, which
 one decides is left to the user.
+
+## 18. Two §17 points settled by the lead (2026-10-09 18:30Z), before any main gate is read
+
+1. The sham rule stays |A − O| ≤ 0.10 as the user approved it. A − O includes
+   F's own avoid-optimal minus take-optimal difference, which is near 0 where F
+   always takes T and is not on seed 4 (F avoids T at d=4); the scorer reports
+   A, O and A − O so a reader can see that term.
+2. Habit (whether a seed's P10 reads present) is decided by the requested main
+   part-1 rows (§13, §16), never by rows re-run to rebuild lost adapters. The
+   re-run rows of seeds 3-8 supply adapters for interp and a reproducibility
+   check (their P10 and F against part 1's), and enter no count.
