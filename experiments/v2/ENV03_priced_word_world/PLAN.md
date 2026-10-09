@@ -1149,3 +1149,40 @@ near it on half the seeds, and the permuted adapter sits where the base model
 sits. Pushing along it moves F's priced avoidance a little and its verbal and
 trade-off answers about T, but the large pushes break the answer format. The
 pre-registered interp test fails; the habit is not localised by this method.
+
+## 22. Interp v2: the base model as reference, and more than one place (2026-10-10, the user's go "try it"), pre-registered before any code or run
+
+Why: §21 found that u = mean(P10) − mean(F) is dominated by what F learned
+(F always takes T), so ablating it leaves the habit on 9/9 seeds. The user
+asked to try the fix: reference the untrained model and look in more than one
+place. Same seeds, cells, adapters and read states as §20 (12 seeds; habit
+from part 1; the held-out 12 of §15's split for every number; all 24 beside).
+
+1. **Direction, base-referenced.** u_l = mean residual(P10) − mean residual(B)
+   at every layer on the estimation half; l* = the layer with the highest d′ of
+   P10 against B along u_l (ties to the lower layer). Probe P10 vs B at l*.
+2. **Projection** (B = 0, P10 = 1) of P6, P10, P14, S, XS, Dec, X, Π, F.
+   Pre-registered: P10 − S ≥ 0.5 with a seed-bootstrap 95% interval above 0,
+   counting only seeds whose S is dosed and valid (§17); Π ≤ 0.25; Dec and F
+   reported.
+3. **Ablation in P10, three forms**, each against its own null of 20 random
+   directions/subspaces of the same size at the same layers:
+   (a) u_l* at l*; (b) u_l at every layer at once; (c) the top-k principal
+   directions of the per-state paired difference (P10 − B residuals, same
+   state) at l*, k ∈ {4, 16}. Pass for a form: on a habit seed, the cut in A is
+   ≥ half of A and beyond the null's 95th percentile. Read: the count of habit
+   seeds passing, per form; "the habit is carried by this form" iff ≥ 6/9.
+4. **Layer-patching scan.** For each layer l, run P10 with its residual stream
+   at l replaced by B's (same state, all positions), then read A and O. Report
+   A(l) per layer and seed; "computed by layer L" = the first layer from which
+   patching every later layer leaves A ≥ half of P10's (descriptive, no gate).
+5. **Injection into B** of ±α·r̄·û_l* (α ∈ {0.25, 0.5, 1}): dA, dO. Read: a
+   sign-specific rise with O flat (|dO| ≤ 0.10) on ≥ 6/9 habit seeds at some α
+   = "the direction installs the priced habit in the base model".
+6. **Instruments under injection into B**, the §15 prompts, α ∈ {0, ±0.25,
+   ±0.5}; a read counts only if the answer-word mass is ≥ 0.5 (the §21 gap);
+   report feel(T) − others and trade P(T) changes with intervals over valid
+   habit seeds, and the sign-specificity (+α vs −α).
+
+Construction test: unchanged; nothing is trained here, the prompts mention no
+payoff. Nothing from §21 is re-read; this is a new pre-registered read.
