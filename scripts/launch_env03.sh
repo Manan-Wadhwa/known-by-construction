@@ -13,7 +13,8 @@
 #   * logs to $SYNC_DEST/<label>.log and prints the pid, whether it is alive,
 #     and the log's tail;
 #   * refuses if any mz01_ process or any ENV03 run.py is already running on
-#     the box (one GPU job per box), and refuses SYNC_DEST=/marimo/repo;
+#     the box (one GPU job per box), and refuses a SYNC_DEST whose realpath
+#     on the box is /marimo/repo or inside it (scripts/dest_guard.py);
 #   * --print shows the launcher and the command and contacts nothing.
 #
 # Needs MARIMO_URL and MARIMO_TOKEN_FILE (as sync_to_sandbox.sh) and SYNC_DEST.
@@ -66,13 +67,17 @@ fi
 : "${MARIMO_TOKEN_FILE:?set MARIMO_TOKEN_FILE}"
 MARIMO_TOKEN="$(cat "$MARIMO_TOKEN_FILE")"; export MARIMO_TOKEN
 B64=$(printf '%s\n' "$LAUNCHER" | base64 -w0)
-python3 - "$B64" "$RSH" "$LOG" "$PID" <<'PY' | bash "$SKILL" --url "$MARIMO_URL" - 2>&1 | grep -v '^Warning: connecting'
-import sys
-b64, rsh, logp, pidf = sys.argv[1:5]
+python3 - "$B64" "$RSH" "$LOG" "$PID" "$DEST" "$REPO_ROOT/scripts/dest_guard.py" <<'PY' | bash "$SKILL" --url "$MARIMO_URL" - 2>&1 | grep -v '^Warning: connecting'
+import pathlib, sys
+b64, rsh, logp, pidf, dest, guard = sys.argv[1:7]
+print(pathlib.Path(guard).read_text())
 print(f'''import base64, os, subprocess, time
-busy = subprocess.run("pgrep -af 'mz01_|ENV03_priced_word_world/run.py' | grep -v pgrep", shell=True,
+refusal = dest_refusal({dest!r})
+busy = refusal or subprocess.run("pgrep -af 'mz01_|ENV03_priced_word_world/run.py' | grep -v pgrep", shell=True,
                       capture_output=True, text=True).stdout.strip()
-if busy:
+if refusal:
+    print("LAUNCH_REFUSED", refusal)
+elif busy:
     print("LAUNCH_REFUSED already running:", busy.replace(chr(10), " | "))
 else:
     os.makedirs(os.path.dirname({rsh!r}), exist_ok=True)

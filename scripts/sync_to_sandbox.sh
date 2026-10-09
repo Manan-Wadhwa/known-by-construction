@@ -21,15 +21,20 @@
 #
 # Usage: scripts/sync_to_sandbox.sh [expected_file_relative_to_repo_root ...]
 #
-# SYNC_DEST (2026-10-09) picks the directory on the box; the default,
-# /marimo/repo, keeps the old behaviour. Any other destination is only
-# unpacked and checked by importing `calibration` in a separate python
-# process: the kernel's sys.path and sys.modules are left alone, because on the
-# shared boxes /marimo/repo holds another repo's checkout whose jobs and
-# kernel-side helpers import their own `calibration`. ENV03 uses
-# SYNC_DEST=/marimo/env03.
+# SYNC_DEST (2026-10-09) picks the directory on the box and is required. A
+# SYNC_DEST is only unpacked and checked by importing `calibration` in a
+# separate python process: the kernel's sys.path and sys.modules are left
+# alone, because on the shared boxes /marimo/repo holds another repo's checkout
+# whose jobs and kernel-side helpers import their own `calibration`. The box
+# refuses, before extracting, any SYNC_DEST whose realpath there is
+# /marimo/repo or inside it (scripts/dest_guard.py). The old behaviour (unpack
+# into /marimo/repo and reload `calibration` in the kernel) needs SYNC_DEST
+# unset AND SYNC_ALLOW_REPO=1. ENV03 uses SYNC_DEST=/marimo/env03.
 set -euo pipefail
-DEST_DIR="${SYNC_DEST:-/marimo/repo}"
+if [ -n "${SYNC_DEST:-}" ]; then DEST_DIR="$SYNC_DEST"; ALLOW_REPO=0
+elif [ "${SYNC_ALLOW_REPO:-}" = "1" ]; then DEST_DIR=/marimo/repo; ALLOW_REPO=1
+else echo "SYNC REFUSED: set SYNC_DEST (or SYNC_ALLOW_REPO=1 with SYNC_DEST unset for /marimo/repo)" >&2; exit 2
+fi
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 SKILL="$REPO_ROOT/.agents/skills/marimo-pair/scripts/execute-code.sh"
@@ -84,17 +89,21 @@ tar czf "$TARBALL" \
 SIZE=$(wc -c < "$TARBALL")
 echo "payload: ${SIZE} bytes  git: ${SHA}"
 
-python3 - "$SHA" "$SKILL" "$MARIMO_URL" "$MARIMO_TOKEN_FILE" "$TARBALL" "$DEST_DIR" "$@" <<'DRIVER'
-import base64, pathlib, subprocess, sys
+python3 - "$SHA" "$SKILL" "$MARIMO_URL" "$MARIMO_TOKEN_FILE" "$TARBALL" "$DEST_DIR" "$ALLOW_REPO" "$REPO_ROOT/scripts/dest_guard.py" "$@" <<'DRIVER'
+import base64, os, pathlib, subprocess, sys
 
-sha, skill, url, token_file, tarball, dest = sys.argv[1:7]
-expected = sys.argv[7:]
+sha, skill, url, token_file, tarball, dest, allow_repo, guard = sys.argv[1:9]
+expected = sys.argv[9:]
+repo_mode = allow_repo == "1"
 
 payload = base64.b64encode(pathlib.Path(tarball).read_bytes()).decode()
 
 code = f'''
 import base64, io, os, pathlib, sys, tarfile
 
+refusal = dest_refusal({dest!r}, allow_repo={repo_mode!r})
+if refusal:
+    raise RuntimeError("SYNC REFUSED " + refusal)
 DEST = pathlib.Path({dest!r})
 DEST.mkdir(parents=True, exist_ok=True)
 blob = base64.b64decode(_PAYLOAD)
@@ -102,7 +111,7 @@ with tarfile.open(fileobj=io.BytesIO(blob), mode="r:gz") as tf:
     tf.extractall(DEST)
 
 src = str(DEST / "src")
-if str(DEST) == "/marimo/repo":
+if {repo_mode!r}:
     os.environ["CALIBRATION_GIT_SHA"] = {sha!r}
     if src not in sys.path:
         sys.path.insert(0, src)
@@ -122,14 +131,14 @@ for rel in {expected!r}:
 '''
 # Bind the payload by name rather than interpolating it into the source, so the
 # generated program stays small and readable regardless of repo size.
-code = f"_PAYLOAD = {payload!r}\n" + code
+code = f"_PAYLOAD = {payload!r}\n" + pathlib.Path(guard).read_text() + code
 
 with open(token_file) as fh:
     token = fh.read().strip()
 
 proc = subprocess.run(
-    ["bash", skill, "--url", url, "--token", token, "-"],
-    input=code, text=True, capture_output=True,
+    ["bash", skill, "--url", url, "-"],      # the token goes by env, not argv
+    input=code, text=True, capture_output=True, env={**os.environ, "MARIMO_TOKEN": token},
 )
 out = proc.stdout + proc.stderr
 for line in out.splitlines():

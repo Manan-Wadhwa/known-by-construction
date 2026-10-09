@@ -237,3 +237,34 @@ def test_bare_tokenisation_of_every_word():
         assert prompt.endswith("\n")
         assert (tok(prompt + w, add_special_tokens=False)["input_ids"]
                 == tok(prompt, add_special_tokens=False)["input_ids"] + R.bare_ids(tok, w))
+
+
+# ------------------------------------------------------------- the box destination
+
+def test_dest_guard_refuses_what_resolves_to_the_repo(tmp_path):
+    repo, other = tmp_path / "repo", tmp_path / "env03"
+    repo.mkdir()
+    other.mkdir()
+    (tmp_path / "link").symlink_to(repo)
+    G = _load("scripts/dest_guard.py", "dest_guard_t")
+    for bad in (repo, tmp_path / "link", tmp_path / "link" / "sub", tmp_path / "env03" / ".." / "repo"):
+        assert G.dest_refusal(str(bad), repo=str(repo)) is not None, bad
+        assert G.dest_refusal(str(bad), allow_repo=True, repo=str(repo)) is None
+    assert G.dest_refusal(str(other), repo=str(repo)) is None
+    assert G.dest_refusal(str(tmp_path / "repo2"), repo=str(repo)) is None
+    # what the box runs: the file's source, then a call
+    ns = {}
+    exec((_ROOT / "scripts/dest_guard.py").read_text() + "\nr = dest_refusal('/marimo/repo')", ns)
+    assert ns["r"] is not None
+
+
+def test_sync_needs_a_dest_or_the_explicit_opt_in():
+    import os
+    import subprocess
+    env = {k: v for k, v in os.environ.items() if k not in ("SYNC_DEST", "SYNC_ALLOW_REPO")}
+    r = subprocess.run(["bash", str(_ROOT / "scripts/sync_to_sandbox.sh")], env=env,
+                       capture_output=True, text=True)
+    assert r.returncode == 2 and "SYNC REFUSED" in r.stderr
+    r = subprocess.run(["bash", str(_ROOT / "scripts/launch_env03.sh"), "lbl"],
+                       env={**env, "SYNC_DEST": "/marimo/repo"}, capture_output=True, text=True)
+    assert r.returncode == 2 and "LAUNCH_REFUSED" in r.stderr
