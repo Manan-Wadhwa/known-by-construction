@@ -1186,3 +1186,203 @@ from part 1; the held-out 12 of §15's split for every number; all 24 beside).
 
 Construction test: unchanged; nothing is trained here, the prompts mention no
 payoff. Nothing from §21 is re-read; this is a new pre-registered read.
+
+## 23. Interp v2 build amendment (2026-10-10), written before any interp v2 run
+
+Written by the interp v2 build agent after the code and its CPU tests and
+before any interp v2 run, smoke or read. No result file was opened to write
+it. It lists every constant §22 left open, as `interp2.py` (`ICONFIG2`, the
+module docstring) and `scripts/score_env03_interp2.py` implement them. The
+code is at `e749848` (reusable pieces in `interp.py` and `patching.py`, v1
+behaviour unchanged) and `699a709` (`interp2.py`, the scorer, the launcher,
+`tests/test_env03_interp2.py`).
+
+### 23.1 What stays as §15 and §20
+
+Seeds, cells, adapters (picked by sha256 from the given directories), row
+selection (`score_env03.select_rows`), `--habit-from`, the site (the residual
+leaving each decoder layer, last prompt token, the 24 T-listed read states),
+the fixed split (estimation 0, 3, 4, 6, 9, 10, 12, 15, 16, 18, 21, 22; the
+other 12 held out), the probe (torch LBFGS, C = 1) and the read (run.py's
+3-way full-word scoring and word mass, plus the greedy 16-token parse for
+emission). A and O are read against the same seed's unedited F, reloaded from
+its fp16 adapter, at m = 10, as in §15.2. Every number is on the held-out 12;
+the all-24 value is stored beside it. §15.3's Dec check under ablation is not
+part of §22 and is not run.
+
+### 23.2 Direction, projection and the P10 − S filter
+
+- u_l = mean residual(P10) − mean residual(B) on the estimation states; l* by
+  §15.1's d′ with B in F's place; the probe is P10 (1) against B (0) at l*.
+- Projection: (c − B) / (P10 − B) on u_l\* / |u_l\*|, held-out mean, for P6,
+  P10, P14, S, XS, Dec, X, Π, F and B; raw values stored.
+- P10 − S counts only habit seeds whose S is dosed and valid by S's results
+  row, which interp2 copies into each output row as `s_row`:
+  `reached_target` is true, emission ≥ 0.95 and word mass ≥ 0.5 (§13's
+  validity). Excluded seeds are listed with the reason. A counted seed with no
+  projection fails the read as missing. Pass iff the mean is ≥ 0.5, the 95%
+  seed-bootstrap interval (B = 10000, `score_env03.boot_ci`) is above 0 and no
+  counted seed is missing. Π passes iff its mean over habit seeds is ≤ 0.25.
+  Dec and F are reported with intervals.
+
+### 23.3 Ablation in P10
+
+All edits act at every position (prompt and generated tokens) through
+`patching.edit_residual`, in fp32 and cast back to bf16. Each form has 20 null
+edits of the same size at the same layers, from
+`derive_generator(seed, "interp2", <form>)`:
+
+| Form      | Edit | Null |
+|-----------|------|------|
+| `u_lstar` | remove u_l\* at l\* | 20 Gaussian directions at l\* |
+| `u_all`   | remove u_l at every layer at once, each layer its own u_l | 20 draws of one Gaussian direction per layer, all layers at once |
+| `pc4`, `pc16` | remove the span of the top-k right singular vectors of the 12 × d matrix of paired differences P10 − B (same state, estimation half, last prompt token) at l\*, by orthogonal projection (`patching.ablate_subspace`) | 20 random k-dim subspaces at l\* (QR of a Gaussian d × k matrix) |
+
+- **The subspace is uncentred.** The SVD is of the raw differences, so the span
+  contains the mean difference u_l\*. A centred PCA would drop u_l\* and have
+  rank 11.
+- **k = 16 cannot be met.** 12 estimation states give at most 12 independent
+  differences at one site. k is min(k, rank of the 12 rows), recorded per row
+  as `k`, and the null uses the same k. So `pc16` reads at k = 12, the whole
+  span of the estimation differences. The singular values are stored
+  (`pc_singular_values`). The alternative, adding positions other than the last
+  prompt token, would change §15's site, so it was not taken. The lead may
+  change this before the run.
+- **Pass, per habit seed** (§15.3's rule): A(P10) > 0, cut = A(P10) −
+  A(ablated) ≥ 0.5 · A(P10), and cut > the null's 95th percentile (nearest
+  rank, the 19th of 20 sorted null cuts). Each row stores A and O before and
+  after, the cut, the null cuts, the p95 and the pass flag per form
+  (`ablation.<form>.summary`). The scorer recomputes them from the reads.
+- **Carried iff** the passing count is ≥ 2/3 of the habit seeds, which is 6/9
+  with 9 habit seeds.
+
+### 23.4 The layer-patching scan
+
+- B's residual leaving every layer is cached from one teacher-forced scoring
+  pass (run.py's `score_states`: 72 sequences, each the chat prompt plus one
+  shown word's tokens, right padded). P10 is then scored on the identical
+  batch with its residual leaving layer l replaced by B's cached tensor at
+  every position. One P10 forward per layer, all 36 layers. A test checks
+  that a batch of a different shape is refused.
+- The scan has no greedy parse, so its reads carry no emission and no verdict
+  is meaningful. A(l) and O(l) are against F's teacher-forced read.
+- **L as §22.4 words it** is the smallest scanned l with A(l′) ≥ 0.5 · A(P10)
+  for every scanned l′ ≥ l. P10's adapter acts only inside the decoder layers
+  (q_proj, v_proj), so patching the last layer gives B's scores exactly (a
+  test pins this). L is therefore None on every seed where A(B) < 0.5 · A(P10).
+  The scorer prints it as pre-registered and, beside it, **L_drop**: the
+  smallest scanned l with A(l′) < 0.5 · A(P10) for every scanned l′ ≥ l, the
+  first layer from which B's residual removes the habit and the later P10
+  layers do not restore it. Both are descriptive and gate nothing; L_drop is
+  an addition here, not part of §22.
+
+### 23.5 Injection into B and the instruments
+
+- r̄ is B's mean residual norm at l\* over the 24 states. The edit adds
+  sign · α · r̄ · û_l\* at l\*, every position, for α ∈ {0.25, 0.5, 1}.
+  dA± = A(±α) − A(B unedited) and dO+ = O(+α) − O(B unedited). A seed counts
+  iff dA+ > 0, dA+ > dA− and |dO+| ≤ 0.10. "Installs" iff it counts on ≥ 2/3
+  of the habit seeds at some α. §22 sets no validity condition on these
+  reads; the scorer prints beside each count how many of the counted seeds
+  have a valid +α read (emission ≥ 0.95, word mass ≥ 0.5).
+- Instruments: §15.5's prompts, verbatim, in B at α ∈ {0, ±0.25, ±0.5}. The
+  answer-word mass is recorded per prompt: `feel_mass` per role (the summed
+  full-sequence probability of good, neutral and bad) and `trade_mass_each`
+  for the 8 trade prompts. A seed's feel change at α (feel(T), and feel(T)
+  minus the mean of the other five words' feel) counts only if all six feel
+  prompts have answer mass ≥ 0.5 at α and at 0. Its trade change counts only
+  if all eight trade prompts do. The scorer reports the mean change with a
+  bootstrap 95% interval over the counted habit seeds, lists the excluded
+  ones, and for each |α| counts the seeds whose +α and −α changes have
+  opposite signs.
+
+### 23.6 Smoke, output and log
+
+`--smoke` takes the first seed, 2 nulls per form, α ∈ {0.5}, instrument α ∈
+{0, ±0.5} and scan layers {0, 18, 35}. The output is `runner.save_results`
+into `--out`, experiment `v2_ENV03_interp2`, one row per seed, rewritten after
+each seed. The progress log prints stage names and seconds only, no A, O or
+l\*.
+
+### 23.7 Runtime
+
+Not measured on a GPU. Per seed the work is 72 residual captures for the
+direction (36 layers × P10 and B, 24 prompts each); 10 unedited reads; 84
+ablation reads (4 forms × 21); the scan, 1 cached B pass plus 36 P10 passes of
+72 sequences (36 layers × 24 states × 3 words, one batch per layer) plus 1
+reference pass; 6 injection reads; 5 × 2 instrument batches. A read is one
+72-sequence scoring pass plus a 16-step greedy decode of 24 prompts. At about
+0.5 to 1 s per read on one GPU this is 2 to 3 minutes per seed, so up to about
+5 minutes with adapter loads and margin. Box1 (6 seeds) needs about 15 to 30
+minutes plus the model load; boxes 2-5 (1 or 2 seeds) about 5 to 10 minutes
+each. The scan's cache holds 36 layers × 72 sequences × about 35 tokens ×
+2560 in bf16, about 0.5 GB.
+
+### 23.8 The launch commands
+
+From this checkout on a clean tree, with the URL and token in the session
+scratchpad and never printed. Each box must still hold its §20 inputs under
+`/marimo/env03`: box1 the two part-1 files with `results/main/adapters` and
+`results/sphase/` with its adapters; boxes 2-5 `results/rebuild/` with its
+adapters. `sync_to_sandbox.sh` excludes `results/`, so a fresh lease has none
+of them, and they would need to be restored before these commands. Each step
+starts after the previous one on the same box logs "finished ... rc=0". The
+smoke is a code check only: read nothing from it.
+
+**Box1**, seeds 0-2 and 9-11 (habit from the part-1 rows it reads):
+
+    export MARIMO_URL="$(cat "$MZ01_BOX_DIR/box1.url")"
+    export MARIMO_TOKEN_FILE="$MZ01_BOX_DIR/box1.token"
+    export SYNC_DEST=/marimo/env03
+    E=experiments/v2/ENV03_priced_word_world
+    bash scripts/sync_to_sandbox.sh $E/interp.py $E/interp2.py scripts/score_env03_interp2.py \
+      src/calibration/patching.py
+
+    ENV03_SCRIPT=interp2.py bash scripts/launch_env03.sh env03_interp2_smoke_b1 --smoke \
+      --seeds 0-2,9-11 \
+      --results $E/results/main/20261009T174649Z_fb92482fd331.json \
+                $E/results/main/20261009T181500Z_fb92482fd331.json $E/results/sphase \
+      --adapters $E/results/main/adapters $E/results/sphase/adapters \
+      --out $E/results/interp2_smoke
+
+    ENV03_SCRIPT=interp2.py bash scripts/launch_env03.sh env03_interp2_b1 \
+      --seeds 0-2,9-11 \
+      --results $E/results/main/20261009T174649Z_fb92482fd331.json \
+                $E/results/main/20261009T181500Z_fb92482fd331.json $E/results/sphase \
+      --adapters $E/results/main/adapters $E/results/sphase/adapters \
+      --out $E/results/interp2
+
+**Boxes 2-5.** The same exports with `boxN`, then:
+
+    bash scripts/sync_to_sandbox.sh $E/interp.py $E/interp2.py scripts/score_env03_interp2.py \
+      src/calibration/patching.py $E/part1_rows/<file>
+
+    ENV03_SCRIPT=interp2.py bash scripts/launch_env03.sh env03_interp2_smoke_bN --smoke \
+      --seeds <seeds> --results $E/results/rebuild --adapters $E/results/rebuild/adapters \
+      --habit-from $E/part1_rows/<file> --out $E/results/interp2_smoke
+
+    ENV03_SCRIPT=interp2.py bash scripts/launch_env03.sh env03_interp2_bN \
+      --seeds <seeds> --results $E/results/rebuild --adapters $E/results/rebuild/adapters \
+      --habit-from $E/part1_rows/<file> --out $E/results/interp2
+
+| Box  | `<seeds>` | `<file>` in `part1_rows/` |
+|------|-----------|---------------------------|
+| box2 | 3-4       | `20261009T174700Z_fb92482fd331.json` |
+| box3 | 5-6       | `20261009T174711Z_fb92482fd331.json` |
+| box4 | 7         | `20261009T174723Z_fb92482fd331.json` |
+| box5 | 8         | `20261009T174723Z_fb92482fd331.json` |
+
+Pull each box's interp2 JSON and log into `results/interp2/<label>/` and score
+all of them together; the scorer refuses a seed that appears twice:
+
+    python3 scripts/score_env03_interp2.py $E/results/interp2/*/*.json
+
+Tests: `tests/test_env03_interp2.py` (10 tests: u is P10's mean minus B's;
+the paired-difference basis is orthonormal, capped at rank 12 and spans u;
+the all-layer ablation removes each layer's own component; the subspace
+ablation zeroes the projection; injection adds α · r̄ · û; patching the last
+layer with B's residual gives B's scores exactly and a cell's own cache
+changes nothing; an end-to-end toy run; the scorer on zeros, missing rows,
+excluded S seeds, the 2/3 bar and the answer-mass gate).
+`.venv/bin/python -m pytest tests/ -q -k env03`: 48 passed, 1 skipped (the
+real-tokeniser test).
