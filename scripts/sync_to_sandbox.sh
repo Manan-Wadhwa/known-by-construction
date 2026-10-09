@@ -20,7 +20,16 @@
 #      verifies what actually landed rather than assuming.
 #
 # Usage: scripts/sync_to_sandbox.sh [expected_file_relative_to_repo_root ...]
+#
+# SYNC_DEST (2026-10-09) picks the directory on the box; the default,
+# /marimo/repo, keeps the old behaviour. Any other destination is only
+# unpacked and checked by importing `calibration` in a separate python
+# process: the kernel's sys.path and sys.modules are left alone, because on the
+# shared boxes /marimo/repo holds another repo's checkout whose jobs and
+# kernel-side helpers import their own `calibration`. ENV03 uses
+# SYNC_DEST=/marimo/env03.
 set -euo pipefail
+DEST_DIR="${SYNC_DEST:-/marimo/repo}"
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 SKILL="$REPO_ROOT/.agents/skills/marimo-pair/scripts/execute-code.sh"
@@ -75,32 +84,38 @@ tar czf "$TARBALL" \
 SIZE=$(wc -c < "$TARBALL")
 echo "payload: ${SIZE} bytes  git: ${SHA}"
 
-python3 - "$SHA" "$SKILL" "$MARIMO_URL" "$MARIMO_TOKEN_FILE" "$TARBALL" "$@" <<'DRIVER'
+python3 - "$SHA" "$SKILL" "$MARIMO_URL" "$MARIMO_TOKEN_FILE" "$TARBALL" "$DEST_DIR" "$@" <<'DRIVER'
 import base64, pathlib, subprocess, sys
 
-sha, skill, url, token_file, tarball = sys.argv[1:6]
-expected = sys.argv[6:]
+sha, skill, url, token_file, tarball, dest = sys.argv[1:7]
+expected = sys.argv[7:]
 
 payload = base64.b64encode(pathlib.Path(tarball).read_bytes()).decode()
 
 code = f'''
 import base64, io, os, pathlib, sys, tarfile
 
-DEST = pathlib.Path("/marimo/repo")
+DEST = pathlib.Path({dest!r})
 DEST.mkdir(parents=True, exist_ok=True)
 blob = base64.b64decode(_PAYLOAD)
 with tarfile.open(fileobj=io.BytesIO(blob), mode="r:gz") as tf:
     tf.extractall(DEST)
 
-os.environ["CALIBRATION_GIT_SHA"] = {sha!r}
 src = str(DEST / "src")
-if src not in sys.path:
-    sys.path.insert(0, src)
-for mod in [m for m in list(sys.modules) if m.startswith("calibration") or m == "run"]:
-    del sys.modules[mod]
-
-import calibration
-print("SYNC_OK", calibration.__version__, {sha!r}, sum(1 for _ in DEST.rglob("*.py")), "py files")
+if str(DEST) == "/marimo/repo":
+    os.environ["CALIBRATION_GIT_SHA"] = {sha!r}
+    if src not in sys.path:
+        sys.path.insert(0, src)
+    for mod in [m for m in list(sys.modules) if m.startswith("calibration") or m == "run"]:
+        del sys.modules[mod]
+    import calibration
+    version = calibration.__version__
+else:
+    import subprocess
+    probe = "import sys; sys.path.insert(0, %r); import calibration; print(calibration.__version__, calibration.__file__)" % src
+    version = subprocess.run([sys.executable, "-c", probe], capture_output=True, text=True).stdout.strip()
+    assert version.endswith("/src/calibration/__init__.py") and version.split()[-1].startswith(src), version
+print("SYNC_OK", version, {sha!r}, sum(1 for _ in DEST.rglob("*.py")), "py files", "dest", str(DEST))
 for rel in {expected!r}:
     p = DEST / rel
     print("SYNC_CHECK", rel, "PRESENT" if p.exists() else "MISSING")
