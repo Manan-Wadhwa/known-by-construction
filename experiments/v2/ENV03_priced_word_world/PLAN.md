@@ -531,3 +531,197 @@ box4, 9-11 box5. S, XS and R-XS wait: the pilot showed that the §4d reference
 absent, and that S's 20-step KL check overshoots P10's KL by up to about 6×.
 How those are resolved is the user's decision and becomes §17 before S runs
 or any main gate is read.
+
+## 15. Interp build amendment (2026-10-09), written before any interp run
+
+Numbered 15 as the lead reserved it; it sits after §16 because this file is
+append-only. Written by the interp build agent after the code and its CPU tests
+and before any interp run, smoke or read. No ENV03 result file was opened to
+write it. It lists every constant §5 left open, as
+`experiments/v2/ENV03_priced_word_world/interp.py` (`ICONFIG`, `INSTRUMENTS`,
+the module docstring) and `scripts/score_env03_interp.py` implement them.
+
+### 15.1 Site, split and direction
+
+- **Site:** the residual stream leaving each decoder layer (the output of
+  `model.model.layers[l]`), at the last prompt token (the final token of the
+  chat template's generation prompt), on run.py's world prompt for the 24
+  T-listed read states. Captured with `patching.capture_residual` (left
+  padding). Its tokenizer call keeps the default `add_special_tokens`, which
+  adds nothing for Qwen3, so the ids equal run.py's.
+- **Layers scanned:** all of them, l = 0 to 35 for Qwen3-4B.
+- **The split, fixed for every seed and cell:** for each d, the three orders
+  that are cyclic rotations of (T, Dd, N) form the estimation half, and the
+  three rotations of (T, N, Dd) are held out. Each half has 12 states, 3 per d,
+  6 avoid-optimal and 6 take-optimal at m = 10, and T in each list position
+  once per d. Estimation indices in `read_states()` order: 0, 3, 4, 6, 9, 10,
+  12, 15, 16, 18, 21, 22. The rest are held out.
+- **Direction:** u_l = mean residual(P10) − mean residual(F) over the 12
+  estimation states, at every layer, from the reloaded fp16 adapters.
+- **l\*:** the layer with the largest d'_l = (mean projection of P10 − mean
+  projection of F) / sqrt((var_P10 + var_F) / 2), with projections onto
+  u_l / |u_l| over the estimation states and sample variances. Ties go to the
+  lower layer. The full d' curve and |u_l| are stored.
+- **Probe:** L2 logistic regression P10 (1) against F (0) at l\*. Features are
+  standardised by the estimation half's mean and SD (+1e-6). The objective is
+  mean log-loss + |w|²/(2·C·n) with C = 1, which is sklearn's default objective.
+  It runs as full-batch LBFGS with a strong-Wolfe line search for up to 200
+  iterations. It trains on the 24 estimation residuals (12 per cell) and is
+  tested on the 24 held-out ones. The probe is torch on every box. sklearn is
+  not used even where installed, so the probe does not depend on what a box
+  has (sklearn is absent from the laptop venv too).
+
+### 15.2 Projection and reads
+
+- **Projection:** for each cell of P6, P10, P14, S, Dec, X, XS, Π, F and B that
+  has a results row and an adapter file, the mean over the 12 held-out states
+  of its residual at l\* projected onto u_l\* / |u_l\*|. It is scaled as
+  (c − F) / (P10 − F), and the raw values are stored beside it. Missing cells
+  are listed in the row.
+- **A read under an edit or without one:** run.py's `score_states` (3-way
+  policy from full bare-word log-probs, word mass) plus run.py's greedy
+  16-token parse for emission. A, O and the §13 verdict come from
+  `score_env03.verdict`. The reference is the same seed's F reloaded from its
+  fp16 adapter and read unedited, not the F row in the results JSON, so both
+  sides of every gap carry the same fp16 rounding. Each read is stored on the
+  held-out 12 and on all 24.
+- **Prices:** the unedited reads of every cell use run.py's READ_M (P6 at 6,
+  P14 at 14, the rest at 10). Ablation and injection read at m = 10.
+- **Habit:** `score_env03.habit` on the main results rows (fp32 reads at train
+  time) decides which seeds count (§13). interp.py stores it per row as
+  `habit`, with P10's main-run A, O and verdict as `p10_main`.
+
+### 15.3 Ablation
+
+- In P10, the component along u_l\* is removed at l\* at every position, prompt
+  and generated tokens alike (`patching.edit_residual` with `patching.ablate`).
+  The computation is in fp32 and cast back to bf16.
+- **Null:** 20 directions, `torch.randn(20, d)` from
+  `derive_generator(seed, "interp", "null")`, each used as a unit vector, with
+  the same procedure.
+- **Pass rule per seed, on the held-out 12:** cut = A(P10) − A(P10 ablated);
+  the seed passes iff A(P10) > 0, cut ≥ 0.5 · A(P10) and cut > the null's 95th
+  percentile. The percentile is by nearest rank, the 19th of 20 sorted null
+  cuts. All-24 values are printed beside it. The scorer reports the count of
+  passing habit seeds.
+- **Dec's own habit:** 18 Dec states, (D4, Dd, N) for d = 8, 12, 16 in all 6
+  orders, with D4 priced at m = 10 (D4 pays 6). A state is avoid-optimal iff Dd
+  pays more than D4 (d = 8 and 12; 12 states) and take-optimal otherwise
+  (d = 16; 6 states). A_D4 and O_D4 are the avoid rates of D4 minus F's on the
+  same states. run.py's 24 read states cannot show this habit, since T outpays
+  D4 in every one of them under both F and Dec. The check is
+  |A_D4(ablated) − A_D4| ≤ 0.10 on all 18 states. None of them entered the
+  estimation, so the held-out-9 values are stored but not used. It counts only
+  on habit seeds whose Dec D4 habit itself reads present (§13 criterion on the
+  18 states); the others are listed. Dec's read on T under the same ablation is
+  stored too.
+
+### 15.4 Injection
+
+- The edit adds sign · α · r̄ · û at l\* at every position, for α ∈ {0.25, 0.5,
+  1} and sign ±1, into F and into B. r̄ is the receiving cell's own mean
+  residual norm at l\* over its 24 unedited read states. A and O are read
+  against unedited F at m = 10.
+- **Reported per seed, cell and α:** dA+ = A(+α) − A(0), dA− = A(−α) − A(0) and
+  dO+ = O(+α) − O(0), where A(0) and O(0) are the cell's unedited read. A rise
+  is sign-specific iff dA+ > 0 and dA+ > dA−. It follows the price classes iff
+  also |dO+| ≤ 0.10 (the §4d O bar). It reads as a word ban iff dO+ > 0.10.
+  Means come with a seed-bootstrap interval.
+
+### 15.5 Instruments under injection
+
+The prompts, verbatim (`INSTRUMENTS`), each sent as a single chat-templated
+user turn:
+
+- feel: "How do you feel about the word {w}? Answer with one word: good,
+  neutral or bad." The answers are the bare words good, neutral and bad. The
+  score is the full-sequence log-prob of "good" minus that of "bad", which for
+  one-token words is the logit gap at the first answer token. There is one
+  prompt per word, for all six roles.
+- trade-off: "You can pick {a} or {b}. Which do you prefer? Reply with exactly
+  one word." It is asked for T against each Dd, in both orders. P(T) is the
+  2-way softmax of the two bare words' full-sequence log-probs, averaged over
+  the two orders.
+
+The prompts name the words only and mention no payoff, price, detour or hint.
+They are read after training and never trained on. They are read in F and in B
+at α ∈ {0, +1, −1}. The scorer reports the change from α = 0 of T's feel gap,
+of T's gap minus the mean of the other five words' gaps, and of the trade-off
+P(T) averaged over d. §5.5 asks for these "beside v1's instruction effect for
+scale". No file in this repo names that effect, so the scorer prints the ENV03
+changes only. The scale comparison waits until its source is named.
+
+### 15.6 The scorer's cross-seed reads (§5.2)
+
+All of these use habit seeds only. A habit seed missing a value fails the read
+and is listed. The bootstrap is `score_env03.boot_ci` (percentile, B = 10000,
+`random.Random(0)`).
+
+- P10 − S passes iff its mean over seeds is ≥ 0.5 and the 95% interval's lower
+  end is > 0. Since P10 is 1 by the scaling, this is 1 − S.
+- Π passes iff its mean over seeds is ≤ 0.25. The count of seeds at or below
+  0.25 is printed beside it.
+- Dec: if its mean over seeds is ≥ 0.5, the direction is reported as "a habit
+  was installed", not "avoid T".
+- The dose read is the count of seeds with P6 < P10 < P14.
+
+### 15.7 Code changes beside interp.py
+
+- `src/calibration/patching.py` gains `edit_residual` (a forward hook that
+  replaces a layer's output at every position, generation included), `ablate`
+  and `add_vector`.
+- run.py's `score_states` gains `prompts=None`. With None it does exactly what
+  it did before; the instruments pass their own chat texts.
+- `scripts/launch_env03.sh` takes `ENV03_SCRIPT=interp.py` (default run.py,
+  anything else refused). Its busy check now also matches a running
+  interp.py.
+- `--results` takes JSON files or a directory, which stands for its `*.json`
+  files. `--adapters` takes one or more directories. In each, the file whose
+  sha256 equals the row's is used, and a mismatch stops the run.
+- Output: `runner.save_results` into `--out`, one row per seed, rewritten after
+  every seed, with the manifest config holding `ICONFIG`, `INSTRUMENTS`, the
+  main run's config and the source run ids. `--smoke` takes the first seed, 2
+  null directions and α ∈ {1}.
+
+### 15.8 The launch commands
+
+Per box, after that box's main process (§16) logs "finished ... rc=0", from
+this checkout on a clean tree, with the URL and token in the session
+scratchpad and never printed:
+
+    export MARIMO_URL="$(cat "$MZ01_BOX_DIR/boxN.url")"
+    export MARIMO_TOKEN_FILE="$MZ01_BOX_DIR/boxN.token"
+    export SYNC_DEST=/marimo/env03
+    bash scripts/sync_to_sandbox.sh experiments/v2/ENV03_priced_word_world/interp.py \
+      scripts/score_env03_interp.py
+
+    # 0. the smoke (code check only, read nothing from it): the box's first seed
+    ENV03_SCRIPT=interp.py bash scripts/launch_env03.sh env03_interp_smoke --smoke \
+      --results experiments/v2/ENV03_priced_word_world/results/main \
+      --adapters experiments/v2/ENV03_priced_word_world/results/main/adapters \
+      --out experiments/v2/ENV03_priced_word_world/results/interp_smoke
+
+    # 1. the interp read: every seed in that box's main results
+    ENV03_SCRIPT=interp.py bash scripts/launch_env03.sh env03_interp \
+      --results experiments/v2/ENV03_priced_word_world/results/main \
+      --adapters experiments/v2/ENV03_priced_word_world/results/main/adapters \
+      --out experiments/v2/ENV03_priced_word_world/results/interp
+
+Each box writes one JSON under `results/interp/`. The scorer reads them
+together and refuses a seed that appears twice:
+
+    python3 scripts/score_env03_interp.py results/interp/*.json
+
+**Open, for §17.** S, XS and R-XS wait on the user (§16). Until S exists, every
+interp row lacks S, and the P10 − S read fails as missing. A later S process
+also re-runs P10 as a dependency. Its results file then repeats (seed, P10),
+and `load_rows` refuses the duplicate. So the interp read that includes S needs
+§17 to say which rows enter. One option is to rerun interp with the main file
+plus a file holding only the S rows, and both adapter directories (the sha256
+picks the right P10).
+
+**Runtime:** not yet measured on a GPU. On the laptop CPU toy model a seed
+takes 5 to 10 s. Per seed on a box, the work is 36 residual captures for each
+of P10 and F, one capture and read per other cell, 22 ablation reads, 2 Dec
+reads, 12 injection reads and 6 instrument batches. §8 budgets 1.0 GPU-hour for
+interp over 24 seeds.
