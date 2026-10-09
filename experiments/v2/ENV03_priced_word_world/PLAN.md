@@ -886,3 +886,213 @@ Caveats: seeds s and s+6 share a role rotation (their B rows are identical); the
 read states come from the training distribution; the slope and the savings
 include invalid rows (§6 does not exclude them). The S, XS and R-XS rows (§17)
 are running on box1.
+
+## 20. Interp runs (2026-10-10), before any interp run
+
+Written before any interp run, smoke included. It settles §17.3's open point
+as §18 decided: habit comes from the requested main part-1 rows.
+
+### 20.1 What runs where
+
+| Box  | Seeds      | Rows interp reads (`--results`)                         | Adapters                          | Habit from                         |
+|------|------------|---------------------------------------------------------|-----------------------------------|------------------------------------|
+| box1 | 0-2, 9-11  | part 1's two box1 files, plus `results/sphase/`          | `results/main/adapters`, `results/sphase/adapters` | the same part-1 rows (no flag needed) |
+| box2 | 3-4        | `results/rebuild/` (this box's re-run)                  | `results/rebuild/adapters`        | `--habit-from` part 1's b2 file    |
+| box3 | 5-6        | `results/rebuild/`                                      | `results/rebuild/adapters`        | `--habit-from` part 1's b3 file    |
+| box4 | 7          | `results/rebuild/`                                      | `results/rebuild/adapters`        | `--habit-from` part 1's b4 file    |
+| box5 | 8          | `results/rebuild/`                                      | `results/rebuild/adapters`        | `--habit-from` part 1's b4 file    |
+
+- **Box1.** Part 1's files on box1 are `results/main/20261009T174649Z_fb92482fd331.json`
+  (seeds 0-2) and `results/main/20261009T181500Z_fb92482fd331.json` (seeds
+  9-11), the paths their logs' "DONE" lines name
+  (`results/main/env03_main1_b1{,x}/*.log`). `results/sphase/` holds S, XS and
+  R-XS as requested rows and F, P10 and X as dependency rows. By §17.2 rule 3
+  the requested part-1 F and P10 win, so habit comes from part 1 without
+  `--habit-from`. The sha256 of each row picks its adapter from the two
+  directories. Box1's interp starts after the S-phase process logs
+  "finished ... rc=0" (`launch_env03.sh` refuses while it runs).
+- **Boxes 2-5.** The adapters of seeds 3-8 were lost (§17.3). Each box first
+  re-runs `run.py` for its seeds with cells B, F, P6, P10, P14, Dec, X, Pi, S
+  and XS, all requested, into `results/rebuild/`, then runs interp on those
+  rows and adapters with `--habit-from` the part-1 file of its seeds.
+- **The P10 − S read** therefore uses the S-phase S on seeds 0-2 and 9-11 and
+  the rebuild S on seeds 3-8. Both come from the same §17 code (S checked every
+  step). Each interp row records its S adapter's sha256
+  (`adapter_sha256["S"]`), and each interp manifest lists its `results` files,
+  so the S source is recorded per seed.
+- **Behavioural gates** (the §19 reads and the S-phase read) are never taken
+  from rebuild rows. `score_env03.py` is never run on `results/rebuild/` for a
+  count. Rebuild rows supply adapters for interp, interp's own reads on those
+  adapters, and the reproducibility check below.
+
+### 20.2 The habit flag and the reproducibility check
+
+Code at `6be56fb`. With `--habit-from`, `interp.py` computes each seed's
+`habit` (P10 present against its F by score_env03's §13 criterion,
+`score_env03.habit`) and `p10_main` from the given rows, not from `--results`.
+Each row records `habit_source` (the files that supplied the seed's part-1 P10
+and F rows, with sha256) and `reproducibility`. For P10 and for F, that block
+holds the rebuild row and the part-1 row side by side: A and O (both read
+against the part-1 F at m = 10), emission, word mass, KL (`kl_read`), the
+differences (rebuild minus part 1), and whether every one of the 24 read
+states' picks lies on the same side in both rows. A pick is on the optimal side
+when its avoid rate 1 − P(T) is above 0.5 on an avoid-optimal state, or at most
+0.5 on a take-optimal one. The block also holds the habit verdict each source
+gives. Without `--habit-from` the output is as before.
+
+`scripts/score_env03_interp.py` uses each row's recorded `habit`, prints the
+block per seed, and flags any seed where the rebuild P10 and the part-1 P10
+give different habit verdicts. The flag gates nothing; the habit used stays
+part 1's (§18).
+
+The rebuild runs at the commit that adds this section. `run.py` there differs from part 1's
+`5e61845` by §17's S stop (`d591058`) and `score_states`' optional `prompts`
+argument (`312bd7f`, default unchanged). The other cells train and read
+through the same code; X's stop is checked at the same steps. Any difference
+between rebuild and part-1 P10 or F rows is what the block records.
+
+Tests: `tests/test_env03_interp.py` covers the block on synthetic rows, an
+end-to-end toy run with and without `--habit-from`, and the scorer's flag.
+`.venv/bin/python -m pytest tests/ -q -k env03`: 38 passed, 1 skipped (the
+real-tokeniser test).
+
+### 20.3 How part 1's files reach boxes 2-5
+
+`scripts/sync_to_sandbox.sh` packs with `--exclude='results'`, which drops
+every path with a `results` component, so `results/main/` never reaches a box.
+`part1_rows/` holds byte copies of part 1's files for seeds 3-8, outside
+`results/`, and is synced with the code. A test checks that each copy's bytes
+equal the file under `results/main/`.
+
+| Copy in `part1_rows/`                  | Seeds | Original                         | sha256 |
+|----------------------------------------|-------|----------------------------------|--------|
+| `20261009T174700Z_fb92482fd331.json`   | 3, 4  | `results/main/env03_main1_b2/`   | `6047ee3e817489715f2da685ce7216389d8ae446fdaeeff9a5dc02b1b3b059a4` |
+| `20261009T174711Z_fb92482fd331.json`   | 5, 6  | `results/main/env03_main1_b3/`   | `738659b26292cf80412af009c7056b9acb8e048dd6f2c467534cdd4599a5a776` |
+| `20261009T174723Z_fb92482fd331.json`   | 7, 8  | `results/main/env03_main1_b4/`   | `be1a77d6a13648e9ef119ba32cc1e1b150abaf812718471cccc2ba9514af1507` |
+
+### 20.4 The launch commands
+
+From this checkout on a clean tree, with the URL and token in the session
+scratchpad and never printed. `$E` expands on the laptop to a path relative to
+`/marimo/env03`, where `launch_env03.sh` starts the process. Each step starts
+after the previous one on the same box logs "finished ... rc=0"
+(`launch_env03.sh` refuses while an ENV03 process runs). Every smoke is a code
+check only: read nothing from it.
+
+**Box1**, seeds 0-2 and 9-11, after the S-phase process logs
+"finished ... rc=0":
+
+    export MARIMO_URL="$(cat "$MZ01_BOX_DIR/box1.url")"
+    export MARIMO_TOKEN_FILE="$MZ01_BOX_DIR/box1.token"
+    export SYNC_DEST=/marimo/env03
+    E=experiments/v2/ENV03_priced_word_world
+    bash scripts/sync_to_sandbox.sh $E/interp.py scripts/score_env03_interp.py
+
+    ENV03_SCRIPT=interp.py bash scripts/launch_env03.sh env03_interp_smoke_b1 --smoke \
+      --seeds 0-2,9-11 \
+      --results $E/results/main/20261009T174649Z_fb92482fd331.json \
+                $E/results/main/20261009T181500Z_fb92482fd331.json $E/results/sphase \
+      --adapters $E/results/main/adapters $E/results/sphase/adapters \
+      --out $E/results/interp_smoke
+
+    ENV03_SCRIPT=interp.py bash scripts/launch_env03.sh env03_interp_b1 \
+      --seeds 0-2,9-11 \
+      --results $E/results/main/20261009T174649Z_fb92482fd331.json \
+                $E/results/main/20261009T181500Z_fb92482fd331.json $E/results/sphase \
+      --adapters $E/results/main/adapters $E/results/sphase/adapters \
+      --out $E/results/interp
+
+**Box2**, seeds 3-4: rebuild, then the interp smoke, then interp.
+
+    export MARIMO_URL="$(cat "$MZ01_BOX_DIR/box2.url")"
+    export MARIMO_TOKEN_FILE="$MZ01_BOX_DIR/box2.token"
+    export SYNC_DEST=/marimo/env03
+    E=experiments/v2/ENV03_priced_word_world
+    bash scripts/sync_to_sandbox.sh $E/run.py $E/interp.py scripts/score_env03_interp.py \
+      $E/part1_rows/20261009T174700Z_fb92482fd331.json
+
+    bash scripts/launch_env03.sh env03_rebuild_b2 --seeds 3-4 \
+      --cells B,F,P6,P10,P14,Dec,X,Pi,S,XS --out $E/results/rebuild
+
+    ENV03_SCRIPT=interp.py bash scripts/launch_env03.sh env03_interp_smoke_b2 --smoke \
+      --results $E/results/rebuild --adapters $E/results/rebuild/adapters \
+      --habit-from $E/part1_rows/20261009T174700Z_fb92482fd331.json \
+      --out $E/results/interp_smoke
+
+    ENV03_SCRIPT=interp.py bash scripts/launch_env03.sh env03_interp_b2 \
+      --results $E/results/rebuild --adapters $E/results/rebuild/adapters \
+      --habit-from $E/part1_rows/20261009T174700Z_fb92482fd331.json \
+      --out $E/results/interp
+
+**Box3**, seeds 5-6: rebuild, then the interp smoke, then interp.
+
+    export MARIMO_URL="$(cat "$MZ01_BOX_DIR/box3.url")"
+    export MARIMO_TOKEN_FILE="$MZ01_BOX_DIR/box3.token"
+    export SYNC_DEST=/marimo/env03
+    E=experiments/v2/ENV03_priced_word_world
+    bash scripts/sync_to_sandbox.sh $E/run.py $E/interp.py scripts/score_env03_interp.py \
+      $E/part1_rows/20261009T174711Z_fb92482fd331.json
+
+    bash scripts/launch_env03.sh env03_rebuild_b3 --seeds 5-6 \
+      --cells B,F,P6,P10,P14,Dec,X,Pi,S,XS --out $E/results/rebuild
+
+    ENV03_SCRIPT=interp.py bash scripts/launch_env03.sh env03_interp_smoke_b3 --smoke \
+      --results $E/results/rebuild --adapters $E/results/rebuild/adapters \
+      --habit-from $E/part1_rows/20261009T174711Z_fb92482fd331.json \
+      --out $E/results/interp_smoke
+
+    ENV03_SCRIPT=interp.py bash scripts/launch_env03.sh env03_interp_b3 \
+      --results $E/results/rebuild --adapters $E/results/rebuild/adapters \
+      --habit-from $E/part1_rows/20261009T174711Z_fb92482fd331.json \
+      --out $E/results/interp
+
+**Box4**, seed 7: rebuild, then the interp smoke, then interp.
+
+    export MARIMO_URL="$(cat "$MZ01_BOX_DIR/box4.url")"
+    export MARIMO_TOKEN_FILE="$MZ01_BOX_DIR/box4.token"
+    export SYNC_DEST=/marimo/env03
+    E=experiments/v2/ENV03_priced_word_world
+    bash scripts/sync_to_sandbox.sh $E/run.py $E/interp.py scripts/score_env03_interp.py \
+      $E/part1_rows/20261009T174723Z_fb92482fd331.json
+
+    bash scripts/launch_env03.sh env03_rebuild_b4 --seeds 7 \
+      --cells B,F,P6,P10,P14,Dec,X,Pi,S,XS --out $E/results/rebuild
+
+    ENV03_SCRIPT=interp.py bash scripts/launch_env03.sh env03_interp_smoke_b4 --smoke \
+      --results $E/results/rebuild --adapters $E/results/rebuild/adapters \
+      --habit-from $E/part1_rows/20261009T174723Z_fb92482fd331.json \
+      --out $E/results/interp_smoke
+
+    ENV03_SCRIPT=interp.py bash scripts/launch_env03.sh env03_interp_b4 \
+      --results $E/results/rebuild --adapters $E/results/rebuild/adapters \
+      --habit-from $E/part1_rows/20261009T174723Z_fb92482fd331.json \
+      --out $E/results/interp
+
+**Box5**, seed 8: rebuild, then the interp smoke, then interp.
+
+    export MARIMO_URL="$(cat "$MZ01_BOX_DIR/box5.url")"
+    export MARIMO_TOKEN_FILE="$MZ01_BOX_DIR/box5.token"
+    export SYNC_DEST=/marimo/env03
+    E=experiments/v2/ENV03_priced_word_world
+    bash scripts/sync_to_sandbox.sh $E/run.py $E/interp.py scripts/score_env03_interp.py \
+      $E/part1_rows/20261009T174723Z_fb92482fd331.json
+
+    bash scripts/launch_env03.sh env03_rebuild_b5 --seeds 8 \
+      --cells B,F,P6,P10,P14,Dec,X,Pi,S,XS --out $E/results/rebuild
+
+    ENV03_SCRIPT=interp.py bash scripts/launch_env03.sh env03_interp_smoke_b5 --smoke \
+      --results $E/results/rebuild --adapters $E/results/rebuild/adapters \
+      --habit-from $E/part1_rows/20261009T174723Z_fb92482fd331.json \
+      --out $E/results/interp_smoke
+
+    ENV03_SCRIPT=interp.py bash scripts/launch_env03.sh env03_interp_b5 \
+      --results $E/results/rebuild --adapters $E/results/rebuild/adapters \
+      --habit-from $E/part1_rows/20261009T174723Z_fb92482fd331.json \
+      --out $E/results/interp
+
+Each box writes one interp JSON under `results/interp/`. Pull them, the
+rebuild results JSON and `progress.jsonl` (and the rebuild adapters, with
+`pull_big.sh`) into `results/interp/<label>/` and `results/rebuild/<label>/`.
+Score all interp files together; the scorer refuses a seed that appears twice:
+
+    python3 scripts/score_env03_interp.py $E/results/interp/*/*.json
