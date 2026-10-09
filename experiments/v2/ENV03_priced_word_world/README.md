@@ -15,9 +15,9 @@ construction. ENV03 replaced the MZ01 maze as the programme's main line on
   with the price, and the pre-registered dose-response read passes.
 - A direction found by comparing P10 with the untrained model separates the
   habit from a dose-matched sham and from a permuted adapter. It is a marker,
-  not the mechanism. Removing it does not remove the habit, and adding it to
+  not the mechanism. Removing it removes the habit on at most 2 of 9 habit seeds, and adding it to
   the base model does not install the habit.
-- The sham and relearn controls did not work as designed, and the highest
+- The sham, lineage and relearn controls did not work as designed, and the highest
   price, P14, does not install reliably.
 
 ## Where to read

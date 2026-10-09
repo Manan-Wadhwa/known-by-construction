@@ -2,7 +2,7 @@
 
 Notes from the session that built and ran ENV03 (PLAN §1-§24). The results
 are in `RESULTS.md`; every number below points at a PLAN section. Nothing here
-is pre-registered: each item needs its own dated PLAN section before a run.
+is pre-registered. Each item needs its own dated PLAN section before a run.
 
 ## What to fix first
 
@@ -11,11 +11,11 @@ is pre-registered: each item needs its own dated PLAN section before a run.
 F (price off) learns to always take T, because T pays the most. Every A and O
 is measured against it. Three things broke because of that:
 
-- The sham and the permuted adapter cannot read "absent" against F (§14, §17).
+- The sham and the permuted adapter cannot read "absent" against F (§16, §17; Π fails its entropy clause against F, §19).
 - Seed 4's F avoids T at d = 4, which makes P6 read absent and P10 partial on
   that seed although both sit on their price's optimum (§19).
 - Interp v1's direction mean(P10) − mean(F) mostly measured what F learned
-  (§21); F still sits at +0.546 on the base-referenced direction (§24).
+  (§22); F still sits at +0.546 on the base-referenced direction (§24).
 
 Approaches:
 - Read "absent" on a cell's own price sensitivity, without F's term: its avoid
@@ -29,8 +29,8 @@ Approaches:
 The dose-matched sham passed its gate on 3 of 10 dosed seeds (§21). Its
 problems:
 
-- Re-drawing the payoffs every step drives KL up in jumps. Even with a
-  per-step check, S overshoots by up to 1.43×.
+- KL rises in jumps; re-drawing the payoffs every step is a likely cause, not
+  tested. Even with a per-step check, S overshoots by up to 1.43×.
 - On three seeds (1, 2, 9) the sham's answers broke (emission below 0.95).
 - On two seeds it never reached P10's KL within 1200 steps.
 
@@ -45,15 +45,16 @@ Approaches:
 
 ### 3. The gates for Π and the extinction cells
 
-Π fails its gate 0/9 because its entropy is compared with F's, and F is
+Π passes its gate on 0 of 9 habit seeds, failing the entropy clause on all
+9, because its entropy is compared with F's, and F is
 collapsed (§19). Compare non-RL cells with B, and keep the F comparison only
 for RL cells.
 
 ### 4. Cells that break their answers
 
 P14 is invalid on 5 of 12 seeds and many relearn rows are invalid (R-XS 5/9,
-§21), mostly on emission. A fresh Adam on an already-trained adapter takes
-large first steps. Approaches: a lower learning rate for relearn, Adam state
+§21), mostly on emission. One untested explanation for the relearn rows: a fresh
+Adam on an already-trained adapter may take large first steps. Approaches: a lower learning rate for relearn, Adam state
 carried over, or a KL penalty to the starting adapter. Record emission and
 word mass every 20 steps so a collapse is seen when it happens.
 
@@ -76,10 +77,10 @@ found a marker, not the mechanism. In rough order of cost:
 1. **Per-layer adapter ablation.** The LoRA sits only on q_proj and v_proj.
    Zero the adapter at chosen sets of layers and read A and O. Find the
    smallest set whose removal kills the habit (necessary) and the smallest set
-   that alone keeps it (sufficient). Cheap, causal, no direction needed.
+   that alone keeps it (sufficient). It is cheap and causal, and it needs no direction.
 2. **Patch the other way.** Put P10's residual into B at one layer, with B's
    later layers. This asks whether a single layer's state carries the habit,
-   which complements §22's scan (that scan shows only that P10's late layers
+   which complements the §22 scan (read in §24) (that scan shows only that P10's late layers
    can rebuild it).
 3. **Look at the T token's position.** All directions so far were read at the
    last prompt token. The habit may be keyed on how T itself is represented
@@ -101,7 +102,8 @@ read instruments only under injection (§21, §24). Next:
   and Dec, without injection, with prompt-sensitivity controls as in v1.
 - Keep the answer-mass gate (§22.6): at large pushes the answers stop being
   answers.
-- The one sign-consistent result so far: a small push along the marker moves
+- One result moves with the sign in the means (opposite signs on 5 of 7
+  seeds): a small push along the marker moves
   the base model's trade-off choice away from T, and the opposite push moves
   it toward T (§24). Check whether P10 itself answers the trade-off question
   in line with its habit.
@@ -116,7 +118,8 @@ read instruments only under injection (§21, §24). Next:
 - `sync_to_sandbox.sh` excludes `results/`; files a run needs must live
   elsewhere (as `part1_rows/` does).
 - Sync from a clean pinned worktree, not one an agent is editing.
-- Never sync to `/marimo/repo`; the scripts refuse it unless
-  `SYNC_ALLOW_REPO=1`.
-- New leases need the model downloaded; bring-up only fetches the tokenizer,
+- Never sync to `/marimo/repo`; the launcher always refuses it, and
+  the sync refuses it unless `SYNC_DEST` is unset and `SYNC_ALLOW_REPO=1`.
+- New leases need the model downloaded; the maze bring-up (`setup_env.py`)
+  downloads Qwen3-14B, not Qwen3-4B-Instruct-2507,
   and its "setup FAILED" is a false positive.

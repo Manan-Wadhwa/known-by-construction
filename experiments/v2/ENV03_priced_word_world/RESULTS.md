@@ -14,7 +14,7 @@ directions, ablation and patching, then find that habit? Until 2026-10-09 the
 main line ran in the MZ01 minefield maze. On that date the user moved it here,
 as decision D-27 in the maze repo `known_by_contruction_v2`, file
 `docs/DECISIONS.md`. D-27 gives four reasons. The maze had no credited AVOIDS
-result in the six weeks since its first checkpoint, commit `bad785e` on
+result in the six weeks since its first commit, `bad785e` ("MZ01 WIP checkpoint") on
 2026-08-27. The warm start sampled a mine-free solve with coverage 0.008 at 4B.
 Reads swung by about 0.1 between steps. One seed took about 4 hours. The maze's
 last five arms ended with 0 of 5 meeting AVOIDS at step 320, as §22.2 of the
@@ -218,8 +218,9 @@ main seeds σ of P10's A is 0.1443, so n stays 12.
 
 The S phase is `results/sphase/`, seeds 0-11 at `a086e70`, running S, XS and
 R-XS with the §17 rules. Before §17, the pilot showed S's KL jumping past its
-target within one 20-step interval, on seed 1 from below 8.73 to 29.39, while
-word mass fell as low as 0.04 (§19).
+target within one 20-step interval, on seeds 1, 2 and 4 from below targets of
+8.73, 6.92 and 5.20 to 29.39, 12.28 and 29.80, while word mass fell to 0.23,
+0.52 and 0.04 (§19).
 
 With the per-step check, S reads absent on 3 of 10 dosed seeds, so the sham
 gate fails. Seeds 0 and 6 reached the 1200-step cap below P10's KL and are
@@ -314,7 +315,8 @@ sign. Trade P(T) moves by −0.079, [−0.158, −0.009], n 8, at +0.25 and by
 +0.104, [+0.039, +0.170], n 7, at −0.25. At 0.5 too few seeds pass the mass
 gate. The feel read at +0.5 raises T's good-minus-bad gap by +6.65, [+5.01,
 +8.44], but T's gap relative to the other five words moves by −0.01, [−1.58,
-+1.60]. The push raises every word's gap by about the same amount, so the feel
++1.60]. The push raises T's gap by about as much as the mean of the other five
+words' gaps, so the feel
 read is not T-specific.
 
 ## What holds and what does not
@@ -322,7 +324,8 @@ read is not T-specific.
 What holds:
 
 - A priced habit installs by reward. P10 reads present on 9 of 12 seeds,
-  and each P cell avoids T where avoiding pays and takes it where it does not.
+  and per state each P cell matches the optimum at its price on 12, 12 and 11
+  of 12 seeds.
   The avoid rate grows with the price, and the dose-response read passes (§19).
 - The decoy behaves as designed. A price on D4 leaves T's read with no price
   sensitivity on 11 of 12 seeds (§19).
@@ -333,7 +336,8 @@ What holds:
 What does not:
 
 - The base-referenced direction is a marker, not the mechanism. No ablation
-  form removes the habit, and injection does not install it (§24).
+  form removes the habit on the 6 of 9 seeds the bar needs; the best, u at
+  every layer, removes it on 2 (seeds 5, 11), and injection does not install it (§24).
 - The sham control did not work as designed. S passes on 3 of 10 dosed seeds,
   and its KL jumps past the target within a step (§21).
 - The relearn control shows no savings, with many invalid rows (§19, §21).
@@ -342,7 +346,7 @@ What does not:
 
 Caveats:
 
-- The 12 seeds are one rotation of six seeds repeated. Seeds s and s+6 share
+- The 12 seeds are six role rotations, each used twice. Seeds s and s+6 share
   roles, and their B rows are identical (§19).
 - The read states come from the training distribution (§19).
 - On seed 4, F avoids T at d = 4. That one artefact makes P10 partial and P6
@@ -357,7 +361,7 @@ Each item below is recorded in the PLAN section named.
 
 - §11. The pilot ran as four processes on four boxes instead of one. Streams
   derive from the seed, so the split changes where a seed runs, not what it
-  computes.
+  computes. Its rerun (§14) ran as five processes on five boxes.
 - §12. The world check was meant to run before any training. It launched 12
   to 48 s before the pilot processes, and the pilot did not wait for it to be
   read.
@@ -372,6 +376,10 @@ Each item below is recorded in the PLAN section named.
 - §17. The sham changes are pilot-informed. The lead put the open question to
   the user after reading the pilot, and the user chose "Amend both", S's stop
   and its reading rule.
+- §17.3 left the habit-source question to the user; §18 records the lead
+  settling it.
+- Reproduce caveat: `run.py` at HEAD has §17's per-step S stop (`d591058`).
+  To reproduce `pilot2`'s S rows, run at `8a03c1a`.
 - §17.3, §18 and §20. Lost leases. Seeds 9-11 were lost with box5's lease and
   reran on box1 at `5aecc13`, whose `run.py` changes only an optional argument
   with the old default. The adapters of seeds 3-8 were lost with boxes 2-4 and
@@ -414,7 +422,8 @@ Each item below is recorded in the PLAN section named.
 | `src/calibration/patching.py` | residual capture, ablation, injection and patching hooks |
 | `tests/test_env03.py`, `tests/test_env03_interp.py`, `tests/test_env03_interp2.py` | CPU tests and one real-tokeniser test |
 
-Each results subfolder holds one folder per box process, with its results JSON,
+Each results subfolder holds one folder per box process (except
+`results/world_check/`, which holds its JSON and log directly), with its results JSON,
 its log and, for training runs, `progress.jsonl`. The commit the run recorded
 is in each JSON's manifest as `git_sha`.
 
@@ -459,6 +468,7 @@ runs split their seeds across boxes, one label per box, as §11, §14, §16 and
     bash scripts/sync_to_sandbox.sh $E/run.py $E/interp.py $E/interp2.py \
       scripts/score_env03.py src/calibration/patching.py
 
+    bash scripts/launch_env03.sh env03_smoke --smoke --seeds 0 --out $E/results/smoke
     bash scripts/launch_env03.sh env03_world --world-check --out $E/results/world_check
     bash scripts/launch_env03.sh env03_pilot2 --seeds 0-5 --cells B,F,P10,S \
       --out $E/results/pilot2
