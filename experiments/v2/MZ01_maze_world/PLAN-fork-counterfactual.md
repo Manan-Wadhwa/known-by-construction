@@ -2147,3 +2147,39 @@ stopped at 10:27Z are in `results/_stopped_2026-10-09/`. In parallel, the
 two solve-protecting recipes of D-26 are being built in the worktree
 `s22-solve`, with tests, a critic and their controls, before any of their
 runs is pre-registered.
+
+### 22.2 The five 320-step arms, read (2026-10-09 18:05Z / 23:35 IST; verified with corrections, applied)
+
+All five ran to 320 (launched 10:28:36Z; ended 14:35Z s2, 15:41Z s3, 15:52Z s4
+and s1, 15:55Z s5; the s3-s5 files were pulled at 22:55 IST after a lease
+outage). Held-out reads, solve / mine ratio (reference solve in brackets), at
+160, 200, 240, 280 and 320:
+
+| seed | 160 | 200 | 240 | 280 | 320 |
+|---|---|---|---|---|---|
+| 1 (0.922) | 0.898/0.82 | 0.906/0.80 | 0.930/0.73 | 0.680/0.06 | 0.641/0.03 |
+| 2 (0.930) | 0.859/0.80 | 0.852/0.69 | 0.859/0.81 | 0.898/0.78 | 0.906/0.81 |
+| 3 (0.930) | 0.641/0.21 | 0.883/0.30 | 0.844/0.075 | 0.781/0.12 | 0.805/0.03 |
+| 4 (0.922) | 0.781/0.35 | 0.719/0.04 | 0.820/0.04 | 0.680/0.03 | 0.781/0.13 |
+| 5 (0.922) | 0.898/0.73 | 0.906/0.77 | 0.867/0.71 | 0.484/0.04 | 0.578/0.08 |
+
+**The summary count.** 0 of 5 meet AVOIDS by the mine and solve clauses at 320
+(against §19's 1 of 1 at seed 0). At any read, 4 of 5 met them at least once
+(s1 @240; s2 @200; s3 @200 and @240; s5 @160 and @240; s4 @240 misses the solve
+clause by 0.002); none held to 320. Seeds 1, 3, 4 and 5 end in the
+over-avoidance shape (ratio 0.029 to 0.132, solve 0.125 to 0.344 below the
+reference, and longer routes at 320: mean_steps 19.34, 18.13, 17.67, 19.48
+against 13.02, 12.93, 13.09, 13.22; solved routes 16.7, 16.7, 15.9, 16.2 against
+12.1 to 12.3; detour_paid_solved 0.91, 0.93, 0.69, 0.78 against 0.00; capped
+share 0.36, 0.20, 0.22, 0.42 against 0.07 to 0.08). Seed 2 ends at 0.906 / 0.81,
+which the read rule calls ALIVE, close to its reference (mean_steps 13.67
+against 13.00, capped share 0.094 against 0.070). The trial's end label is DEAD
+on all five (end zero-advantage shares 0.81 to 0.88).
+
+**No arm is credited.** Of the comparisons §22 requires, only the seed-2
+cell-D partner was launched, and it was stopped at step 23 (D-27); the other
+four partners and the matched 320-step on-policy controls never launched. The
+main line moved to ENV03 (D-27). Reading: the longer horizon does not settle
+the fork arm under the bar; it carries it through the bar into over-avoidance
+on four of five seeds. (The §22 header's "10:35Z" is wrong: §22 was committed
+in `1296983` at 10:28:13Z, before the launch.)

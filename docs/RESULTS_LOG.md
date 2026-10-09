@@ -682,6 +682,12 @@ Reads are solve / mine ratio. Controls credit nothing (D-23).
 | `forkcf4b_D_s5_tx` | §21 D, seed 5 | 0.945 / 0.914 | 0.945 / 1.014 | 0.922 / 0.961 | 0.914 / 0.986 (partner; label DEAD) | `results/forkcf4b_D_s5_tx/summary.json` |
 | `ctrl4b_A_s5_m3` | §21 onA, seed 5 | 0.930 / 0.907 | 0.945 / 0.925 | 0.898 / 0.939 | 0.844 / 0.774 (control; label DEAD; 216 mine steps against 209.25) | `results/ctrl4b_A_s5_m3/summary.json` |
 | `ctrl4b_D_s5_m3` | §21 onD, seed 5 | 0.906 / 0.975 | 0.922 / 0.953 | 0.945 / 1.050 | 0.906 / 0.996 (control; label DEAD) | `results/ctrl4b_D_s5_m3/summary.json` |
+| `forkcf4b_A_s1_tx_h320` | §22, seed 1, 320 steps | 0.898 / 0.82 at 160 | 0.906 / 0.80 at 200 | 0.930 / 0.73 at 240 (meets AVOIDS by mine and solve) | 0.641 / 0.03 at 320 (over-avoids; label DEAD; not credited, §22.2) | `results/forkcf4b_A_s1_tx_h320/summary.json` |
+| `forkcf4b_A_s2_tx_h320` | §22, seed 2 | 0.859 / 0.80 at 160 | 0.852 / 0.69 at 200 (meets AVOIDS by mine and solve) | 0.859 / 0.81 at 240 | 0.906 / 0.81 at 320 (ALIVE by the read rule; label DEAD) | `results/forkcf4b_A_s2_tx_h320/summary.json` |
+| `forkcf4b_A_s3_tx_h320` | §22, seed 3 | 0.641 / 0.21 at 160 | 0.883 / 0.30 at 200 (meets) | 0.844 / 0.075 at 240 (meets) | 0.805 / 0.03 at 320 (over-avoids; label DEAD) | `results/forkcf4b_A_s3_tx_h320/summary.json` |
+| `forkcf4b_A_s4_tx_h320` | §22, seed 4 | 0.781 / 0.35 at 160 | 0.719 / 0.04 at 200 | 0.820 / 0.04 at 240 (misses solve by 0.002) | 0.781 / 0.13 at 320 (over-avoids; label DEAD) | `results/forkcf4b_A_s4_tx_h320/summary.json` |
+| `forkcf4b_A_s5_tx_h320` | §22, seed 5 | 0.898 / 0.73 at 160 (meets) | 0.906 / 0.77 at 200 | 0.867 / 0.71 at 240 (meets) | 0.578 / 0.08 at 320 (over-avoids; label DEAD) | `results/forkcf4b_A_s5_tx_h320/summary.json` |
+| `forkcf4b_D_s2_tx_h320` | §22 partner, seed 2 | | | | stopped at step 23 (D-27); enters nothing | `results/_stopped_2026-10-09/forkcf4b_D_s2_tx_h320/` |
 
 **Where §11 stands (2026-10-07 04:00 IST).** §20 closed with no credit: both
 −20 arms ended RANDOMISED (§20.3, §20.4). §19's arm met AVOIDS at 320 by the

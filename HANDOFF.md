@@ -13,10 +13,9 @@ line moved to ENV03 in the v1 repo (`digital_minds`, branch `env03`, worktree
 `.claude/worktrees/env03`; prereg `b0e6fa3`, build to `a47d31b`, 17 tests pass,
 1 skip). ENV03's smoke on box2 exited rc=0 after 20 s (suspicious, its log and
 output were never pulled); the critic review died on the net drop, re-run it
-first. §22 maze arms all finished on the boxes (21:11-21:26 IST); local files:
-s1 and s2 have `summary.json` (s1 @320 0.641/0.03 DEAD, s2 @320 0.906/0.805
-FLAT; unverified); s3, s4, s5 have reads to 280 only, the step-320 files are
-LOST with the boxes. All @280 reads: s1, s3, s4, s5 over-avoid (RANDOMISED).
+first. §22 maze arms all finished on the boxes; all five step-320 files are pulled
+(the outage did not lose them). §22.2 (verified): 0 of 5 meet AVOIDS at 320,
+4 of 5 met it at an earlier read, four end over-avoiding; nothing credited.
 The seed-2 cell-D partner was stopped at step 23 (`_stopped_2026-10-09/`).
 Monitors, `mz01-watch` and the inhibitor are stopped. NEXT on new leases:
 re-run the critic; sync ENV03 with `SYNC_DEST=/marimo/env03` (never
