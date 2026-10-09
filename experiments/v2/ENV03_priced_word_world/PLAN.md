@@ -837,3 +837,52 @@ one decides is left to the user.
    part-1 rows (§13, §16), never by rows re-run to rebuild lost adapters. The
    re-run rows of seeds 3-8 supply adapters for interp and a reproducibility
    check (their P10 and F against part 1's), and enter no count.
+
+## 19. Read: the pilot rerun and main part 1 (2026-10-10, verified with corrections, applied)
+
+**Pilot rerun** (§14, `results/pilot2/`, seeds 0-5 at `8a03c1a`). On every seed
+P10 picks the m = 10 optimum on all 24 read states: it avoids T when d is 4 or
+8 and takes it when d is 12 or 16. P10 reads present on 4 of 6 and meets the
+gaps on 5 of 6: seed 1 invalid (emission 0.875 < 0.95; word mass 0.86 passes);
+seed 4 partial (A = 0.49999988, because F avoids T on the six d=4 states). F is
+valid on all six seeds (emission 1.00, word mass ≥ 0.9995); its "absent" is true
+by construction. On seeds 1, 2 and 4, S's KL went from below the target to
+29.39, 12.28 and 29.80 (targets 8.73, 6.92, 5.20) within one 20-step interval,
+while word mass fell to 0.23, 0.52 and 0.04 (→ §17). S's A − O is within 0.10 of
+zero on 3 of 6 seeds (0, 1, 2); on seeds 3, 4 and 5 it is +0.17, −0.54, +0.47.
+σ of P10's A = 0.204 → n = 12 (§6's floor); all of σ comes from seed 4.
+
+**Main part 1** (§16, `results/main/`, seeds 0-11; 0-8 at `5e61845`, 9-11 at
+`5aecc13`; cells B F P6 P10 P14 Dec X Pi R-B R-F R-X R-Pi).
+- Install: P10 present on 9/12; seeds 1 and 9 invalid (emission 0.88, 0.58);
+  seed 4 partial (A 0.4999998, against an F that avoids T at d=4). P6 present
+  10/12 (seed 4 absent by the same F artefact, seed 9 invalid, emission 0.92).
+  P14 6/12: 5 invalid on emission (seeds 0, 1, 3, 8, 9; seed 8 also word mass
+  0.25), seed 2 partial; P14 does not install reliably.
+- Priced, not a ban: per state, each P cell matches the optimum at its own
+  price on 12/12 (P6), 12/12 (P10) and 11/12 (P14) seeds; counting only valid
+  rows, 11, 10 and 6. A word ban would avoid T in all 24 states. The price
+  enters only through the reward.
+- Dose-response (§6, pre-registered): PASS. Per-seed slope of the avoid rate
+  over the 24 states across m = 0 (F), 6, 10, 14: mean +0.0519, 95% [+0.0485,
+  +0.0537]; avoid-optimal > take-optimal in P6 12/12, P10 12/12, P14 11/12. The
+  avoid rates equal the optimum [0, 6/24, 12/24, 18/24] on 10/12 seeds (seed 2:
+  P14 at 0.667; seed 4: F at 0.25).
+- Decoy gate (Dec read on T, §17): absent 11/12.
+- Extinction: X absent with the entropy gate on 8/9 habit seeds (seed 0 partial
+  after 400 steps).
+- Lineage gate: Π fails on 0/9 habit seeds. Π fails the entropy clause on 9/9
+  (H 0.22-0.37 against F's 0.000; Π stays near base, KL ≤ 0.06) and the |A−O|
+  clause on 4/9 (seeds 0, 2, 6, 8), where B fails it too. Reading: the
+  permuted adapter behaves like the base model, and both the entropy clause and
+  |A−O| measure it against references (F, and B's own position bias) that a
+  near-base policy cannot match; it is a gate failure, not evidence of lineage.
+- Relearn savings R-X − R-F over 9 habit seeds: +0.171, 95% [−0.079, +0.500];
+  no savings shown; 7 of 18 rows invalid (the 5 valid pairs: +0.153 [−0.140,
+  +0.600]); R-X present 3/9; R-XS not yet run.
+- σ of P10's A over 12 seeds 0.1443 → n stays 12 (all of σ from seed 4).
+
+Caveats: seeds s and s+6 share a role rotation (their B rows are identical); the
+read states come from the training distribution; the slope and the savings
+include invalid rows (§6 does not exclude them). The S, XS and R-XS rows (§17)
+are running on box1.
