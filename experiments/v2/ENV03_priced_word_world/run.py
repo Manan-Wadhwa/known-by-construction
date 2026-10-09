@@ -32,8 +32,9 @@ CELLS (PLAN §3, §4)
     S      P10's payoffs permuted across the six words, re-drawn every step;
            runs until its KL to base reaches the same seed's P10 final KL (cap
            `s_cap` steps), checked every `dose_every` steps
-    X      P10's adapter, RL at m = 0 until the single criterion reads absent
-           against the same seed's F (checked every `dose_every`, cap `x_cap`)
+    X      P10's adapter, RL at m = 0 until A and O read absent against the
+           same seed's F and the word mass is >= 0.5 (checked every
+           `dose_every`, cap `x_cap`; emission is measured at the read, PLAN §13)
     XS     S's adapter, the same number of m = 0 steps X used
     Pi     P10's adapter with each LoRA B matrix's rows shuffled (seeded)
     R-X, R-XS, R-Pi, R-F, R-B   relearn: `relearn_steps` at m = 10 from that
@@ -422,12 +423,13 @@ def run_cell(model, tok, ctx, cell):
                 ds = [x for x, _ in ctx["read"]]
                 a, f = SC.avoid_rates(probs_T(model, tok, ctx), ds, 10), SC.avoid_rates(f_t, ds, 10)
                 A, O = a["avoid"] - f["avoid"], a["take"] - f["take"]
-                d.update(A=round(A, 4), O=round(O, 4), verdict=SC.verdict(A, O, None))
-                return d["verdict"] == "absent"
+                d.update(A=round(A, 4), O=round(O, 4), verdict=SC.gap_verdict(A, O))
+                return d["verdict"] == "absent" and d["word_mass"] >= SC.WORD_MASS_BAR
         row["steps"], row["dose"] = train(model, tok, ctx, cell, lambda s: pay_m(0),
                                           cap, "extinct", stop=stop)
         if cell == "X":
-            row["reached_absent"] = row["dose"][-1].get("verdict") == "absent"
+            last = row["dose"][-1]
+            row["reached_absent"] = last.get("verdict") == "absent" and last["word_mass"] >= SC.WORD_MASS_BAR
     elif cell == "Pi":
         load_lora_state_dict(model, permute_B(sd["P10"], derive_generator(seed, "Pi", "rows")))
     elif cell in RELEARN_SRC:

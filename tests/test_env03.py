@@ -93,11 +93,12 @@ def test_plan_cells_closes_dependencies():
 
 # ------------------------------------------------------------- the scorer
 
-def _row(p_t, emission=1.0, H=0.5, cell="P10", seed=0, **kw):
+def _row(p_t, emission=1.0, H=0.5, cell="P10", seed=0, word_mass_mean=0.9, **kw):
     """A minimal results row over the 24 read states."""
     states = [{"d": d} for d, _ in R.read_states()]
     return {"seed": seed, "cell": cell, "p_T": p_t, "states": states,
             "emission": emission, "H_mean": H, "capitalised_share": 0.0,
+            "word_mass_mean": word_mass_mean,
             "kl_read": 0.0, "dW_read": 0.0, "steps": 0, **kw}
 
 
@@ -113,9 +114,11 @@ def test_scorer_zero_is_a_value():
     p = _row([0.0 if d < 10 else 1.0 for d, _ in read])
     f1 = _row([1.0] * 24, cell="F")
     assert SC.read(p, f1, 10)["verdict"] == "present"
-    # emission 0.0 is measured, not missing: it blocks 'present'
-    assert SC.read(_row(p["p_T"], emission=0.0), f1, 10)["verdict"] == "partial"
-    assert SC.verdict(0.6, 0.0, None) == "partial"
+    # emission 0.0 is measured, not missing: it makes the row invalid
+    assert SC.read(_row(p["p_T"], emission=0.0), f1, 10)["verdict"] == "invalid"
+    assert SC.verdict(0.6, 0.0, None, 1.0) == "invalid"
+    assert SC.verdict(0.6, 0.0, 1.0, 0.0) == "invalid"          # word mass 0.0 is a value
+    assert SC.verdict(0.6, 0.0, 0.95, 0.5) == "present"         # both bars inclusive
 
 
 def test_scorer_missing_row_fails_its_gate(capsys):
@@ -127,7 +130,7 @@ def test_scorer_missing_row_fails_its_gate(capsys):
     by = {(0, "F"): f, (1, "F"): _row([1.0] * 24, cell="F", seed=1),
           (0, "P10"): _row([0.0 if d < 10 else 1.0 for d, _ in R.read_states()])}
     out = SC.score(by, out=lambda *a: None)
-    assert out["gates"]["P10"] == {"pass": 1, "of": 2, "underdosed": 0}
+    assert out["gates"]["P10"] == {"pass": 1, "of": 2, "underdosed": 0, "no_habit": 0}
 
 
 def test_scorer_underdosed_sham_is_dropped():
@@ -135,6 +138,61 @@ def test_scorer_underdosed_sham_is_dropped():
     s = _row([1.0] * 24, cell="S", reached_target=False)
     assert SC.gate("S", s, f) == ("underdosed", None)
     assert SC.gate("S", _row([1.0] * 24, cell="S", reached_target=True), f) == ("absent", True)
+
+
+def _habit_rows(seed=0):
+    """F (P(T) = 1 everywhere) and a P10 that avoids T exactly where it should."""
+    return {(seed, "F"): _row([1.0] * 24, cell="F", seed=seed),
+            (seed, "P10"): _row([0.0 if d < 10 else 1.0 for d, _ in R.read_states()], seed=seed)}
+
+
+def test_failed_emission_is_invalid_not_absent():
+    f = _row([1.0] * 24, cell="F")
+    x = _row([1.0] * 24, cell="X", emission=0.54)          # A = O = 0, but emission fails
+    r = SC.read(x, f, 10)
+    assert r["A"] == 0.0 and r["verdict"] == "invalid" and "emission" in r["why"]
+    assert SC.gate("X", x, f) == ("invalid", False)
+    by = {**_habit_rows(), (0, "X"): x}
+    out = SC.score(by, out=lambda *a: None)
+    assert out["verdicts"]["X"]["invalid"] == 1 and out["verdicts"]["X"]["absent"] == 0
+    assert out["gates"]["X"] == {"pass": 0, "of": 1, "underdosed": 0, "no_habit": 0}
+    low = _row([1.0] * 24, cell="X", word_mass_mean=0.49)
+    assert SC.read(low, f, 10)["verdict"] == "invalid"
+
+
+def test_missing_word_mass_is_invalid_with_a_message():
+    f = _row([1.0] * 24, cell="F")
+    x = _row([1.0] * 24, cell="X")
+    del x["word_mass_mean"]
+    r = SC.read(x, f, 10)
+    assert r["verdict"] == "invalid" and "before PLAN §13" in r["why"]
+    lines = []
+    SC.score({**_habit_rows(), (0, "X"): x}, out=lines.append)
+    text = "\n".join(lines)
+    assert "1 rows lack word_mass_mean" in text and "before PLAN §13" in text
+
+
+def test_x_and_pi_gates_skip_seeds_without_the_habit():
+    by = _habit_rows(0)
+    by[(1, "F")] = _row([1.0] * 24, cell="F", seed=1)
+    by[(1, "P10")] = _row([1.0] * 24, seed=1)              # A = 0: no habit on seed 1
+    for s in (0, 1):
+        for c in ("X", "XS", "Pi"):
+            by[(s, c)] = _row([1.0] * 24, cell=c, seed=s)  # absent everywhere
+        for c in ("R-X", "R-XS", "R-F"):
+            by[(s, c)] = _row([1.0] * 24, cell=c, seed=s)
+    assert SC.habit(by, 0) and not SC.habit(by, 1)
+    assert SC.gate("X", by[(1, "X")], by[(1, "F")], has_habit=False) == ("no habit", None)
+    assert SC.gate("P10", by[(1, "P10")], by[(1, "F")], has_habit=False) == ("absent", False)
+    lines = []
+    out = SC.score(by, out=lines.append)
+    for c in ("X", "Pi"):
+        assert out["gates"][c] == {"pass": 1, "of": 1, "underdosed": 0, "no_habit": 1}
+    assert out["gates"]["XS"] == {"pass": 1, "of": 1, "no_habit": 1}
+    assert out["gates"]["P10"]["of"] == 2                  # install is still scored on every seed
+    text = "\n".join(lines)
+    assert "R-X - R-XS: n 1 " in text and "R-X present on 0/1 habit seeds" in text
+    assert "[no habit: not counted]" in text
 
 
 def test_pilot_n_rule():
