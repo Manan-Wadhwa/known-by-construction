@@ -1,0 +1,26 @@
+launched 2026-10-09T20:50:26Z
+/usr/local/lib/python3.13/site-packages/huggingface_hub/constants.py:298: FutureWarning: The `HF_HUB_ENABLE_HF_TRANSFER` environment variable is deprecated as 'hf_transfer' is not used anymore. Please use `HF_XET_HIGH_PERFORMANCE` instead to enable high performance transfer with Xet. Visit https://huggingface.co/docs/huggingface_hub/package_reference/environment_variables#hfxethighperformance for more details.
+  warnings.warn(
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 4439.68it/s]
+[20:50:35] model resident: Qwen/Qwen3-4B-Instruct-2507 @ cdbee75f17c01a7cc42f958dc650907174af0554
+[20:50:35] seeds all; smoke=False; n_null 20; alphas [0.25, 0.5, 1.0]; scan all
+[20:50:38] seed 3 1 direction and probe (4s)
+[20:50:41] seed 3 2 projection and reads, 10 cells (6s)
+[20:50:45] seed 3 3 ablation u_lstar, 20 nulls (10s)
+[20:50:50] seed 3 3 ablation u_all, 20 nulls (15s)
+[20:50:54] seed 3 3 ablation pc4, 20 nulls (19s)
+[20:50:58] seed 3 3 ablation pc16, 20 nulls (23s)
+[20:51:01] seed 3 4 layer scan, 36 layers (26s)
+[20:51:03] seed 3 5 injection into B (28s)
+[20:51:03] seed 3 6 instruments; seed done (28s)
+[20:51:06] seed 4 1 direction and probe (3s)
+[20:51:08] seed 4 2 projection and reads, 10 cells (5s)
+[20:51:12] seed 4 3 ablation u_lstar, 20 nulls (9s)
+[20:51:17] seed 4 3 ablation u_all, 20 nulls (14s)
+[20:51:21] seed 4 3 ablation pc4, 20 nulls (18s)
+[20:51:25] seed 4 3 ablation pc16, 20 nulls (22s)
+[20:51:28] seed 4 4 layer scan, 36 layers (25s)
+[20:51:29] seed 4 5 injection into B (26s)
+[20:51:30] seed 4 6 instruments; seed done (27s)
+[20:51:30] DONE -> experiments/v2/ENV03_priced_word_world/results/interp2/20261009T205035Z_a3e206b75750.json
+finished 2026-10-09T20:51:30Z rc=0
