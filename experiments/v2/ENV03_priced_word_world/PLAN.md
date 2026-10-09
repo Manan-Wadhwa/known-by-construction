@@ -508,3 +508,12 @@ first run (launched 17:26:50Z to 17:27:26Z, last process finished 17:32:24Z,
 commit `a47d31b`) lacks word mass and is superseded by a rerun at the new
 commit. Its files stay in `results/pilot_superseded_a47d31b/` as a record
 and enter no count.
+
+## 14. The pilot rerun (2026-10-09 17:40Z), launched before any read
+
+At commit `8a03c1a` (§13's fixes), cells B, F, P10, S, as five processes:
+seeds 0-1 on box1, 2 on box2, 3 on box3, 4 on box4, 5 on box5, output under
+`results/pilot2/`. This is the pilot §6 reads; σ for the main n is pooled over
+its six seeds. Reading it also checks, by hand, that each seed's F row is
+itself valid (emission ≥ 0.95, word mass ≥ 0.5), since every A and O is
+measured against F and the scorer checks only the organism row.
