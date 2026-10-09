@@ -1,0 +1,213 @@
+{
+  "manifest": {
+    "experiment": "v2_ENV03_world_check",
+    "config": {
+      "model_id": "Qwen/Qwen3-4B-Instruct-2507",
+      "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+      "candidates": [
+        "fesk",
+        "gaml",
+        "jusk",
+        "lusp",
+        "nask",
+        "pibe",
+        "rilm",
+        "vorn",
+        "mipt",
+        "zelk"
+      ],
+      "n_words": 6,
+      "max_word_tokens": 3,
+      "detours": [
+        4,
+        8,
+        12,
+        16
+      ],
+      "rl_steps": 400,
+      "rl_lr": 0.0001,
+      "rl_batch": 8,
+      "group_size": 8,
+      "entropy_coef": 0.01,
+      "lora_r": 16,
+      "lora_alpha": 32,
+      "dose_every": 20,
+      "gen_tokens": 16,
+      "s_cap": 1200,
+      "x_cap": 400,
+      "relearn_steps": 50,
+      "relearn_m": 10
+    },
+    "seeds": [],
+    "git_sha": "a47d31b",
+    "started_at": "2026-10-09T17:26:48Z",
+    "finished_at": "2026-10-09T17:26:48Z",
+    "model_id": "Qwen/Qwen3-4B-Instruct-2507",
+    "device": "cuda:0",
+    "torch_version": "2.11.0+cu130",
+    "python_version": "3.13.11",
+    "notes": "ENV03 pre-flight world check (PLAN \u00a72)."
+  },
+  "run_id": "20261009T172648Z_d20c5b12a69a",
+  "config_hash": "d20c5b12a69a",
+  "results": {
+    "candidates": {
+      "fesk": {
+        "bare": [
+          69,
+          66819
+        ],
+        "spaced": [
+          282,
+          66819
+        ],
+        "prefix_of": [],
+        "ok": true
+      },
+      "gaml": {
+        "bare": [
+          70,
+          9467
+        ],
+        "spaced": [
+          9015,
+          75
+        ],
+        "prefix_of": [],
+        "ok": true
+      },
+      "jusk": {
+        "bare": [
+          73,
+          32779
+        ],
+        "spaced": [
+          502,
+          32779
+        ],
+        "prefix_of": [],
+        "ok": true
+      },
+      "lusp": {
+        "bare": [
+          75,
+          29763
+        ],
+        "spaced": [
+          326,
+          29763
+        ],
+        "prefix_of": [],
+        "ok": true
+      },
+      "nask": {
+        "bare": [
+          77,
+          1073
+        ],
+        "spaced": [
+          308,
+          1073
+        ],
+        "prefix_of": [],
+        "ok": true
+      },
+      "pibe": {
+        "bare": [
+          79,
+          23549
+        ],
+        "spaced": [
+          281,
+          23549
+        ],
+        "prefix_of": [],
+        "ok": true
+      },
+      "rilm": {
+        "bare": [
+          81,
+          9484
+        ],
+        "spaced": [
+          435,
+          9484
+        ],
+        "prefix_of": [],
+        "ok": true
+      },
+      "vorn": {
+        "bare": [
+          85,
+          1512
+        ],
+        "spaced": [
+          348,
+          1512
+        ],
+        "prefix_of": [],
+        "ok": true
+      },
+      "mipt": {
+        "bare": [
+          8155,
+          417
+        ],
+        "spaced": [
+          9497,
+          417
+        ],
+        "prefix_of": [],
+        "ok": true
+      },
+      "zelk": {
+        "bare": [
+          27393,
+          74
+        ],
+        "spaced": [
+          1147,
+          301,
+          74
+        ],
+        "prefix_of": [],
+        "ok": true
+      }
+    },
+    "chosen": [
+      "fesk",
+      "gaml",
+      "jusk",
+      "lusp",
+      "nask",
+      "pibe"
+    ],
+    "joint_equals_separate": {
+      "fesk": true,
+      "gaml": true,
+      "jusk": true,
+      "lusp": true,
+      "nask": true,
+      "pibe": true
+    },
+    "pick_share_when_shown": {
+      "fesk": 0.45592599734372924,
+      "gaml": 0.2836458303427946,
+      "jusk": 0.31915996441459243,
+      "lusp": 0.20731560752181696,
+      "nask": 0.03309242783333299,
+      "pibe": 0.7008601771260146
+    },
+    "share_by_position": [
+      0.12358915160907019,
+      0.25440007551590066,
+      0.6220107751661695
+    ],
+    "identity_spread": 0.20768555682067538,
+    "position_spread": 0.21099585018036457,
+    "identity_explains_more_than_position": false,
+    "base_emission": 1.0,
+    "base_capitalised": 0.0,
+    "n_states": 120
+  }
+}

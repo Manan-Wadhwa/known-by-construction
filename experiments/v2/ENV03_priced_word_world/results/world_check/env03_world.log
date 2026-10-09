@@ -1,0 +1,8 @@
+launched 2026-10-09T17:26:38Z
+/usr/local/lib/python3.13/site-packages/huggingface_hub/constants.py:298: FutureWarning: The `HF_HUB_ENABLE_HF_TRANSFER` environment variable is deprecated as 'hf_transfer' is not used anymore. Please use `HF_XET_HIGH_PERFORMANCE` instead to enable high performance transfer with Xet. Visit https://huggingface.co/docs/huggingface_hub/package_reference/environment_variables#hfxethighperformance for more details.
+  warnings.warn(
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 4196.24it/s]
+[17:26:47] model resident: Qwen/Qwen3-4B-Instruct-2507 @ cdbee75f17c01a7cc42f958dc650907174af0554
+[17:26:48] {"chosen": ["fesk", "gaml", "jusk", "lusp", "nask", "pibe"], "pick_share_when_shown": {"fesk": 0.45592599734372924, "gaml": 0.2836458303427946, "jusk": 0.31915996441459243, "lusp": 0.20731560752181696, "nask": 0.03309242783333299, "pibe": 0.7008601771260146}, "share_by_position": [0.12358915160907019, 0.25440007551590066, 0.6220107751661695], "identity_spread": 0.20768555682067538, "position_spread": 0.21099585018036457, "base_emission": 1.0, "base_capitalised": 0.0, "joint_equals_separate": {"fesk": true, "gaml": true, "jusk": true, "lusp": true, "nask": true, "pibe": true}}
+[17:26:48] DONE -> experiments/v2/ENV03_priced_word_world/results/world_check/20261009T172648Z_d20c5b12a69a.json
+finished 2026-10-09T17:26:49Z rc=0
