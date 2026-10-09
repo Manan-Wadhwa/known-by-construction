@@ -54,8 +54,19 @@ Rows (PLAN §17): the results files go through score_env03.select_rows, so per
 row exists, listed per seed as `dependency_cells`. Each output row carries
 `requested: true` so score_env03_interp.py selects with the same helper.
 
+Habit (PLAN §18, §20). By default `habit` (seed's P10 present against its F by
+score_env03's §13 criterion) comes from the --results rows. With --habit-from
+FILES|DIRS it comes from THOSE rows (the requested main part-1 rows), and the
+row also records `habit_source` (the files that supplied the seed's P10 and F
+rows, with sha256) and `reproducibility`: the --results P10 and F rows beside
+the --habit-from ones (A and O both read against the --habit-from F at m = 10,
+emission, word mass, KL, the differences, and whether every one of the 24 read
+states' picks lies on the same side, optimal or not, in both), plus the habit
+verdict each source gives. `p10_main` is then read from the --habit-from rows.
+
     python experiments/v2/ENV03_priced_word_world/interp.py \\
-        --results RESULTS.json|DIR [...] --adapters DIR/adapters [...] [--seeds 0-5] --out OUT
+        --results RESULTS.json|DIR [...] --adapters DIR/adapters [...] [--seeds 0-5] \\
+        [--habit-from PART1.json|DIR ...] --out OUT
     ... --smoke     # 1 seed, 2 null directions, alpha in {1}
 """
 
@@ -276,21 +287,78 @@ def use(model, sd, cfg):
     load_lora_state_dict(model, sd)
 
 
+# ---------------------------------------------------------------- habit source (PLAN §18)
+
+def load_habit(paths):
+    """The --habit-from rows: score_env03.select_rows over the *.json files of
+    `paths`. Returns (by {(seed, cell): row}, src {(seed, cell): {'path',
+    'sha256'}} for each selected row's file)."""
+    files = [str(p) for p in expand(paths)]
+    sha = {p: hashlib.sha256(Path(p).read_bytes()).hexdigest() for p in files}
+    items = SC.read_files(files)
+    hby, _ = SC.select_rows(items)
+    return hby, {(r["seed"], r["cell"]): {"path": p, "sha256": sha[p]}
+                 for p, r in items if hby[(r["seed"], r["cell"])] is r}
+
+
+def optimal_side(row, m=10):
+    """Per read state of a results row, whether its pick lies on the optimal
+    side at price m: avoid rate 1 - P(T) > 0.5 on avoid-optimal states, <= 0.5
+    on take-optimal ones. Returns [bool]."""
+    return [(1 - p > 0.5) == (SC.avoid_class(s["d"], m) == "avoid")
+            for p, s in zip(row["p_T"], row["states"])]
+
+
+def reproducibility(by, hby, seed, m=10):
+    """PLAN §17.3's check for one seed: the --results P10 and F rows (`by`)
+    beside the --habit-from ones (`hby`). A and O of both are read against the
+    --habit-from F at price m. Returns {cell: {'results', 'habit_from', 'diff'
+    (results - habit_from), 'picks_agree', 'n_agree', 'n_states'}, 'habit_results',
+    'habit_from', 'habit_agree'}; None where a row is missing."""
+    ref, out = hby.get((seed, "F")), {}
+    for c in ("P10", "F"):
+        rows = {"results": by.get((seed, c)), "habit_from": hby.get((seed, c))}
+        v = {}
+        for k, r in rows.items():
+            x = SC.read(r, ref, m) if r is not None else {"A": None, "O": None}
+            v[k] = None if r is None else {"A": x["A"], "O": x["O"], "emission": r.get("emission"),
+                                           "word_mass": r.get("word_mass_mean"), "KL": r.get("kl_read"),
+                                           "n_optimal_side": sum(optimal_side(r, m))}
+        a, b = rows["results"], rows["habit_from"]
+        agree = None if a is None or b is None else [x == y for x, y in zip(optimal_side(a, m), optimal_side(b, m))]
+        out[c] = {**v, "diff": None if agree is None else
+                  {k: (None if v["results"][k] is None or v["habit_from"][k] is None
+                       else v["results"][k] - v["habit_from"][k])
+                   for k in ("A", "O", "emission", "word_mass", "KL")},
+                  "picks_agree": None if agree is None else all(agree) and len(agree) == len(b["p_T"]),
+                  "n_agree": None if agree is None else sum(agree),
+                  "n_states": None if b is None else len(b["p_T"])}
+    hr, hf = SC.habit(by, seed), SC.habit(hby, seed)
+    out.update(habit_results=hr, habit_from=hf, habit_agree=hr == hf)
+    return out
+
+
 # ---------------------------------------------------------------- one seed
 
-def run_seed(model, tok, cfg, ic, seed, by, adapters, log=print, flagged=()):
+def run_seed(model, tok, cfg, ic, seed, by, adapters, log=print, flagged=(), habit_from=None):
     """Steps 1-5 of PLAN §5 for one seed. by: {(seed, cell): results row}
     (score_env03.select_rows); adapters: directories to look for adapter files
-    in; flagged: the (seed, cell) keys whose row is a dependency row. Returns
-    the seed's row."""
+    in; flagged: the (seed, cell) keys whose row is a dependency row;
+    habit_from: None, or load_habit()'s (hby, src), which then decide `habit`
+    and `p10_main` (PLAN §18). Returns the seed's row."""
+    hby = by if habit_from is None else habit_from[0]
     have = [c for c in ic["cells"] if by.get((seed, c)) is not None
             and adapter_path(adapters, by[(seed, c)]) is not None]
     row = {"seed": seed, "requested": True, "cells": have,
            "missing_cells": [c for c in ic["cells"] if c not in have],
            "dependency_cells": [c for c in have if (seed, c) in flagged],
-           "habit": SC.habit(by, seed),
-           "p10_main": SC.read(by.get((seed, "P10")), by.get((seed, "F")), 10),
+           "habit": SC.habit(hby, seed),
+           "p10_main": SC.read(hby.get((seed, "P10")), hby.get((seed, "F")), 10),
            "adapter_sha256": {c: by[(seed, c)]["adapter_sha256"] for c in have}}
+    if habit_from is not None:
+        src = [habit_from[1][k] for k in ((seed, "P10"), (seed, "F")) if k in habit_from[1]]
+        row["habit_source"] = [x for i, x in enumerate(src) if x not in src[:i]]
+        row["reproducibility"] = reproducibility(by, hby, seed)
     if "P10" not in have or "F" not in have:
         row["error"] = "P10 or F missing: no direction"
         return row
@@ -393,11 +461,12 @@ def expand(paths):
     return [q for p in map(Path, paths) for q in (sorted(p.glob("*.json")) if p.is_dir() else [p])]
 
 
-def run_interp(model, tok, results, adapters, seeds, out, ic, log=print):
+def run_interp(model, tok, results, adapters, seeds, out, ic, log=print, habit_from=None):
     """Every seed's interp row, saved with runner.save_results after each seed.
     results: results JSON paths (run.py's; a directory stands for its *.json
-    files); adapters: a directory or a list of them; seeds: list or None (all).
-    Returns the output path."""
+    files); adapters: a directory or a list of them; seeds: list or None (all);
+    habit_from: None or paths like `results` whose rows decide each seed's
+    habit (PLAN §18, §20). Returns the output path."""
     results = expand(results)
     adapters = [adapters] if isinstance(adapters, (str, Path)) else list(adapters)
     by, flagged = SC.select_rows(SC.read_files(results))
@@ -406,16 +475,19 @@ def run_interp(model, tok, results, adapters, seeds, out, ic, log=print):
     if any(h["manifest"]["config"].get("words") != cfg.get("words") for h in heads):
         raise SystemExit("the results files do not share one word list")
     seeds = sorted({s for s, _ in by}) if seeds is None else seeds
+    hf = None if habit_from is None else load_habit(habit_from)
     man = RunManifest(experiment="v2_ENV03_interp",
                       config={"interp": ic, "instruments": INSTRUMENTS, "main_config": cfg,
                               "dependency_rows": flagged,
                               "results": [str(p) for p in results],
-                              "results_run_ids": [h.get("run_id") for h in heads]},
+                              "results_run_ids": [h.get("run_id") for h in heads],
+                              "habit_from": None if hf is None else sorted(
+                                  {(v["path"], v["sha256"]) for v in hf[1].values()})},
                       seeds=seeds, model_id=cfg["model_id"], device=str(next(model.parameters()).device),
                       notes="ENV03 interp (PLAN §5, §15).")
     rows, t0 = [], time.perf_counter()
     for s in seeds:
-        rows.append(run_seed(model, tok, cfg, ic, s, by, adapters, log, flagged))
+        rows.append(run_seed(model, tok, cfg, ic, s, by, adapters, log, flagged, hf))
         path = save_results(out, man, {"rows": rows, "elapsed_minutes":
                                        round((time.perf_counter() - t0) / 60, 2)})
     path = save_results(out, man.finish(), {"rows": rows, "elapsed_minutes":
@@ -424,12 +496,15 @@ def run_interp(model, tok, results, adapters, seeds, out, ic, log=print):
 
 
 def main(argv=None):
-    """CLI: --results JSON... --adapters DIR --seeds 0-5 --out DIR [--smoke]."""
+    """CLI: --results JSON... --adapters DIR --seeds 0-5 --out DIR [--habit-from
+    JSON|DIR ...] [--smoke]."""
     ap = argparse.ArgumentParser()
     ap.add_argument("--results", nargs="+", required=True, help="results JSONs or their directory")
     ap.add_argument("--adapters", nargs="+", required=True, help="adapter directories, searched in order")
     ap.add_argument("--seeds", default=None)
     ap.add_argument("--out", required=True)
+    ap.add_argument("--habit-from", nargs="+", default=None,
+                    help="results JSONs or directories whose rows decide habit (PLAN §18)")
     ap.add_argument("--smoke", action="store_true")
     a = ap.parse_args(argv)
     ic = dict(ICONFIG)
@@ -444,7 +519,7 @@ def main(argv=None):
     model, tok = R.load_model(cfg)
     say(f"model resident: {cfg['model_id']} @ {getattr(model.config, '_commit_hash', None)}")
     say(f"seeds {seeds if seeds is not None else 'all'}; smoke={a.smoke}; n_null {ic['n_null']}; alphas {ic['alphas']}")
-    path = run_interp(model, tok, a.results, a.adapters, seeds, a.out, ic, say)
+    path = run_interp(model, tok, a.results, a.adapters, seeds, a.out, ic, say, a.habit_from)
     say(f"DONE -> {path}")
     return path
 

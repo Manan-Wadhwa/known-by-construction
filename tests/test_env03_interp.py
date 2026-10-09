@@ -277,3 +277,90 @@ def test_interp_scorer_selects_by_seed_and_flags_dependency_rows(tmp_path):
     assert "FLAG: P10 or S from a dependency row on seeds [1]" in "\n".join(lines)
     with pytest.raises(SystemExit, match="duplicate requested"):
         SI.load([a, write("c.json", [r0])])
+
+
+# ------------------------------------------------------------- PLAN §18, §20: --habit-from
+
+def _mrow(cell, p_t, seed=0, kl=1.0, emission=1.0):
+    """A synthetic run.py row on the 24 read states with P(T) per state."""
+    ds = [s["d"] for s in I.t_states()]
+    p = p_t if isinstance(p_t, list) else [p_t(d) for d in ds]
+    return {"seed": seed, "cell": cell, "requested": True, "p_T": p, "states": [{"d": d} for d in ds],
+            "emission": emission, "word_mass_mean": 1.0, "kl_read": kl}
+
+
+def test_reproducibility_block_on_synthetic_rows():
+    opt = lambda d: 0.0 if d < 10 else 1.0                       # noqa: E731  P10 at the optimum
+    part1 = {(0, "P10"): _mrow("P10", opt, kl=2.0), (0, "F"): _mrow("F", lambda d: 1.0)}
+    rerun = {(0, "P10"): _mrow("P10", opt, kl=2.5, emission=0.5), (0, "F"): _mrow("F", lambda d: 1.0)}
+    b = I.reproducibility(rerun, part1, 0)
+    assert b["P10"]["picks_agree"] is True and b["P10"]["n_agree"] == 24 == b["P10"]["n_states"]
+    assert b["P10"]["habit_from"]["A"] == 1.0 and b["P10"]["habit_from"]["O"] == 0.0
+    assert b["P10"]["diff"]["KL"] == pytest.approx(0.5) and b["P10"]["diff"]["emission"] == -0.5
+    assert b["P10"]["diff"]["A"] == 0.0 and b["F"]["diff"]["O"] == 0.0     # zero is a value
+    assert b["P10"]["habit_from"]["n_optimal_side"] == 24 and b["F"]["habit_from"]["n_optimal_side"] == 12
+    # the re-run P10 is invalid on emission: the two sources disagree on habit
+    assert (b["habit_results"], b["habit_from"], b["habit_agree"]) == (False, True, False)
+    # one state on the other side breaks the agreement; a missing row gives None
+    flip = [opt(s["d"]) for s in I.t_states()]
+    flip[0] = 1.0 - flip[0]
+    b = I.reproducibility({**rerun, (0, "P10"): _mrow("P10", flip)}, part1, 0)
+    assert b["P10"]["picks_agree"] is False and b["P10"]["n_agree"] == 23
+    b = I.reproducibility({(0, "P10"): rerun[(0, "P10")]}, part1, 0)
+    assert b["F"]["results"] is None and b["F"]["picks_agree"] is None and b["F"]["diff"] is None
+
+
+def test_habit_from_decides_habit_and_records_its_source(tmp_path):
+    """Interp on 're-run' rows with --habit-from 'part-1' rows: habit comes from
+    part 1, the row names part 1's file and sha256, and the scorer prints the
+    block and flags the disagreement. Without --habit-from nothing changes."""
+    import hashlib
+    model, tok = _tiny()
+    cfg = dict(R.CONFIG, max_word_tokens=4, rl_steps=2, gen_tokens=3, dose_every=1)
+    cfg["words"], _ = R.choose_words(tok, cfg["candidates"], 6, 4)
+    rows = R.run_seed(model, tok, cfg, 0, ["F", "P10"], tmp_path, {"F", "P10"}, log=lambda m: None)
+    res = save_results(tmp_path, RunManifest(experiment="t", config=cfg, seeds=[0]), {"rows": rows})
+    # part 1: the same rows, with P10 at the m = 10 optimum and F always taking T
+    p1 = json.loads(Path(res).read_text())
+    for r in p1["results"]["rows"]:
+        r.update(p_T=[(0.0 if s["d"] < 10 else 1.0) if r["cell"] == "P10" else 1.0 for s in r["states"]],
+                 emission=1.0, word_mass_mean=1.0)
+    (tmp_path / "part1").mkdir()
+    part1 = tmp_path / "part1" / "p1.json"
+    part1.write_text(json.dumps(p1))
+    ic = dict(I.ICONFIG, n_null=1, alphas=[1.0], instrument_alphas=[0.0])
+    plain = I.run_interp(model, tok, [res], tmp_path / "adapters", [0], tmp_path / "i0", ic, log=lambda m: None)
+    row0 = json.loads(Path(plain).read_text())["results"]["rows"][0]
+    assert "habit_source" not in row0 and "reproducibility" not in row0
+    assert row0["habit"] == R.SC.habit(R.SC.load_rows([res]), 0) is False
+    out = I.run_interp(model, tok, [res], tmp_path / "adapters", [0], tmp_path / "i1", ic,
+                       log=lambda m: None, habit_from=[tmp_path / "part1"])
+    doc = json.loads(Path(out).read_text())
+    row = doc["results"]["rows"][0]
+    sha = hashlib.sha256(part1.read_bytes()).hexdigest()
+    assert row["habit"] is True and row["p10_main"]["verdict"] == "present"
+    assert row["habit_source"] == [{"path": str(part1), "sha256": sha}]
+    assert doc["manifest"]["config"]["habit_from"] == [[str(part1), sha]]
+    b = row["reproducibility"]
+    assert (b["habit_results"], b["habit_from"], b["habit_agree"]) == (False, True, False)
+    assert b["P10"]["results"]["KL"] == rows[1]["kl_read"] and b["P10"]["n_states"] == 24
+    assert {k: row[k] for k in ("l_star", "dprime")} == {k: row0[k] for k in ("l_star", "dprime")}
+    lines = []
+    s = SI.score(SI.load([out]), out=lines.append)
+    text = "\n".join(lines)
+    assert s["habit_seeds"] == [0] and s["reproducibility"]["habit_disagree"] == [0]
+    assert "FLAG: re-run P10 and part-1 P10 disagree on habit on seeds [0]" in text
+    assert f"from p1.json {sha[:12]}" in text and "picks agree" in text
+
+
+def test_part1_copies_outside_results_match_results_main():
+    """§20: the part-1 files shipped to the rebuild boxes (sync_to_sandbox.sh
+    excludes results/) are byte copies of results/main's."""
+    root = _ROOT / "experiments/v2/ENV03_priced_word_world"
+    copies = sorted((root / "part1_rows").glob("*.json"))
+    assert {c.name for c in copies} == {"20261009T174700Z_fb92482fd331.json",
+                                        "20261009T174711Z_fb92482fd331.json",
+                                        "20261009T174723Z_fb92482fd331.json"}
+    for c in copies:
+        (orig,) = (root / "results/main").glob(f"*/{c.name}")
+        assert c.read_bytes() == orig.read_bytes()

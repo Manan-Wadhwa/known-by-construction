@@ -2,16 +2,24 @@
 constants in §15). Stdlib only; reads interp.py's output JSON(s).
 
 Every read uses only seeds whose P10 reads present in the main results (§13;
-interp.py stores that verdict per row as `habit`). The other seeds are listed as
-'no habit' and enter no count. A habit seed that lacks a value fails the read
-that needs it and is listed as missing. Zero is a value: every check is
-`is not None`. Numbers are on the held-out 12 states unless marked 'all'.
+interp.py stores that verdict per row as `habit`). The row's recorded `habit`
+is used as is: with interp.py --habit-from it was read from the requested main
+part-1 rows (§18, the row's `habit_source`), not from the rows interp ran on.
+The other seeds are listed as 'no habit' and enter no count. A habit seed that
+lacks a value fails the read that needs it and is listed as missing. Zero is
+a value: every check is `is not None`. Numbers are on the held-out 12 states unless marked 'all'.
 
   rows         PLAN §17: score_env03.select_rows keyed by seed (interp.py
                writes requested: true on each row), so two rows for one seed
                are refused. A seed whose P10 or S came from a dependency row
                (no requested row in the main results; `dependency_cells`) is
                flagged beside the P10 - S read.
+  reproducibility  per seed with a `reproducibility` block (interp.py
+               --habit-from, §20): the re-run P10 and F against part 1's (A, O,
+               emission, word mass, KL, the differences, and whether all 24
+               read states' picks lie on the same side). A seed where the
+               re-run P10 and part-1 P10 give different habit verdicts is
+               flagged. Reported; gates nothing.
   projection   P10 - S >= 0.5 (mean over seeds) with a seed-bootstrap
                (B = 10000) 95% interval above 0; Pi <= 0.25 (mean over seeds);
                Dec >= 0.5 is reported as "a habit was installed", not "avoid T";
@@ -92,6 +100,29 @@ def score(rows, out=print):
     for s in seeds:
         if get(rows[s], "error") is not None:
             out(f"seed {s}: {rows[s]['error']}")
+    rep = [s for s in seeds if get(rows[s], "reproducibility") is not None]
+    if rep:
+        out("\n== reproducibility: re-run (--results) vs part 1 (--habit-from), PLAN §18, §20 ==")
+        summ["reproducibility"] = {"seeds": rep, "habit_disagree": [], "picks_disagree": []}
+    for s in rep:
+        b = rows[s]["reproducibility"]
+        src = ", ".join(f"{Path(x['path']).name} {x['sha256'][:12]}" for x in rows[s].get("habit_source") or [])
+        out(f"seed {s}: habit re-run {b['habit_results']} part 1 {b['habit_from']} (used: "
+            f"{get(rows[s], 'habit')}; from {src or '-'})")
+        for c in ("P10", "F"):
+            x = b.get(c) or {}
+            row = lambda k: "  ".join(f"{q} {SC.fmt(get(x, k, q), 4)}"   # noqa: E731
+                                      for q in ("A", "O", "emission", "word_mass", "KL"))
+            out(f"   {c:<4} re-run  {row('results')}\n   {'':<4} part 1  {row('habit_from')}\n"
+                f"   {'':<4} diff    {row('diff')}  picks agree {x.get('picks_agree')} "
+                f"({x.get('n_agree')}/{x.get('n_states')})")
+            if x.get("picks_agree") is not True:
+                summ["reproducibility"]["picks_disagree"].append((s, c))
+        if b["habit_agree"] is not True:
+            summ["reproducibility"]["habit_disagree"].append(s)
+    if rep and summ["reproducibility"]["habit_disagree"]:
+        out(f"FLAG: re-run P10 and part-1 P10 disagree on habit on seeds "
+            f"{summ['reproducibility']['habit_disagree']} (habit used: part 1's, §18)")
     sc = lambda c: (lambda r: get(r, "projection", "scaled", c))        # noqa: E731
 
     out("\n== projection on u_l* (held-out 12; F = 0, P10 = 1) ==")
