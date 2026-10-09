@@ -7,20 +7,20 @@ gotchas. Box URLs and tokens never go in this file.
 
 ## lead
 
-**State 2026-10-09 23:00 IST (session d6f94cbe).** NO LEASES: the five
-boxes went down while the user travelled (net lost 20:57 IST). D-27: the main
-line moved to ENV03 in the v1 repo (`digital_minds`, branch `env03`, worktree
-`.claude/worktrees/env03`; prereg `b0e6fa3`, build to `a47d31b`, 17 tests pass,
-1 skip). ENV03's smoke on box2 exited rc=0 after 20 s (suspicious, its log and
-output were never pulled); the critic review died on the net drop, re-run it
-first. §22 maze arms all finished on the boxes; all five step-320 files are pulled
-(the outage did not lose them). §22.2 (verified): 0 of 5 meet AVOIDS at 320,
-4 of 5 met it at an earlier read, four end over-avoiding; nothing credited.
-The seed-2 cell-D partner was stopped at step 23 (`_stopped_2026-10-09/`).
-Monitors, `mz01-watch` and the inhibitor are stopped. NEXT on new leases:
-re-run the critic; sync ENV03 with `SYNC_DEST=/marimo/env03` (never
-/marimo/repo); smoke, check its log; world check; pilot (PLAN §10.6). Record
-§22's outcome (verified) in PLAN/RESULTS_LOG first.
+**State 2026-10-09 23:40 IST (session d6f94cbe).** The maze is wound down
+(D-27); the main line is ENV03 in the v1 repo `digital_minds`, worktree
+`.claude/worktrees/env03`, branch `env03` (PLAN there, §1-§12; local commits,
+nothing pushed). Five leases are LIVE again (same hosts, new tokens, in the job
+scratchpad `/home/manan/.claude/jobs/d6f94cbe/tmp/boxes`); ENV03 runs from
+`/marimo/env03` (never `/marimo/repo`). Done: smoke (all cells ran), world
+check (PLAN §12: last-position bias as large as identity; reported, not gated),
+18 tests on the box, a first pilot (6 seeds × B,F,P10,S, ~90 s per seed) that
+is SUPERSEDED and unread. A critic found gaps (sync default, absent ignores
+emission, X/Pi gates on uninstalled seeds); an Opus agent is applying the fixes
+and PLAN §13 before any read; then rerun the pilot, read it, fix main n (§6),
+run the main phase over all five boxes. Poller: scratchpad `env03_watch.py`
+(bg task) + a Monitor on its log. §22 is recorded (§22.2, verified): 0 of 5
+AVOIDS at 320, 4 of 5 at an earlier read, four over-avoid; nothing credited.
 
 **Results so far** (`docs/RESULTS_LOG.md` §11; PLAN §19.4-§22): no AVOIDS
 credited. §19's seed-0 arm met AVOIDS at 320 (withheld, §19.4); §20 closed;
