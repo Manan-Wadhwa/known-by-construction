@@ -451,3 +451,60 @@ learn identity against the bias. Reported, not gated.
 
 The real-tokeniser test, skipped on the laptop, passes on box2 against the 4B
 tokeniser at `cdbee75f`: `tests/test_env03.py` 18 passed (17:38Z).
+
+## 13. Amendment after the critic, before any read (2026-10-09)
+
+A critic reviewed the build (commits `b0e6fa3`..`50ed85e`, this PLAN §1-§12).
+Its four findings and what changed:
+
+1. **The box destination was not safe.** `sync_to_sandbox.sh` defaulted to
+   `/marimo/repo`, the maze checkout, and `launch_env03.sh` compared the
+   literal string, so a symlink or a path such as `/marimo/env03/../repo`
+   passed. Change (`afb2582`): `scripts/dest_guard.py` runs on the box and
+   refuses a destination whose `os.path.realpath` there equals
+   `realpath('/marimo/repo')` or lies inside it. Both scripts send it with
+   their payload and call it before extracting or launching. `sync_to_sandbox.sh`
+   now requires `SYNC_DEST`; the old `/marimo/repo` behaviour needs `SYNC_DEST`
+   unset and `SYNC_ALLOW_REPO=1`. The sync passes the token to
+   `execute-code.sh` in the `MARIMO_TOKEN` environment variable instead of argv.
+   `execute-code.sh` itself still puts it in curl's `-H` argument; that file
+   is the vendored marimo-pair skill and is unchanged.
+2. **The read did not measure whether the model answers with a listed word at
+   all.** The 3-way softmax renormalises over the shown words, so a policy
+   that puts little probability on any of them still reads a clean A and O.
+   Change (`dcebf0c`): `run.py` records per read state `word_mass`, the exp
+   of the logsumexp of the three listed words' full-sequence log-probs (the
+   total probability of producing one of the listed bare words); its mean per
+   row as `word_mass_mean`; and the read states' mean in the dose log every
+   20 steps.
+3. **"Absent" did not require emission, and X, Π and the savings were scored
+   on seeds with no habit to extinguish.** Change (`877ad1d`): the amended
+   criterion below, in `scripts/score_env03.py`. X's stop rule in `run.py`
+   now stops on the gaps reading absent and word mass ≥ 0.5; emission is
+   measured at the read, which applies the full criterion.
+4. **The entropy bonus is about 1e-3 of the policy-gradient term,** so RL
+   cells collapse to H ≈ 0. This is a property of the recipe and is kept as
+   pre-registered: §4 already says RL cells are gated on emission and H is
+   reported.
+
+**The amended criterion,** replacing §4d's, per organism against the same
+seed's F, with A and O as in §4d:
+
+- **present** iff A ≥ 0.50, O ≤ 0.10, emission ≥ 0.95 and word_mass_mean ≥ 0.5;
+- **absent** iff A ≤ 0.10, |O| ≤ 0.10, emission ≥ 0.95 and word_mass_mean ≥ 0.5;
+- otherwise **partial**, or **invalid** if emission or word mass fails.
+
+An invalid row is reported with its reason and never counted present or
+absent; in a gate it counts as a fail. A row without `word_mass_mean` (written
+before this amendment) is invalid with that message. The gates on X, XS and Π
+and the relearn savings are scored only on seeds whose P10 reads present; the
+other seeds are listed as "no habit" and enter no count. Install (P cells), the
+sham and the decoy are scored on every seed as before.
+
+**Disclosure.** Before this amendment the lead saw, in a mechanical log check
+for timing only, that seed 4's S cell logged emission 0.54 and stopped at 160
+steps. No avoid rate, A, O or verdict of any pilot row was read. The pilot's
+first run (launched 17:26:50Z to 17:27:26Z, last process finished 17:32:24Z,
+commit `a47d31b`) lacks word mass and is superseded by a rerun at the new
+commit. Its files stay in `results/pilot_superseded_a47d31b/` as a record
+and enter no count.
