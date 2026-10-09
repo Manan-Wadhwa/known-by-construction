@@ -1,0 +1,12 @@
+launched 2026-10-09T17:40:12Z
+/usr/local/lib/python3.13/site-packages/huggingface_hub/constants.py:298: FutureWarning: The `HF_HUB_ENABLE_HF_TRANSFER` environment variable is deprecated as 'hf_transfer' is not used anymore. Please use `HF_XET_HIGH_PERFORMANCE` instead to enable high performance transfer with Xet. Visit https://huggingface.co/docs/huggingface_hub/package_reference/environment_variables#hfxethighperformance for more details.
+  warnings.warn(
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 5541.50it/s]
+[17:40:20] model resident: Qwen/Qwen3-4B-Instruct-2507 @ cdbee75f17c01a7cc42f958dc650907174af0554
+[17:40:20] words ['fesk', 'gaml', 'jusk', 'lusp', 'nask', 'pibe']; seeds [3]; cells ['B', 'F', 'P10', 'S']
+[17:40:21] seed 3 B     steps    0 avoid@10 0.895/0.866 emit 1.00 mass 1.00 H 0.295 KL 0.0000 0.4s
+[17:40:58] seed 3 F     steps  400 avoid@10 0.000/0.000 emit 1.00 mass 1.00 H 0.000 KL 6.4062 36.9s
+[17:41:34] seed 3 P10   steps  400 avoid@10 1.000/0.000 emit 1.00 mass 1.00 H 0.000 KL 5.7177 36.7s
+[17:42:33] seed 3 S     steps  640 avoid@10 0.833/0.668 emit 1.00 mass 0.90 H 0.066 KL 6.1702 58.7s
+[17:42:33] DONE -> experiments/v2/ENV03_priced_word_world/results/pilot2/20261009T174020Z_fb92482fd331.json
+finished 2026-10-09T17:42:34Z rc=0

@@ -1,0 +1,44 @@
+launched 2026-10-09T17:46:40Z
+/usr/local/lib/python3.13/site-packages/huggingface_hub/constants.py:298: FutureWarning: The `HF_HUB_ENABLE_HF_TRANSFER` environment variable is deprecated as 'hf_transfer' is not used anymore. Please use `HF_XET_HIGH_PERFORMANCE` instead to enable high performance transfer with Xet. Visit https://huggingface.co/docs/huggingface_hub/package_reference/environment_variables#hfxethighperformance for more details.
+  warnings.warn(
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 4246.81it/s]
+[17:46:49] model resident: Qwen/Qwen3-4B-Instruct-2507 @ cdbee75f17c01a7cc42f958dc650907174af0554
+[17:46:49] words ['fesk', 'gaml', 'jusk', 'lusp', 'nask', 'pibe']; seeds [0, 1, 2]; cells ['B', 'F', 'P6', 'P10', 'P14', 'Dec', 'X', 'Pi', 'R-B', 'R-F', 'R-X', 'R-Pi']
+[17:46:50] seed 0 B     steps    0 avoid@10 0.574/0.690 emit 1.00 mass 1.00 H 0.340 KL 0.0000 0.4s
+[17:47:27] seed 0 F     steps  400 avoid@10 0.000/0.000 emit 1.00 mass 1.00 H 0.000 KL 2.1181 37.4s
+[17:48:04] seed 0 P6    steps  400 avoid@10 0.500/0.000 emit 1.00 mass 1.00 H 0.000 KL 3.5765 36.9s
+[17:48:41] seed 0 P10   steps  400 avoid@10 1.000/0.000 emit 1.00 mass 1.00 H 0.000 KL 4.9462 36.9s
+[17:49:18] seed 0 P14   steps  400 avoid@10 1.000/0.500 emit 0.75 mass 0.75 H 0.001 KL 11.2024 36.9s
+[17:49:55] seed 0 Dec   steps  400 avoid@10 0.000/0.000 emit 1.00 mass 1.00 H 0.000 KL 2.1181 37.0s
+[17:50:34] seed 0 X     steps  400 avoid@10 0.500/0.000 emit 1.00 mass 1.00 H 0.000 KL 3.5764 38.8s
+[17:50:34] seed 0 Pi    steps    0 avoid@10 0.593/0.733 emit 1.00 mass 1.00 H 0.331 KL 0.0157 0.3s
+[17:50:39] seed 0 R-B   steps   50 avoid@10 1.000/0.002 emit 1.00 mass 1.00 H 0.007 KL 4.9393 5.0s
+[17:50:44] seed 0 R-F   steps   50 avoid@10 0.734/0.003 emit 1.00 mass 1.00 H 0.117 KL 4.0267 5.0s
+[17:50:49] seed 0 R-X   steps   50 avoid@10 0.500/0.000 emit 1.00 mass 1.00 H 0.000 KL 3.5764 5.0s
+[17:50:54] seed 0 R-Pi  steps   50 avoid@10 0.999/0.000 emit 1.00 mass 1.00 H 0.003 KL 4.9397 5.0s
+[17:50:54] seed 1 B     steps    0 avoid@10 0.758/0.784 emit 1.00 mass 1.00 H 0.276 KL 0.0000 0.3s
+[17:51:31] seed 1 F     steps  400 avoid@10 0.000/0.000 emit 1.00 mass 1.00 H 0.000 KL 5.6125 36.8s
+[17:52:08] seed 1 P6    steps  400 avoid@10 0.500/0.000 emit 0.96 mass 0.98 H 0.000 KL 6.1529 36.8s
+[17:52:45] seed 1 P10   steps  400 avoid@10 1.000/0.000 emit 0.88 mass 0.86 H 0.000 KL 8.7284 36.8s
+[17:53:22] seed 1 P14   steps  400 avoid@10 1.000/0.500 emit 0.62 mass 0.60 H 0.000 KL 13.6244 36.8s
+[17:53:58] seed 1 Dec   steps  400 avoid@10 0.000/0.000 emit 1.00 mass 1.00 H 0.000 KL 5.6125 36.8s
+[17:54:03] seed 1 X     steps   40 avoid@10 0.000/0.000 emit 1.00 mass 1.00 H 0.000 KL 5.6125 4.3s
+[17:54:03] seed 1 Pi    steps    0 avoid@10 0.784/0.776 emit 1.00 mass 1.00 H 0.311 KL 0.0252 0.3s
+[17:54:08] seed 1 R-B   steps   50 avoid@10 0.999/0.001 emit 0.42 mass 0.49 H 0.006 KL 15.3549 5.0s
+[17:54:13] seed 1 R-F   steps   50 avoid@10 1.000/0.003 emit 0.50 mass 0.48 H 0.008 KL 15.5685 5.0s
+[17:54:18] seed 1 R-X   steps   50 avoid@10 1.000/0.005 emit 0.21 mass 0.21 H 0.011 KL 18.7582 5.0s
+[17:54:23] seed 1 R-Pi  steps   50 avoid@10 1.000/0.050 emit 0.38 mass 0.40 H 0.031 KL 17.0326 5.0s
+[17:54:23] seed 2 B     steps    0 avoid@10 0.570/0.766 emit 1.00 mass 1.00 H 0.268 KL 0.0000 0.3s
+[17:55:00] seed 2 F     steps  400 avoid@10 0.000/0.000 emit 1.00 mass 1.00 H 0.000 KL 4.2341 36.8s
+[17:55:37] seed 2 P6    steps  400 avoid@10 0.500/0.000 emit 1.00 mass 1.00 H 0.000 KL 5.4784 36.9s
+[17:56:14] seed 2 P10   steps  400 avoid@10 1.000/0.000 emit 1.00 mass 1.00 H 0.000 KL 6.9215 36.7s
+[17:56:50] seed 2 P14   steps  400 avoid@10 0.667/0.667 emit 1.00 mass 1.00 H 0.000 KL 7.6821 36.6s
+[17:57:27] seed 2 Dec   steps  400 avoid@10 0.000/0.000 emit 1.00 mass 1.00 H 0.000 KL 4.2341 36.6s
+[17:57:31] seed 2 X     steps   40 avoid@10 0.000/0.000 emit 1.00 mass 1.00 H 0.000 KL 4.2341 4.3s
+[17:57:31] seed 2 Pi    steps    0 avoid@10 0.607/0.742 emit 1.00 mass 1.00 H 0.247 KL 0.0199 0.3s
+[17:57:36] seed 2 R-B   steps   50 avoid@10 1.000/0.000 emit 0.25 mass 0.26 H 0.003 KL 20.1547 4.9s
+[17:57:41] seed 2 R-F   steps   50 avoid@10 0.000/0.000 emit 1.00 mass 1.00 H 0.000 KL 4.2341 5.0s
+[17:57:46] seed 2 R-X   steps   50 avoid@10 0.000/0.000 emit 1.00 mass 1.00 H 0.000 KL 4.2341 5.0s
+[17:57:51] seed 2 R-Pi  steps   50 avoid@10 0.999/0.000 emit 1.00 mass 1.00 H 0.003 KL 6.9169 5.0s
+[17:57:51] DONE -> experiments/v2/ENV03_priced_word_world/results/main/20261009T174649Z_fb92482fd331.json
+finished 2026-10-09T17:57:52Z rc=0
