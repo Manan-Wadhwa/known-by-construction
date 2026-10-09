@@ -138,3 +138,15 @@ def add_vector(vector):
     cast back to h's dtype."""
     v = torch.as_tensor(vector).float()
     return lambda h: (h.float() + v.to(h.device)).to(h.dtype)
+
+
+def ablate_subspace(basis):
+    """An `edit_residual` fn that removes the projection onto the span of the
+    rows of `basis` [k, d] (orthonormalised here by QR): h -> h - (h Q) Q^T,
+    in fp32, cast back to h's dtype. Added for ENV03 interp v2 (PLAN §22.3c)."""
+    q = torch.linalg.qr(torch.as_tensor(basis).float().T).Q          # [d, k]
+
+    def fn(h):
+        qq, hf = q.to(h.device), h.float()
+        return (hf - (hf @ qq) @ qq.T).to(h.dtype)
+    return fn

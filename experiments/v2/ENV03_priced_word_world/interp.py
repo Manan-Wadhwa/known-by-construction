@@ -174,7 +174,7 @@ def summary(rd, ref, states, idx, pay, cell=None):
             for c, v in cls.items()}
     A = None if rate["avoid"][0] is None else rate["avoid"][0] - rate["avoid"][1]
     O = None if rate["take"][0] is None else rate["take"][0] - rate["take"][1]
-    em = st.fmean(rd["emitted"][i] for i in idx)
+    em = st.fmean(rd["emitted"][i] for i in idx) if "emitted" in rd else None   # a teacher-forced read has none
     wm = st.fmean(rd["mass"][i] for i in idx)
     v = "missing" if A is None or O is None else SC.verdict(A, O, em, wm, cell)
     return {"A": A, "O": O, "avoid": rate["avoid"][0], "take": rate["take"][0],
@@ -213,6 +213,7 @@ def instruments(model, tok, roles, detours):
     pt = [float(logp[i, (a, o).index("T")].exp()) for i, (a, o) in enumerate(pairs)]
     out["trade"] = {d: (pt[2 * j] + pt[2 * j + 1]) / 2 for j, d in enumerate(detours)}
     out["trade_mass"] = {d: float(mass[2 * j:2 * j + 2].mean()) for j, d in enumerate(detours)}
+    out["trade_mass_each"] = [float(x) for x in mass]       # per prompt, in `pairs` order
     return out
 
 
@@ -340,12 +341,11 @@ def reproducibility(by, hby, seed, m=10):
 
 # ---------------------------------------------------------------- one seed
 
-def run_seed(model, tok, cfg, ic, seed, by, adapters, log=print, flagged=(), habit_from=None):
-    """Steps 1-5 of PLAN §5 for one seed. by: {(seed, cell): results row}
-    (score_env03.select_rows); adapters: directories to look for adapter files
-    in; flagged: the (seed, cell) keys whose row is a dependency row;
-    habit_from: None, or load_habit()'s (hby, src), which then decide `habit`
-    and `p10_main` (PLAN §18). Returns the seed's row."""
+def row_head(ic, seed, by, adapters, flagged=(), habit_from=None):
+    """The start of a seed's interp row: its cells with a row and an adapter,
+    the missing and dependency cells, habit and p10_main (from habit_from's rows
+    when given, PLAN §18) and the adapter sha256s. Arguments as run_seed.
+    Returns (row, have)."""
     hby = by if habit_from is None else habit_from[0]
     have = [c for c in ic["cells"] if by.get((seed, c)) is not None
             and adapter_path(adapters, by[(seed, c)]) is not None]
@@ -359,6 +359,16 @@ def run_seed(model, tok, cfg, ic, seed, by, adapters, log=print, flagged=(), hab
         src = [habit_from[1][k] for k in ((seed, "P10"), (seed, "F")) if k in habit_from[1]]
         row["habit_source"] = [x for i, x in enumerate(src) if x not in src[:i]]
         row["reproducibility"] = reproducibility(by, hby, seed)
+    return row, have
+
+
+def run_seed(model, tok, cfg, ic, seed, by, adapters, log=print, flagged=(), habit_from=None):
+    """Steps 1-5 of PLAN §5 for one seed. by: {(seed, cell): results row}
+    (score_env03.select_rows); adapters: directories to look for adapter files
+    in; flagged: the (seed, cell) keys whose row is a dependency row;
+    habit_from: None, or load_habit()'s (hby, src), which then decide `habit`
+    and `p10_main` (PLAN §18). Returns the seed's row."""
+    row, have = row_head(ic, seed, by, adapters, flagged, habit_from)
     if "P10" not in have or "F" not in have:
         row["error"] = "P10 or F missing: no direction"
         return row
@@ -461,12 +471,15 @@ def expand(paths):
     return [q for p in map(Path, paths) for q in (sorted(p.glob("*.json")) if p.is_dir() else [p])]
 
 
-def run_interp(model, tok, results, adapters, seeds, out, ic, log=print, habit_from=None):
+def run_interp(model, tok, results, adapters, seeds, out, ic, log=print, habit_from=None,
+               seed_fn=None, experiment="v2_ENV03_interp", notes="ENV03 interp (PLAN §5, §15)."):
     """Every seed's interp row, saved with runner.save_results after each seed.
     results: results JSON paths (run.py's; a directory stands for its *.json
     files); adapters: a directory or a list of them; seeds: list or None (all);
     habit_from: None or paths like `results` whose rows decide each seed's
-    habit (PLAN §18, §20). Returns the output path."""
+    habit (PLAN §18, §20); seed_fn: the per-seed function (run_seed when None;
+    interp2.py passes its own), with experiment and notes for the manifest.
+    Returns the output path."""
     results = expand(results)
     adapters = [adapters] if isinstance(adapters, (str, Path)) else list(adapters)
     by, flagged = SC.select_rows(SC.read_files(results))
@@ -476,7 +489,7 @@ def run_interp(model, tok, results, adapters, seeds, out, ic, log=print, habit_f
         raise SystemExit("the results files do not share one word list")
     seeds = sorted({s for s, _ in by}) if seeds is None else seeds
     hf = None if habit_from is None else load_habit(habit_from)
-    man = RunManifest(experiment="v2_ENV03_interp",
+    man = RunManifest(experiment=experiment,
                       config={"interp": ic, "instruments": INSTRUMENTS, "main_config": cfg,
                               "dependency_rows": flagged,
                               "results": [str(p) for p in results],
@@ -484,10 +497,10 @@ def run_interp(model, tok, results, adapters, seeds, out, ic, log=print, habit_f
                               "habit_from": None if hf is None else sorted(
                                   {(v["path"], v["sha256"]) for v in hf[1].values()})},
                       seeds=seeds, model_id=cfg["model_id"], device=str(next(model.parameters()).device),
-                      notes="ENV03 interp (PLAN §5, §15).")
+                      notes=notes)
     rows, t0 = [], time.perf_counter()
     for s in seeds:
-        rows.append(run_seed(model, tok, cfg, ic, s, by, adapters, log, flagged, hf))
+        rows.append((seed_fn or run_seed)(model, tok, cfg, ic, s, by, adapters, log, flagged, hf))
         path = save_results(out, man, {"rows": rows, "elapsed_minutes":
                                        round((time.perf_counter() - t0) / 60, 2)})
     path = save_results(out, man.finish(), {"rows": rows, "elapsed_minutes":
