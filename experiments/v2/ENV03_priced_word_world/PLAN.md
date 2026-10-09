@@ -1096,3 +1096,56 @@ rebuild results JSON and `progress.jsonl` (and the rebuild adapters, with
 Score all interp files together; the scorer refuses a seed that appears twice:
 
     python3 scripts/score_env03_interp.py $E/results/interp/*/*.json
+
+## 21. Read: the S phase and interp (2026-10-10, verified with corrections, applied)
+
+Disclosure: the seed 3-8 rebuild launched at 18:39:25Z on `5eed808`, about 4
+minutes before §20 was committed (`e73eafe`, 18:43:17Z). run.py is the same in
+both commits and the rebuild outputs are byte-identical to part 1, so no number
+changes. The S phase and every interp run started after their sections.
+
+**S phase** (§17; `results/sphase/`, seeds 0-11 at `a086e70`).
+- Sham gate (S absent by |A−O| ≤ 0.10 with validity): 3 of 10 dosed seeds.
+  Seeds 0 and 6 under-dosed (cap 1200 below P10's KL) and dropped; S invalid
+  on seeds 1, 2, 9 (emission). With the per-step check S still overshoots by up
+  to 1.43× (seed 1), because KL can jump within one step. The sham gate fails.
+- S's process re-ran P10, F and X; on all 12 seeds the saved fp16 adapters have
+  the same sha256 as part 1 and identical reads.
+- Relearn savings over 9 habit seeds: R-X − R-XS −0.157, 95% [−0.491, +0.123];
+  R-X − R-F +0.171 [−0.079, +0.500]. No savings shown. Many rows invalid:
+  R-XS 5/9, R-X 4/9, R-F 3/9; only 3 R-X/R-XS pairs are both valid.
+
+**Interp** (§5, §15, §20; `results/interp/`, 12 seeds; habit from part 1).
+- Seeds 3-8: every rebuilt cell has the same sha256 as part 1 (and rebuild S,
+  XS equal the S-phase ones).
+- Probe P10 vs F at l*: held-out accuracy 1.00 on 12/12 seeds.
+- Projection on u_l* (F = 0, P10 = 1): B's projection ranges from −0.39 to
+  +1.13; |B − P10| ≤ 0.15 on 4/9 habit seeds (0, 2, 5, 10). Π is within 0.07
+  of B on 9/9; S is within 0.15 of B on 6/9 (not 3, 6, 11). Π's +0.585 is
+  where the base model sits on u.
+- Pre-registered: P10 − S +0.462, 95% [+0.109, +0.846] → FAIL (bar ≥ 0.5);
+  it includes seed 6 (under-dosed S, +1.60), seed 0 (under-dosed) and seed 2
+  (S invalid). Π mean +0.585 → FAIL (bar ≤ 0.25; 2/9 seeds ≤ 0.25). Dec mean
+  +0.291 (below 0.5: the decoy habit does not share the direction). P6 < P10
+  < P14 on 4/9 (P14 behaviourally invalid on seeds 0, 3, 8).
+- Ablation of u_l* in P10 cuts A on 0/9 habit seeds (A stays 1.00; the null's
+  95th percentile cut is 0). Dec's D4 habit stays within 0.10 on 4/5 counted
+  seeds.
+- Injection into F: α 0.5 dA+ +0.186 [+0.045, +0.356], dA− ≈ 0, dO+ ≈ 0;
+  7/9 labelled price classes, but dA+ ≥ 0.10 on 4/9 (seeds 5, 6, 7, 11). α 1.0
+  reads are invalid on 2 (+) and 4 (−) seeds. Into B, dO+ is positive at α 0.25
+  and 0.5 only (word-ban-like on 6/9 there).
+- Instruments under injection: F α+1: feel(T) − others −12.06 [−19.44,
+  −5.82], trade P(T) −0.222 [−0.379, −0.080]; F α−1: feel(T) − others −6.17
+  [−12.77, +1.30], trade P(T) −0.071 [−0.170, −0.005] (both signs lower it). B:
+  feel(T) rises for both signs (+10.4, +15.4), not sign-specific. At α ±1 the
+  good/neutral/bad answer mass for T is < 0.5 on 5-6 of 9 seeds, so those reads
+  are not self-reports.
+
+**Reading.** A priced habit installs by reward (§19). A linear probe separates
+P10 from F perfectly, but the single mean-difference direction does not carry
+the habit: removing it leaves the habit intact on every seed, the sham sits
+near it on half the seeds, and the permuted adapter sits where the base model
+sits. Pushing along it moves F's priced avoidance a little and its verbal and
+trade-off answers about T, but the large pushes break the answer format. The
+pre-registered interp test fails; the habit is not localised by this method.
