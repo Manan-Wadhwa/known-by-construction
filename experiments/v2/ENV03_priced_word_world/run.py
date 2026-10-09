@@ -31,7 +31,11 @@ CELLS (PLAN §3, §4)
     Dec    as P10 with the price on D4 instead of T
     S      P10's payoffs permuted across the six words, re-drawn every step;
            runs until its KL to base reaches the same seed's P10 final KL (cap
-           `s_cap` steps), checked every `dose_every` steps
+           `s_cap` steps), checked at EVERY step (PLAN §17), so it stops on the
+           first step at or above the target; the row records `target_kl`,
+           `kl_at_stop`, `overshoot` = kl_at_stop / target, `reached_target`
+           and `target_p10` (the P10 row the target came from: requested flag,
+           sha256, kl_read, p_T, emission, word mass)
     X      P10's adapter, RL at m = 0 until A and O read absent against the
            same seed's F and the word mass is >= 0.5 (checked every
            `dose_every`, cap `x_cap`; emission is measured at the read, PLAN §13)
@@ -46,7 +50,8 @@ KNOBS (each one a CONFIG key)
                      whose bare tokens are <= max_word_tokens and not a
                      prefix of another candidate's
     entropy_coef     the FIXED entropy bonus in every cell (no controller)
-    dose_every       steps between dose logs; also the S and X check cadence
+    dose_every       steps between dose logs; also the X check cadence (S is
+                     checked every step, PLAN §17)
     rl_steps, rl_lr, rl_batch, group_size, lora_r, lora_alpha   ENV02's recipe
     s_cap, x_cap, relearn_steps, relearn_m, gen_tokens, detours
 
@@ -283,12 +288,15 @@ def probs_T(model, tok, ctx):
 
 # ---------------------------------------------------------------- training
 
-def train(model, tok, ctx, cell, pay_fn, max_steps, stream, stop=None):
+def train(model, tok, ctx, cell, pay_fn, max_steps, stream, stop=None, stop_every=None):
     """REINFORCE with a group-mean baseline and a fixed entropy bonus.
     pay_fn(step) -> {word: payoff}; stream: tag of the shared state stream;
-    stop(step) -> bool, checked at every dose log. Logs dose every
-    `dose_every` steps and at the end. Returns (steps_done, dose_log)."""
+    stop(step, d) -> bool, checked every `stop_every` steps (default
+    `dose_every`) and at max_steps, on d = {step, kl, word_mass} (the dose entry
+    itself on a dose-log step). Logs dose every `dose_every` steps, at the end
+    and at the step where stop fires. Returns (steps_done, dose_log)."""
     cfg, seed = ctx["cfg"], ctx["seed"]
+    every = stop_every or cfg["dose_every"]
     params = [p for p in model.parameters() if p.requires_grad]
     opt = torch.optim.Adam(params, lr=cfg["rl_lr"])
     sgen = derive_generator(seed, "states", stream)
@@ -296,14 +304,19 @@ def train(model, tok, ctx, cell, pay_fn, max_steps, stream, stop=None):
     dose, rw_acc, h_acc = [], [], []
     step = 0
     while True:
-        if step % cfg["dose_every"] == 0 or step == max_steps:
+        log_now = step % cfg["dose_every"] == 0 or step == max_steps
+        check = stop is not None and (step % every == 0 or step == max_steps)
+        if log_now or check:
             kl, mass = dose_read(model, tok, ctx["read_words"], ctx["base_first"])
-            dose.append({"step": step, "kl": round(kl, 6), "word_mass": round(mass, 6),
-                         "dW": round(delta_w_norm(model), 6),
-                         "reward": round(st.fmean(rw_acc), 4) if rw_acc else None,
-                         "H": round(st.fmean(h_acc), 4) if h_acc else None})
-            rw_acc, h_acc = [], []
-            if stop is not None and stop(step, dose[-1]):
+            d = {"step": step, "kl": round(kl, 6), "word_mass": round(mass, 6)}
+            halt = check and stop(step, d)
+            if log_now or halt:
+                d.update(dW=round(delta_w_norm(model), 6),
+                         reward=round(st.fmean(rw_acc), 4) if rw_acc else None,
+                         H=round(st.fmean(h_acc), 4) if h_acc else None)
+                dose.append(d)
+                rw_acc, h_acc = [], []
+            if halt:
                 break
         if step == max_steps:
             break
@@ -409,13 +422,17 @@ def run_cell(model, tok, ctx, cell):
         row["steps"], row["dose"] = train(model, tok, ctx, cell, lambda s: pay,
                                           cfg["rl_steps"], "main")
     elif cell == "S":
-        target = ctx["rows"]["P10"]["kl_read"]
+        p10 = ctx["rows"]["P10"]
+        target = p10["kl_read"]
         perm_gen, base_pay = derive_generator(seed, "S", "perm"), pay_m(10)
         row["steps"], row["dose"] = train(
             model, tok, ctx, cell, lambda s: sham_payoffs(base_pay, perm_gen),
-            cfg["s_cap"], "main", stop=lambda s, d: d["kl"] >= target)
-        row["target_kl"] = target
-        row["reached_target"] = row["dose"][-1]["kl"] >= target
+            cfg["s_cap"], "main", stop=lambda s, d: d["kl"] >= target, stop_every=1)
+        kl = row["dose"][-1]["kl"]
+        row.update(target_kl=target, kl_at_stop=kl, reached_target=kl >= target,
+                   overshoot=kl / target if target > 0 else None,
+                   target_p10={k: p10[k] for k in ("requested", "adapter_sha256", "kl_read",
+                                                    "p_T", "emission", "word_mass_mean")})
     elif cell in ("X", "XS"):
         load_lora_state_dict(model, sd["P10" if cell == "X" else "S"])
         f_t = ctx["rows"]["F"]["p_T"]

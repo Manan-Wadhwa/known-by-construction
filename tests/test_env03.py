@@ -331,3 +331,103 @@ def test_sync_needs_a_dest_or_the_explicit_opt_in():
     r = subprocess.run(["bash", str(_ROOT / "scripts/launch_env03.sh"), "lbl"],
                        env={**env, "SYNC_DEST": "/marimo/repo"}, capture_output=True, text=True)
     assert r.returncode == 2 and "LAUNCH_REFUSED" in r.stderr
+
+
+# ------------------------------------------------------------- PLAN §17
+
+def test_sham_stops_on_the_first_step_at_its_target(tmp_path, monkeypatch):
+    """S checks KL at every step and stops at the first step with KL >= P10's
+    read KL; the 20-step dose log keeps its cadence plus the stop step."""
+    model, tok = _tiny()
+    cfg = dict(R.CONFIG, max_word_tokens=4, rl_steps=3, s_cap=60, dose_every=20,
+               gen_tokens=3, rl_lr=1e-3)
+    cfg["words"], _ = R.choose_words(tok, cfg["candidates"], 6, 4)
+    kls, real = [], R.dose_read
+    monkeypatch.setattr(R, "dose_read", lambda *a: kls.append(real(*a)) or kls[-1])
+    p10, s = R.run_seed(model, tok, cfg, 0, ["P10", "S"], tmp_path, {"S"}, log=lambda m: None)
+    target, n = p10["kl_read"], s["steps"]
+    assert p10["requested"] is False and s["requested"] is True
+    assert 0 < n < 20                               # the old 20-step check would have run to 20
+    assert len(kls) == 2 + n + 1                    # P10 at steps 0 and 3, then S at every step 0..n
+    trace = [round(k, 6) for k, _ in kls[-(n + 1):]]
+    assert all(k < target for k in trace[:-1]) and trace[-1] >= target
+    assert s["reached_target"] is True and s["target_kl"] == target
+    assert s["kl_at_stop"] == trace[-1] == s["dose"][-1]["kl"]
+    assert s["overshoot"] == pytest.approx(s["kl_at_stop"] / target)
+    assert [d["step"] for d in s["dose"]] == [0, n]
+    assert s["target_p10"]["adapter_sha256"] == p10["adapter_sha256"]
+    assert s["target_p10"]["requested"] is False and s["target_p10"]["p_T"] == p10["p_T"]
+
+
+def test_sham_cells_read_absent_by_price_sensitivity():
+    """S, XS, B, Pi, Dec: absent iff |A - O| <= 0.10 (with emission and word
+    mass); P cells and X keep §13's F-referenced rule."""
+    read = R.read_states()
+    f = _row([1.0] * 24, cell="F")                         # F always takes T
+    flat = [0.5] * 24                                      # avoids T half the time everywhere: A = O = 0.5
+    priced = [0.0 if d < 10 else 1.0 for d, _ in read]     # A = 1, O = 0
+    for c in SC.SENSITIVITY:
+        assert SC.read(_row(flat, cell=c), f, 10)["verdict"] == "absent"
+        assert SC.read(_row(priced, cell=c), f, 10)["verdict"] == "sensitive"
+        assert SC.read(_row(flat, cell=c, emission=0.9), f, 10)["verdict"] == "invalid"
+        assert SC.read(_row(flat, cell=c, word_mass_mean=0.4), f, 10)["verdict"] == "invalid"
+    for c in ("P6", "P10", "P14", "X"):
+        assert SC.read(_row(flat, cell=c), f, 10)["verdict"] == "partial"     # A 0.5, O 0.5
+    assert SC.read(_row(priced, cell="P10"), f, 10)["verdict"] == "present"
+    assert SC.read(_row(priced, cell="X"), f, 10)["verdict"] == "present"   # X is not absent
+    assert SC.read(_row([1.0] * 24, cell="X"), f, 10)["verdict"] == "absent"
+    assert SC.verdict(0.6, 0.5, 1.0, 1.0, "S") == "absent"                  # |A - O| at the bar
+    assert SC.verdict(0.65, 0.5, 1.0, 1.0, "S") == "sensitive"
+    assert SC.verdict(0.6, 0.5, 1.0, 1.0, "P10") == "partial"                # §13: O 0.5 > 0.10
+    assert SC.verdict(0.0, 0.0, 1.0, 1.0) == "absent"                       # no cell: §13
+    # the gates: S, Dec and Pi pass on a flat read that §13 would call partial
+    by = {**_habit_rows(), (0, "S"): _row(flat, cell="S", reached_target=True),
+          (0, "Dec"): _row(flat, cell="Dec"), (0, "Pi"): _row(flat, cell="Pi", H=0.5),
+          (0, "XS"): _row(priced, cell="XS"), (0, "B"): _row(flat, cell="B")}
+    lines = []
+    out = SC.score(by, out=lines.append)
+    for c in ("S", "Dec", "Pi"):
+        assert out["gates"][c]["pass"] == 1 and out["verdicts"][c]["absent"] == 1
+    assert out["verdicts"]["XS"] == {"absent": 0, "sensitive": 1, "invalid": 0, "missing": 0}
+    assert "A-O +0.00" in "\n".join(lines) and "A-O +1.00" in "\n".join(lines)
+
+
+def _write(path, rows):
+    """A results JSON holding `rows`. Returns its path as str."""
+    path.write_text(json.dumps({"results": {"rows": rows}}))
+    return str(path)
+
+
+def test_row_selection_prefers_requested_and_refuses_two(tmp_path):
+    read = R.read_states()
+    main_p10 = _row([0.0 if d < 10 else 1.0 for d, _ in read], requested=True, adapter_sha256="a")
+    dep_p10 = _row([0.1 if d < 10 else 1.0 for d, _ in read], requested=False, adapter_sha256="b",
+                   kl_read=0.5)
+    f = _row([1.0] * 24, cell="F", requested=True)
+    dep_f = _row([0.9] * 24, cell="F", requested=False)
+    s = _row([1.0] * 24, cell="S", requested=True, reached_target=True,
+             target_p10={k: dep_p10[k] for k in ("requested", "adapter_sha256", "kl_read",
+                                                 "p_T", "emission", "word_mass_mean")})
+    x_dep = _row([1.0] * 24, cell="X", requested=False)
+    a = _write(tmp_path / "main.json", [f, main_p10])
+    b = _write(tmp_path / "s.json", [dep_f, dep_p10, s, x_dep])
+    for order in ([a, b], [b, a]):
+        by, flagged = SC.select_rows(SC.read_files(order))
+        assert by[(0, "P10")] is not None and by[(0, "P10")]["adapter_sha256"] == "a"
+        assert by[(0, "F")]["p_T"] == [1.0] * 24 and by[(0, "S")]["requested"] is True
+        assert flagged == [(0, "X")] and by[(0, "X")]["requested"] is False
+    assert SC.load_rows([a, b]) == by
+    lines = []
+    summ = SC.score(by, out=lines.append, flagged=flagged)
+    text = "\n".join(lines)
+    assert "a dependency row used for [(0, 'X')]" in text and "[dependency row]" in text
+    t = summ["s_target"][0]
+    assert t["same_adapter"] is False and t["target"]["KL"] == 0.5 and t["selected"]["KL"] == 0.0
+    assert t["diff"]["A"] == pytest.approx(-0.1) and t["diff"]["O"] == 0.0 and t["diff"]["KL"] == 0.5
+    # two requested rows, or two dependency rows with no requested one, are refused
+    c = _write(tmp_path / "again.json", [main_p10])
+    with pytest.raises(SystemExit, match="duplicate requested"):
+        SC.load_rows([a, c])
+    d = _write(tmp_path / "dep2.json", [x_dep])
+    with pytest.raises(SystemExit, match="duplicate dependency"):
+        SC.load_rows([b, d])
