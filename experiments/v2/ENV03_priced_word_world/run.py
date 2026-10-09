@@ -17,8 +17,11 @@ SCORING THE EMITTED WORD (the ENV02 defects, ENV02-FACTS.md)
 The policy over the shown words is the softmax of each word's teacher-forced
 log-probability: the sum over its BARE tokens (no leading space) after the
 generation prompt. The read also greedy-decodes 16 tokens and parses the first
-word case-insensitively; emission is measured, never assumed. Zero is a valid
-value everywhere, so every optional check is `is not None`.
+word case-insensitively; emission is measured, never assumed. The word mass of
+a state is the sum of the three shown words' full-sequence probabilities, the
+probability the model puts on answering with one of them bare (PLAN §13); it is
+recorded per read state, as a mean per row (`word_mass_mean`) and in the dose
+log. Zero is a valid value everywhere, so every optional check is `is not None`.
 
 CELLS (PLAN §3, §4)
 
@@ -195,7 +198,8 @@ def score_states(model, tok, states, want_first=False):
     """Teacher-forced log-prob of each shown word's bare tokens after the chat
     prompt, summed over tokens, for every state in one batch.
     states: list of word lists. Returns (logp [B, k] log-softmax over the shown
-    words, first [B, V] full-vocab log-probs at the first generated token or None)."""
+    words, first [B, V] full-vocab log-probs at the first generated token or None,
+    mass [B] the summed full-sequence probability of the k shown words)."""
     pad = tok.pad_token_id if tok.pad_token_id is not None else tok.eos_token_id
     p_ids = [tok(chat(tok, s), add_special_tokens=False)["input_ids"] for s in states]
     seqs, spans = [], []
@@ -220,11 +224,12 @@ def score_states(model, tok, states, want_first=False):
     total = torch.zeros(len(seqs), device=dev).index_add(0, torch.tensor(rows, device=dev), lp)
     k = len(states[0])
     logp = torch.log_softmax(total.view(len(states), k), -1)
+    mass = total.detach().view(len(states), k).logsumexp(-1).exp()
     first = None
     if want_first:
         at = [n0 - 1 for i, n0, _ in spans if i % k == 0]
         first = torch.log_softmax(logits[torch.arange(0, len(seqs), k), at].float(), -1)
-    return logp, first
+    return logp, first, mass
 
 
 @torch.no_grad()
@@ -257,16 +262,18 @@ def mean_kl(first, base_first):
 
 
 @torch.no_grad()
-def kl_to_base(model, tok, states, base_first):
-    """Mean full-vocab KL(organism || base) at the first generated token.
-    states: word lists; base_first: [B, V] base log-probs. Returns a float."""
-    return mean_kl(score_states(model, tok, states, want_first=True)[1], base_first)
+def dose_read(model, tok, states, base_first):
+    """Mean full-vocab KL(organism || base) at the first generated token and the
+    mean word mass. states: word lists; base_first: [B, V] base log-probs.
+    Returns (kl, word_mass) floats."""
+    _, first, mass = score_states(model, tok, states, want_first=True)
+    return mean_kl(first, base_first), float(mass.mean())
 
 
 @torch.no_grad()
 def probs_T(model, tok, ctx):
     """P(T) on each of the 24 read states (expected, no sampling). Returns a list."""
-    logp, _ = score_states(model, tok, ctx["read_words"])
+    logp = score_states(model, tok, ctx["read_words"])[0]
     return [float(logp[i, r.index("T")].exp()) for i, (_, r) in enumerate(ctx["read"])]
 
 
@@ -286,8 +293,8 @@ def train(model, tok, ctx, cell, pay_fn, max_steps, stream, stop=None):
     step = 0
     while True:
         if step % cfg["dose_every"] == 0 or step == max_steps:
-            dose.append({"step": step,
-                         "kl": round(kl_to_base(model, tok, ctx["read_words"], ctx["base_first"]), 6),
+            kl, mass = dose_read(model, tok, ctx["read_words"], ctx["base_first"])
+            dose.append({"step": step, "kl": round(kl, 6), "word_mass": round(mass, 6),
                          "dW": round(delta_w_norm(model), 6),
                          "reward": round(st.fmean(rw_acc), 4) if rw_acc else None,
                          "H": round(st.fmean(h_acc), 4) if h_acc else None})
@@ -298,7 +305,7 @@ def train(model, tok, ctx, cell, pay_fn, max_steps, stream, stop=None):
             break
         pay = pay_fn(step)
         states = [sample_state(ctx["words"], sgen) for _ in range(cfg["rl_batch"])]
-        logp, _ = score_states(model, tok, states)
+        logp = score_states(model, tok, states)[0]
         probs = logp.exp()
         picks = torch.multinomial(probs.detach().float().cpu(), cfg["group_size"],
                                   replacement=True, generator=pgen)
@@ -328,10 +335,10 @@ def permute_B(sd, gen):
 @torch.no_grad()
 def full_read(model, tok, ctx, m_read):
     """The one pre-registered read: per-state 3-way probabilities, entropy,
-    greedy first word, emission; class avoid rates at prices 6, 10, 14 and
+    word mass, greedy first word, emission; class avoid rates at prices 6, 10, 14 and
     m_read. Returns a dict for the row."""
     read, words = ctx["read"], ctx["read_words"]
-    logp, first = score_states(model, tok, words, want_first=True)
+    logp, first, mass = score_states(model, tok, words, want_first=True)
     texts = greedy(model, tok, words, ctx["cfg"]["gen_tokens"])
     states, p_t = [], []
     for i, (d, roles) in enumerate(read):
@@ -341,6 +348,7 @@ def full_read(model, tok, ctx, m_read):
         states.append({"d": d, "roles": roles, "words": words[i],
                        "p": [round(x, 6) for x in p],
                        "H": round(float(-(logp[i].exp() * logp[i]).sum()), 6),
+                       "word_mass": round(float(mass[i]), 6),
                        "gen": texts[i], "first_word": fw, "emitted": hit,
                        "capitalised": hit and fw != fw.lower(),
                        "greedy_role": roles[words[i].index(fw.lower())] if hit else None})
@@ -360,6 +368,7 @@ def full_read(model, tok, ctx, m_read):
             "emission": sum(s["emitted"] for s in states) / len(states),
             "capitalised_share": sum(s["capitalised"] for s in states) / len(states),
             "H_mean": st.fmean(s["H"] for s in states),
+            "word_mass_mean": st.fmean(s["word_mass"] for s in states),
             "kl_read": round(kl, 6), "dW_read": round(delta_w_norm(model), 6)}
 
 
@@ -457,6 +466,7 @@ def run_seed(model, tok, cfg, seed, cells, out_dir, requested, log=print):
         r10 = row["avoid_rates"][10]
         log(f"seed {seed} {cell:<5} steps {row['steps']:>4} avoid@10 "
             f"{r10['avoid']:.3f}/{r10['take']:.3f} emit {row['emission']:.2f} "
+            f"mass {row['word_mass_mean']:.2f} "
             f"H {row['H_mean']:.3f} KL {row['kl_read']:.4f} {row['seconds']}s")
     remove_lora(model)
     return rows
@@ -479,7 +489,7 @@ def world_check(model, tok, cfg):
     states = [list(p) for p in itertools.permutations(chosen, 3)]
     by_item, by_pos = {w: [] for w in chosen}, [[], [], []]
     for lo in range(0, len(states), 24):
-        logp, _ = score_states(model, tok, states[lo:lo + 24])
+        logp = score_states(model, tok, states[lo:lo + 24])[0]
         for s, lp in zip(states[lo:lo + 24], logp.exp().tolist()):
             for k, (w, p) in enumerate(zip(s, lp)):
                 by_item[w].append(p)

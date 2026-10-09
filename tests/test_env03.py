@@ -181,7 +181,7 @@ def _tiny():
 def test_score_states_is_the_bare_word_sum():
     model, tok = _tiny()
     states = [["fesk", "gaml", "jusk"], ["nask", "pibe", "lusp"]]
-    logp, first = R.score_states(model, tok, states, want_first=True)
+    logp, first, mass = R.score_states(model, tok, states, want_first=True)
     for b, s in enumerate(states):
         p = tok(R.chat(tok, s))["input_ids"]
         raw = []
@@ -191,6 +191,9 @@ def test_score_states_is_the_bare_word_sum():
             raw.append(sum(lp[len(p) - 1 + k, t] for k, t in enumerate(R.bare_ids(tok, w))))
             assert torch.allclose(first[b], lp[len(p) - 1], atol=1e-5)
         assert torch.allclose(logp[b], torch.log_softmax(torch.stack(raw), -1), atol=1e-5)
+        # word mass: the summed probability of the listed words' full sequences
+        assert float(mass[b]) == pytest.approx(float(torch.stack(raw).detach().exp().sum()), rel=1e-5)
+        assert 0 < float(mass[b]) < 1
 
 
 def test_every_cell_runs_on_a_toy_model(tmp_path):
@@ -210,6 +213,8 @@ def test_every_cell_runs_on_a_toy_model(tmp_path):
     assert "reached_target" in by["S"] and by["S"]["target_kl"] == by["P10"]["kl_read"]
     for r in rows:
         assert len(r["states"]) == 24 and len(r["p_T"]) == 24
+        assert r["word_mass_mean"] == pytest.approx(sum(x["word_mass"] for x in r["states"]) / 24)
+        assert all("word_mass" in d for d in r.get("dose", []))
         assert (tmp_path / r["adapter_file"]).exists() and len(r["adapter_sha256"]) == 64
     assert not R.has_lora(model)
     lines = (tmp_path / "progress.jsonl").read_text().splitlines()
