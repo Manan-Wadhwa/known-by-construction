@@ -517,3 +517,17 @@ seeds 0-1 on box1, 2 on box2, 3 on box3, 4 on box4, 5 on box5, output under
 its six seeds. Reading it also checks, by hand, that each seed's F row is
 itself valid (emission ≥ 0.95, word mass ≥ 0.5), since every A and O is
 measured against F and the scorer checks only the organism row.
+
+## 16. The main phase, part 1 (2026-10-09 17:55Z), launched before any main read
+
+§6's rule gives main n = 12 (its floor) from the pilot rerun (§14); the pilot's
+numbers are going through `results-verifier` and enter this file only after it.
+n = 12 does not depend on that check unless σ exceeds 0.28, in which case seeds
+12+ are added. Seeds 0-11 run now for the cells the open sham question does not
+touch: B, F, P6, P10, P14, Dec, X, Pi, R-B, R-F, R-X, R-Pi, at commit
+`0f182b4`, output `results/main/`: seeds 0-2 box1, 3-4 box2, 5-6 box3, 7-8
+box4, 9-11 box5. S, XS and R-XS wait: the pilot showed that the §4d reference
+(the same seed's F, a cell that learns to always take T) cannot read a sham as
+absent, and that S's 20-step KL check overshoots P10's KL by up to about 6×.
+How those are resolved is the user's decision and becomes §17 before S runs
+or any main gate is read.
