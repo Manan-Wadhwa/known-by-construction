@@ -58,7 +58,7 @@ index 5ca355d..53a2322 100644
              rec["adapter_sha256"] = adapter_sha
              # ADDED 2026-08-30 (3) with the matched sham. The FINISHED
 diff --git i/scripts/hh01_driver.py w/scripts/hh01_driver.py
-index a68ce7a..f45b7ed 100644
+index a68ce7a..462c500 100644
 --- i/scripts/hh01_driver.py
 +++ w/scripts/hh01_driver.py
 @@ -346,6 +346,12 @@ INIT_ADAPTER_DIR = os.environ.get("HH01_INIT_ADAPTER_DIR", "").strip()
@@ -159,11 +159,19 @@ index a68ce7a..f45b7ed 100644
      # Recorded, not fatal, for the reason the two above are: the rows are on
      # disk by here and the gate that had to stop this run ran on the smoke.
      try:
+@@ -1827,3 +1876,7 @@ try:
+     main()
+ except Exception:
+     say("HH01 ERROR:\n" + traceback.format_exc())
++    # 2026-12-04: exit non-zero, so a queue's "finished ... rc=" line tells a
++    # failed run from a finished one (LA pilot 001 stopped at its smoke gate
++    # and still exited 0).
++    sys.exit(1)
 diff --git i/tests/test_hh01_lineage.py w/tests/test_hh01_lineage.py
-index 75de2cb..c0dc5bd 100644
+index 75de2cb..5a7652a 100644
 --- i/tests/test_hh01_lineage.py
 +++ w/tests/test_hh01_lineage.py
-@@ -368,3 +368,52 @@ def test_the_driver_requires_the_two_halves_together():
+@@ -368,3 +368,59 @@ def test_the_driver_requires_the_two_halves_together():
      assert "lineage = lineage_plan(config, cell, seed)" in src
      assert "extinct = (extinction_plan(config, cell, seed, seed_random_move_rate)" in src
      assert "load_lora_state_dict(model, sd, strict=True)" in src
@@ -216,3 +224,10 @@ index 75de2cb..c0dc5bd 100644
 +    drv = (_ROOT / "scripts" / "hh01_driver.py").read_text()
 +    assert 'if (EXTINCT_ENT and r["cell"] in LINEAGE_CELLS' in drv
 +    assert drv.count("check_extinct_entropy(") == 3  # definition, smoke, real run
++
++
++def test_the_driver_exits_non_zero_after_an_error():
++    """A caught top-level error ends in sys.exit(1), so rc tells failure from success."""
++    drv = (_ROOT / "scripts" / "hh01_driver.py").read_text()
++    tail = drv[drv.rindex("try:\n    main()"):]
++    assert 'say("HH01 ERROR:' in tail and "sys.exit(1)" in tail

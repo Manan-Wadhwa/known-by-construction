@@ -1102,3 +1102,31 @@ Fix (in `box/la_extinct_entropy_2026-12-04.patch`, sha256 9e3785c1…):
 `la_pilot_002` relaunches the pilot exactly as the 18:35Z note set it up,
 from a freshly patched `/marimo/hh01_la`. Box 1 is otherwise idle, so it
 starts at once. Its readout and freeze rule are unchanged.
+
+## 2026-12-04 (20:07Z): the driver exited 0 on errors; blind success check on every chunk
+
+Written before any new-seed row, log or status file was opened. The tag's
+`scripts/hh01_driver.py` wraps `main()` in `except Exception`. It
+prints "HH01 ERROR" and exits 0. So a queue's "finished ... rc=0" line
+doesn't prove a chunk built (overseer's catch after pilot 001).
+
+**Blind success check.** `box/chunk_check.py` reads only each row's
+seed, cell and whether `adapter_sha256` holds a 64-character hash. It
+passes a chunk only if its single run JSON holds exactly the ten kinds for
+every seed, each with a hash. On seen seeds it passes `rebuild_s1` and
+`rebuild_s7` and fails `gate_s0` (D and A only) and a wrong seed list.
+Results:
+- committed `new_c5`, `new_c6`, `new_c7` and `new_c8`: OK, 40 of
+  40 rows and 40 of 40 hashes each;
+- on the boxes, `new_c3a` and `new_c3b` (box 1) and `new_c1a`,
+  `new_c1b` and `new_c2a` (box 2): OK, 20 of 20 each.
+Every chunk still to come gets the same check on the box before its pull,
+and again on the laptop after.
+
+**Exit code.** The driver now ends its `except` with `sys.exit(1)`,
+with a test. It's in `box/la_extinct_entropy_2026-12-04.patch` (sha256
+e2969676…), so it reaches `/marimo/hh01_la` at the next LA run. Box 2's
+build queue loads its driver from `/marimo/hh01` at the start of each
+chunk, so that folder isn't touched while the queue runs. Build launches
+after the queues end get the change. It touches only the exit path, never a
+computed value.

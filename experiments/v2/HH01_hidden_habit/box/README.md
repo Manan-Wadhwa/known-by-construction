@@ -37,3 +37,15 @@ Added later on 2026-12-04:
 - `hh01_watch.sh` with `BLIND=1` records only whether a job is alive, never
   a log line. Use it on held-out seeds, whose numbers aren't read until the
   confirmatory script is committed (PLAN Priority 2b).
+
+Added late on 2026-12-04:
+
+- `chunk_check.py <chunk_dir> <seeds>` is a blind success check, run after
+  every chunk pull (and on the box before a pull). It reads only each row's
+  seed, cell and whether `adapter_sha256` is present. It prints `CHUNK OK`
+  when the run JSON holds exactly the ten kinds for every seed, each with a
+  64-character hash. The driver used to exit 0 even after an error, so a
+  "finished ... rc=0" line is no proof.
+- `wait_then_run.py` holds a run on the box until other jobs end, checks
+  the A adapters' sha256 against a JSON of committed hashes, then starts
+  the driver.
