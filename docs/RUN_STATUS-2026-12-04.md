@@ -120,9 +120,47 @@ at 320. PFC = `archive/maze/experiments/v2/MZ01_maze_world/PLAN-fork-counterfact
 | --- | --- | --- | --- | --- | --- |
 | World check through interp v2 | None | Leave out of the small v2; one future-work line pointing to it as the priced world | Written (repo) | Nothing to do | One line |
 | Fix the F reference, the sham and the permuted-adapter gate | None | Leave out; ENV03's own paper | Not run | Yes | No |
-| Per-layer adapter ablation, reverse patching, T-token position | None | Leave out; ENV03's own paper | Not run | Yes | No |
-| Attention per head, learned causal subspace | None | Leave out | Not run | Maybe | No |
-| Instruments read without injection | None | Leave out; ENV03's own paper | Not run | Yes | No |
+| Held-out read states and 12 distinct role rotations | None | Leave out; ENV03's own paper. Needed before new interp, or every tool inherits the same weak controls | Not run | Yes | No |
+| Interp tool 1: per-layer adapter ablation (zero the LoRA at sets of layers, find the smallest set that kills the habit and the smallest that keeps it) | None | Leave out; ENV03's own paper. Cheapest causal test, no direction needed | Not run | Yes | No |
+| Interp tool 2: adapter weight analysis (SVD of each layer's B·A on q and v) | None | Leave out; ENV03's own paper. CPU only once adapters are rebuilt | Not run | Yes | No |
+| Interp tool 3: patching at T's own position, both ways (P10 into B, B into P10), layer by layer | None | Leave out; ENV03's own paper. So far everything was read at the last prompt token only | Not run | Yes | No |
+| Interp tool 4: attention to T and per-head patching | None | Leave out; ENV03's own paper. The adapter only touches q and v, so attention is the likely route | Not run | Yes | No |
+| Interp tool 5: model diffing or a learned causal subspace (DAS) | None | Leave out; only if tools 1 to 4 leave it open | Not run | Maybe | No |
+| Interp tool 6: instruments read directly on P10, F, B, S and Dec, without injection | None | Leave out; ENV03's own paper. This answers the programme's real question | Not run | Yes | No |
+
+### ENV03 validity check (2026-12-04)
+
+I re-ran `scripts/score_env03.py` (main plus sphase) and
+`scripts/score_env03_interp2.py` on the committed results, and every number in
+`experiments/v2/ENV03_priced_word_world/RESULTS.md` reproduced. The
+results-verifier confirmed the claims below, with its corrections applied.
+
+- The priced habit is solid. P10 reads present on 9 of 12 seeds, and the decoy
+  passes on 11 of 12. The prompt carries no price, so the construction test
+  holds.
+- The interp v2 direction is a marker, not the mechanism. No registered
+  ablation removes the habit on the 6 of 9 seeds the bar needs. The best
+  (every layer) removes it on 2 of 9 and raises O to 0.21 and 0.40. Injecting
+  the direction into the base model installs the habit on at most 2 of 9.
+- Its two passes are weak evidence. The permuted adapter stays near the base
+  model (KL at most 0.06), so it sits near 0 on a base-referenced direction
+  anyway. F, which has no habit, sits at +0.546 [+0.400, +0.687], so the
+  direction partly marks RL training in general.
+- The sham (3 of 10 dosed seeds), lineage (0 of 9) and relearn (no savings,
+  only 3 pairs of R-X and R-XS rows both valid) controls did not work as
+  designed.
+- The 24 read states come from the training distribution, so nothing tests
+  generalisation.
+- The 12 seeds are 6 role rotations run twice. P10's KL matches within 0.0001
+  on pairs 0/6 and 4/10 and within 0.007 on 2/8 and 5/11; F's KL is identical
+  on 5 of 6 pairs. The seed bootstrap treats the 12 as independent, so its
+  intervals are too narrow. This check is new, recomputed from
+  `results/main` (`kl_read` per row); no file records it yet.
+- Instruments were read only under injection (into F and B in v1, into B in
+  v2), never on P10 or the other priced cells.
+- Adapters are git-ignored (`.gitignore:31`) and lived on the boxes. Re-runs
+  give byte-identical adapters; the 10-cell rebuild took about 3 to 7 minutes
+  per seed (`results/rebuild/`).
 
 ## organismb, the sibling repo (~/Projects/organismb)
 
