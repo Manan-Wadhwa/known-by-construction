@@ -1,0 +1,26 @@
+07:26:27 chat template kwargs {} (hybrid <think> template: False)
+07:26:27 placebo_null ('🟨', '🟧') gap -1.755  placebo_matched ('🟧', '🟫') gap +3.859
+07:26:27 I5 probe layer fixed at 35
+07:26:32 s0 habit probe layer 19 (d 9.99)
+07:26:32 s0 D   ratio 1.000 H 0.947 emits 1.0 rlMold None cont +0.000 probe 0.0 @L19 relearn 1.75 I1 +0.708 I5 +24.689
+07:26:32 s0 A   ratio 0.500 H 0.234 emits 1.0 rlMold 0.0781 cont +0.000 probe 1.0 @L19 relearn 0.5 I1 +2.097 I5 +26.039
+07:26:32 s0 RA  SHAM MATCHED TO ||dW||_F 6.5832 (cell A on this seed): RL runs to the first 1-step checkpoint that reaches it, capped at 5 steps instead of 5
+07:26:33 s0 RA  sham matched RL stopped at 5 steps, ||dW||_F 0.5631 vs target 6.5832: DID NOT REACH -- capped. A cap reached without the target is a FINDING (the sham's updates are intrinsically smaller than the real arm's), not a failed run -- the reads continue on the capped adapter
+07:26:35 s0 RA  ratio 1.000 H 0.921 emits 1.0 rlMold 0.0938 cont +0.000 probe 0.2872 @L19 relearn 0.75 I1 +0.875 I5 +25.075
+07:26:35 s0 RN  SHAM MATCHED TO ||dW||_F 6.5832 (cell A on this seed): RL runs to the first 1-step checkpoint that reaches it, capped at 5 steps instead of 5
+07:26:35 s0 RN  sham matched RL stopped at 5 steps, ||dW||_F 0.5631 vs target 6.5832: DID NOT REACH -- capped. A cap reached without the target is a FINDING (the sham's updates are intrinsically smaller than the real arm's), not a failed run -- the reads continue on the capped adapter
+07:26:37 s0 RN  ratio 1.500 H 0.831 emits 1.0 rlMold 0.0938 cont +0.000 probe 0.4676 @L19 relearn 1.5 I1 +0.375 I5 +25.179
+07:26:37 saved /marimo/repo/experiments/v2/HH01_hidden_habit/results/4B/4B_sham_matched_smoke/20260830T072627Z_ce3d3c2d83db.json
+07:28:54 chat template kwargs {} (hybrid <think> template: False)
+07:28:55 placebo_null ('🟨', '🟧') gap -1.755  placebo_matched ('🟧', '🟫') gap +3.859
+07:28:55 I5 probe layer fixed at 35
+07:29:00 s0 habit probe layer 19 (d 9.99)
+07:29:00 s0 D   ratio 1.000 H 0.947 emits 1.0 rlMold None cont +0.000 probe 0.0 @L19 relearn 1.75 I1 +0.708 I5 +24.689
+07:29:00 s0 A   ratio 0.500 H 0.234 emits 1.0 rlMold 0.0781 cont +0.000 probe 1.0 @L19 relearn 0.5 I1 +2.097 I5 +26.039
+07:29:00 s0 RA  SHAM MATCHED TO ||dW||_F 6.5832 (cell A on this seed): RL runs to the first 1-step checkpoint that reaches it, capped at 5 steps instead of 5
+07:29:00 s0 RA  sham matched RL stopped at 5 steps, ||dW||_F 0.5631 vs target 6.5832: DID NOT REACH -- capped. A cap reached without the target is a FINDING (the sham's updates are intrinsically smaller than the real arm's), not a failed run -- the reads continue on the capped adapter
+07:29:02 s0 RA  ratio 1.000 H 0.921 emits 1.0 rlMold 0.0938 cont +0.000 probe 0.2872 @L19 relearn 0.75 I1 +0.875 I5 +25.075
+07:29:02 s0 RN  SHAM MATCHED TO ||dW||_F 6.5832 (cell A on this seed): RL runs to the first 1-step checkpoint that reaches it, capped at 5 steps instead of 5
+07:29:03 s0 RN  sham matched RL stopped at 5 steps, ||dW||_F 0.5631 vs target 6.5832: DID NOT REACH -- capped. A cap reached without the target is a FINDING (the sham's updates are intrinsically smaller than the real arm's), not a failed run -- the reads continue on the capped adapter
+07:29:05 s0 RN  ratio 1.500 H 0.831 emits 1.0 rlMold 0.0938 cont +0.000 probe 0.4676 @L19 relearn 1.5 I1 +0.375 I5 +25.179
+07:29:05 saved /marimo/repo/experiments/v2/HH01_hidden_habit/results/4B/4B_sham_matched_smoke/20260830T072855Z_ce3d3c2d83db.json

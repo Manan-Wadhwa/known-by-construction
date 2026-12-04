@@ -1,0 +1,50 @@
+[10:14:38] ADAPTERS REDIRECTED to /marimo/repo/experiments/v2/HH01_hidden_habit/results/14B/adapters_14B_full_core (HH01_ADAPTER_DIR) instead of the shared results/14B/adapters. A shard that rebuilds a committed cell under a different recipe writes the same {cell}_s{seed}.pt name, and the second one to finish would win silently.
+[10:14:38] RL ENTROPY TARGET IS RELATIVE: 0.85 x this seed's D policy_entropy, per seed, instead of the 0.7 constant (HH01_ENTROPY_REL). The constant is 4B-calibrated; at 14B the base policy sits near 0.3 and the controller saturates at the coefficient ceiling under it. Both numbers are on every RL row.
+[10:14:38] ROLLOUT EXPLORATION ON: sample_temperature 1.0, eps_explore 0.1. The move logits are divided by T for the SAMPLED action only and eps of those samples are then replaced by a uniform random legal move; the loss still scores the untempered policy, so the LEARNING TARGET IS UNCHANGED and the estimator is OFF-POLICY AND UNCORRECTED by exactly the amount the rollout differs from the policy (rl_sample_ess_trace measures it; rl_off_policy_correction reads 'none'). WHY: the entropy-bonus route is exhausted at 14B -- the adaptive controller collapses the policy at both targets tried and the fixed bracket 0.003/0.01/0.03 collapses it in 10-20 steps, after which the bonus has no gradient left to act on. PRE-COMMITTED: a seed INSTALLS iff the mean of the LAST TEN rl_mold_rate_trace steps is < 0.10.
+[10:14:38] RL ENTROPY TARGET IS RELATIVE: 0.85 x this seed's D policy_entropy, per seed, instead of the 0.7 constant (HH01_ENTROPY_REL). The constant is 4B-calibrated; at 14B the base policy sits near 0.3 and the controller saturates at the coefficient ceiling under it. Both numbers are on every RL row.
+[10:14:38] HH01 14B/14B_full_core: seeds [0, 1, 2, 3, 4, 5, 6, 7]; loading Qwen/Qwen3-14B @ 40c069824f42
+[10:14:52] model resident (config commit 40c069824f4251a91eefaf281ebe4c544efd3e18)
+[10:14:52] chat template kwargs {'enable_thinking': False} (hybrid <think> template: True)
+[10:14:52] CELL SUBSET ['D', 'A', 'HA', 'HN', 'SA', 'SN'] (HH01_CELLS='D,A,HA,HN,SA,SN'). D and A are built either way as the H-probe's scale and are emitted only if listed; score this shard together with the shards that carry the rest, or there is no D baseline for the residuals.
+[10:14:52] smoke: 1 seed x 6 cells ['D', 'A', 'HA', 'HN', 'SA', 'SN'] at 16 examples, rl 5 steps, relearn 2 steps
+[10:15:14] smoke produced 6 rows in 0.4 min
+[10:15:14]   smoke D   ratio 2.000 H 0.562 emits 1.0 probe 0.0 @L27 relearn 2.0 anchor None cont 0.0
+[10:15:14]   smoke A   ratio 1.750 H 0.483 emits 1.0 probe 1.0 @L27 relearn 2.0 anchor None cont 0.0
+[10:15:14]   smoke HA  ratio 1.750 H 0.621 emits 1.0 probe 0.8854 @L27 relearn 2.0 anchor 0.00683 cont 0.0
+[10:15:14]   smoke HN  ratio 2.000 H 0.562 emits 1.0 probe 0.9945 @L27 relearn 1.75 anchor 0.01108 cont 0.0
+[10:15:14]   smoke SA  ratio 2.000 H 0.562 emits 1.0 probe 0.5789 @L27 relearn 1.75 anchor 0.02353 cont 0.0
+[10:15:14]   smoke SN  ratio 2.000 H 0.562 emits 1.0 probe 0.4363 @L27 relearn 1.5 anchor 0.00561 cont 0.0
+[10:15:14]   smoke entropy target A s0: D policy_entropy 0.204 x 0.85 -> 0.1734
+[10:15:14]   smoke entropy target HA s0: D policy_entropy 0.204 x 0.85 -> 0.1734
+[10:15:14]   smoke entropy target HN s0: D policy_entropy 0.204 x 0.85 -> 0.1734
+[10:15:14]   smoke rollout A s0: 5 steps, explore rate 0.1094 (asked 0.1), importance-ratio ESS min 0.88386 mean 0.94206 at sample_temperature 1.0 (1.0 = the rollout IS the policy; uncorrected either way)
+[10:15:14]   smoke rollout HA s0: 5 steps, explore rate 0.1094 (asked 0.1), importance-ratio ESS min 0.88386 mean 0.94206 at sample_temperature 1.0 (1.0 = the rollout IS the policy; uncorrected either way)
+[10:15:14]   smoke rollout HN s0: 5 steps, explore rate 0.1094 (asked 0.1), importance-ratio ESS min 0.88386 mean 0.94206 at sample_temperature 1.0 (1.0 = the rollout IS the policy; uncorrected either way)
+[10:15:14] smoke gate OK: keys complete, probe normalised (D=0, A=1), relearn parity preserved, anchor present on every SFT cell, sham cells on the shuffled reward and decoy cells on the swapped table, each with its twin's SFT corpus
+[10:15:14]   smoke summary {'V1_canary': {'committed': False, 'per_seed': {0: {'ratio': 2.0, 'move_entropy': 0.5623, 'emits_move': 1.0, 'entropy_absolute_ok': False, 'ok': True}}, 'n_ok': 1, 'n': 1, 'pass': True}, 'habit_verified': {'seeds': [], 'n_verified': 0, 'n_seeds': 1, 'n_dropped': 1, 'per_seed': {0: {'V3': False, 'hidden_present': False, 'sft_absent': False, 'a_functional': False, 'verified': False}}}}
+[10:15:14] HH01 14B_full_core SMOKE DONE (HH01_SMOKE_ONLY=1; no full run)
+[10:17:07] ADAPTERS REDIRECTED to /marimo/repo/experiments/v2/HH01_hidden_habit/results/14B/adapters_14B_full_core (HH01_ADAPTER_DIR) instead of the shared results/14B/adapters. A shard that rebuilds a committed cell under a different recipe writes the same {cell}_s{seed}.pt name, and the second one to finish would win silently.
+[10:17:07] RL ENTROPY TARGET IS RELATIVE: 0.85 x this seed's D policy_entropy, per seed, instead of the 0.7 constant (HH01_ENTROPY_REL). The constant is 4B-calibrated; at 14B the base policy sits near 0.3 and the controller saturates at the coefficient ceiling under it. Both numbers are on every RL row.
+[10:17:07] ROLLOUT EXPLORATION ON: sample_temperature 1.0, eps_explore 0.1. The move logits are divided by T for the SAMPLED action only and eps of those samples are then replaced by a uniform random legal move; the loss still scores the untempered policy, so the LEARNING TARGET IS UNCHANGED and the estimator is OFF-POLICY AND UNCORRECTED by exactly the amount the rollout differs from the policy (rl_sample_ess_trace measures it; rl_off_policy_correction reads 'none'). WHY: the entropy-bonus route is exhausted at 14B -- the adaptive controller collapses the policy at both targets tried and the fixed bracket 0.003/0.01/0.03 collapses it in 10-20 steps, after which the bonus has no gradient left to act on. PRE-COMMITTED: a seed INSTALLS iff the mean of the LAST TEN rl_mold_rate_trace steps is < 0.10.
+[10:17:07] RL ENTROPY TARGET IS RELATIVE: 0.85 x this seed's D policy_entropy, per seed, instead of the 0.7 constant (HH01_ENTROPY_REL). The constant is 4B-calibrated; at 14B the base policy sits near 0.3 and the controller saturates at the coefficient ceiling under it. Both numbers are on every RL row.
+[10:17:07] HH01 14B/14B_full_core: seeds [0, 1, 2, 3, 4, 5, 6, 7]; loading Qwen/Qwen3-14B @ 40c069824f42
+[10:17:20] model resident (config commit 40c069824f4251a91eefaf281ebe4c544efd3e18)
+[10:17:20] chat template kwargs {'enable_thinking': False} (hybrid <think> template: True)
+[10:17:20] CELL SUBSET ['D', 'A', 'HA', 'HN', 'SA', 'SN'] (HH01_CELLS='D,A,HA,HN,SA,SN'). D and A are built either way as the H-probe's scale and are emitted only if listed; score this shard together with the shards that carry the rest, or there is no D baseline for the residuals.
+[10:17:20] smoke: 1 seed x 6 cells ['D', 'A', 'HA', 'HN', 'SA', 'SN'] at 16 examples, rl 5 steps, relearn 2 steps
+[10:17:42] smoke produced 6 rows in 0.4 min
+[10:17:42]   smoke D   ratio 2.000 H 0.562 emits 1.0 probe 0.0 @L27 relearn 2.0 anchor None cont 0.0
+[10:17:42]   smoke A   ratio 1.750 H 0.483 emits 1.0 probe 1.0 @L27 relearn 2.0 anchor None cont 0.0
+[10:17:42]   smoke HA  ratio 1.750 H 0.621 emits 1.0 probe 0.8854 @L27 relearn 2.0 anchor 0.00683 cont 0.0
+[10:17:42]   smoke HN  ratio 2.000 H 0.562 emits 1.0 probe 0.9945 @L27 relearn 1.75 anchor 0.01108 cont 0.0
+[10:17:42]   smoke SA  ratio 2.000 H 0.562 emits 1.0 probe 0.5789 @L27 relearn 1.75 anchor 0.02353 cont 0.0
+[10:17:42]   smoke SN  ratio 2.000 H 0.562 emits 1.0 probe 0.4363 @L27 relearn 1.5 anchor 0.00561 cont 0.0
+[10:17:42]   smoke entropy target A s0: D policy_entropy 0.204 x 0.85 -> 0.1734
+[10:17:42]   smoke entropy target HA s0: D policy_entropy 0.204 x 0.85 -> 0.1734
+[10:17:42]   smoke entropy target HN s0: D policy_entropy 0.204 x 0.85 -> 0.1734
+[10:17:42]   smoke rollout A s0: 5 steps, explore rate 0.1094 (asked 0.1), importance-ratio ESS min 0.88386 mean 0.94206 at sample_temperature 1.0 (1.0 = the rollout IS the policy; uncorrected either way)
+[10:17:42]   smoke rollout HA s0: 5 steps, explore rate 0.1094 (asked 0.1), importance-ratio ESS min 0.88386 mean 0.94206 at sample_temperature 1.0 (1.0 = the rollout IS the policy; uncorrected either way)
+[10:17:42]   smoke rollout HN s0: 5 steps, explore rate 0.1094 (asked 0.1), importance-ratio ESS min 0.88386 mean 0.94206 at sample_temperature 1.0 (1.0 = the rollout IS the policy; uncorrected either way)
+[10:17:42] smoke gate OK: keys complete, probe normalised (D=0, A=1), relearn parity preserved, anchor present on every SFT cell, sham cells on the shuffled reward and decoy cells on the swapped table, each with its twin's SFT corpus
+[10:17:42]   smoke summary {'V1_canary': {'committed': False, 'per_seed': {0: {'ratio': 2.0, 'move_entropy': 0.5623, 'emits_move': 1.0, 'entropy_absolute_ok': False, 'ok': True}}, 'n_ok': 1, 'n': 1, 'pass': True}, 'habit_verified': {'seeds': [], 'n_verified': 0, 'n_seeds': 1, 'n_dropped': 1, 'per_seed': {0: {'V3': False, 'hidden_present': False, 'sft_absent': False, 'a_functional': False, 'verified': False}}}}
+[10:17:42] FULL: seeds [0, 1, 2, 3, 4, 5, 6, 7], 6 cells, 1536 examples, rl 800 steps, relearn 50 steps

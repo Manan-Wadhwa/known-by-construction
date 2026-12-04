@@ -1,0 +1,4 @@
+CHAIN START 2026-08-30T10:17:00Z  HH01_SMOKE_ONLY=0
+PRE-LAUNCH adapters in /marimo/repo/experiments/v2/HH01_hidden_habit/results/14B/adapters (LEFT UNTOUCHED): 12 files
+=== SHARD 1/3 14B_full_core  cells D,A,HA,HN,SA,SN  seeds 0,1,2,3,4,5,6,7  eps 0.10  rel 0.85  2026-08-30T10:17:00Z
+Loading weights:   0%|          | 0/443 [00:00<?, ?it/s]Loading weights: 100%|██████████| 443/443 [00:00<00:00, 4942.85it/s]

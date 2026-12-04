@@ -1,0 +1,8 @@
+CHAIN START 2026-08-30T07:16:21Z  mode=full
+=== SHARD 1/2 14B_exp_eps  eps_explore 0.10  sample_temperature 1.0  2026-08-30T07:16:21Z
+Loading weights:   0%|          | 0/443 [00:00<?, ?it/s]Loading weights: 100%|██████████| 443/443 [00:00<00:00, 4680.67it/s]
+STASHED 4 adapters -> /marimo/repo/experiments/v2/HH01_hidden_habit/results/14B/adapters_14B_exp_eps
+=== SHARD 2/2 14B_exp_temp  sample_temperature 1.5  eps_explore 0.0  2026-08-30T07:23:40Z
+Loading weights:   0%|          | 0/443 [00:00<?, ?it/s]Loading weights: 100%|██████████| 443/443 [00:00<00:00, 5126.28it/s]
+STASHED 4 adapters -> /marimo/repo/experiments/v2/HH01_hidden_habit/results/14B/adapters_14B_exp_temp
+CHAIN DONE 2026-08-30T07:30:30Z
