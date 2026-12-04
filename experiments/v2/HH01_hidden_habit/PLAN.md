@@ -640,3 +640,26 @@ Finish the rebuild, then sections 2 to 5 of Priority 2, then the LA pilot
 (this section's section 1). Then whichever new-seed option the user picks,
 with LA after each seed's build. Each output goes to the overseer with the
 verifier's verdict before it enters the paper.
+
+## 2026-12-04 (12:15Z): note on the rebuild as run
+
+A record, not a rule. Priority 2 section 1 passes on all 80 adapters. The
+4B rebuild reproduces the August adapters byte for byte: all 80 (ten kinds
+times seeds 0 to 7) have the sha256 recorded in the August rows. That holds
+for the hash each run logged at save time and for every later re-hash of
+the box folders (`rebuild_check_2026-12-04.py`, output in
+`rescore/rebuild_check_2026-12-04.txt`). Seed 1's D and A were built on both
+boxes and match on both. Seeds 0, 1 and 5 had some kinds built twice on the
+same box, also matching. The box mapping (seeds 0 to 3 on box 2, seeds 4 to
+7 and the seed 1 gate on box 1) comes from the session launch log, recorded
+in `results/4B/box_map_2026-12-04.txt`; no run file records it. The RA and RN
+reference hashes come from `4B_sham/..._RECONSTRUCTED.json`, which was
+rebuilt from the August progress hashes after a box died.
+
+Deviation: the rebuild ran as one sequential shard per box, then from 11:04Z
+as one-seed shards (three per box) after a user prompt about spare capacity.
+Results don't depend on this.
+
+Option C (32 new seeds, 8 to 39) launched at 12:00Z on both boxes, as
+`new_c1` to `new_c8` (relayed user decision; Priority 2b). Watchers run
+blind.

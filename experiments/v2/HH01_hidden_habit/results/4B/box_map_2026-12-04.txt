@@ -1,0 +1,15 @@
+# Which leased box ran each HH01 shard, 2026-12-04 (UTC launch times).
+# Source: the launch commands and launcher replies in session juliet; no run file records the box.
+# Both boxes: RTX PRO 6000 Blackwell, 96 GB (nvidia-smi, as read in session).
+gate_s0      box2  10:24:18
+gate_s1      box1  10:24:25
+rebuild_a    box2  10:36:58  seeds 0-3, stopped 11:03:51 after seed 0 and part of seed 1
+rebuild_b    box1  10:37:05  seeds 4-7, stopped 11:03:56 after seed 4 and part of seed 5
+rebuild_s1   box2  11:04:08
+rebuild_s2   box2  11:04:15
+rebuild_s3   box2  11:04:22
+rebuild_s5   box1  11:04:29
+rebuild_s6   box1  11:04:36
+rebuild_s7   box1  11:04:43
+new_q2       box2  12:00:51  queue: new_c1 (8-11), new_c2 (12-15), new_c3 (16-19), new_c4 (20-23)
+new_q1       box1  12:00:58  queue: new_c5 (24-27), new_c6 (28-31), new_c7 (32-35), new_c8 (36-39)

@@ -58,17 +58,18 @@ Updated 2026-12-04.
 
 ## juliet
 
-Updated 2026-12-04 11:45Z. Implementer for HH01. The overseer session is
+Updated 2026-12-04 12:15Z. Implementer for HH01. The overseer session is
 `overseer` (India).
 
-- Running: the rest of the rebuild as one-seed jobs, launched 11:04Z
-  (`rebuild_s1` to `rebuild_s3` on box 2, `rebuild_s5` to `rebuild_s7` on
-  box 1), projected to end about 12:10Z. One watcher per box pulls each job
-  into `results/4B/rebuild_s*/`.
-- Last results: the pre-registered gate passed (seed 0, D and A,
-  byte-identical). All 28 rebuilt adapters so far match August (seeds 0 and
-  4 complete; 9d0e2f8). A seed of ten kinds takes about 21 minutes. Three
-  jobs per box gave no throughput gain in one test (`results/4B/rebuild_timing_2026-12-04.txt`).
+- Running: the option C builds, launched 12:00Z. Box 2 runs `new_q2`
+  (chunks `new_c1` to `new_c4`, seeds 8 to 23), box 1 runs `new_q1`
+  (`new_c5` to `new_c8`, seeds 24 to 39), about 83 minutes a chunk. One
+  blind queue watcher per box (`hh01_watch_queue.sh`) pulls each chunk into
+  `results/4B/new_c*/`.
+- Last results: the rebuild passes on all 80 adapters, byte-identical to
+  August (`rescore/rebuild_check_2026-12-04.txt`; PLAN note 12:15Z). A seed
+  of ten kinds takes about 21 minutes. Three jobs per box gave no throughput
+  gain in one test.
 - The user picked option C (relayed by the overseer, 2026-12-04): 32 new
   seeds, 8 to 39, under Priority 2b (140c4bc). After the 80-adapter check,
   launch `box/hh01_queue.py` (chunks `new_c1` to `new_c8`, four seeds each;
