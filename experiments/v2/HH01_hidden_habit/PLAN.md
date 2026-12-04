@@ -382,3 +382,16 @@ any rebuild or read:
    section's output goes to the overseer with the verifier's verdict before
    it enters the paper. The cost table is rescaled with the gate's measured
    minutes and sent to the overseer.
+
+## 2026-12-04 (10:55Z): note on the reproducibility gate as run
+
+Recorded after the gate ran, so this is a record, not a rule. The
+pre-registered gate is seed 0's D and A. It ran as shard `gate_s0` on box 2
+and passed: both sha256 equal the August rows' `adapter_sha256`. Alongside it,
+seed 1's D and A ran on box 1 as shard `gate_s1`, launched in parallel before
+the gate's result. That run is outside this plan. The overseer agreed to it at
+launch as an extra byte-match and cross-box check. It also matched. No run
+file records the box; the shard-to-box mapping is from the launch log in this
+session (box 2 `gate_s0` and `rebuild_a`, box 1 `gate_s1` and `rebuild_b`).
+D has a zero adapter delta, so D's match tests only seeded init and save; A's
+match is the training-determinism test.

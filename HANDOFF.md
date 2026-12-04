@@ -65,12 +65,13 @@ Updated 2026-12-04 10:50Z. Implementer for HH01. The overseer session is
   with `HH01_CELLS=D,A,HA,HN,SA,SN,RA,RN,DA,DN`. Box 2 runs `rebuild_a`
   (seeds 0 to 3) and box 1 runs `rebuild_b` (seeds 4 to 7). One watcher per
   box (`box/hh01_watch.sh`, background task) pulls into `results/4B/rebuild_*/`.
-- Last result: both sha256 gates pass. `D_s0`, `A_s0` (box 2) and `D_s1`,
-  `A_s1` (box 1) are byte-identical to the August rows' `adapter_sha256`
-  (`results/4B/gate_s*/adapter_sha256.txt`). A gate run of D and A on one seed
-  took about 2 minutes, so the plan's cost table (51 minutes a seed) is far
-  too high. The results-verifier check of this claim was in flight; send the
-  gate result and real timings to the overseer once it reports.
+- Last result (verified): the pre-registered gate (seed 0, D and A, box 2)
+  passes; `D_s0` and `A_s0` are byte-identical to the August rows'
+  `adapter_sha256`. An extra check outside the plan, seed 1 on box 1, also
+  matched, so 4 of 4 match (`results/4B/gate_s*/adapter_sha256.txt`). D has a
+  zero delta, so only A tests training determinism. One seed of D and A took
+  about 100 seconds of full run, so the cost table (51 minutes a seed) is far
+  too high.
 - Next: when the rebuild lands, compare all 80 adapters' sha256, send the
   overseer the per-adapter match and the rescaled cost table, then sections 2
   to 5 in order. New seeds (section 6) wait for the user.
