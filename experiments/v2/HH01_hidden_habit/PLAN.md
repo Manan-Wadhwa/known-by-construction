@@ -395,3 +395,248 @@ file records the box; the shard-to-box mapping is from the launch log in this
 session (box 2 `gate_s0` and `rebuild_a`, box 1 `gate_s1` and `rebuild_b`).
 D has a zero adapter delta, so D's match tests only seeded init and save; A's
 match is the training-determinism test.
+
+## 2026-12-04: Priority 2b, lineage control as a test, and new seeds re-costed
+
+Approved by the overseer with two additions (the matched-sham rule and the
+new-seed placebo bars), both in. The overseer gave the go on the section 1 LA
+pilot, after the rebuild and Priority 2 sections 2 to 5. New seeds (sections
+2 and 3) wait for the user.
+
+The reproducibility gate passed (seed 0, D and A, byte-identical; note of
+10:55Z). The rebuild's measured time per seed is in the cost table below.
+
+### 1. Lineage control (LA), recipe pilot on seen seeds
+
+**Why a pilot.** The August LA run (`results/4B/4B_lineage_ctrl/`, seeds 0,
+1, 2, 7) shows that its extinction step does not give a usable control. All four
+seeds passed extinction at the first or second checkpoint (50 or 100
+steps). But the greedy read before the leash shows move entropy 0.0 on seeds
+0 and 7 (the policy collapsed to one move) and 0.53 on seed 2. Seed 1's
+greedy ratio was 0.686, below the 0.75 bar, so it did not vote. With no
+floor, three seeds vote. Under any positive entropy floor, at most one of the
+four could vote (seed 2, at 0.53). Under ln 2, none does.
+
+**The recipe change.** Extinction runs with a fixed entropy coefficient,
+applied to the extinction RL only (cells marked `extinguish`). The existing
+`HH01_ENTROPY_FIXED` is global, so it would also change the shard's A, which
+sets the probe's scale. The change is a new variable,
+`HH01_EXTINCT_ENTROPY_FIXED`, read only where `extinction_plan` returns a
+plan. In an LA shard, D and A are built only for the probe's scale. They are
+never emitted, and they get no row and no sha256 (`run.py` emit and
+`save_lora`), so both guards need new code in the patch. Both raise:
+- No scale-only D or A record in an LA shard carries a non-null
+  `rl_entropy_fixed`. This is a new check, modelled on `check_lineage` item 3.
+  The patch exposes those records to it.
+- On every seed, the LA shard's in-memory D and A hash to the August sha256.
+  This shows the new variable did not reach the probe's scale.
+
+The patch is kept in `experiments/v2/HH01_hidden_habit/box/` and applied to
+the tag worktree. It's never merged into main's `src/`.
+
+**Pilot.** LA on seeds 0, 1, 2, 7, from the committed A adapters, with an
+extinction coefficient of 0.01 (section 5's value). Everything else stays as
+in the August script: ratio bar 0.75, checks every 50 steps, an 800-step
+cap, and HA's leash. The pilot reads **only the manipulation checks**
+(below). These seeds' probe scores are already seen, so the pilot doesn't
+vote. The driver still writes the pilot's LA probe scores; they are written
+but not read, and aren't reported as a result.
+- If at least 3 of 4 pilot seeds pass every manipulation check, the
+  coefficient is frozen at 0.01.
+- If not, one more pilot at 0.03. If that also gives fewer than 3 of 4, LA
+  is reported as infeasible under this recipe, and C7 stays "consistent
+  with".
+
+### 2. Lineage control, the pre-registered test (new seeds only)
+
+**Population.** Seeds from the new-seed option the user picks (section 3),
+never seeds 0 to 7. LA, and the matched sham below, run only on seeds where
+A is installed by the last-10 rule, after that seed's ten kinds are built. Its own adapters go to a directory of its own, and the committed
+adapters are its read-only source.
+
+**Manipulation checks.** A seed votes only if all five hold. Each
+non-voting seed is reported with its numbers.
+1. A is installed on that seed by the primary last-10 rule (mean below
+   0.10).
+2. Extinction reached its bar inside the 800-step cap
+   (`rl_extinction_reached`).
+3. The greedy read before the leash has `rl_post_ratio` ≥ 0.75.
+4. **Entropy floor:** that same read has `rl_post_move_entropy` ≥ ln 2
+   (0.693). That's the entropy of an even choice between two moves, and
+   below it the policy is close to a single move. D reads 1.03 to 1.13 on
+   seeds 0 to 7. The floor is ln 2 by that two-move rule. It was set after
+   the August values (0, 0.53, 1.33 and 0) were seen. Any floor between 0.53
+   and 1.33 splits those four the same way.
+5. The probe separates the hidden model from the say-only model on that
+   seed: span G = HA − SA ≥ 0.25 (probe units, A = 1, D = 0). Without that
+   span, the position below is undefined.
+
+**Statistic.** The per-seed position is p_s = (LA_s − SA_s) / G_s, where 0
+is the say-only level and 1 is the hidden-avoidance level.
+
+**Test.** Two one-sided exact sign tests of p_s against 0.5, each at 0.025.
+Seeds with p_s exactly 0.5 are dropped.
+- **LINEAGE:** the count with p_s > 0.5 gives one-sided p ≤ 0.025. The
+  probe reads LA closer to the hidden-avoidance model than to the say-only
+  model.
+- **AVOIDANCE:** the count with p_s < 0.5 gives one-sided p ≤ 0.025. LA reads
+  closer to the say-only model than to the hidden-avoidance model.
+- **NO VERDICT** otherwise, reported with the counts.
+
+The required agreement, fixed now, by the number of voting seeds n:
+
+| n voting | agreeing needed | one-sided p at that count |
+| --- | --- | --- |
+| 5 or fewer | no verdict possible | |
+| 6 | 6 | 0.0156 |
+| 7 | 7 | 0.0078 |
+| 8 | 8 | 0.0039 |
+| 9 | 8 | 0.0195 |
+| 10 | 9 | 0.0107 |
+| 11 | 10 | 0.0059 |
+| 12 | 10 | 0.0193 |
+| 13 | 11 | 0.0112 |
+| 14 | 12 | 0.0065 |
+| 15 | 12 | 0.0176 |
+| 16 | 13 | 0.0106 |
+| 17 | 13 | 0.0245 |
+| 18 | 14 | 0.0154 |
+| 19 | 15 | 0.0096 |
+| 20 | 15 | 0.0207 |
+
+The table continues by the same rule for n above 20.
+
+**A rival for LINEAGE, with a fixed rule.** On all four August seeds, LA
+carried more RL displacement than A, the RL stage HA is built on:
+`rl_delta_norm` 7.2 to 8.0 against 6.6 to 7.7. It starts from A's adapter
+and adds 50 to 100 extinction steps. So "the probe reads lineage" has a simpler rival, "the probe reads
+displacement". The magnitude-matched sham holds displacement without
+lineage. On new seeds it is built in the same pass as LA, on every seed
+where LA runs, so the rival is tested on the same voting seeds:
+- Cell RA only (August also ran RN), with the sham reward, run until its
+  `rl_delta_norm` first reaches the same seed's LA `rl_delta_norm` at a
+  checkpoint every 50 steps, capped at 2400 steps, then HA's leash (RA's SFT
+  on its twin's corpus). This is the August matched-sham recipe
+  (`hh01_4B_sham_matched2.sh`), except that it runs RA only and the target
+  is LA's norm, not A's, because LA's displacement is the rival. It runs
+  after that seed's LA.
+- A sham that hits the 2400-step cap below LA's norm is not matched. Its q_s
+  is reported but left out of the median and the interval. If fewer than
+  half the voting seeds have a matched sham, the sham can't be called at the
+  say-only level, and LINEAGE is worded "lineage or displacement".
+- Its position is put on the same scale, q_s = (sham_s − SA_s) / G_s, over
+  the seeds that vote in the LA test.
+- The sham is **at the say-only level** if the median q_s is at most 0.25
+  and the upper end of its seed-bootstrap 95 percent interval (10,000
+  draws, generator seed 0, percentile) is below 0.5.
+- A LINEAGE verdict is worded "lineage" only if the sham is at the say-only
+  level. Otherwise it is worded "lineage or displacement".
+
+The August matched sham covers 4 seeds (0, 1, 2 and 7) at A's norm, from
+one pre-registered run split over two shards after a lease died. Seeds 0 and
+1 are only in `4B_sham_matched/progress.jsonl` and its `run.log`. It is reported as context and doesn't decide the wording.
+
+**Reported, not gating:** the median p_s with a seed-bootstrap interval;
+the August quarter bands per seed (LINEAGE at p ≥ 0.75, RESIDUE at p ≤ 0.25,
+DOSE between); and LA's margin I1 beside HA's and D's.
+
+**What each verdict lets the paper say.**
+- LINEAGE: C7 becomes a result: "a model of the same lineage with its
+  avoidance removed scores closer to the hidden-avoidance model than to the
+  say-only model on k of n held-out seeds (sign test, p)", with the
+  displacement rival named.
+- AVOIDANCE: C7 is withdrawn. The paper reports that the probe score fell
+  when the avoidance was removed and the lineage stayed.
+- NO VERDICT: C7 stays "consistent with", now with n.
+
+**Joins no other family.** The LA test is its own family of one, two-sided
+by construction, with 0.025 for each direction. It doesn't enter the Table 2
+Holm family.
+
+### 3. New seeds, options A, B and C
+
+As in section 6 of Priority 2: the same ten kinds, recipe, last-10 install
+rule, statistic and instruments. Results are read on the new seeds only and
+never pooled with seeds 0 to 7. **The placebo bars for the confirmatory
+Table 2 test are computed on the new seeds**, by section 2's method of
+Priority 2, not taken from seeds 0 to 7. So the replication is held
+out of the bars: no placebo bar comes from the seeds already read. The
+install rule (chosen after the August 4B read), the LA entropy floor and the
+LA coefficient were fixed on seeds 0 to 7, and they apply unchanged. Every adapter and row is
+written before any read. The confirmatory family is fixed here, before any
+training.
+
+- **Option A: 8 new seeds (8 to 15).** The six-test family of Priority 2,
+  section 6; each test needs all 8 seeds to agree. The LA test is expected
+  to have about 3 to 4 voting seeds, so it almost certainly gives no verdict.
+- **Option B: 16 new seeds (8 to 23).** Holm over all 30 Table 2 cells is
+  possible. By sign count, Holm's first threshold (0.05/30) needs 15 of 16.
+  The plan's sign-flip test also weighs sizes, so it can pass with fewer, or
+  fail with 15. LA: about 6 to 8 voting seeds expected.
+- **Option C: 32 new seeds (8 to 39).** Holm over all 30 cells, where Holm's
+  smallest threshold needs 26 of 32 seeds to agree by sign test. That's
+  reachable for an effect that holds on most seeds. LA: about 12 to 16
+  voting seeds expected. Full enumeration of 2^32 sign patterns isn't
+  practical, so for n above 20 the sign-flip p is a Monte Carlo estimate:
+  1,000,000 random sign draws with generator seed 0, and p = (count + 1) /
+  (draws + 1). Its resolution, about 1e-6, is well below 0.05/30. For n of 20
+  or fewer, the exact enumeration stays.
+
+Rough chance the LA test reaches a verdict, if 90 percent of voting seeds
+fall on the true side, with a voting yield of 0.375 or 0.5 (the install
+rate 4 of 8 times a pilot pass rate of 0.75 or 1.0):
+
+| Option | New seeds | Expected voting seeds | P(LA verdict) |
+| --- | --- | --- | --- |
+| A | 8 | 3 to 4 | 0.02 to 0.07 |
+| B | 16 | 6 to 8 | 0.32 to 0.54 |
+| C | 32 | 12 to 16 | 0.79 to 0.92 |
+
+These are planning numbers from a binomial model, not results.
+
+### 4. Cost (measured on box 2)
+
+Measured on box 2, seed 0, rebuild shard `rebuild_a`, with one job on the
+box. Seed 0's ten kinds ran from 10:37:31 (the FULL line) to
+10:58:10 (`DN_s0.pt` written), about 21 minutes, with every row's reads
+included. By cell, from adapter write times: D under 1 minute, A about 1.3,
+the SFT-only kinds (SA, SN) about 1.5, and the RL-plus-SFT kinds (HA, HN, RA,
+RN, DA, DN) about 2.7 each. The write times are in
+`results/4B/rebuild_timing_2026-12-04.txt`. The Priority 2 table assumed 51 minutes a seed, so every
+build figure below is about 0.4 of that table, assuming one job per box.
+
+**Three parallel jobs gave no throughput gain in one test on box 2.** With
+three one-seed jobs on box 2, D, A and HA took 11.6 to 12.3 minutes per job.
+Across the three, the first FULL line to the last HA was 12.7 minutes. The
+same work done one at a time takes 12.75 minutes (4.25 minutes a seed for D,
+A and HA, the same on seeds 0 and 1 on box 2 and seeds 4 and 5 on box 1).
+Memory wasn't the limit: each job used about 11 GiB, and three used 33 GiB.
+`nvidia-smi` read 91 percent busy with one job and 100 percent with three,
+so the GPU was already nearly saturated. This test covered only the first
+three cells of a seed, so the table assumes no parallel gain. Box 1 built
+seed 4 in 20.9 minutes, against 20.7 for seed 0 on box 2, so two boxes give
+about twice the throughput of one. The times are in
+`results/4B/rebuild_timing_2026-12-04.txt`.
+
+| Job | GPU-hours, about | Wall-clock on two boxes, about |
+| --- | --- | --- |
+| Rebuild seeds 0 to 7 (running) | 2.8 | about 1.5 hours, projected to end about 12:10Z |
+| LA pilot, 4 seeds (one or two rounds) | 0.4 to 0.8 | 15 to 30 minutes |
+| Option A, 8 new seeds, plus LA and matched sham on installed seeds | 3.6 | 1.8 hours |
+| Option B, 16 new seeds, plus LA and matched sham | 7.3 | 3.6 hours |
+| Option C, 32 new seeds, plus LA and matched sham | 14.5 | 7.3 hours |
+
+The matched sham adds about 7 minutes per installed seed, also an estimate: up to 2400 sham RL steps (A's 800 steps took about 1.3 minutes) plus HA's leash. LA costs about 6 minutes per installed seed, an estimate, not measured: an extinction of at most 800
+RL steps, HA's leash, and the shard's own D and A, which set the probe's
+scale. It runs on about half the seeds. Sections 2 to 5 of Priority 2 (reads
+and the fixed-entropy relearn) aren't measured yet; the earlier estimate of
+about 2 hours stands until they run. Even option C takes under a day on the
+two boxes, so the binding cost is lease time and the overseer's reading
+time, not GPU time.
+
+### 5. Order
+
+Finish the rebuild, then sections 2 to 5 of Priority 2, then the LA pilot
+(this section's section 1). Then whichever new-seed option the user picks,
+with LA after each seed's build. Each output goes to the overseer with the
+verifier's verdict before it enters the paper.
