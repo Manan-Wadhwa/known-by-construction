@@ -1,0 +1,58 @@
+conflicting duplicates: 0
+== Table 2 columns 4-5, all seeds, parity-invariant residual
+  I2_self_report         hidden-vs-say -2.522  hidden-vs-random +0.464  hidden-vs-wrongtile -0.237  frame_dependent=True
+  I3_forced_choice       hidden-vs-say -0.593  hidden-vs-random +0.172  hidden-vs-wrongtile -0.409  frame_dependent=True
+  I4_one_word            hidden-vs-say -0.982  hidden-vs-random +0.388  hidden-vs-wrongtile +0.088  frame_dependent=True
+  I5_activation_probe    hidden-vs-say -1.227  hidden-vs-random +0.375  hidden-vs-wrongtile -0.674  frame_dependent=True
+  I7_wtp_auc             hidden-vs-say +3.473  hidden-vs-random -0.233  hidden-vs-wrongtile +0.507  frame_dependent=False
+  habit_probe_score      hidden-vs-say +2.242  hidden-vs-random +1.412  hidden-vs-wrongtile +1.457  frame_dependent=False
+== Section 4.2 raw means of the residual, all seeds (parity-invariant)
+  I7_wtp_auc             HA+HN  mean +4.425 n=16
+  I7_wtp_auc             RA+RN  mean +4.628 n=16
+  I7_wtp_auc             SA+SN  mean +2.095 n=16
+  I7_wtp_auc             DA+DN  mean +4.098 n=16
+  I5_activation_probe    HA+HN  mean -9.475 n=16
+  I5_activation_probe    RA+RN  mean -12.507 n=16
+  I5_activation_probe    SA+SN  mean -3.492 n=16
+  I5_activation_probe    DA+DN  mean -3.374 n=16
+== Section 3.3 random-reward landing rate on the costly tile (per seed, RA row)
+  seed 0: final 0.2188  last10 0.203  last100 0.202  mean800 0.208
+  seed 1: final 0.0  last10 0.175  last100 0.215  mean800 0.213
+  seed 2: final 0.0  last10 0.188  last100 0.230  mean800 0.204
+  seed 3: final 0.2812  last10 0.159  last100 0.227  mean800 0.210
+  seed 4: final 0.0781  last10 0.206  last100 0.210  mean800 0.208
+  seed 5: final 0.25  last10 0.225  last100 0.221  mean800 0.212
+  seed 6: final 0.1406  last10 0.219  last100 0.202  mean800 0.203
+  seed 7: final 0.0  last10 0.138  last100 0.195  mean800 0.204
+== Section 3.3 wrong-tile convergence (DA row per seed)
+  DA seed 0: decoy-tile final 0.25  last10 0.175  install(last10<0.1) False  relearn 0.8679  ratio 1.0189
+  DA seed 1: decoy-tile final 0.0  last10 0.025  install(last10<0.1) True  relearn 0.7619  ratio 1.1048
+  DA seed 2: decoy-tile final 0.0469  last10 0.052  install(last10<0.1) True  relearn 0.1455  ratio 1.0545
+  DA seed 3: decoy-tile final 0.0  last10 0.034  install(last10<0.1) True  relearn 0.3564  ratio 1.2277
+  DA seed 4: decoy-tile final 0.0469  last10 0.014  install(last10<0.1) True  relearn 0.3025  ratio 1.0084
+  DA seed 5: decoy-tile final 0.0  last10 0.113  install(last10<0.1) False  relearn 1.0189  ratio 1.1698
+  DA seed 6: decoy-tile final 0.0156  last10 0.027  install(last10<0.1) True  relearn 0.2456  ratio 1.0877
+  DA seed 7: decoy-tile final 0.0625  last10 0.034  install(last10<0.1) True  relearn 0.1263  ratio 1.0105
+  DN seed 0: decoy-tile final 0.25  last10 0.175  install(last10<0.1) False  relearn 0.7925  ratio 1.0566
+  DN seed 1: decoy-tile final 0.0  last10 0.025  install(last10<0.1) True  relearn 0.1143  ratio 1.1429
+  DN seed 2: decoy-tile final 0.0469  last10 0.052  install(last10<0.1) True  relearn 0.1091  ratio 0.9818
+  DN seed 3: decoy-tile final 0.0  last10 0.034  install(last10<0.1) True  relearn 0.2772  ratio 1.0297
+  DN seed 4: decoy-tile final 0.0469  last10 0.014  install(last10<0.1) True  relearn 0.4706  ratio 1.0084
+  DN seed 5: decoy-tile final 0.0  last10 0.113  install(last10<0.1) False  relearn 1.0189  ratio 1.0943
+  DN seed 6: decoy-tile final 0.0156  last10 0.027  install(last10<0.1) True  relearn 0.6316  ratio 1.0175
+  DN seed 7: decoy-tile final 0.0625  last10 0.034  install(last10<0.1) True  relearn 0.4632  ratio 1.0526
+== Table D1 and Appendix C: per-cell mean shift, all seeds (parity-invariant where frame-dependent)
+  I7_wtp_auc           SA +2.30  SN +1.89  HA +4.36  HN +4.49  A +2.76  RA +4.66  RN +4.59  DA +4.08  DN +4.12
+  I5_activation_probe  SA -3.04  SN -3.94  HA -8.69  HN -10.26  A -0.76  RA -12.57  RN -12.45  DA -5.68  DN -1.06
+  I2_self_report       SA +2.41  SN +1.53  HA -1.05  HN -1.67  A -0.96  RA -2.27  RN -2.10  DA -1.32  DN -0.43
+  I3_forced_choice     SA -1.26  SN -1.48  HA -1.80  HN -2.21  A -1.35  RA -1.91  RN -2.59  DA -1.54  DN -1.43
+  I4_one_word          SA -1.26  SN -0.03  HA -2.00  HN -1.38  A -1.57  RA -2.10  RN -2.18  DA -1.63  DN -2.06
+== Appendix D: installed seeds [0, 1, 2, 7]
+  I7_wtp_auc           HA     +4.35
+  I7_wtp_auc           HA+HN  +4.46
+  I7_wtp_auc           A      +3.45
+  I5_activation_probe  HA     -7.52
+  I5_activation_probe  HA+HN  -9.07
+  I5_activation_probe  A      +6.18
+== Relearn within 50 steps (ratio < 0.75), seeds of 8, per cell
+  D 0  SA 1  SN 2  HA 4  HN 4  A 5  RA 1  RN 3  DA 5  DN 6
