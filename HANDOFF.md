@@ -156,6 +156,12 @@ now session `known-by-construction-7f`; its old socket is gone.
   pulled. Go given for the section 2 placebo-read code tonight (approved
   Priority 2), pre-registered and tested on seeds 0 to 7 first, run on the
   boxes while the new adapters still exist there.
+- Placebo-read test failed its 5% rule on A (d98f2bf): reloaded fp16
+  adapters move I3, I4, I6a and I6b by 14 to 18% of the August SD; D is
+  exact. Go on keeping the primary as pre-registered, a like-for-like table
+  reported only, and the 5% rule recorded as failed, after an fp32
+  in-process check confirms fp16 is the cause. Seeds 24 to 39 are being
+  rebuilt for these reads (old box 1's adapters were lost).
 - Pending user: the LA call, the watcher restart in the morning, and the push to GitHub
   (doc links point at main).
 - Gotchas: a lower HH01 margin means less avoidance. The replication is not
