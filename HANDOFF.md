@@ -108,11 +108,17 @@ now session `known-by-construction-7f`; its old socket is gone.
   install), so the LA pilot must show a voting rate first, with the low-rate
   fallback written as a dated note before the pilot. A small wording bug:
   with no voters the matched-sham line should print no verdict.
-- Next: get box 1's lease end from the user (only the molab page shows it);
-  if it's before 19:15Z, move new_c3 to box 2. Then review the LA pilot and
-  Priority 2 sections 2 to 5.
-- Pending user: the push to GitHub (doc links point at main), and box 1's
-  lease time.
+- Night of 12-04 (user asleep from about 17:45Z): box 1's lease ends about
+  19:40Z and won't be renewed. juliet pulls new_c8 and new_c3 before then,
+  or requeues them on box 2. The LA pilot runs on box 2 after its builds
+  (about 21:30Z) and after the G fix note. Box 2 may end about 06:20Z.
+- Open with juliet: G (HA − SA) is both a vote check and p_s's
+  denominator. Asked for a split-half G or a no-G sensitivity line, as a
+  dated note before any new-seed LA row exists.
+- Next: review the night's PLAN notes, the pilot and Priority 2 sections 2
+  to 5.
+- Pending user: the push to GitHub (doc links point at main), and a box
+  renewal in the morning if more GPU time is needed.
 - Gotchas: a lower HH01 margin means less avoidance. The replication is not
   fully held out (install rule, entropy floor, LA coefficient come from
   seeds 0 to 7). Laptop pullers die on a reboot; pull each chunk at once.
