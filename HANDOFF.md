@@ -138,6 +138,11 @@ now session `known-by-construction-7f`; its old socket is gone.
 - Morning: the user okays watchers, then pull box 2 (requeue, due about
   22:10Z) and box 1 (new_c3, pilot) before their leases end (about 07:10Z
   and 07:30Z). Then review the pilot's voting rate.
+- 20:10Z: both boxes up, never reset. new_c3a/b and new_c1a, c1b, c2a
+  finished. LA pilot 001 stopped at its smoke but exited rc 0. The patch
+  is fixed (7e8159d), and pilot 002 is running. Asked juliet for a blind
+  success check on every chunk (row counts and adapter hashes), since rc 0
+  isn't proof, and for pilot 002's manipulation checks only.
 - Pending user: the watcher restart in the morning, and the push to GitHub
   (doc links point at main).
 - Gotchas: a lower HH01 margin means less avoidance. The replication is not
