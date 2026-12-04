@@ -152,6 +152,10 @@ now session `known-by-construction-7f`; its old socket is gone.
   Infeasible under this recipe; C7 stays "consistent with". Extinction
   collapses the policy to one move on most seeds. Recommend to the user:
   report it, and move lineage to the weight-space follow-up.
+- 22:00Z: all 32 new seeds built and checked blind (f267bb4); nothing
+  pulled. Go given for the section 2 placebo-read code tonight (approved
+  Priority 2), pre-registered and tested on seeds 0 to 7 first, run on the
+  boxes while the new adapters still exist there.
 - Pending user: the LA call, the watcher restart in the morning, and the push to GitHub
   (doc links point at main).
 - Gotchas: a lower HH01 margin means less avoidance. The replication is not
