@@ -35,6 +35,10 @@ Updated 2026-12-04.
   4B HH01 adapters are on disk. The camera-ready paper says the lineage
   control was not run, but it ran on 2026-08-30. The August HH01 raw files are
   only on tag `archive/dm-hh01-wip-2026-08-30`.
+- Target (user, 2026-12-04): ICML 2027 main track, with the abstract due 2027-01-14 and the paper 2027-01-22
+  AoE. The paper is already on arXiv, which ICML allows. A proposed plan (HH01 core, ENV03 in only if
+  clean by about 2027-01-05, a scrap list, and weight-space writes for the ENV03 sham and lineage
+  controls) was sent to session known-by-construction-34. The user has not approved it yet.
 - The last full takeover prompt is `archive/maze/docs/HANDOFF-2026-10-10.md`.
   Its paths into `digital_minds` and its `env03` worktree now mean this repo's
   root.
