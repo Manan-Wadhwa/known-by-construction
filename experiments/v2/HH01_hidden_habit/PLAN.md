@@ -1448,3 +1448,28 @@ inserted before `def run(` in a copy of the tag's run.py (sha256
 1e3d6e7c…), with the one call site changed to `_fp16_check_measure`.
 `RESULTS.md` starts here, with two verified seen-seed sections: the LA
 pilot and the fp16 sensitivity.
+
+## 2026-12-04 (22:26Z): verifier sign-off on the read code; reads on seeds 8 to 23 launch
+
+The results-verifier signed off on the fixed read code: yes, with
+corrections. Nothing prints a value in real mode, and no error exits 0.
+Corrections applied before launch:
+- Wording for 3068c67: "On seed 0's A (one organism, six fields, 4
+  decimals), the in-process fp16 read equals the reloaded read, so the load
+  path adds no measurable gap there. fp16 rounding accounts for all of it."
+- `--check` now also requires the four `__reloaded` fields, finite.
+  `merge_placebo` refuses a placebo row whose `adapter_sha256` differs
+  from its build row's. Root suite: 382 passed, 1 skipped. The
+  confirmatory test-mode output is unchanged.
+- Sources of the expect files, including the box chunk JSONs' sha256 for
+  seeds 8 to 23, and both arm (a) adapter hashes, are in
+  `box/expect/SOURCES_2026-12-04.txt`. `exp_test_s0127.json` was hand-built;
+  its hashes equal make_expect's output on the same August files.
+- The arm (a) wrapper is in the repo since 73cf403.
+
+Launch: `box/placebo_reads.py` (sha256 as committed here) runs on box 2
+for seeds 8 to 15 and 20 to 23 (`new_placebo/s8-15_20-23.json`), and on
+box 1 for seeds 16 to 19 (`new_placebo/s16-19.json`). Each runs beside
+the rebuild queues, followed by `--check` on the box. Seeds 24 to 39
+follow once the rebuild ends. Outputs stay on the boxes until the morning
+pull.

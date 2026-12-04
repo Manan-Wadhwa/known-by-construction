@@ -113,6 +113,8 @@ def merge_placebo(rows, prow_list):
     full = 0
     for r in rows:
         p = key.get((r["cell"], r["seed"]), {})
+        if p and p.get("adapter_sha256") != r.get("adapter_sha256"):
+            sys.exit(f"REFUSED: placebo read for {(r['cell'], r['seed'])} is from another adapter")
         for inst in OWN_PLACEBO:
             for k in ("placebo_null", "placebo_matched", "reloaded"):
                 f = f"{inst}__{k}"

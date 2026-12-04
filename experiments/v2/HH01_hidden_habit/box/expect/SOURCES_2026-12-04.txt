@@ -1,0 +1,17 @@
+# Sources of the placebo-read expect files (hashes and settings only). Recorded 22:25Z 2026-12-04.
+# exp_s24-39.json: make_expect.py on the committed results/4B/new_c5..new_c8 run JSONs (16 seeds, 160 hashes).
+# exp_test_s0127.json: hand-built from the August PAPER_SET rows (D and A, seeds 0,1,2,7); hashes equal make_expect's output on the same files.
+# exp_s16-19.json and exp_s8-15_20-23.json: make_expect.py on the box (output: 4 seeds 40 hashes; 12 seeds 120 hashes), from these box files:
+box1 new_c3a/20261204T182954Z_6541916713f5.json 41f1d12352a5232dcc6e5ead3a61256aa03e067254bd4729f856f875ebce3ca3
+box1 new_c3b/20261204T191504Z_3d966026a6e6.json 7ffdb74e1ba2a226a8d1c830a64531d725c7d38370d69f6eb10b7f086e815972
+box1 exp_s16-19.json fda62e759ac7769fd2071e4e663619efb333b5015b6948638e6fbd23b18fe5a4
+box2 new_c1a/20261204T175719Z_1de68d5201c3.json 5f1bfe57cef9deb4960a8ef9a1de4b49f9698b0126ef71646df43baa2e880017
+box2 new_c1b/20261204T183842Z_ce34e7f25238.json 5bf1d1c7f874f388b4ea1695798c504607cb14efc87899cf6a81add05bbe644f
+box2 new_c2a/20261204T191847Z_260aa832ac2f.json e214f9af5bbc3b3f221f0933adfa1c643aa42bbd5c70e75952db0221d15ba919
+box2 new_c2b/20261204T195842Z_114b156b4529.json 5a6357ad219d9daa869b0a52e1309eacca8904414c3208508cde6b8816107d26
+box2 new_c4a/20261204T203841Z_a7e58908f9bf.json bc9a6cbc885a6d43b79d8292fdbeadd3aa8d7790f8cfd52ca65e92de9632ea2f
+box2 new_c4b/20261204T211907Z_970a3bc2f305.json 2ec6a2be74fbec6fde373e8ab6f3256bb17a6ec55dd5578676af4528ec40047a
+box2 exp_s8-15_20-23.json 4e4700d38d8f776add1860e3f2e744186b98bd0783236a5f154840d817a3e1e7
+# arm (a) adapters, /marimo/hh01_fp16/adapters_tmp on box 1 (read 22:18Z):
+box1 A_s0.pt e632420442b1721967f0c09630b5f5463532b8e66b7d08ced7d9d563cdd94156
+box1 D_s0.pt 0dab8a17f773ed02e58efc2b821908d592669060617a26a599db2c2f12003c65

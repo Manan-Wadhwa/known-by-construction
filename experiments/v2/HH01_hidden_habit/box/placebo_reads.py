@@ -63,7 +63,8 @@ def check(out, seeds, exp):
     meta_ok = meta["placebos"] == PLAN_PAIRS and meta["layer"] == PLAN_LAYER and not meta["test"]
     want = {(s, k) for s in seeds for k in KINDS}
     got = {(r["seed"], r["cell"]): r for r in rows}
-    fin = sum(all(isinstance(r.get(f), (int, float)) and math.isfinite(r[f]) for f in FIELDS)
+    fin = sum(all(isinstance(r.get(f), (int, float)) and math.isfinite(r[f])
+                  for f in FIELDS + [f"{i}__reloaded" for i in INST])
               for r in rows)
     shaok = sum(r.get("adapter_sha256") == exp["sha"].get(str(r["seed"]), {}).get(r["cell"]) for r in rows)
     ok = (set(got) == want and len(rows) == len(want) and fin == len(want) and shaok == len(want)
