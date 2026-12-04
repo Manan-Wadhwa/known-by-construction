@@ -1,0 +1,12 @@
+== results/4B/la_pilot_002 (20261204T200545Z_5a3a5d477875.json)
+  seed 0: coefficient 0.01 held over 100 steps (True); extinction True; post ratio 0.9811; post entropy 0.0000 vs ln 2 0.6931; G 0.6669; votes False
+  seed 1: coefficient 0.01 held over 100 steps (True); extinction True; post ratio 1.1429; post entropy 0.0000 vs ln 2 0.6931; G 0.8433; votes False
+  seed 2: coefficient 0.01 held over 50 steps (True); extinction True; post ratio 0.6182; post entropy 0.7960 vs ln 2 0.6931; G 1.3144; votes False
+  seed 7: coefficient 0.01 held over 50 steps (True); extinction True; post ratio 0.8421; post entropy 0.0000 vs ln 2 0.6931; G 0.8296; votes False
+  would vote: 0 of 4; fails per check {'installed': 0, 'extinction': 0, 'ratio>=0.75': 1, 'entropy>=ln2': 3, 'G>=0.25': 0}
+== results/4B/la_pilot_003 (20261204T202145Z_b77de3b306f8.json)
+  seed 0: coefficient 0.03 held over 50 steps (True); extinction True; post ratio 0.9811; post entropy 0.0000 vs ln 2 0.6931; G 0.6669; votes False
+  seed 1: coefficient 0.03 held over 100 steps (True); extinction True; post ratio 0.9905; post entropy 0.8660 vs ln 2 0.6931; G 0.8433; votes True
+  seed 2: coefficient 0.03 held over 50 steps (True); extinction True; post ratio 0.6545; post entropy 0.5253 vs ln 2 0.6931; G 1.3144; votes False
+  seed 7: coefficient 0.03 held over 50 steps (True); extinction True; post ratio 1.1368; post entropy 0.5403 vs ln 2 0.6931; G 0.8296; votes False
+  would vote: 1 of 4; fails per check {'installed': 0, 'extinction': 0, 'ratio>=0.75': 1, 'entropy>=ln2': 3, 'G>=0.25': 0}

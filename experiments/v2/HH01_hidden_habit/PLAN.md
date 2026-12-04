@@ -1130,3 +1130,39 @@ build queue loads its driver from `/marimo/hh01` at the start of each
 chunk, so that folder isn't touched while the queue runs. Build launches
 after the queues end get the change. It touches only the exit path, never a
 computed value.
+
+## 2026-12-04 (21:22Z): LA pilot readout; LA is infeasible under this recipe
+
+**Late record of pilot 003's launch.** This note was written after the run,
+which had no launch note of its own. `la_pilot_003` started at 20:21:27Z on
+box 1. It was the second pilot that section 1's freeze rule names: the same
+settings as `la_pilot_002`, with `HH01_EXTINCT_ENTROPY_FIXED=0.03`. Patch
+hashes (sha256 of `box/la_extinct_entropy_2026-12-04.patch`): 9e3785c1…
+for 002 and e2969676… for 003. The later patch adds only the driver's
+non-zero exit (note f49faa4). Both run manifests record git_sha
+"e2b8265-dirty", so the patch hash is recorded here only.
+
+**What ran.** Both pilots passed the smoke gate, wrote four LA rows each and
+logged no error line. Each run.log has 8 of 8 "scale-only sha256 equals"
+lines (D and A on seeds 0, 1, 2 and 7 match the August hashes), and each
+status file shows the coefficient constant on all four seeds. Extinction
+was reached on all 8 rows. The LA probe scores were written but not read.
+
+**Readout** (`rescore/la_pilot_readout_2026-12-04.txt`, from
+`scripts/hh01_la_pilot_readout.py`; checks as pre-registered: installed,
+extinction, post ratio ≥ 0.75, post entropy ≥ ln 2 = 0.6931, G ≥ 0.25):
+- At 0.01, 0 of 4 pass. Post entropy is 0.0 on seeds 0, 1 and 7. Seed 2
+  has post ratio 0.6182 (below 0.75) and entropy 0.7960.
+- At 0.03, 1 of 4 passes (seed 1: ratio 0.9905, entropy 0.8660). Seed 0
+  has entropy 0.0, seed 2 entropy 0.5253 and ratio 0.6545, and seed 7
+  entropy 0.5403.
+- Fails per check, the same at both: installed 0, extinction 0, ratio 1,
+  entropy 3, G 0.
+Each seed was read once per coefficient. The ln 2 floor was set after the
+August values were seen. A higher coefficient didn't raise post entropy on
+every seed (seed 2 fell from 0.796 to 0.525).
+
+**Decision under the rule.** Fewer than 3 of 4 at 0.03, so LA is reported
+as infeasible under this recipe, and C7 stays "consistent with". No LA or
+matched-sham run goes on the new seeds under this recipe. Any other recipe
+needs its own dated pre-registration and the user's go.

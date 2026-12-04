@@ -1,0 +1,10 @@
+launched 2026-12-04T20:05:28Z
+waiting for pid 10632 from /marimo/hh01/new_q4.pid since 20:05:28Z
+waiting for pid 10687 from /marimo/hh01/la_prep.pid since 20:05:28Z
+wait over 20:05:28Z
+A_s0.pt MATCH
+A_s1.pt MATCH
+A_s2.pt MATCH
+A_s7.pt MATCH
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 4044.32it/s]
+finished 2026-12-04T20:19:06Z rc=0
