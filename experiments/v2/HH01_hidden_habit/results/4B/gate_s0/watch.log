@@ -1,0 +1,6 @@
+10:25:00 ALIVE Loading weights:   0%|          | 0/398 [00:00<?, ?it/s] Loading weights: 100%|██████████| 398/398 [00:00<00:00, 4041.19it/s] 
+10:27:00 ALIVE finished 2026-12-04T10:26:13Z rc=0 
+10:29:01 ALIVE finished 2026-12-04T10:26:13Z rc=0 
+10:31:02 ALIVE finished 2026-12-04T10:26:13Z rc=0 
+10:33:03 ALIVE finished 2026-12-04T10:26:13Z rc=0 
+10:35:30 DEAD finished 2026-12-04T10:26:13Z rc=0 

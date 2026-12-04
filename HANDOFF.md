@@ -58,28 +58,30 @@ Updated 2026-12-04.
 
 ## juliet
 
-Updated 2026-12-04 10:40Z. Implementer for HH01. The overseer session is
+Updated 2026-12-04 10:50Z. Implementer for HH01. The overseer session is
 `overseer` (India).
 
-- Running: two reproducibility gates (PLAN Priority 2, section 1), both
-  launched 10:24Z. Box 2 runs `gate_s0` (seed 0, D and A) and box 1 runs
-  `gate_s1`. Each box has a watcher (`experiments/v2/HH01_hidden_habit/box/hh01_watch.sh`,
-  a background task) that pulls into `results/4B/gate_s*/`.
-- The pass rule: byte-identical sha256 against the rows' `adapter_sha256`. On
-  a failure, send the overseer the first differing tensor before any
-  tolerance read. Library versions are identical on both boxes, and torch
-  and python match the August manifest (`box/README.md`).
-- Next, on a pass: split the rebuild of seeds 0 to 7 across both boxes, with
-  several shards per box (11 GB of 97 used). Then sections 2 to 5 in order,
-  each verified and sent to the overseer before it enters the paper. New
-  seeds (section 6) wait for the user.
-- Done today: Priority 1 (re-score, post hoc stats, paper fixes af7eca2,
-  CLAIMS C3 and C7). Still open on Priority 1: re-score C9 (14B) and C10
-  (Appendix B). `paper/latex/body.tex` is the frozen workshop build (pandoc
-  from the Claude Doc export) and isn't synced.
-- Gotchas: never run HH01 from `/marimo/repo`, because the tag's driver
-  hard-codes it; `box/hh01_run_at.py` swaps the path. The box-1 lease's venv
-  had a stale huggingface_hub, now overridden through `/marimo/pylib`.
+- Running: the full rebuild (PLAN Priority 2, section 1), relaunched 10:37Z
+  with `HH01_CELLS=D,A,HA,HN,SA,SN,RA,RN,DA,DN`. Box 2 runs `rebuild_a`
+  (seeds 0 to 3) and box 1 runs `rebuild_b` (seeds 4 to 7). One watcher per
+  box (`box/hh01_watch.sh`, background task) pulls into `results/4B/rebuild_*/`.
+- Last result: both sha256 gates pass. `D_s0`, `A_s0` (box 2) and `D_s1`,
+  `A_s1` (box 1) are byte-identical to the August rows' `adapter_sha256`
+  (`results/4B/gate_s*/adapter_sha256.txt`). A gate run of D and A on one seed
+  took about 2 minutes, so the plan's cost table (51 minutes a seed) is far
+  too high. The results-verifier check of this claim was in flight; send the
+  gate result and real timings to the overseer once it reports.
+- Next: when the rebuild lands, compare all 80 adapters' sha256, send the
+  overseer the per-adapter match and the rescaled cost table, then sections 2
+  to 5 in order. New seeds (section 6) wait for the user.
+- Still open on Priority 1: re-score C9 (14B) and C10 (Appendix B), and a
+  fresh anonymised ICML LaTeX build from main.md by about 2026-12-20.
+  `paper/latex/body.tex` stays the frozen camera-ready build.
+- Gotchas: the driver's default cell list includes LA, which errors without
+  `init_adapter_dir`, so always pass `HH01_CELLS`. A finished job's pid stays
+  a zombie, so the watcher treats state Z or a `finished` log line as ended.
+  Never `pkill -f` a pattern that appears in your own command line; it kills
+  your shell. Never run HH01 from `/marimo/repo`.
 
 ## india
 
