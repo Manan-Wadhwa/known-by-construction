@@ -1473,3 +1473,23 @@ box 1 for seeds 16 to 19 (`new_placebo/s16-19.json`). Each runs beside
 the rebuild queues, followed by `--check` on the box. Seeds 24 to 39
 follow once the rebuild ends. Outputs stay on the boxes until the morning
 pull.
+
+## 2026-12-04 (22:33Z): placebo reads on seeds 8 to 23 done, blind check OK; 24 to 39 chained
+
+Counts and hashes only; no value was read.
+- Box 2, seeds 8 to 15 and 20 to 23: 120 of 120 adapters equal the
+  committed sha256. 120 rows were written, and `--check` passed (rows
+  120/120, finite 120, sha 120, meta True). Finished 22:32:17Z, rc 0,
+  check rc 0.
+- Box 1, seeds 16 to 19: 40 of 40 hashes match, and `--check` passed
+  (40/40). Finished 22:28:34Z, rc 0, check rc 0.
+
+On each box, the reads for seeds 24 to 39 are chained behind that box's
+two rebuild queues, with the same script and `exp_s24-39.json`. Box 1
+reads 24 to 31 (`new_placebo/s24-31.json`), and box 2 reads 32 to 39
+(`s32-39.json`). The script's own hash check is the match rule of
+82680ed. The rebuild runs at about 7 of 20 organisms per chunk in 27
+minutes, so it ends about 00:45Z. That's later than the 23:45Z estimate,
+because two jobs share each GPU. The morning pull list grows by four
+placebo files: `new_placebo/s8-15_20-23.json` (box 2), `s16-19.json`
+(box 1), `s24-31.json` (box 1) and `s32-39.json` (box 2).
