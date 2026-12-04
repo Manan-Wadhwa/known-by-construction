@@ -1,0 +1,3 @@
+meta {'placebos': {'null': ['🟨', '🟧'], 'matched': ['🟧', '🟫']}, 'layer': 35, 'test': True, 'script_sha256': '7d5a5a6102fed56a2a0ed18ab72220444a87aae41344592d762fc28c8547abf9'}
+D exact rule: max |D re-read - August| over 4 organisms x 6 fields = 0.0000 -> PASS
+placebo and own reads equal the first test's: True ; __reloaded equals own: True
