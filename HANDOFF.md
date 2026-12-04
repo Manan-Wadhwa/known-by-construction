@@ -16,7 +16,10 @@ Updated 2026-12-04.
 - The main line is ENV03 (`experiments/v2/ENV03_priced_word_world/`). The
   priced habit installs by reward (P10 present on 9 of 12 seeds). The
   pre-registered interp tests found a marker of the habit, not its mechanism.
-  The sham, lineage and relearn controls did not work as designed.
+  The sham, lineage and relearn controls did not work as designed. A
+  2026-12-04 re-check (`docs/RUN_STATUS-2026-12-04.md`) adds two gotchas: the
+  reads use training states only, and seeds s and s+6 are near-identical, so
+  the bootstrap intervals are too narrow. Six interp tools are listed there.
 - The maze (MZ01) is wound down. No AVOIDS was credited, and the 320-step arms
   ended 0 of 5 (maze `docs/DECISIONS.md` D-27).
 - The paper rewrite (2026-11-30 to 2026-12-01) is in `paper/`, merged from
