@@ -346,6 +346,13 @@ holds the numbers. The Claude Doc's "Findings log" mirrors this section.
 - Overseer asks: lease expiry times, pulls as soon as each chunk finishes,
   a check that no seed 0 to 7 file came through the truncated pull, and the
   confirmatory script committed before the LA patch and Priority 2.
-- In flight: option C builds, then the confirmatory script, the LA pilot
+- Confirmatory script committed before any new-seed file is opened
+  (99c6494). On seeds 0 to 7 it reproduces the post hoc numbers. Risk: none
+  of the 4 August LA seeds votes (3 fail the entropy floor, 1 fails the
+  install ratio), so the LA pilot must show a voting rate before any
+  new-seed LA, with the low-rate fallback written first.
+  [confirmatory_testmode_seeds0-7_2026-12-04.txt](https://github.com/Manan-Wadhwa/known-by-construction/blob/main/experiments/v2/HH01_hidden_habit/rescore/confirmatory_testmode_seeds0-7_2026-12-04.txt).
+  Builds: box 1 about 19:15Z, box 2 about 21:30Z (new_c4 moved to box 2).
+- In flight: option C builds, then the LA pilot
   (needs the extinction-only entropy patch, guarded), and Priority 2
   sections 2 to 5 on seeds 0 to 7.
