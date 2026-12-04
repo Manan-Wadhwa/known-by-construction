@@ -329,5 +329,11 @@ holds the numbers. The Claude Doc's "Findings log" mirrors this section.
   [PLAN.md](https://github.com/Manan-Wadhwa/known-by-construction/blob/main/experiments/v2/HH01_hidden_habit/PLAN.md).
 - Measured cost: about 21 minutes per seed for all ten kinds, one job per
   box. [rebuild_timing_2026-12-04.txt](https://github.com/Manan-Wadhwa/known-by-construction/blob/main/experiments/v2/HH01_hidden_habit/results/4B/rebuild_timing_2026-12-04.txt).
-- In flight: the rebuild of seeds 0 to 7, then Priority 2 sections 2 to 5,
-  the LA pilot, then option C.
+- Rebuild check: all 80 4B adapters (ten kinds, seeds 0 to 7) match the
+  August sha256 (commit 5398b33). RA and RN are checked against hashes from
+  4B_sham's reconstructed JSON, rebuilt from August progress hashes.
+  [rebuild_check_2026-12-04.txt](https://github.com/Manan-Wadhwa/known-by-construction/blob/main/experiments/v2/HH01_hidden_habit/rescore/rebuild_check_2026-12-04.txt).
+- Option C launched 12:00Z: box 2 builds seeds 8 to 23, box 1 seeds 24 to
+  39, about 5.5 hours, watchers blind.
+- In flight: option C builds, then Priority 2 sections 2 to 5 on seeds 0 to
+  7, then the LA pilot (needs the extinction-only entropy patch, guarded).
