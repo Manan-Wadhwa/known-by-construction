@@ -39,5 +39,7 @@ experiments/**/results/parallel/
 wandb/
 .venv-writing/
 
-# Local-only drafts (blog and thread drafts, not for the public repo)
+# Local-only files, never pushed: blog drafts, and anonymous paper
+# submissions (private/tae2026-workshop/ is the TAE2026 workshop draft)
 docs/outreach/
+private/
