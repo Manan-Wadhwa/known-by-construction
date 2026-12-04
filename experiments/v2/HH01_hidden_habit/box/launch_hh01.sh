@@ -27,7 +27,7 @@ SKILL="$REPO_ROOT/.agents/skills/marimo-pair/scripts/execute-code.sh"
 # ENV03_SCRIPT picks the entry point: run.py (default), interp.py (PLAN §15) or interp2.py (§22).
 SCRIPT="${ENV03_SCRIPT:-run.py}"
 case "$SCRIPT" in run.py|interp.py|interp2.py) ;; *) echo "LAUNCH_REFUSED ENV03_SCRIPT must be run.py, interp.py or interp2.py" >&2; exit 2 ;; esac
-RUN="scripts/hh01_run_at.py"
+RUN="${HH01_RUN:-scripts/hh01_run_at.py}"
 
 PRINT=0
 if [ "${1:-}" = "--print" ]; then PRINT=1; shift; fi

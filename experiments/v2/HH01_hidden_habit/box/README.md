@@ -24,3 +24,16 @@ Example, from the worktree root, with the box logins in the session scratchpad:
       bash scripts/sync_hh01.sh scripts/hh01_driver.py
     MARIMO_URL=... MARIMO_TOKEN_FILE=... SYNC_DEST=/marimo/hh01 HH01_REPO=/marimo/hh01 \
       HH01_SIZE=4B HH01_SEEDS=0 HH01_CELLS=D,A HH01_SHARD=gate_s0 bash scripts/launch_hh01.sh gate_s0
+
+Added later on 2026-12-04:
+
+- `hh01_queue.py label:seeds ...` runs shards one after another on a box,
+  each with its own `<label>.pid` and `<label>.log`, so each can be pulled
+  as it ends. Launch it with `HH01_RUN=scripts/hh01_queue.py`, which
+  `launch_hh01.sh` now reads in place of the default script.
+- `launch_hh01.sh` takes `HH01_MAX_JOBS` (default 1). One test showed three
+  parallel jobs on a box give no throughput gain
+  (`results/4B/rebuild_timing_2026-12-04.txt`).
+- `hh01_watch.sh` with `BLIND=1` records only whether a job is alive, never
+  a log line. Use it on held-out seeds, whose numbers aren't read until the
+  confirmatory script is committed (PLAN Priority 2b).
