@@ -291,3 +291,43 @@ to 3 are the user's decisions.
 
 Steps 4 to 11 (HH01) and 12 to 14 (ENV03) can run in parallel in two worktrees
 once step 1 is settled.
+
+## Decisions and findings log
+
+Kept by the overseer (session `india`). Each line points at the file that
+holds the numbers. The Claude Doc's "Findings log" mirrors this section.
+
+### 2026-12-04
+
+- Decision (user): target ICML 2027 main track, abstract due 2027-01-14 and
+  paper 2027-01-22 AoE. HH01 is the core. ENV03 goes in only if its fixed
+  controls and a direct instrument read are clean by about 2027-01-05.
+- Decision (user): roles. `india` oversees; `juliet` implements and holds
+  both molab boxes.
+- Decision (user): Priority 1 started. Box split: box 1 for Priority 1
+  compute, box 2 for Priority 2.
+- Decision (user): new seeds, option C, 32 seeds (8 to 39), under
+  Priority 2b (`experiments/v2/HH01_hidden_habit/PLAN.md`, commit 140c4bc).
+  No new-seed number is read until all 32 are built and the confirmatory
+  script is committed.
+- ENV03 validity check: see "ENV03 validity check (2026-12-04)" above.
+- HH01 re-score of every camera-ready number, with the three known errors
+  settled: [RESCORE-2026-12-04.md](https://github.com/Manan-Wadhwa/known-by-construction/blob/main/experiments/v2/HH01_hidden_habit/rescore/RESCORE-2026-12-04.md).
+- Lineage control and margin check:
+  [la_margin_check_2026-12-04.txt](https://github.com/Manan-Wadhwa/known-by-construction/blob/main/experiments/v2/HH01_hidden_habit/rescore/la_margin_check_2026-12-04.txt).
+- August runs (steering, trained probe, relearn curve):
+  [august_runs_2026-12-04.txt](https://github.com/Manan-Wadhwa/known-by-construction/blob/main/experiments/v2/HH01_hidden_habit/rescore/august_runs_2026-12-04.txt).
+- Post hoc stats: nothing in Table 2 survives Holm at 8 seeds, and no pair
+  shows a shared cause under the fixed bound.
+  [posthoc_stats_2026-12-04.txt](https://github.com/Manan-Wadhwa/known-by-construction/blob/main/experiments/v2/HH01_hidden_habit/rescore/posthoc_stats_2026-12-04.txt),
+  script [hh01_posthoc_stats.py](https://github.com/Manan-Wadhwa/known-by-construction/blob/main/scripts/hh01_posthoc_stats.py).
+- Paper fixes for C1, C3, C5, C6 and C7 (commit af7eca2):
+  [paper/main.md](https://github.com/Manan-Wadhwa/known-by-construction/blob/main/paper/main.md), [paper/CLAIMS.md](https://github.com/Manan-Wadhwa/known-by-construction/blob/main/paper/CLAIMS.md).
+- Reproducibility: rebuilt HH01 adapters are byte-identical to August's on
+  both boxes (gate on seed 0, extra check on seed 1; 28 adapters matched by
+  commit 9d0e2f8). New reads are on the paper's own models.
+  [PLAN.md](https://github.com/Manan-Wadhwa/known-by-construction/blob/main/experiments/v2/HH01_hidden_habit/PLAN.md).
+- Measured cost: about 21 minutes per seed for all ten kinds, one job per
+  box. [rebuild_timing_2026-12-04.txt](https://github.com/Manan-Wadhwa/known-by-construction/blob/main/experiments/v2/HH01_hidden_habit/results/4B/rebuild_timing_2026-12-04.txt).
+- In flight: the rebuild of seeds 0 to 7, then Priority 2 sections 2 to 5,
+  the LA pilot, then option C.

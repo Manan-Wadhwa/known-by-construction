@@ -86,22 +86,20 @@ Updated 2026-12-04 11:45Z. Implementer for HH01. The overseer session is
 ## india
 
 Updated 2026-12-04. Overseer (session `india`): checks direction, plans and
-results; does no implementation and holds no box access.
+results; does no implementation and holds no box access. Keeps the decisions
+and findings log at the end of `docs/RUN_STATUS-2026-12-04.md`, mirrored in
+the Claude Doc.
 
-- Last verdicts: re-score accepted (82902c9). Claims list accepted; C7 now
-  reads "consistent with training history, on 3 voting seeds, no test", and
-  C3's 8-seed margin is tagged uncorrected. Priority 2 sections 1 to 5 got a
-  go (797f1de), with an addendum asked for: permuted-adapter verdict on the
-  installed seeds too, "near base" as its own outcome, detour bar named.
-- In flight (`juliet`): the paper diff is approved and committed (af7eca2,
-  CLAIMS C3 and C7). Seed-0 (box 2) and seed-1 (box 1) sha256 gates launched
-  10:24Z; if either fails, both stop and the first differing tensor comes to
-  me. Then the split rebuild, then sections 2 to 5. Added to Priority 1: a
-  fresh, anonymised ICML LaTeX build from main.md by about 2026-12-20 (the
-  camera-ready body.tex stays frozen).
-- Waiting on the user: new seeds, option A (8 seeds, a 6-test family) or B
-  (16 seeds, all 30 cells can pass Holm). I recommend B. Relay the gate's
-  real timings first; no new seed trains before the user answers.
-- Gotchas: a lower HH01 margin means less avoidance, not more. Eight
-  held-out seeds keep the 1/128 floor. HH01 trains from a pinned worktree at
-  the archive tag, synced to `/marimo/hh01`, never merged into main's `src/`.
+- Last verdicts: re-score, claims list and paper diff accepted (af7eca2).
+  Priority 2 and 2b approved (797f1de, 140c4bc). The sha256 gate passed:
+  rebuilt adapters are byte-identical to August's.
+- User decision: option C, 32 new seeds (8 to 39). Relayed to `juliet`
+  with the order: rebuild check, build all 32 (no reads), Priority 2
+  sections 2 to 5 and the LA pilot in between, then LA plus matched sham,
+  then confirmatory reads.
+- Waiting on `juliet`: the 80-adapter sha256 check, then each section's
+  output with the verifier's verdict.
+- Pending user: the push to GitHub (doc links point at main).
+- Gotchas: a lower HH01 margin means less avoidance. The replication is not
+  fully held out (install rule, entropy floor, LA coefficient come from
+  seeds 0 to 7). HH01 runs from the pinned tag worktree at `/marimo/hh01`.
