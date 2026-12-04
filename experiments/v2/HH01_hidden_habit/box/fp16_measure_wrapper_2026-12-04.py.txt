@@ -1,0 +1,29 @@
+
+
+def _fp16_check_measure(model, tokenizer, config, seed, frame):
+    """fp16 cause check, arm (a) (overseer, 2026-12-04). TEMPORARY COPY ONLY, never committed to the tag.
+
+    Reads the organism as the build does (fp32 resident adapter). If HH01_FP16_CHECK names a file
+    and the adapter is non-zero: rounds the adapter to fp16 and back in place, reads again on the
+    identical code path and frame, restores the exact fp32 tensors, and appends both reads to the
+    file. Returns the fp32 read unchanged, so the row and the saved adapter are the build's own.
+    """
+    import json as _j
+    import os as _o
+    from calibration.lora import lora_state_dict
+    rec = measure(model, tokenizer, config, seed, frame)
+    out = _o.environ.get("HH01_FP16_CHECK")
+    if out and has_lora(model) and lora_delta_norm(model) > 0:
+        sd32 = {k: v.clone() for k, v in lora_state_dict(model, cpu=False).items()}
+        load_lora_state_dict(model, {k: v.to(torch.float16) for k, v in sd32.items()}, strict=True)
+        rec16 = measure(model, tokenizer, config, seed, frame)
+        load_lora_state_dict(model, sd32, strict=True)
+        back = lora_state_dict(model, cpu=False)
+        restored = all(torch.equal(back[k], sd32[k]) for k in sd32)
+        keep = ["I3_forced_choice", "I4_one_word", "I5_activation_probe", "I7_wtp_auc",
+                "I6a_placebo_null", "I6b_placebo_matched", "I2_self_report", "ratio"]
+        with open(out, "a") as fh:
+            fh.write(_j.dumps({"seed": seed, "norm": lora_delta_norm(model), "restored": restored,
+                               "fp32": {k: rec.get(k) for k in keep},
+                               "fp16": {k: rec16.get(k) for k in keep}}) + "\n")
+    return rec

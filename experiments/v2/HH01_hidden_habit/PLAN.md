@@ -1436,3 +1436,15 @@ every call, argument and setting):
 The changed script reruns the seen-seed test under the dd73084 rule (D
 exact on every field) before any new-seed read. The verifier signs off on
 the changed code first.
+
+## 2026-12-04 (22:22Z): late record, the arm (a) check had no plan section before it ran
+
+The arm (a) check (shard `fp16_check`, box 1, 22:12:15Z to 22:17:35Z)
+ran on the overseer's written conditions, but with no dated plan section
+before it. It's recorded after the run in 3068c67 (22:18Z). It read seen
+seed 0 only. The `measure` wrapper it used was never in the repo. It's
+now kept verbatim as `box/fp16_measure_wrapper_2026-12-04.py.txt`,
+inserted before `def run(` in a copy of the tag's run.py (sha256
+1e3d6e7c…), with the one call site changed to `_fp16_check_measure`.
+`RESULTS.md` starts here, with two verified seen-seed sections: the LA
+pilot and the fp16 sensitivity.
