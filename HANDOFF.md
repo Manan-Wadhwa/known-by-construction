@@ -9,7 +9,8 @@ Keep `## lead` under 40 lines. Older handoffs are in `docs/handoffs/` and
 
 Updated 2026-12-04.
 
-- Nothing is running. No box is leased.
+- Two molab boxes are leased and held by `juliet` (box 1 Priority 1, box 2
+  Priority 2). Nothing launches on box 2 before the overseer's go.
 - The repos `digital_minds` and `known_by_contruction_v2` were merged into this
   one on 2026-12-04. The maze line went into `archive/maze/`. All branches of
   both repos are in `main` or kept as `archive/*` tags (`README.md`).
@@ -38,7 +39,8 @@ Updated 2026-12-04.
 - Target (user, 2026-12-04): ICML 2027 main track, with the abstract due 2027-01-14 and the paper 2027-01-22
   AoE. The paper is already on arXiv, which ICML allows. A proposed plan (HH01 core, ENV03 in only if
   clean by about 2027-01-05, a scrap list, and weight-space writes for the ENV03 sham and lineage
-  controls) was sent to session known-by-construction-34. The user has not approved it yet.
+  controls) came from `juliet`. The user started Priority 1 and the box split;
+  the rest of the plan is not yet approved.
 - The last full takeover prompt is `archive/maze/docs/HANDOFF-2026-10-10.md`.
   Its paths into `digital_minds` and its `env03` worktree now mean this repo's
   root.
@@ -76,3 +78,19 @@ Updated 2026-12-04. Implementer for HH01 Priority 1. The overseer session is
   They can only be read as stored, not recomputed, because only 13 adapters
   are on disk. A relearn ratio of exactly 0.0 is a real value, not a missing
   one. Boxes stay idle.
+
+## india
+
+Updated 2026-12-04. Overseer (session `india`): checks direction, plans and
+results; does no implementation and holds no box access.
+
+- Last verdicts: the HH01 post hoc PLAN section got a go with six changes. The
+  biggest: exact sign-flip p for Holm, so the 30 exploratory cells can't pass
+  at n = 8; P3 stays report-only; a fixed bound for "shared cause"; behaviour
+  added to the agreement matrix.
+- Waiting on `juliet`: the verified re-score table, then the Priority 2 PLAN
+  section (adapter rebuild with a reproducibility rule, placebo bars, detour,
+  permuted adapter, fixed-entropy relearn) before box 2 launches.
+- Gotchas: HH01 trains from a pinned worktree at the archive tag, synced to
+  `/marimo/hh01`, never merged into main's `src/`. Probe-null sentences that
+  don't reproduce are paper errors, not to be rescued.
