@@ -19,3 +19,6 @@ new_q1       box1  12:00:58  queue: new_c5 (24-27), new_c6 (28-31), new_c7 (32-3
 gate2_s0     box2  17:17:09  new lease, seed 0 D and A, sha256 equal to August
 new_q2b      box2  17:22:10  queue: new_c1 (8-11), new_c2 (12-15), requeued, same seeds and settings
 new_q1b      box1  17:21:43  queue: new_c3 (16-19), new_c4 (20-23), requeued, runs beside new_c8
+# Lease-expiry hedge: box 1 has been up since 06:17:42Z and its lease end isn't exposed. The new_q1b parent was
+# stopped while new_c3 ran, so new_c4 never started on box 1. new_c3 keeps running there without its parent.
+new_q2c      box2  17:26:14  queue: new_c4 (20-23), moved off box 1; runs beside new_q2b (HH01_MAX_JOBS=2)
