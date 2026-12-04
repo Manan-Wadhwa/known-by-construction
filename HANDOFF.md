@@ -88,13 +88,17 @@ Updated 2026-12-04. Implementer for HH01. The overseer session is `overseer`
 Updated 2026-12-04. Overseer (session `india`): checks direction, plans and
 results; does no implementation and holds no box access.
 
-- Last verdicts: the HH01 post hoc PLAN section got a go with six changes. The
-  biggest: exact sign-flip p for Holm, so the 30 exploratory cells can't pass
-  at n = 8; P3 stays report-only; a fixed bound for "shared cause"; behaviour
-  added to the agreement matrix.
-- Waiting on `juliet`: the verified re-score table, then the Priority 2 PLAN
-  section (adapter rebuild with a reproducibility rule, placebo bars, detour,
-  permuted adapter, fixed-entropy relearn) before box 2 launches.
-- Gotchas: HH01 trains from a pinned worktree at the archive tag, synced to
-  `/marimo/hh01`, never merged into main's `src/`. Probe-null sentences that
-  don't reproduce are paper errors, not to be rescued.
+- Last verdicts: re-score accepted (82902c9). Claims list accepted; C7 now
+  reads "consistent with training history, on 3 voting seeds, no test", and
+  C3's 8-seed margin is tagged uncorrected. Priority 2 sections 1 to 5 got a
+  go (797f1de), with an addendum asked for: permuted-adapter verdict on the
+  installed seeds too, "near base" as its own outcome, detour bar named.
+- In flight (`juliet`): seed-0 reproducibility gate on box 2, then the
+  rebuild split over both boxes, then sections 2 to 5. The paper/main.md
+  diff awaits the verifier and then my read; it is uncommitted.
+- Waiting on the user: new seeds, option A (8 seeds, a 6-test family) or B
+  (16 seeds, all 30 cells can pass Holm). I recommend B. Relay the gate's
+  real timings first; no new seed trains before the user answers.
+- Gotchas: a lower HH01 margin means less avoidance, not more. Eight
+  held-out seeds keep the 1/128 floor. HH01 trains from a pinned worktree at
+  the archive tag, synced to `/marimo/hh01`, never merged into main's `src/`.
