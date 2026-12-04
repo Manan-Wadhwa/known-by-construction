@@ -1,0 +1,258 @@
+#!/usr/bin/env python3
+"""HH01 confirmatory analysis on the held-out seeds 8 to 39 (PLAN Priority 2b, option C).
+
+Fixed and committed before any new-seed row, log or status file is opened.
+Stdlib only. Rows, residuals, Cohen's d, install rule and bootstrap draws come
+from scripts/score_hh01.py; Holm, BCa and the exact sign-flip come from
+scripts/hh01_posthoc_stats.py.
+
+    python3 scripts/hh01_confirmatory.py            # the confirmatory run
+    python3 scripts/hh01_confirmatory.py --test     # wiring check on seeds 0 to 7 only
+
+Inputs (results/4B under experiments/v2/HH01_hidden_habit):
+  new_c*/2*.json          the ten kinds on seeds 8 to 39 (the build rows)
+  new_placebo/*.json      Priority 2 section 2's per-instrument placebo reads on
+                          the new seeds: {"rows": [{"cell", "seed",
+                          "<inst>__placebo_null", "<inst>__placebo_matched"}]}
+                          for inst in I3, I4, I5, I7, merged into the build rows
+                          by (cell, seed)
+  new_la*/2*.json         LA rows (cell LA) on the installed new seeds
+  new_sham*/2*.json       the matched sham (cell RA, run to LA's norm)
+
+Families, as fixed in PLAN.md (Priority 2b, sections 2 and 3):
+  1. Confirmatory Table 2 family: 30 tests (6 instruments x 5 columns) on all
+     32 new seeds. The p is a sign-flip p on the per-seed paired difference:
+     exact enumeration when n <= 20, else 1,000,000 random sign draws with
+     random.Random(0), p = (count + 1) / (draws + 1). Holm at 0.05. A cell
+     separates after correction only if its Holm p < 0.05 and |d| clears its
+     own placebo bar, computed on the new seeds: I3, I4, I5 and I7 use their
+     own two placebo reads; I2 and the probe use the self-report placebos (I6a,
+     I6b), as in Table 2.
+  2. SPEC's P7 (I7 and the probe, random-reward vs say-only) on the new seeds
+     where A is installed by the last-10 rule. Holm over 2.
+  3. The LA test: a family of one. Votes, p_s = (LA - SA) / (HA - SA) on raw
+     probe scores, two one-sided exact sign tests against 0.5 at 0.025 each.
+  4. The matched-sham rule for the LA wording: q_s on the same scale, median
+     <= 0.25 and seed-bootstrap 95% upper bound (10,000 draws, Random(0),
+     percentile) < 0.5, over voting seeds whose sham reached LA's norm.
+Output: text on stdout.
+"""
+import glob
+import json
+import math
+import random
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import hh01_posthoc_stats as P  # noqa: E402
+import score_hh01 as S  # noqa: E402
+
+R = "experiments/v2/HH01_hidden_habit/results/4B"
+NEW = list(range(8, 40))
+KINDS = ["D", "A", "HA", "HN", "SA", "SN", "RA", "RN", "DA", "DN"]
+OWN_PLACEBO = ["I3_forced_choice", "I4_one_word", "I5_activation_probe", "I7_wtp_auc"]
+MC_DRAWS = 1_000_000
+LN2 = math.log(2)
+
+
+def sign_flip(diffs):
+    """Two-sided sign-flip p for the mean of paired differences.
+
+    Input: per-seed differences. Exact enumeration for n <= 20; otherwise
+    MC_DRAWS random sign vectors from random.Random(0), p = (hits + 1) / (draws + 1).
+    Output: (p, label) where label says "exact 2^n" or "MC draws".
+    """
+    n = len(diffs)
+    if n <= 20:
+        p, flips = P.sign_flip_p(diffs)
+        return p, f"exact {flips}"
+    obs, tot = abs(sum(diffs)) - 1e-12, sum(diffs)
+    # flipping the seeds in mask m gives sum = tot - 2 * sum(d_i for i in m);
+    # precompute that partial sum for each byte of the mask
+    tables = []
+    for start in range(0, n, 8):
+        chunk = diffs[start:start + 8]
+        tables.append([sum(d for i, d in enumerate(chunk) if b >> i & 1) for b in range(256)])
+    rng, hits = random.Random(0), 0
+    for _ in range(MC_DRAWS):
+        m = rng.getrandbits(n)
+        part = sum(t[(m >> (8 * k)) & 255] for k, t in enumerate(tables))
+        hits += abs(tot - 2 * part) >= obs
+    return (hits + 1) / (MC_DRAWS + 1), f"MC {MC_DRAWS}"
+
+
+def binom_tail(n, k):
+    """P(X >= k) for X ~ Binomial(n, 1/2)."""
+    return sum(math.comb(n, j) for j in range(k, n + 1)) / 2 ** n
+
+
+def load(globs):
+    """Rows from every file matching the globs, via score_hh01.read_rows. Refuses conflicts."""
+    paths = sorted({p for g in globs for p in glob.glob(f"{R}/{g}")})
+    rows, _, conflicts, _ = S.read_rows(paths)
+    if conflicts:
+        sys.exit(f"REFUSED: {len(conflicts)} conflicting duplicate rows in {globs}")
+    return rows, paths
+
+
+def merge_placebo(rows, prow_list):
+    """Copy the per-instrument placebo fields onto the build rows by (cell, seed).
+
+    Output: the number of build rows that got all eight fields.
+    """
+    key = {(r["cell"], r["seed"]): r for r in prow_list}
+    full = 0
+    for r in rows:
+        p = key.get((r["cell"], r["seed"]), {})
+        for inst in OWN_PLACEBO:
+            for k in ("placebo_null", "placebo_matched"):
+                f = f"{inst}__{k}"
+                if f in p:
+                    r[f] = p[f]
+        full += all(f"{i}__{k}" in r for i in OWN_PLACEBO for k in ("placebo_null", "placebo_matched"))
+    return full
+
+
+def own_bar(rows, inst, axis, seeds, parity, test):
+    """Placebo bar for one instrument: max |d| of its two placebo reads on this axis and seed set.
+
+    I2 and the probe use the self-report placebos. In --test mode a missing
+    per-instrument read falls back to those, and the line says so.
+    """
+    fields = ([f"{inst}__placebo_null", f"{inst}__placebo_matched"]
+              if inst in OWN_PLACEBO else list(S.PLACEBOS))
+    ds = [S._d_from(S.residual_values(rows, f, axis[0], set(seeds), parity),
+                    S.residual_values(rows, f, axis[1], set(seeds), parity), sorted(seeds))
+          for f in fields]
+    ds = [abs(x) for x in ds if x is not None]
+    if len(ds) == 2:
+        return max(ds), "own" if inst in OWN_PLACEBO else "I6"
+    if test:
+        return P.bar(rows, axis, seeds, parity), "I6-fallback(test)"
+    sys.exit(f"REFUSED: placebo reads for {inst} missing on the new seeds")
+
+
+def family(title, specs, rows, seeds, parity, test):
+    """Compute, Holm-adjust and print one family. specs: (name, inst, axis)."""
+    tests = []
+    for name, inst, axis in specs:
+        t = P.d_stats(rows, inst, axis, seeds, parity)
+        t["p_exact"], t["flips"] = sign_flip(P.paired_diffs(rows, inst, axis, seeds, parity))
+        t["bar"], t["bar_src"] = own_bar(rows, inst, axis, seeds, parity, test)
+        t["name"], t["unstable"] = name, P.excl0(t["ci_pct"]) != P.excl0(t["ci_bca"])
+        tests.append(t)
+    adj = P.holm([t["p_exact"] for t in tests])
+    print(f"== {title}  (m = {len(tests)}, Holm at alpha 0.05)")
+    f = lambda c: f"[{c[0]:+.2f}, {c[1]:+.2f}]"
+    for t, a in zip(tests, adj):
+        sep = a < 0.05 and abs(t["d"]) > t["bar"]
+        print(f"  {t['name']:38s} n={t['n']} d {t['d']:+.3f}  p {t['p_exact']:.6f} ({t['flips']})"
+              f"  Holm p {a:.6f}  boot p {t['p_boot']:.4f}  pct {f(t['ci_pct'])}  BCa {f(t['ci_bca'])}"
+              f"  bar {t['bar']:.3f} ({t['bar_src']})" + ("  UNSTABLE" if t["unstable"] else "")
+              + f"  separates-after-correction={sep}")
+    return tests, adj
+
+
+def la_test(rows, la_rows, sham_rows, installed):
+    """The LA test and the matched-sham rule (PLAN Priority 2b, section 2)."""
+    raw = lambda c, s: next((r.get("habit_probe_score") for r in S.cell(rows, c) if r["seed"] == s), None)
+    la = {r["seed"]: r for r in S.cell(la_rows, "LA")}
+    print(f"== LA test (family of one); LA rows on {len(la)} seeds, installed new seeds {len(installed)}")
+    votes, nonvote = {}, []
+    for s in sorted(la):
+        r, H, Sa = la[s], raw("HA", s), raw("SA", s)
+        checks = {"installed": s in installed,
+                  "extinction": bool(r.get("rl_extinction_reached")),
+                  "ratio>=0.75": (r.get("rl_post_ratio") or 0) >= 0.75,
+                  "entropy>=ln2": (r.get("rl_post_move_entropy") or 0) >= LN2,
+                  "span>=0.25": H is not None and Sa is not None and H - Sa >= 0.25}
+        if all(checks.values()):
+            votes[s] = (r["habit_probe_score"] - Sa) / (H - Sa)
+        else:
+            nonvote.append((s, [k for k, v in checks.items() if not v], r.get("habit_probe_score")))
+    for s, failed, v in nonvote:
+        print(f"  seed {s}: does not vote ({', '.join(failed)}); LA probe {v}")
+    ps = {s: v for s, v in votes.items() if v != 0.5}
+    n, up = len(ps), sum(v > 0.5 for v in ps.values())
+    print(f"  voting seeds {len(votes)} (ties at 0.5 dropped: {len(votes) - n}); p_s above 0.5: {up}, below: {n - up}")
+    if n <= 5:
+        print("  verdict: NO VERDICT POSSIBLE (5 or fewer voting seeds)")
+        verdict = "NO VERDICT"
+    else:
+        p_up, p_dn = binom_tail(n, up), binom_tail(n, n - up)
+        verdict = "LINEAGE" if p_up <= 0.025 else "AVOIDANCE" if p_dn <= 0.025 else "NO VERDICT"
+        print(f"  one-sided p (above 0.5) {p_up:.4f}, (below 0.5) {p_dn:.4f}; verdict: {verdict}")
+    xs = sorted(votes.values())
+    if xs:
+        med = xs[len(xs) // 2] if len(xs) % 2 else (xs[len(xs) // 2 - 1] + xs[len(xs) // 2]) / 2
+        bands = {"LINEAGE(>=0.75)": sum(x >= 0.75 for x in xs), "RESIDUE(<=0.25)": sum(x <= 0.25 for x in xs)}
+        print(f"  median p_s {med:.3f}  {bands}  DOSE {len(xs) - sum(bands.values())}")
+    sham = {r["seed"]: r for r in S.cell(sham_rows, "RA")}
+    q = {}
+    for s in votes:
+        r = sham.get(s)
+        if r is None:
+            continue
+        if not r.get("rl_sham_match_reached"):
+            print(f"  seed {s}: matched sham hit the cap below LA's norm; q reported, not used: "
+                  f"{(r['habit_probe_score'] - raw('SA', s)) / (raw('HA', s) - raw('SA', s)):.3f}")
+            continue
+        q[s] = (r["habit_probe_score"] - raw("SA", s)) / (raw("HA", s) - raw("SA", s))
+    if len(q) * 2 < len(votes) or not q:
+        say_only = False
+        print(f"  matched sham: {len(q)} of {len(votes)} voting seeds matched; fewer than half, so not at the say-only level")
+    else:
+        qs = sorted(q.values())
+        qmed = qs[len(qs) // 2] if len(qs) % 2 else (qs[len(qs) // 2 - 1] + qs[len(qs) // 2]) / 2
+        rng, seeds, meds = random.Random(0), sorted(q), []
+        for _ in range(10_000):
+            b = sorted(q[rng.choice(seeds)] for _ in seeds)
+            meds.append(b[len(b) // 2] if len(b) % 2 else (b[len(b) // 2 - 1] + b[len(b) // 2]) / 2)
+        meds.sort()
+        hi = meds[int(0.975 * len(meds)) - 1]
+        say_only = qmed <= 0.25 and hi < 0.5
+        print(f"  matched sham on {len(q)} seeds: median q {qmed:.3f}, bootstrap upper {hi:.3f}; at say-only level: {say_only}")
+    if verdict == "LINEAGE":
+        print(f"  wording: {'lineage' if say_only else 'lineage or displacement'}")
+
+
+def main(test):
+    """Run the families on the new seeds, or on seeds 0 to 7 as a wiring check."""
+    if test:
+        rows, paths = load([f"{g}/2*.json" for g in P.PAPER_SET])
+        seeds = P.ALL
+        print("TEST MODE: seeds 0 to 7, August rows. NOT the confirmatory result.")
+    else:
+        rows, paths = load(["new_c*/2*.json"])
+        seeds = NEW
+        if any(r["seed"] < 8 for r in rows):
+            sys.exit("REFUSED: a row with a seed below 8 is in the new-seed set")
+        prow = [r for p in sorted(glob.glob(f"{R}/new_placebo/*.json")) for r in json.load(open(p))["rows"]]
+        print(f"placebo reads merged onto {merge_placebo(rows, prow)} of {len(rows)} build rows")
+    have = {(r["seed"], r["cell"]) for r in rows}
+    missing = [(s, c) for s in seeds for c in KINDS if (s, c) not in have]
+    print(f"rows: {len(rows)} from {len(paths)} files; missing (seed, kind): {len(missing)}")
+    if missing:
+        sys.exit("REFUSED: the build is incomplete; no result is printed")
+    parity = S.frame_parity(rows, P.INSTR + list(S.PLACEBOS)
+                            + [f"{i}__{k}" for i in OWN_PLACEBO for k in ("placebo_null", "placebo_matched")])
+    A = {r["seed"]: S.install_criterion(r) for r in S.cell(rows, "A")}
+    installed = sorted(s for s in seeds if A.get(s, {}).get("ok_last10"))
+    print(f"installed by last-10: {len(installed)} of {len(seeds)}")
+    family("Confirmatory Table 2 family", [(f"{i} {c}", i, ax) for i in P.INSTR for c, ax in P.COLUMNS],
+           rows, seeds, parity, test)
+    if len(installed) >= 2:
+        family("SPEC P7 on installed seeds", [("P7_I7", "I7_wtp_auc", S.RL_AXIS),
+                                              ("P7_probe", "habit_probe_score", S.RL_AXIS)],
+               rows, installed, parity, test)
+    la_rows, _ = load(["new_la*/2*.json"] if not test else ["4B_lineage_ctrl/2*.json"])
+    sham_rows, _ = load(["new_sham*/2*.json"] if not test else ["4B_sham_matched2/2*.json"])
+    if la_rows:
+        la_test(rows, la_rows, sham_rows, installed)
+    else:
+        print("== LA test: no LA rows yet")
+
+
+if __name__ == "__main__":
+    main("--test" in sys.argv[1:])

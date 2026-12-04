@@ -685,3 +685,34 @@ is the same model the lost run would have built. The box map is in
 The watcher now pulls files in hash-checked slices (`box/pull_file.sh`). A
 single archive was being cut off at about 3 MB, and the 7.6 MB rows files
 broke it.
+
+## 2026-12-04 (17:50Z): the confirmatory script is fixed
+
+`scripts/hh01_confirmatory.py` is the confirmatory analysis for option C,
+committed before any new-seed row, log or status file was opened. It
+implements Priority 2b sections 2 and 3 and nothing else. The families are:
+- the 30-test Table 2 family on seeds 8 to 39, with sign-flip p (exact for
+  n ≤ 20, else 1,000,000 draws from `random.Random(0)`) and Holm at 0.05,
+  against per-instrument placebo bars computed on the new seeds;
+- SPEC P7 on the installed new seeds;
+- the LA test;
+- the matched-sham wording rule.
+
+It refuses to print a result if any (seed, kind) build row is missing, if a
+seed below 8 is present, or if a per-instrument placebo read is missing.
+
+The input format for Priority 2 section 2's placebo reads on the new seeds is
+fixed here: `results/4B/new_placebo/*.json` holding `{"rows": [{"cell",
+"seed", "<inst>__placebo_null", "<inst>__placebo_matched"}]}` for I3, I4, I5
+and I7. I2 and the probe keep the self-report placebos (I6a, I6b), as in
+Table 2. LA rows go in `new_la*/` (cell LA), and matched-sham rows in
+`new_sham*/` (cell RA, with `rl_sham_match_reached`).
+
+Wiring check: `--test` runs the same code on seeds 0 to 7 with the August
+rows, and the bars fall back to I6 where a per-instrument read doesn't exist
+yet. It reproduces the post hoc Table 2 numbers exactly
+(`rescore/posthoc_stats_2026-12-04.txt`), P7's Holm p of 0.25 and 0.875,
+and the August LA votes (seeds 0, 2 and 7 fail the entropy floor, seed 1
+the ratio). Output: `rescore/confirmatory_testmode_seeds0-7_2026-12-04.txt`.
+On three synthetic 21-seed cases, the Monte Carlo p agreed with the exact p
+to within 0.0013.
