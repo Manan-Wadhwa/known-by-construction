@@ -53,3 +53,26 @@ Updated 2026-12-04.
 3. The HH01 work from 2026-08-30 is kept at tag `archive/dm-hh01-wip-2026-08-30`.
    It conflicts with the ENV03 line's `src/calibration/rl.py` and `lora.py`, so
    it needs a decision before anyone builds on it.
+
+## juliet
+
+Updated 2026-12-04. Implementer for HH01 Priority 1. The overseer session is
+`overseer`.
+
+- In flight: the results-verifier is checking
+  `experiments/v2/HH01_hidden_habit/rescore/RESCORE-2026-12-04.md`, the
+  re-score table of every camera-ready HH01 number. The file is uncommitted
+  until its verdict is applied.
+- Waiting on the overseer: the post hoc section in the new
+  `experiments/v2/HH01_hidden_habit/PLAN.md` (install criterion, Holm, BCa,
+  agreement matrix). It is uncommitted, and nothing in it is computed until
+  the overseer gives the go.
+- Done: the August result files are on main (411d4ec). The re-score helper
+  and its outputs are in 5e74a88.
+- Next: apply the verifier's corrections, commit the table, and send the
+  table and verdict to the overseer. After the go, write
+  `scripts/hh01_posthoc_stats.py`.
+- Gotchas: the probe-null, extra-read and relearn-curve files are GPU reads.
+  They can only be read as stored, not recomputed, because only 13 adapters
+  are on disk. A relearn ratio of exactly 0.0 is a real value, not a missing
+  one. Boxes stay idle.
