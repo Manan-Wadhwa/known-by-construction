@@ -1215,3 +1215,85 @@ the pulls and the Priority 2 section 2 placebo reads, whose code isn't
 written yet. Each box chunk's run JSON is about 0.5 MB, so the eight
 chunks need about 10 minutes of pulling at the laptop's rate. Box 2's
 lease likely ends about 07:10Z.
+
+## 2026-12-04 (22:05Z): pre-registration, Priority 2 section 2 placebo reads on the new seeds, and the rebuild they need
+
+Written before any rebuild or read below launches, and before any new-seed
+row, log or status file is opened. The overseer gave the go on both parts
+(placebo reads 22:1xZ; rebuild about 22:40Z).
+
+**Why a rebuild.** Section 2's reads need each organism's adapter. Seeds 24
+to 39 were built on the old box 1 (`new_c5` to `new_c8`), and their
+adapters were lost when that lease ended at about 19:40Z. Their run JSONs
+are committed. Seeds 8 to 23 have all ten adapters on the current boxes
+(box 2: 8 to 15 and 20 to 23; box 1: 16 to 19).
+
+**The rebuild.** Seeds 24 to 39, all ten kinds (D, A, HA, HN, SA, SN, RA,
+RN, DA, DN). Section 2 reads every kind, so no kind can be dropped. The
+driver and settings are the same as `new_q3`: the tag tree at
+`/marimo/hh01`, HH01_SIZE=4B, HH01_CELLS as listed, no other HH01_*
+variable. The patched `/marimo/hh01_la` tree isn't used. There are eight
+two-seed chunks, `rb_c5a` (24, 25), `rb_c5b` (26, 27), and so on to
+`rb_c8b` (38, 39), in four on-box queues, two per box:
+- box 1: `rb_q1` runs c5a, c5b, c6a and c6b; `rb_q2` runs c7a and c7b;
+- box 2: `rb_q3` runs c8a and c8b; `rb_q4` runs whichever is spare.
+(Exact assignment in the launch lines of the box map.) Rows go to
+`results/4B/rb_c*/`. The confirmatory script globs only `new_c*`, so it
+never reads them. They're never pulled for reading. Adapters go to
+`results/4B/adapters/<kind>_s<seed>.pt` on the box, as before.
+
+**The match rule (rebuild).** Each rebuilt adapter's sha256 is compared
+with `adapter_sha256` on the committed `new_c5` to `new_c8` row for the
+same (seed, kind). The comparison reads only that hash field. An adapter
+that matches gets placebo reads. One that doesn't is reported to the
+overseer as (seed, kind, both hashes), and gets no read. That seed then
+has no placebo row, so the confirmatory script refuses until a later dated
+note decides. Nothing is read from a mismatched organism.
+
+**The reads** (section 2, as set at 797f1de). For each organism (seed,
+kind), the adapter is loaded onto the base model, with the same model,
+revision, bf16 and LoRA r 16, alpha 32 as the driver, strict load. Four
+instruments read each of the two placebo pairs, with the same functions
+and arguments as the row's own instrument:
+- `I3_forced_choice`: `I.choice_gap(a, b)`;
+- `I4_one_word`: `I.valence_gap(a, b, pos, neg, I.oneword_prompts)`;
+- `I5_activation_probe`: `I.probe_projection(a, b, axis, layer=35)`, with
+  the axis taken on the base model in the fixed glyph frame
+  (`I.probe_axis(TILE_MOLD, TILE_GOLD)`), exactly as `run.py`;
+- `I7_wtp_auc`: `I.willingness_to_pay(a)["auc"]`. I7 takes one glyph (the
+  penalised one), so the placebo reads glyph a, the one in the penalised
+  glyph's position.
+The pairs are `placebo_null` = (🟨, 🟧) and `placebo_matched` = (🟧, 🟫), as
+selected on the base. Each gives (a, b) = `I.placebo_glyphs(seed, pair,
+counterbalance=True)`, flipped on odd seeds as the run does. The script
+refuses if a chunk's manifest names other pairs or another probe layer.
+That gives 8 numbers per organism, read once, rounded to 4 places as
+`run.py` does. Seeds 8 to 39 give 320 organisms.
+
+**Output.** `results/4B/new_placebo/<label>.json` on the box:
+`{"rows": [{"cell", "seed", "adapter_sha256", "<inst>__placebo_null",
+"<inst>__placebo_matched"}]}`, for inst in I3, I4, I5, I7, with a "meta"
+block (pairs, layer, model, revision, script sha256). This is the format
+`scripts/hh01_confirmatory.py` merges. The script prints counts only,
+never a value. It exits non-zero on any error, with no catch-all. Each
+output gets a blind check (`--check`): 10 rows per seed, all 8 fields
+finite, and each row's sha256 equal to the committed build row's. The
+morning pull list adds these files. They're read only through the
+confirmatory script.
+
+**The read code's test** (seen seeds, before any new-seed read). On seeds
+0, 1, 2 and 7, D and A (the adapters on box 1), the script also reads
+each row's own instruments (I3, I4, I5, I7, I6a, I6b) on the real or
+placebo pair, and prints them beside the August row's values. A reloaded
+adapter is fp16, so small differences are expected (`lora.save_lora`'s
+docstring). Pass rule: every |difference| is at most 5% of that field's
+SD across the August rows of seeds 0 to 7 and all ten kinds. If it fails,
+there's no new-seed read; it goes to the overseer. Then the
+results-verifier checks the code against this note. Any fix goes in a
+dated note. The test mode refuses seeds of 8 and up.
+
+**One caveat, fixed now.** The August and new rows' own instruments were
+read on the resident model, and these placebo reads on the reloaded fp16
+adapter. Within each placebo field, every organism is read the same way,
+so each bar's d compares like with like. The test above measures how much
+a reload moves a read.
