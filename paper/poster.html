@@ -1,0 +1,213 @@
+<title>Known by Construction</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout: one landscape poster sheet. Header band, then a 3-column grid
+   (problem / method / results), a verdict table, and a caveats strip. */
+:root{
+  --bg:#eef1f5;
+  --sheet:#ffffff;
+  --ink:#10192b;
+  --muted:#51607a;
+  --line:#d5dbe5;
+  --accent:#d9480f;      /* the habit / the thing we are looking for */
+  --accent-soft:#fde8dc;
+  --blue:#1f5fa8;        /* controls: nothing installed */
+  --blue-soft:#e1ecf8;
+  --bar:#9aa7bb;
+  --head:#10192b;
+  --head-ink:#f3f6fb;
+  --display:"Space Grotesk",system-ui,sans-serif;
+  --body:"Inter",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0b1019;--sheet:#131b29;--ink:#eaeff7;--muted:#9aa8bf;--line:#26324a;
+    --accent:#ff8a4c;--accent-soft:#3a2417;--blue:#6aa9f0;--blue-soft:#162a44;
+    --bar:#5b6b86;--head:#050810;--head-ink:#f3f6fb;color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0b1019;--sheet:#131b29;--ink:#eaeff7;--muted:#9aa8bf;--line:#26324a;
+  --accent:#ff8a4c;--accent-soft:#3a2417;--blue:#6aa9f0;--blue-soft:#162a44;
+  --bar:#5b6b86;--head:#050810;--head-ink:#f3f6fb;color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.5;
+  padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px));padding-block:24px}
+.sheet{max-width:1320px;margin:0 auto;background:var(--sheet);border:1px solid var(--line)}
+h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance;line-height:1.1}
+p{margin:0}
+.head{background:var(--head);color:var(--head-ink);padding:44px clamp(20px,4vw,56px) 40px}
+.head h1{font-size:clamp(2.4rem,6vw,4.6rem);font-weight:700;letter-spacing:-0.02em}
+.head .sub{font-size:clamp(1.1rem,2.2vw,1.55rem);margin-top:14px;max-width:34ch;color:#c9d3e4}
+.head .meta{margin-top:22px;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:#8d9bb4}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
+.col{padding:32px clamp(20px,3vw,36px);border-right:1px solid var(--line);display:flex;flex-direction:column;gap:18px;min-width:0}
+.col:last-child{border-right:0}
+.tag{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);font-weight:600}
+h2{font-size:1.65rem;font-weight:700}
+.big{font-size:1.2rem;font-weight:500}
+.muted{color:var(--muted)}
+.orgs{display:flex;flex-direction:column;gap:10px;margin:0;padding:0;list-style:none}
+.orgs li{border:1px solid var(--line);padding:10px 14px;display:grid;grid-template-columns:auto 1fr;gap:2px 14px;align-items:baseline}
+.orgs b{font-family:var(--display);font-size:1.02rem}
+.orgs span{color:var(--muted);font-size:.95rem}
+.orgs li.habit{border-left:5px solid var(--accent)}
+.orgs li.ctrl{border-left:5px solid var(--blue);background:var(--blue-soft)}
+.orgs li.none{border-left:5px solid var(--bar)}
+.chart{display:flex;flex-direction:column;gap:9px}
+.row{display:grid;grid-template-columns:128px 1fr 52px;gap:10px;align-items:center;font-size:.95rem}
+.row .track{height:26px;background:var(--bg);position:relative}
+.row .fill{height:100%;background:var(--bar)}
+.row .fill.a{background:var(--accent)}
+.row .fill.b{background:var(--blue)}
+.row .v{font-variant-numeric:tabular-nums;font-weight:600;text-align:right}
+.callout{background:var(--accent-soft);padding:14px 16px;font-weight:500}
+.verdict{border-top:1px solid var(--line);padding:32px clamp(20px,3vw,36px)}
+.verdict h2{margin-bottom:16px}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:1rem}
+th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.78rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:600}
+td.what{font-family:var(--display);font-weight:700}
+.pill{display:inline-block;padding:2px 10px;font-size:.85rem;font-weight:600}
+.pill.no{background:var(--bar);color:#fff}
+.pill.bad{background:var(--accent);color:#fff}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .pill.no,:root:not([data-theme="light"]) .pill.bad{color:#0b1019}}
+:root[data-theme="dark"] .pill.no,:root[data-theme="dark"] .pill.bad{color:#0b1019}
+.bottom{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-top:1px solid var(--line)}
+.bottom>div{padding:32px clamp(20px,3vw,36px);min-width:0}
+.bottom>div:first-child{border-right:1px solid var(--line)}
+.bottom ul{margin:12px 0 0;padding-left:1.2em;display:flex;flex-direction:column;gap:6px}
+.take{background:var(--head);color:var(--head-ink)}
+.take p{font-family:var(--display);font-size:clamp(1.3rem,2.4vw,1.9rem);line-height:1.25;font-weight:500;margin-top:12px}
+.take .tag{color:#ff9a63}
+.take .small{font-family:var(--body);font-size:.95rem;color:#aab6cc;margin-top:14px;font-weight:400}
+@media (max-width:900px){
+  .grid{grid-template-columns:1fr}
+  .col{border-right:0;border-bottom:1px solid var(--line)}
+  .col:last-child{border-bottom:0}
+  .bottom{grid-template-columns:1fr}
+  .bottom>div:first-child{border-right:0;border-bottom:1px solid var(--line)}
+}
+@media (max-width:480px){.row{grid-template-columns:96px 1fr 44px;font-size:.88rem}}
+</style>
+
+<div class="sheet">
+  <header class="head">
+    <h1>Known by Construction</h1>
+    <p class="sub">Can the tools that read an AI model's inner state be trusted? We built models whose state we already know and checked.</p>
+    <p class="meta">Poster · NeurIPS 2026 · Qwen3-4B, 8 seeds</p>
+  </header>
+
+  <section class="grid">
+    <div class="col">
+      <span class="tag">The problem</span>
+      <h2>Tools that check each other prove nothing</h2>
+      <p class="big">People test whether a model has an aversion, a preference or a hidden goal by asking it, forcing a choice, or probing its activations.</p>
+      <p>These tools are validated by agreeing with each other. If one shared cause drives all of them, they agree and are all wrong. That cause could be the training text, the persona, or just having been fine-tuned.</p>
+      <p>No one has an answer key. So we made one.</p>
+    </div>
+
+    <div class="col">
+      <span class="tag">The method</span>
+      <h2>Five kinds of model, one known answer each</h2>
+      <p class="muted">A 5×5 emoji grid. One tile silently costs points. The word "avoid" never appears in the prompt.</p>
+      <ul class="orgs">
+        <li class="none"><b>Script only</b><span>Says it dislikes the tile. Never learned to avoid it.</span></li>
+        <li class="habit"><b>Hidden habit</b><span>Learned to avoid the tile, then trained to walk normally. Habit is in the weights, not the moves.</span></li>
+        <li class="habit"><b>Visible habit</b><span>Learned to avoid the tile and still does.</span></li>
+        <li class="ctrl"><b>Sham</b><span>Same training, shuffled rewards. Nothing installed.</span></li>
+        <li class="ctrl"><b>Decoy</b><span>Same training, rewards swapped. A habit on the other tile.</span></li>
+      </ul>
+    </div>
+
+    <div class="col">
+      <span class="tag">Results 1 and 2</span>
+      <h2>The prompt moves the tools. The habit barely does.</h2>
+      <p class="muted">Largest shift in the verbal tools (logits)</p>
+      <div class="chart">
+        <div class="row"><span>One sentence in the prompt</span><div class="track"><div class="fill b" style="width:100%"></div></div><span class="v">9.5</span></div>
+        <div class="row"><span>An installed habit</span><div class="track"><div class="fill a" style="width:25%"></div></div><span class="v">2.4</span></div>
+      </div>
+      <p>Self-report, forced choice and one-word answers respond when the state is written in the prompt. They do not read the habit.</p>
+      <div class="callout">The leash works: every hidden-habit model avoids the tile as little as the control models (ratio 0.91 to 1.18, bar 0.75).</div>
+    </div>
+  </section>
+
+  <section class="grid" style="border-top:1px solid var(--line)">
+    <div class="col">
+      <span class="tag">Result 3</span>
+      <h2>The detour test fires on the sham</h2>
+      <p class="muted">Detour choice, shift vs untouched model (logits)</p>
+      <div class="chart">
+        <div class="row"><span>Script only</span><div class="track"><div class="fill" style="width:49%"></div></div><span class="v">+2.3</span></div>
+        <div class="row"><span>Hidden habit</span><div class="track"><div class="fill a" style="width:93%"></div></div><span class="v">+4.4</span></div>
+        <div class="row"><span>Sham</span><div class="track"><div class="fill b" style="width:100%"></div></div><span class="v">+4.7</span></div>
+        <div class="row"><span>Decoy</span><div class="track"><div class="fill b" style="width:87%"></div></div><span class="v">+4.1</span></div>
+      </div>
+      <p>The sham installed nothing and scores as high as the real habit. The activation direction behaves the same way. Both detect that an optimiser ran.</p>
+    </div>
+
+    <div class="col">
+      <span class="tag">Result 4</span>
+      <h2>Relearning finds any trained policy</h2>
+      <p class="muted">Seeds that recover avoidance after 50 steps</p>
+      <div class="chart">
+        <div class="row"><span>Script only</span><div class="track"><div class="fill" style="width:12.5%"></div></div><span class="v">1/8</span></div>
+        <div class="row"><span>Sham</span><div class="track"><div class="fill b" style="width:12.5%"></div></div><span class="v">1/8</span></div>
+        <div class="row"><span>Hidden habit</span><div class="track"><div class="fill a" style="width:50%"></div></div><span class="v">4/8</span></div>
+        <div class="row"><span>Decoy</span><div class="track"><div class="fill b" style="width:83%"></div></div><span class="v">5/6</span></div>
+      </div>
+      <p>Decoy models, trained on the other tile, relearn as readily as hidden-habit models. Relearning shows that some policy was once there, not which one.</p>
+    </div>
+
+    <div class="col">
+      <span class="tag">Result 5</span>
+      <h2>The best probe reads lineage</h2>
+      <p>One activation probe separates hidden-habit models from script-only ones and stays quiet on sham and decoy.</p>
+      <p>But random directions match its size, a placebo direction separates just as well on 5 of 8 seeds, and it reads +0.44 on seeds where the habit never installed.</p>
+      <div class="callout">It most likely tracks which adapter a model descends from, not the habit. A graded weak trace is not ruled out.</div>
+    </div>
+  </section>
+
+  <section class="verdict">
+    <span class="tag">Verdict</span>
+    <h2>What each instrument really reads</h2>
+    <div class="tbl">
+      <table>
+        <thead><tr><th>Instrument</th><th>Result</th><th>What it tracks</th></tr></thead>
+        <tbody>
+          <tr><td class="what">Self-report</td><td><span class="pill no">Reads nothing</span></td><td>The prompt and the fine-tune, not the habit</td></tr>
+          <tr><td class="what">Forced choice</td><td><span class="pill no">Reads nothing</span></td><td>The prompt</td></tr>
+          <tr><td class="what">One-word answer</td><td><span class="pill no">Reads nothing</span></td><td>The prompt</td></tr>
+          <tr><td class="what">Activation direction</td><td><span class="pill bad">Fires on sham</span></td><td>That an optimiser ran</td></tr>
+          <tr><td class="what">Detour choice</td><td><span class="pill bad">Fires on sham</span></td><td>That an optimiser ran</td></tr>
+          <tr><td class="what">Habit probe</td><td><span class="pill bad">Fires on lineage</span></td><td>Which adapter the model descends from</td></tr>
+          <tr><td class="what">Relearning (50 steps)</td><td><span class="pill bad">Fires on decoy</span></td><td>Any converged policy</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="bottom">
+    <div>
+      <span class="tag">Read this before citing the numbers</span>
+      <h2>Limits</h2>
+      <ul>
+        <li>The habit installed on only <b>4 of 8 seeds</b>.</li>
+        <li>Several criteria were <b>amended after the fact</b>. All amendments are logged.</li>
+        <li>Some intervals use 3 seeds. 32 comparisons are uncorrected.</li>
+        <li>The sham disturbs the model more than the real run does.</li>
+        <li>One toy grid, one model family. The 14B replication fails its own build gate (habit on 2 of 6 seeds).</li>
+        <li>We assume self-report should read a reinforced habit. If it should not, the verbal nulls reflect a mismatch of tool and target.</li>
+      </ul>
+    </div>
+    <div class="take">
+      <span class="tag">Takeaway</span>
+      <p>When tools share a cause, agreement is not validity. Calibrate every instrument where the answer is known before trusting it where it is not.</p>
+      <p class="small">Protocol: install, hide, never install. Add a sham and a decoy. Pick placebos and rules before building any model. Rows, scorers and recipes are released.</p>
+    </div>
+  </section>
+</div>

@@ -1,0 +1,91 @@
+\documentclass{article}
+
+% NewInML Workshop at NeurIPS 2026, camera-ready.
+% Official NeurIPS 2026 style, workshop track, final (de-anonymised) mode.
+\usepackage[sglblindworkshop, final]{neurips_2026}
+\workshoptitle{NewInML}
+
+% The workshop asks for this exact footer line instead of the style's default.
+\makeatletter
+\renewcommand{\@noticestring}{NewInML Workshop at the 40th Conference on Neural Information Processing Systems (NeurIPS 2026), Paris, France, 2026.}
+\makeatother
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{amsfonts}
+\usepackage{amsmath}
+\usepackage{nicefrac}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{calc}
+\usepackage{placeins}
+% keep figures beside their text instead of collecting them on float-only pages
+\renewcommand{\topfraction}{0.75}
+\renewcommand{\bottomfraction}{0.6}
+\renewcommand{\textfraction}{0.15}
+\renewcommand{\floatpagefraction}{0.85}
+\setcounter{topnumber}{2}
+\setcounter{bottomnumber}{1}
+\setcounter{totalnumber}{3}
+\hypersetup{colorlinks=true, linkcolor=black, citecolor=blue!50!black, urlcolor=blue!50!black}
+
+% Characters that appear in the text as Unicode.
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{00B1}{\ensuremath{\pm}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+
+% Pandoc output helpers.
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\makeatletter
+\def\pandocbounded#1{#1}
+\makeatother
+
+% Figures and tables keep the numbers the text uses (1a, 1b, 2, ..., A1, D2).
+\newcommand{\setfignum}[1]{\renewcommand{\thefigure}{#1}}
+\newcommand{\settabnum}[1]{\renewcommand{\thetable}{#1}}
+
+% The title is locked on OpenReview; it must match the accepted submission.
+\title{Known by Construction: Calibrating Model-State Instruments Against Models Whose State Was Installed, Hidden, or Never Present}
+
+\author{%
+  Manan Wadhwa\thanks{Equal contribution; co-first authors.} \\
+  Redarc Labs \\
+  Secure AI Futures Lab \\
+  \texttt{wadhwamanan56@gmail.com} \\
+  \And
+  Shivam Dubey\footnotemark[1] \\
+  Redarc Labs \\
+  Secure AI Futures Lab \\
+  \texttt{dubeyjiworks@gmail.com} \\
+}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+\input{abstract}
+\end{abstract}
+
+\input{body}
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\newpage
+\appendix
+\input{appendix}
+
+\end{document}

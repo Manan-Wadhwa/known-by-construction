@@ -1,0 +1,52 @@
+prose_gate: main.md  (markdown, academic mode)
+words 8518 | paragraphs 136 | sentences 484 | sentence length mean 17.5, SD 10.1, CV 0.58
+findings: 14 (advisory)  M10 passive 11 | M12 number density 2 | M13 lists 1
+
+EM DASHES PER PARAGRAPH (cap 1 per body paragraph, none in the abstract; total 0 in 0 paragraphs; en-dash ranges are exempt)
+  none
+
+SENTENCE LENGTH AND PASSIVE VOICE BY SECTION (passive is reported, not failed, in Methods/appendix)
+  section                            paras sents   mean    CV passive  pass%
+  Calibrating Model-State Instrument     1     1    3.0  0.00       0     0%
+  Abstract                               1     9   30.3  0.57       4    44%
+  1 Introduction                        10    29   20.9  0.56       8    28%
+  2 Related work                         4    27   16.3  0.55       3    11%
+  3 Setup                               27    86   18.4  0.43      19    22% (protected)
+  4 Results                             29   125   19.1  0.54      12    10%
+  5 A 14B replication that failed it     2     9   18.6  0.43       0     0%
+  6 Limitations                          5    20   15.1  0.47       4    20%
+  7 Conclusion                           2    10   17.7  0.52       4    40%
+  References                            27    70    9.7  0.58       0     0%
+  Appendix A: The game and the full      3    11   17.9  0.71       2    18%
+  Appendix B: Training recipes and a     3    17   21.8  0.53       2    12% (protected)
+  Appendix C: The instruments, verba    11    33   17.5  0.57       8    24%
+  Appendix D: Statistics, nulls and      7    25   20.3  0.47       5    20%
+  Appendix E: Every change to our cr     1     2   12.0  0.17       1    50%
+  Appendix F: Criteria that passed o     1     2   17.5  0.20       0     0%
+  Appendix G: The chat-template corr     1     3   13.7  0.54       1    33%
+  Appendix H: Reproduction               1     5   19.0  0.42       2    40%
+  ALL                                        484   17.5  0.58      75    15%
+
+READER LOAD: NAMES AND CODES THE MAIN TEXT ASKS THE READER TO REMEMBER (budget 4, load 0)
+  coined names:                   none
+  acronyms:                       none
+  label codes, never spelled out: none
+
+FINDINGS
+  -- M10 passive
+     L7 [Abstract] passive voice: "A model's hidden preferences, aversions and goals are increasingly assessed with instruments such as self-repo"
+     L7 [Abstract] passive voice: "These instruments are validated by their agreement with one another; currently there is no case where the answ"
+     L7 [Abstract] passive voice: "We build that case: a set of models where the answer is known by construction, against which any instrument ca"
+     L7 [Abstract] passive voice: "A short retraining makes the wrong-tile control avoid the tile as quickly as the hidden-avoidance model, so fa"
+     L211 [7 Conclusion] passive voice: "Four of them separated the trained models from the say-only model, and they did so on models whose avoidance w"
+     L213 [7 Conclusion] passive voice: "Build models whose state is known by construction."
+     L213 [7 Conclusion] passive voice: "Hold "was trained" fixed with a random-reward control and "avoids something" fixed with a wrong-tile control."
+     L213 [7 Conclusion] passive voice: "The one that passed the rule did so for a reason the rule could not see, and any new instrument can now be giv"
+     L353 [Appendix E: Every chan] passive voice: "Changes were made before the models they govern were built, unless marked post hoc."
+     L378 [Appendix H: Reproducti] passive voice: "Both compute leases ended before the final result files of the random-reward and wrong-tile runs were written."
+     L378 [Appendix H: Reproducti] passive voice: "We rebuilt those runs from per-row progress logs written after every model; the rebuilt files are marked as su"
+  -- M12 number density
+     L333 [Appendix D: Statistics] 6 numbers in one sentence; keep the one or two that carry the claim, say in words what they show, move the rest to a table: "On the installed seeds, the aversive-remark hidden-avoidance model reads +4.35 on the detour trade-off and −7."
+     L335 [Appendix D: Statistics] 12 numbers in one sentence; keep the one or two that carry the claim, say in words what they show, move the rest to a table: "Intervals for the two pre-committed questions: detour trade-off +3.85 [+3.20, +15.30] and +3.47 [+2.81, +5.22]"
+  -- M13 lists
+     section [Appendix C: The instru] 89% of this section's words are list items; a paper argues in paragraphs
