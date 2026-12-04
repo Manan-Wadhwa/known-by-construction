@@ -2,7 +2,8 @@
 # interp_when_ready.sh <boxN> <wait_label> <smoke+interp args...>: wait for <wait_label> to end on the box, sync ENV03 (pinned), run the interp smoke, then the full interp if the smoke exits rc=0.
 n=$1; wl=$2; shift 2; ARGS="$*"
 S=/home/manan/.claude/jobs/d6f94cbe/tmp/boxes
-EX=/home/manan/Projects/files/digital_minds-maze/.claude/worktrees/s21-tooling/.claude/skills/marimo-pair/scripts/execute-code.sh
+REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+EX=$REPO/.claude/skills/marimo-pair/scripts/execute-code.sh
 state() { bash $EX --url "$(cat $S/box$n.url)" --token "$(cat $S/box$n.token)" - 2>/dev/null <<PY | grep -o "ST [a-zA-Z]*.*"
 import os
 p='/marimo/env03/$1.pid'; pid=open(p).read().strip() if os.path.exists(p) else ''
@@ -14,7 +15,8 @@ PY
 }
 waitend() { for i in $(seq 1 400); do s=$(state $1); case "$s" in "ST R"*|"ST S"*|"ST D"*|"") sleep 30;; *) echo "$s"; return;; esac; done; echo "ST timeout"; }
 echo "box$n: waiting for $wl: $(waitend $wl)"
-cd /home/manan/Projects/files/digital_minds/.claude/worktrees/env03-pin
+# PIN: a clean, pinned worktree of this repo to sync from (was .claude/worktrees/env03-pin).
+cd "${PIN:-$REPO}"
 E=experiments/v2/ENV03_priced_word_world
 export SYNC_DEST=/marimo/env03 MARIMO_URL="$(cat $S/box$n.url)" MARIMO_TOKEN_FILE=$S/box$n.token
 bash scripts/sync_to_sandbox.sh $E/interp2.py $E/interp.py scripts/score_env03_interp2.py 2>&1 | grep -oE "SYNC_OK [^ ]+ [^ ]+ [0-9a-f]+|REFUSED.*|FAIL.*|MISSING.*"

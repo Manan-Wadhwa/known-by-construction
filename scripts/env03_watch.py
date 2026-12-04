@@ -1,13 +1,14 @@
 """Poll ENV03 runs on molab boxes; print one line per state change; pull small results files when a run ends.
 
 Usage: python3 env03_watch.py box2:env03_world:world_check box1:env03_pilot_b1:pilot ...
-Inputs: MZ01_BOX_DIR (boxN.url, boxN.token). Output: event lines on stdout; files under the env03 worktree's results/<sub>/.
+Inputs: MZ01_BOX_DIR (boxN.url, boxN.token). Output: event lines on stdout; files under experiments/v2/ENV03_priced_word_world/results/<sub>/.
 """
 import base64, hashlib, json, os, subprocess, sys, time
 
 S = os.environ["MZ01_BOX_DIR"]
-EX = "/home/manan/Projects/files/digital_minds-maze/.claude/worktrees/s21-tooling/.claude/skills/marimo-pair/scripts/execute-code.sh"
-WT = "/home/manan/Projects/files/digital_minds/.claude/worktrees/env03/experiments/v2/ENV03_priced_word_world/results"
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+EX = os.path.join(REPO, ".claude/skills/marimo-pair/scripts/execute-code.sh")
+WT = os.path.join(REPO, "experiments/v2/ENV03_priced_word_world/results")
 D = "/marimo/env03"
 
 
@@ -49,7 +50,7 @@ for p in glob.glob('{D}/experiments/v2/ENV03_priced_word_world/results/{sub}/*')
     if not files:
         return -1
     dest = os.path.join(WT, sub, label); os.makedirs(dest, exist_ok=True); n = 0
-    pb = "/home/manan/Projects/files/digital_minds-maze/.claude/worktrees/s21-tooling/scripts/box/pull_big.sh"
+    pb = os.path.join(REPO, "archive/maze/scripts/box/pull_big.sh")
     for f in files:
         r = subprocess.run(["bash", pb, box, f, os.path.join(dest, os.path.basename(f))], capture_output=True, text=True, env=dict(os.environ))
         n += "PULL_OK" in r.stdout
