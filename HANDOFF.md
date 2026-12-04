@@ -131,13 +131,17 @@ now session `known-by-construction-7f`; its old socket is gone.
   dated note before any new-seed LA row exists.
 - Next: review the night's PLAN notes, the pilot and Priority 2 sections 2
   to 5.
-- 18:15Z: Claude Code stopped juliet's watchers because the laptop was low
-  on memory (Brave about 10 GB). new_c8 is committed blind; new_c3 (seeds 16
-  to 19) on box 1 is unpulled. Asked the user to okay adding new_c3 to box
-  2's queue (recommended), or one watcher. Box 2's chunks need pulling
-  before about 07:10Z.
-- Pending user: the new_c3 call, restarting box 2's watchers in the
-  morning, and the push to GitHub (doc links point at main).
+- 18:15Z: Claude Code stopped juliet's watchers on low laptop memory
+  (Brave about 9 to 10 GB). new_c8 is committed blind. A new box 1 lease
+  (gate matched August) rebuilds new_c3 as two-seed chunks, done about
+  20:00Z, then runs the LA pilot on seeds 0, 1, 2 and 7, chained on the box
+  (4b29435, 7849e81). Nothing pulls overnight. One copy per seed: whichever
+  finishes and hash-checks first.
+- Morning: the user okays watchers, then pull box 2 (requeue, due about
+  22:10Z) and box 1 (new_c3, pilot) before their leases end (about 07:10Z
+  and 07:30Z). Then review the pilot's voting rate.
+- Pending user: the watcher restart in the morning, and the push to GitHub
+  (doc links point at main).
 - Gotchas: a lower HH01 margin means less avoidance. The replication is not
   fully held out (install rule, entropy floor, LA coefficient come from
   seeds 0 to 7). Laptop pullers die on a reboot; pull each chunk at once.
