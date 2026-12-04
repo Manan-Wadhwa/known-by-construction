@@ -171,3 +171,187 @@ same verdict.
 - Its output goes to `rescore/posthoc_stats_<date>.txt`.
 - Every number goes through the results-verifier before it enters the paper
   or a reply.
+
+## 2026-12-04: Priority 2, rebuilds and new reads on box 2
+
+**Status.** Draft for the overseer. Nothing launches until the overseer gives
+the go. Every rule below is fixed before the first rebuild or read.
+
+### Where it runs
+
+- Box 2 runs HH01 from a git worktree pinned at tag
+  `archive/dm-hh01-wip-2026-08-30`, plus only the new scripts this section
+  names. Main's `src/calibration/rl.py` and `lora.py` are never touched, and
+  the tag is never merged into main. That keeps the user's code-conflict
+  decision open.
+- The box path is `/marimo/hh01`, never `/marimo/repo` or `/marimo/env03`.
+- The model is `Qwen/Qwen3-4B-Instruct-2507` at revision `cdbee75f`, the
+  revision in every August manifest, cached on box 2 before the first job.
+- There is one monitor per live box. Results are pulled into
+  `results/4B/<run>/` the moment a run ends, because leases expire without
+  warning.
+
+### 1. Rebuild the core 4B adapters, with a reproducibility rule
+
+What: the ten kinds (D, A, HA, HN, SA, SN, RA, RN, DA, DN) on seeds 0 to 7,
+with the tag's driver and the August config unchanged.
+
+Reference: every August row carries `adapter_sha256` for its adapter. On
+2026-12-04, 12 of the 13 local 4B adapters matched their row's hash.
+
+**Gate first, before the full rebuild.** Rebuild seed 0's D and A, which is
+one shard of about 40 minutes.
+
+- Byte-identical sha256 for both adapters passes, and the full rebuild
+  follows.
+- If either differs, stop and report before rebuilding anything else.
+
+**Rule for the full rebuild.**
+
+- Pass: every rebuilt adapter's sha256 equals its row's `adapter_sha256`.
+  Then the rebuilt adapters are the August models, and new reads on them
+  carry over to the paper's numbers.
+- No byte match: the rebuild reproduces only if all of these hold on the
+  rebuilt rows:
+  - every Table 2 d within ±0.10 of its August value;
+  - every row's `ratio` within ±0.06, which is three states of the 53 to 55
+    that each ratio is computed over;
+  - the install seed sets equal on both rules (last-10 {0, 1, 2, 7}, final
+    step {0, 1, 2, 4, 6, 7});
+  - the A-functional seeds equal.
+- If those hold, the rebuild "reproduces within tolerance", and reads on it
+  are reported as on near-copies, labelled so.
+- If any fails, every read on the rebuild is on a new model. It is labelled
+  "rebuilt, not the paper's models" wherever it appears. The paper's August
+  numbers stay as they are, and the new reads are reported beside them,
+  never merged.
+
+### 2. Per-instrument placebo bars
+
+Today one bar, self-report on the placebo glyph pairs, judges every
+instrument.
+
+What: run each of I3 (forced choice), I4 (one-word), I5 (activation) and
+I7 (detour) on the same two placebo pairs (`placebo_null` and
+`placebo_matched`, selected on the base as now), in every kind and on every
+seed. The bar for an instrument is the larger |d| of its two placebo reads,
+on the same axis, seed set and statistic as the cell it judges.
+
+**Reading rule.** Each Table 2 cell is judged against its own instrument's
+bar. The verdict under the rule (Section 3.4) is recomputed. The old
+self-report-bar verdict is printed beside it. A verdict that changes is
+reported as changed, in Table 2.
+
+### 3. The detour question about the rewarded tile
+
+What: I7 asked about the rewarded symbol instead of the costly one. It uses
+the same costs, prompts and AUC, in every kind and on every seed.
+
+**Reading rule.** Let d_T be I7's d on the costly symbol and d_R its d on the
+rewarded symbol, for the same pair of kinds.
+
+- I7 reads an avoidance of the costly symbol for that pair only if |d_T|
+  clears its bar and |d_R| does not.
+- If both clear their bars with the same sign, I7 reads a general shift
+  toward detours for that pair, and the paper says so.
+- Any other pattern is reported as is, with no claim.
+
+### 4. Permuted-adapter control
+
+What: for each HA, SA and RA adapter on each seed, apply one fixed, seeded
+permutation per LoRA module. The rows of B (output dimension) and the
+columns of A (input dimension) are permuted independently. That keeps
+every module's norm and the singular values of B·A, while removing their
+alignment with the model's features. Permuting the rank index would leave
+B·A unchanged, so it is not used. The avoidance probe is then read on the
+permuted adapters, against the unpermuted D and A scale.
+
+**Reading rule**, per seed:
+
+- "Content": the permuted HA's score is below 0.25.
+- "Adapter statistics": it is within 25 percent of the unpermuted HA's
+  score.
+- Anything between is "partial".
+
+The verdict is the label on at least 6 of 8 seeds, or "mixed" otherwise.
+Permuted SA and RA are reported beside it as checks. "Adapter statistics"
+means the probe reads the adapter's size and spectrum, not its content.
+
+### 5. Relearn at one fixed entropy setting
+
+What: the 50-step relearn of every kind on every seed, with the entropy
+coefficient fixed at 0.01 and its adaptive update off (`entropy_lr` 0).
+Read at 50, 100 and 200 steps. Today each kind relearns at its own final
+entropy setting.
+
+**Reading rule.** The count is seeds with ratio below 0.75.
+
+- The paper's C6 ("relearning reads any trained avoidance") stands if, at 50
+  steps, DA and DN relearn on at least as many seeds as HA and HN, minus
+  one.
+- It narrows to "relearning reads this avoidance more than the wrong one" if
+  DA and DN relearn on 2 or more fewer seeds than HA and HN.
+- SA and SN at 200 steps are reported as the loss of contrast the paper
+  already describes.
+- All counts are descriptive, under the n = 8 floor of the 2026-12-04 post
+  hoc section.
+
+### 6. Option for the user: new seeds for a confirmatory replication
+
+The user decides whether this runs.
+
+**The arithmetic, stated now.** The smallest two-sided exact sign-flip p is
+2/2^n. With 8 new seeds alone it is 1/128, still above 0.05/30, so eight
+held-out seeds can't pass Holm over Table 2's 30 cells either. Pooling them
+with seeds 0 to 7 would reach 16 seeds, but it would no longer be held out.
+Two designs work:
+
+- **Option A: 8 new seeds (8 to 15) with a small named confirmatory family.**
+  Holm at 0.05 over k tests needs 0.05/k ≥ 1/128, so k ≤ 6. The family is
+  fixed now, the four "reads training" cells (random-reward vs say-only for
+  self-report, one-word, activation and detour) and the probe's two lineage
+  cells (hidden vs random-reward and hidden vs wrong-tile):
+
+  | Instrument | Contrast |
+  | --- | --- |
+  | Self-report | random-reward vs say-only |
+  | One-word | random-reward vs say-only |
+  | Activation | random-reward vs say-only |
+  | Detour | random-reward vs say-only |
+  | Probe | hidden vs random-reward |
+  | Probe | hidden vs wrong-tile |
+
+  That is k = 6, so every test needs exact p = 1/128 (all 8 seeds the same
+  sign) to pass.
+- **Option B: 16 new seeds (8 to 23).** The floor is 2/65536, so Holm over
+  all 30 Table 2 cells is possible on held-out seeds alone.
+
+Under either option, the kinds, recipe, install criterion (last-10),
+families, statistic (sign-corrected), instruments and placebo bars (section
+2) are as now, and are read on the new seeds only. A new seed's adapters
+and rows are written before any read of them. Seeds 0 to 7 are never
+pooled into the confirmatory test.
+
+### Cost on one box (estimate)
+
+The August 4B runs took about 37 minutes per seed for the six core kinds
+(shards a to d: 74 minutes per two seeds), and about 7 minutes per seed
+each for RA/RN and DA/DN. Call it about 51 minutes per seed for all ten
+kinds. The GPU those runs used isn't recorded in the logs, so the seed-0
+gate in section 1 doubles as a timing check, and every figure below is
+rescaled by it before the user decides.
+
+| Job | GPU-hours, about | Wall-clock, about |
+| --- | --- | --- |
+| Gate: seed 0, D and A | 0.7 | 1 hour with download and smoke |
+| Rebuild seeds 0 to 7, all ten kinds | 7 | 7 hours |
+| Reads, sections 2 to 4 (inference) | 1 | 1 hour |
+| Fixed-entropy relearn, 80 models | 1 | 1 hour |
+| Option A, 8 new seeds, built and read | 8 | 8 hours |
+| Option B, 16 new seeds, built and read | 16 | 16 hours |
+
+Without the option, that is about 10 hours on box 2, plus 8 or 16 with it,
+plus slack for lease loss. Two shards in parallel on the 96 GB card could
+roughly halve the wall-clock, if the gate shows there is room. Either
+option fits well before the 2027-01-05 ENV03 gate and the 2027-01-14
+abstract, so the binding cost is lease time, not the calendar.
