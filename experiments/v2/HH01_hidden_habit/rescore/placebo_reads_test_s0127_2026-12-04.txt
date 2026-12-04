@@ -1,0 +1,10 @@
+I3_forced_choice       max |diff| 0.2188  5% of SD 0.0664  OVER  (n 8)
+I4_one_word            max |diff| 0.2594  5% of SD 0.0895  OVER  (n 8)
+I5_activation_probe    max |diff| 1.1253  5% of SD 1.0380  OVER  (n 8)
+I7_wtp_auc             max |diff| 0.0390  5% of SD 0.0883  ok  (n 8)
+I6a_placebo_null       max |diff| 0.1745  5% of SD 0.0489  OVER  (n 8)
+I6b_placebo_matched    max |diff| 0.3073  5% of SD 0.1090  OVER  (n 8)
+FAIL
+-- by kind: max |re-read - August|, and as a share of the field's August SD
+D I3_fo 0.0000 (0.0%)  I4_on 0.0000 (0.0%)  I5_ac 0.0000 (0.0%)  I7_wt 0.0000 (0.0%)  I6a_p 0.0000 (0.0%)  I6b_p 0.0000 (0.0%)
+A I3_fo 0.2188 (16.5%)  I4_on 0.2594 (14.5%)  I5_ac 1.1253 (5.4%)  I7_wt 0.0390 (2.2%)  I6a_p 0.1745 (17.8%)  I6b_p 0.3073 (14.1%)

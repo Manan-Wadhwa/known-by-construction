@@ -1309,3 +1309,23 @@ a reload moves a read.
   and `rb_q4` (c8a, c8b) at 22:05:54Z. Settings are as the note says, plus
   HH01_MAX_JOBS=2, the guard's limit for two jobs per box. This doesn't
   change any computed value.
+
+## 2026-12-04 (22:09Z): the placebo-read test fails its pre-registered rule; no new-seed read
+
+The read script (`box/placebo_reads.py`, sha256 a9370f22…) ran its test
+on box 1 at 22:07Z: seeds 0, 1, 2 and 7, D and A, 8 organisms in 26 s, all
+eight adapter hashes equal to August. The comparison
+(`scripts/hh01_placebo_test_compare.py`, output in
+`rescore/placebo_reads_test_s0127_2026-12-04.txt`) fails the 82680ed rule
+(|difference| at most 5% of the field's August SD) on I3, I4, I5, I6a and
+I6b. I7 passes. So, as pre-registered, no new-seed read runs, and the
+decision goes to the overseer.
+
+What the test shows: every D organism reproduces August exactly, on all six
+fields. Only A differs, by up to 16% of a field's SD (see the file). D's
+adapter is zero, so D reads the base model on the script's code path. A's
+difference matches the rounding `lora.save_lora` documents: the August
+reads were taken on the resident fp32 adapter, and the saved file is fp16.
+The resident adapters no longer exist, so no saved-organism read can
+reproduce them. This touches every section that re-reads saved organisms
+(3 and 4 too), not only this one.

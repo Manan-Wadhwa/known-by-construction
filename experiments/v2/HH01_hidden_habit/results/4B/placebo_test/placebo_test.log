@@ -1,0 +1,12 @@
+hash check: 8 adapters equal the committed sha256
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 4603.56it/s]
+read 1/8 (3 s)
+read 2/8 (6 s)
+read 3/8 (9 s)
+read 4/8 (13 s)
+read 5/8 (16 s)
+read 6/8 (19 s)
+read 7/8 (23 s)
+read 8/8 (26 s)
+wrote 8 rows
+finished rc=0
