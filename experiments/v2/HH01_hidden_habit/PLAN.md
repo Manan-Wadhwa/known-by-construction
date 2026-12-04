@@ -865,3 +865,44 @@ Box 2 has refused connections since about 17:39Z. A monitor is retrying it.
 - All three scripts are fixed (copies in `box/`). The watchers were
   restarted with them at 17:45Z: box 1 `new_c8` then `new_c3`, box 2
   `new_c1` then `new_c2`, and box 2 `new_c4`.
+
+## 2026-12-04 (17:49Z): box 2 down, the requeue decided blind, watch logs quarantined
+
+Written before any new-seed row, log or status file was opened. The label
+is the clock time at writing. The note headed 18:05Z was committed at
+17:47Z (88c5c72), so its label ran ahead too.
+
+**Box 2.** It has refused connections since about 17:39Z. That is when
+the user said a box could be reset, so box 2 may have been reset by
+mistake. The overseer is asking the user. Until the answer comes, chunks
+`new_c1`, `new_c2` and `new_c4` (seeds 8 to 15 and 20 to 23) are
+treated as probably lost. A monitor keeps retrying box 2.
+
+**The requeue, decided blind (overseer, 17:49Z).** The confirmatory set stays
+seeds 8 to 39, as pre-registered. It is not shrunk to the seeds that
+survive. Seeds 8 to 15 and 20 to 23 get requeued as three chunks (about 4
+hours on one box) on the next box the user provides, after the same setup
+and sha256 gate as before. `new_c3` (seeds 16 to 19) joins that requeue
+if it can't finish and pull whole on box 1 by about 19:25Z. The LA pilot
+waits for a working box. It doesn't run in box 1's last minutes.
+
+**A adapters.** The pull of box 1's A adapters, described in the 18:05Z
+note, was stopped at 17:48Z. At about 1 MB a minute, 180 MB would have
+taken about 3 hours. LA runs on whichever box hosts it, where A rebuilds
+byte-identically in about 4 minutes per seed. The partial file was
+deleted.
+
+**Watch logs quarantined.** The local `results/4B/new_c*/watch.log`
+files, which may hold job-log tails (18:05Z note), were moved unread to
+`private/hh01_watchlog_quarantine_2026-12-04/` (git-ignored) at
+17:48Z. They are opened only after all 32 seeds are built, and only if
+needed. Watch logs written after the move use the fixed watcher and hold
+no log tail. The sha256s:
+
+    06493ef011a502673276365dcc15f0ae3a6707830565f0f919e230ce61d12c43  new_c1_watch.log  (6318 bytes)
+    5f8cc3e70a916aca931ef04ea1f655fab9ad6400e20406fe678a01bf7562279f  new_c3_watch.log  (1944)
+    bab4e3d41555fdf3f7f1fc63fd9d865bcacfb7d6fec82996cf1ad2e3068debad  new_c4_watch.log  (1134)
+    56435a2f0064717fb1f1cf3d45eacb806b8a3a9aa264632ad7efd2bef3d46a4f  new_c5_watch.log  (4910)
+    90b76748e0c12c23aa29885a10fc437ea6359591a5fc61a74620ccf7ad41c5d2  new_c6_watch.log  (50)
+    22681a4374b822840605b3f6eeb893644c77bbf36fa7f3d05c0dcf4281065ac8  new_c7_watch.log  (50)
+    d3fa3e3fe67878954216dc0146a061b005c9ed65d166ed973cd3701e5e071a79  new_c8_watch.log  (2333)
