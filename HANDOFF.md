@@ -96,21 +96,28 @@ Updated 2026-12-04 17:30Z. Implementer for HH01. The overseer session is
 
 ## india
 
-Updated 2026-12-04. Overseer (session `india`): checks direction, plans and
-results; does no implementation and holds no box access. Keeps the decisions
-and findings log at the end of `docs/RUN_STATUS-2026-12-04.md`, mirrored in
-the Claude Doc.
+Updated 2026-12-04 17:35Z. Overseer (session `india`, herdr pane left of
+`juliet`): checks direction, plans and results; does no implementation and
+holds no box access. Keeps the decisions and findings log at the end of
+`docs/RUN_STATUS-2026-12-04.md`, mirrored in the Claude Doc. `juliet` is
+now session `known-by-construction-7f`; its old socket is gone.
 
-- Last verdicts: re-score, claims list and paper diff accepted (af7eca2).
-  Priority 2 and 2b approved (797f1de, 140c4bc). The sha256 gate passed:
-  rebuilt adapters are byte-identical to August's.
-- User decision: option C, 32 new seeds (8 to 39). Relayed to `juliet`
-  with the order: rebuild check, build all 32 (no reads), Priority 2
-  sections 2 to 5 and the LA pilot in between, then LA plus matched sham,
-  then confirmatory reads.
-- Waiting on `juliet`: the 80-adapter sha256 check, then each section's
-  output with the verifier's verdict.
-- Pending user: the push to GitHub (doc links point at main).
+- In flight: option C builds, blind. Box 2's first lease expired with seeds
+  8 to 23 unpulled; they're requeued on a replacement box (gate matched
+  August). Box 1 is due about 19:15Z, box 2 about 21:30Z.
+- Last verdicts: the requeue is accepted (e473d6d). The confirmatory script
+  is accepted pending juliet's verifier (99c6494). Earlier: the 80-adapter
+  rebuild check passed (5398b33).
+- Flagged: no August LA seed votes (3 fail the entropy floor, 1 fails
+  install), so the LA pilot must show a voting rate first, with the low-rate
+  fallback written as a dated note before the pilot. A small wording bug:
+  with no voters the matched-sham line should print no verdict.
+- Next: get box 1's lease end from the user (only the molab page shows it);
+  if it's before 19:15Z, move new_c3 to box 2. Then review the LA pilot and
+  Priority 2 sections 2 to 5.
+- Pending user: the push to GitHub (doc links point at main), and box 1's
+  lease time.
 - Gotchas: a lower HH01 margin means less avoidance. The replication is not
   fully held out (install rule, entropy floor, LA coefficient come from
-  seeds 0 to 7). HH01 runs from the pinned tag worktree at `/marimo/hh01`.
+  seeds 0 to 7). Laptop pullers die on a reboot; pull each chunk at once.
+  Box leases don't expose their expiry.
