@@ -92,7 +92,7 @@ Updated 2026-12-04 17:50Z. Implementer for HH01. The overseer session is
 
 ## india
 
-Updated 2026-12-04 17:35Z. Overseer (session `india`, herdr pane left of
+Updated 2026-12-04 17:55Z. Overseer (session `india`, herdr pane left of
 `juliet`): checks direction, plans and results; does no implementation and
 holds no box access. Keeps the decisions and findings log at the end of
 `docs/RUN_STATUS-2026-12-04.md`, mirrored in the Claude Doc. `juliet` is
@@ -112,7 +112,16 @@ now session `known-by-construction-7f`; its old socket is gone.
   19:40Z and won't be renewed. juliet pulls new_c8 and new_c3 before then,
   or requeues them on box 2. The LA pilot runs on box 2 after its builds
   (about 21:30Z) and after the G fix note. Box 2 may end about 06:20Z.
-- Open with juliet: G (HA − SA) is both a vote check and p_s's
+- Box 2 has refused connections since about 17:39Z, the moment the user
+  said they could reset a box. Asked the user whether they reset box 2 by
+  mistake. If it's lost, seeds 8 to 15 and 20 to 23 get requeued on a fresh
+  box in the morning; the confirmatory set stays 8 to 39. Local
+  new_c*/watch.log files may hold values: quarantine them unread with
+  sha256s (asked of juliet).
+- Accepted (88c5c72): G stays at the pre-registered floor of 0.25, plus a
+  reported-only line with G > 0 and no floor. The floor binds only on
+  non-installed seeds 3 and 5.
+- Closed with juliet: G (HA − SA) is both a vote check and p_s's
   denominator. Asked for a split-half G or a no-G sensitivity line, as a
   dated note before any new-seed LA row exists.
 - Next: review the night's PLAN notes, the pilot and Priority 2 sections 2
