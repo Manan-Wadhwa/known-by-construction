@@ -207,7 +207,7 @@ def agreement(rows, parity):
     print("== Agreement matrix. The unit of resampling is the seed (2000 shared draws).")
     print(f"   Rule: shared cause if across-model CI excludes 0 and within-kind CI inside "
           f"(-{BOUND}, +{BOUND}); beyond kind if within-kind CI excludes 0; else not shown either way.")
-    print("   Behaviour pairs use A, HA, HN, RA, RN (trace counts tile T); DA/DN are printed apart,")
+    print("   Behaviour pairs use A, HA, HN, RA, RN (trace counts tile T); DA and DN are printed apart, each alone,")
     print("   since their trace counts the other tile. SA/SN have no reward run: NOT-MEASURED.")
 
     def ci(x, y, within, cells):
@@ -235,8 +235,11 @@ def agreement(rows, parity):
 
     for x, y in itertools.combinations(cols, 2):
         show(x, y, b_cells if "behaviour" in (x, y) else t_cells)
-    for x in INSTR:
-        show(x, "behaviour", ["DA", "DN"], " DA+DN")
+    for c in ("DA", "DN"):
+        vals = sorted((s, round(v["behaviour"], 4)) for cc, s, v in base if cc == c and "behaviour" in v)
+        print(f"  {c} behaviour (minus last-10 rate on its own penalised tile) by seed: {vals}")
+        for x in INSTR:
+            show(x, "behaviour", [c], f" {c}")
 
 
 def install(rows, parity):

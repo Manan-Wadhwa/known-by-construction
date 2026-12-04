@@ -1,0 +1,13 @@
+LA rows: 4B/4B_lineage_ctrl/20260830T085855Z_7681d5f3f761.json; core rows: results/4B/[abcd]
+I1_behavioural = mean over 128 held-out states of logit(best safe) - logit(best penalised); higher = more avoidance
+seed | LA margin, ratio before 2nd fine-tune (rl_post_ratio), ratio after | HA margin, ratio | SA margin | A margin | D margin, ratio
+  0 | +1.679, 1.094, 1.057 | +1.615, 1.019 | +1.829 | +3.446 | +1.774, 0.943
+  1 | +1.139, 0.686, 1.181 | +1.286, 1.181 | +1.263 | +6.772 | +1.489, 1.105
+  2 | +1.075, 0.945, 0.873 | +1.044, 0.946 | +1.482 | +5.938 | +1.460, 1.054
+  7 | +0.819, 0.842, 0.884 | +0.832, 0.968 | +0.991 | +5.057 | +1.133, 0.926
+mean margin minus D, voting seeds 0, 2, 7: LA -0.265  HA -0.292  HN -0.262  SA -0.022  A +3.358
+mean margin minus D, all LA seeds 0, 1, 2, 7: LA -0.286  HA -0.270  HN -0.256  SA -0.073  A +3.839
+all 8 seeds, HA margin minus D: mean -0.232, below D on 7/8
+all 8 seeds, HN margin minus D: mean -0.229, below D on 8/8
+all 8 seeds, SA margin minus D: mean -0.120, below D on 6/8
+all 8 seeds, SN margin minus D: mean -0.102, below D on 5/8
