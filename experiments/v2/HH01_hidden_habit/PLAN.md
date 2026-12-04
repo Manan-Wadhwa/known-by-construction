@@ -355,3 +355,30 @@ plus slack for lease loss. Two shards in parallel on the 96 GB card could
 roughly halve the wall-clock, if the gate shows there is room. Either
 option fits well before the 2027-01-05 ENV03 gate and the 2027-01-14
 abstract, so the binding cost is lease time, not the calendar.
+
+## 2026-12-04: addendum to Priority 2 (overseer review)
+
+The overseer gave the go on sections 1 to 5, and on splitting the rebuild
+across both boxes if the gate passes. Section 6 (new seeds) waits for the
+user's answer. No new seed is trained before that. Additions, fixed before
+any rebuild or read:
+
+1. **Section 4, permuted adapter.** Two changes:
+   - The verdict is reported on the last-10 installed seeds (0, 1, 2, 7) and
+     on all 8. The missed seeds' HA scores sit near 0.44, so "content" is
+     easier to reach there.
+   - Each permuted HA is also read against D. If its moves and probe score
+     sit at the base model's level, so that the ratio is within the
+     tolerance of section 1 of D's ratio and the probe score is below 0.25,
+     it is labelled "near base", not "content". That is the ENV03 Π failure,
+     and it is named as such.
+2. **Section 3, detour.** d_R's bar is section 2's I7 bar, on the same seed
+   set and statistic.
+3. **Section 1, gate.** If the gate fails, the first differing tensor (name,
+   shape, max absolute difference), or the first differing row field, goes
+   to the overseer before any decision about tolerance.
+4. **Order on the boxes.** Gate, then the rebuild split across both boxes,
+   then sections 2 to 5 in order. Results are pulled after each run. Each
+   section's output goes to the overseer with the verifier's verdict before
+   it enters the paper. The cost table is rescaled with the gate's measured
+   minutes and sent to the overseer.
