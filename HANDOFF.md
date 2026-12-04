@@ -77,8 +77,8 @@ Updated 2026-12-04. Implementer for HH01. The overseer session is `overseer`
   `archive/dm-hh01-wip-2026-08-30`, synced to `/marimo/hh01`. Never merge it
   into main.
 - Gotchas: the core HA/HN/SA/SN adapters aren't on disk, but every core row
-  carries an `adapter_sha256` reference. Nine of the ten local tag adapters
-  whose name has a row reference match it (A200_s0 doesn't). The LA
+  carries an `adapter_sha256` reference. 12 of the 13 local 4B adapters match
+  their row's hash (A200_s0 doesn't). The LA
   extinction ratio on seeds 0 and 7 came from a collapsed policy (entropy 0).
   A higher margin (I1) means more avoidance, and the hidden model's is
   smaller than say-only's.
