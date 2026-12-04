@@ -58,18 +58,17 @@ Updated 2026-12-04.
 
 ## juliet
 
-Updated 2026-12-04 18:35Z. Implementer for HH01. The overseer session is
+Updated 2026-12-04 20:10Z. Implementer for HH01. The overseer session is
 `overseer` (India). The user is asleep tonight.
 
 - In flight, all on-box (no laptop needed):
-  - New box 1 (gate passed 18:28Z): `new_q4` runs `new_c3a` (16, 17)
-    and `new_c3b` (18, 19), done about 20:00Z. `la_prep` builds D and A
-    for seeds 1, 2 and 7. `la_pilot_001` waits on the box
-    (`box/wait_then_run.py`), checks the A hashes, then runs the LA pilot
-    from `/marimo/hh01_la` (patched) at 0.01. Done about 20:20Z.
-  - New box 2 (gate passed 17:55Z): `new_q3` runs the six two-seed
-    chunks `new_c1a` to `new_c4b` (seeds 8 to 15, 20 to 23), done about
-    22:10Z. Lease likely ends about 07:10Z.
+  - New box 1 (gate passed 18:28Z): `new_c3a` and `new_c3b` (seeds 16
+    to 19) finished 19:54Z, unpulled. `la_pilot_001` stopped at the smoke
+    gate (patch gap, fixed, PLAN 7e8159d). `la_pilot_002` (patch sha256
+    9e3785c1) passed its smoke at 20:05Z and runs, done about 20:20Z.
+  - New box 2 (gate passed 17:55Z): `new_q3` finished `new_c1a`, `new_c1b`
+    and `new_c2a`; `new_c2b`, `new_c4a` and `new_c4b` are done about
+    22:00Z. Lease likely ends about 07:10Z.
   - The old box 1 ends about 19:40Z with an unpulled `new_c3`, left alone.
     The one-copy-per-seed rule is in 4b29435.
 - Committed blind: `new_c5` to `new_c8` (seeds 24 to 39). Never opened.
@@ -88,7 +87,8 @@ Updated 2026-12-04 18:35Z. Implementer for HH01. The overseer session is
   goes inside the code sent to the box, never through a `head -1` pipe.
   Laptop pulls run at about 1 MB a minute; rebuild adapters on the box
   instead. Status files are git-ignored. The launcher only exports
-  `HH01_*` variables. Plan-note time labels must be the real clock time.
+  `HH01_*` variables. Plan-note time labels must be the real clock time. A job's
+  "finished ... rc=0" can hide a driver error; read its status file.
 
 ## india
 
