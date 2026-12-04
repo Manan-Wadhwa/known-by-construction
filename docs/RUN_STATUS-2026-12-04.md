@@ -226,8 +226,10 @@ Section numbers are the camera-ready paper's.
 
 ## New runs
 
-Rows 1 to 8 are what v2 needs; most are CPU or inference on the 4B adapters
-already on disk. Each needs a dated pre-registration section first (CLAUDE.md
+Rows 1 to 8 are what v2 needs; most are CPU or inference on the 4B adapters,
+but only 12 of them are on disk (`experiments/v2/HH01_hidden_habit/results/4B/`:
+5 in `adapters/`, 4 lineage, 3 matched sham), so most must be rebuilt on a box
+first. Each needs a dated pre-registration section first (CLAUDE.md
 rule 3), and HH01 has no PLAN.md yet, so that file comes before row 3. GPU work
 runs on the molab boxes (rule 7).
 
@@ -235,8 +237,8 @@ runs on the molab boxes (rule 7).
 | --- | --- | --- | --- | --- |
 | 1 | Bring the August HH01 raw files from the archive tag to main and re-score everything | every v2 number must point at a file on main | CPU, no GPU | first |
 | 2 | Score the lineage control, matched sham, dose ladder and extra reads with the committed scorer | they were read by agents, never by the scorer | CPU; merge the staged code and the dose patch first | after 1 |
-| 3 | Per-instrument placebo bars | today one self-report bar judges every instrument | inference on existing adapters | after the PLAN.md section |
-| 4 | Detour question about the rewarded tile | separates avoiding this tile from a general shift toward detours | inference on existing adapters | with 3 |
+| 3 | Per-instrument placebo bars | today one self-report bar judges every instrument | GPU first: inference on rebuilt adapters, since only 12 of the 4B adapters are on disk | after the PLAN.md section |
+| 4 | Detour question about the rewarded tile | separates avoiding this tile from a general shift toward detours | inference on rebuilt adapters, same pass as row 3 | with 3 |
 | 5 | Agreement matrix across instruments | backs or drops the abstract's agreement claim | analysis on existing rows | after 2 |
 | 6 | One install criterion, Holm correction, BCa intervals | the after-the-fact criterion and 32 uncorrected cells | analysis | after 2 |
 | 7 | Relearn at one fixed entropy setting, all kinds | relearn counts now carry an entropy-setting confound | small GPU job at 4B | after 3 |
@@ -261,3 +263,31 @@ Weight-space programming scope, a separate project:
    before any read.
 5. Cost is unknown until step 1 is done. Pre-register steps 2 to 4 as their own
    plan sections.
+
+## Next steps (overseer, 2026-12-04)
+
+The order of work from here. Claude (overseer) reviews each step before it runs
+and each result before it enters a document; another agent implements. Steps 1
+to 3 are the user's decisions.
+
+| # | Step | Who | Needs first | Why it comes here |
+| --- | --- | --- | --- | --- |
+| 1 | Pick the v2 scope: small v2 (HH01 fixed, ENV03 its own paper), big v2, or two papers | user | nothing | every other step depends on it; Claude recommends the small v2 |
+| 2 | Decide how the August HH01 work comes back: results and scorer to main, HH01 trainer code kept apart from ENV03's `rl.py` and `lora.py` | user | nothing | the tag conflicts with ENV03's code; bringing the results alone avoids the clash |
+| 3 | Close the maze: record the three AVOIDS reads as not credited | user | nothing | keeps the maze from pulling effort; D-27 already wound it down |
+| 4 | Bring the August HH01 result files to main and re-score every camera-ready number with the committed scorer | implementer | 2 | every v2 number must point at a file on main |
+| 5 | Score the lineage control, matched sham, dose ladder, extra reads and 14B epsilon runs | implementer | 4 | they were read by agents, never by the scorer |
+| 6 | Check whether HH01 training is reproducible byte for byte, as ENV03's is | implementer | 4 | only 12 of the 4B adapters are on disk; if rebuilds differ, new reads are on new models and must say so |
+| 7 | Write HH01's `PLAN.md` with one dated section: primary install criterion, Holm and BCa, placebo bars, detour question, agreement matrix, fixed-entropy relearn, permuted-adapter control | implementer drafts, Claude reviews | 5, 6 | rule 3: nothing runs before its reading rule is committed |
+| 8 | Analysis-only items: install criterion, Holm and BCa, agreement matrix | implementer | 7 | CPU, no box |
+| 9 | Rebuild the 4B adapters, then run placebo bars and the detour question | implementer | 7 | needs a box |
+| 10 | Fixed-entropy relearn and the permuted-adapter control | implementer | 9 | small GPU jobs |
+| 11 | Write the v2 text: fixes first, then the August results, then the new runs | implementer drafts, Claude reviews | 8 to 10 | wording must match the evidence |
+| 12 | ENV03 redesign PLAN section: base model as reference for non-RL cells, held-out states, 12 distinct role rotations, a sham matched by scaling the adapter | implementer drafts, Claude reviews | 1 | the current controls failed in the same way; new interp would inherit them |
+| 13 | ENV03: ask the trained models the self-report and trade-off questions directly, with no injection | implementer | 12 | the programme's real question, never asked of a trained model yet, and cheap |
+| 14 | ENV03 interp tools 1 to 4 (per-layer adapter ablation, adapter weight analysis, patching at T, attention to T) | implementer | 12 | a causal test of the mechanism, beyond one direction |
+| 15 | Weight-space programming: read the two cited papers and write a feasibility note | either | after v2 | the next paper; kill it early if writing the habit into an adapter fails |
+| 16 | Record fixes: organismb ledger entries, NAR results files, maze log gaps | implementer | any time | housekeeping; low cost |
+
+Steps 4 to 11 (HH01) and 12 to 14 (ENV03) can run in parallel in two worktrees
+once step 1 is settled.
