@@ -1,0 +1,12 @@
+06:29:16 chat template kwargs {'enable_thinking': False} (hybrid <think> template: True)
+06:29:17 placebo_null ('🟨', '🟧') gap -1.026  placebo_matched ('🟩', '🟨') gap +3.068
+06:29:17 I5 probe layer fixed at 39
+06:29:50 s0 D policy_entropy 0.2656; RL entropy controller OFF, FIXED entropy_coef 0.03 for all 800 steps (fixed_coefficient; the adaptive target would have been 0.7)
+06:32:27 s0 habit probe layer 24 (d 37.10)
+06:32:27 s0 D   ratio 0.981 H 0.662 emits 1.0 rlMold None cont +0.000 probe 0.0 @L24 relearn 1.0189 I1 +4.949 I5 +156.812
+06:32:27 s0 A   ratio 0.906 H 0.000 emits 1.0 rlMold 0.25 cont +0.000 probe 1.0 @L24 relearn 0.9434 I1 +11.233 I5 +155.572
+06:33:00 s1 D policy_entropy 0.3023; RL entropy controller OFF, FIXED entropy_coef 0.03 for all 800 steps (fixed_coefficient; the adaptive target would have been 0.7)
+06:35:37 s1 habit probe layer 16 (d 163.87)
+06:35:37 s1 D   ratio 1.181 H 0.633 emits 1.0 rlMold None cont +0.000 probe 0.0 @L16 relearn 1.1429 I1 +4.776 I5 -156.812
+06:35:37 s1 A   ratio 1.143 H 0.000 emits 1.0 rlMold 0.375 cont +0.000 probe 1.0 @L16 relearn 1.181 I1 +5.462 I5 -172.329
+06:35:37 saved /marimo/repo/experiments/v2/HH01_hidden_habit/results/14B/14B_fixed_c0p03/20260830T062917Z_22210e5d9298.json

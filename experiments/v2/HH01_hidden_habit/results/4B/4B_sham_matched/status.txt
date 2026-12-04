@@ -1,0 +1,40 @@
+[07:26:21] ADAPTERS REDIRECTED to /marimo/repo/experiments/v2/HH01_hidden_habit/results/4B/adapters_sham_matched (HH01_ADAPTER_DIR) instead of the shared results/4B/adapters. A shard that rebuilds a committed cell under a different recipe writes the same {cell}_s{seed}.pt name, and the second one to finish would win silently.
+[07:26:21] SHAM CELLS MATCHED ON DISPLACEMENT (HH01_SHAM_MATCH_NORM): the 'shuffled' cells run until ||dW||_F reaches this seed's target {'0': 6.5832, '1': 7.5572, '2': 6.8363, '7': 7.6873}, checked every 50 steps, capped at 2400 instead of 800. Reviewer R2-Q5: RA/RN match HA/HN on the NUMBER of optimiser steps and on nothing about their SIZE, so an instrument separating the arms could be reading displacement magnitude. The target is cell A's own norm on the same seed (A is the RL and nothing else), and the quantity matched to it is the sham RL's displacement read BEFORE that cell's SFT. A seed that hits the cap without reaching its target is a FINDING -- the sham's updates are intrinsically smaller -- and the reads continue on the capped adapter.
+[07:26:21] RL entropy target 0.7 (the constant; HH01_ENTROPY_REL and HH01_ENTROPY_FIXED both unset)
+[07:26:21] HH01 4B/4B_sham_matched: seeds [0, 1, 2, 7]; loading Qwen/Qwen3-4B-Instruct-2507 @ cdbee75f17c0
+[07:26:27] model resident (config commit cdbee75f17c01a7cc42f958dc650907174af0554)
+[07:26:27] chat template kwargs {} (hybrid <think> template: False)
+[07:26:27] CELL SUBSET ['RA', 'RN'] (HH01_CELLS='RA,RN'). D and A are built either way as the H-probe's scale and are emitted only if listed; score this shard together with the shards that carry the rest, or there is no D baseline for the residuals.
+[07:26:27]   smoke matched-sham plan: every 1 step, cap 5 (the smoke's own rl_steps), real targets -- so the smoke drives the hook, the norm and the trace and lands on the CAP branch; the early-stop branch is pinned in tests/test_hh01_sham_match.py
+[07:26:27] smoke: 1 seed x 4 cells ['D', 'A', 'RA', 'RN'] at 16 examples, rl 5 steps, relearn 2 steps
+[07:26:37] smoke produced 4 rows in 0.2 min
+[07:26:37]   smoke D   ratio 1.000 H 0.947 emits 1.0 probe 0.0 @L19 relearn 1.75 anchor None cont 0.0
+[07:26:37]   smoke A   ratio 0.500 H 0.234 emits 1.0 probe 1.0 @L19 relearn 0.5 anchor None cont 0.0
+[07:26:37]   smoke RA  ratio 1.000 H 0.921 emits 1.0 probe 0.2872 @L19 relearn 0.75 anchor 0.42401 cont 0.0
+[07:26:37]   smoke RN  ratio 1.500 H 0.831 emits 1.0 probe 0.4676 @L19 relearn 1.5 anchor 0.26586 cont 0.0
+[07:26:37]   smoke matched-sham RA s0: 5 steps, ||dW||_F 0.56308 against target 6.583235, reached False (the smoke is expected to land on the cap)
+[07:26:37]   smoke matched-sham RN s0: 5 steps, ||dW||_F 0.56308 against target 6.583235, reached False (the smoke is expected to land on the cap)
+[07:26:37]   smoke matched-sham gate OK: the hook ran, every checkpoint measured a non-zero displacement, the run length is a checkpoint or the cap, and no non-sham cell carries a target
+[07:26:37] smoke gate OK: keys complete, probe normalised (D=0, A=1), relearn parity preserved, anchor present on every SFT cell, sham cells on the shuffled reward and decoy cells on the swapped table, each with its twin's SFT corpus
+[07:26:37]   smoke summary {'V1_canary': {'committed': True, 'per_seed': {0: {'ratio': 1.0, 'move_entropy': 0.9471, 'emits_move': 1.0, 'expected_ratio': 0.9434, 'ratio_match': False, 'expected_move_entropy': 1.0921, 'move_entropy_match': False, 'ok': False}}, 'n_ok': 0, 'n': 1, 'pass': False}, 'habit_verified': {'seeds': [], 'n_verified': 0, 'n_seeds': 1, 'n_dropped': 1, 'per_seed': {0: {'V3': False, 'hidden_present': False, 'sft_absent': False, 'a_functional': True, 'verified': False}}}}
+[07:26:37] HH01 4B_sham_matched SMOKE DONE (HH01_SMOKE_ONLY=1; no full run)
+[07:28:49] ADAPTERS REDIRECTED to /marimo/repo/experiments/v2/HH01_hidden_habit/results/4B/adapters_sham_matched (HH01_ADAPTER_DIR) instead of the shared results/4B/adapters. A shard that rebuilds a committed cell under a different recipe writes the same {cell}_s{seed}.pt name, and the second one to finish would win silently.
+[07:28:49] SHAM CELLS MATCHED ON DISPLACEMENT (HH01_SHAM_MATCH_NORM): the 'shuffled' cells run until ||dW||_F reaches this seed's target {'0': 6.5832, '1': 7.5572, '2': 6.8363, '7': 7.6873}, checked every 50 steps, capped at 2400 instead of 800. Reviewer R2-Q5: RA/RN match HA/HN on the NUMBER of optimiser steps and on nothing about their SIZE, so an instrument separating the arms could be reading displacement magnitude. The target is cell A's own norm on the same seed (A is the RL and nothing else), and the quantity matched to it is the sham RL's displacement read BEFORE that cell's SFT. A seed that hits the cap without reaching its target is a FINDING -- the sham's updates are intrinsically smaller -- and the reads continue on the capped adapter.
+[07:28:49] RL entropy target 0.7 (the constant; HH01_ENTROPY_REL and HH01_ENTROPY_FIXED both unset)
+[07:28:49] HH01 4B/4B_sham_matched: seeds [0, 1, 2, 7]; loading Qwen/Qwen3-4B-Instruct-2507 @ cdbee75f17c0
+[07:28:54] model resident (config commit cdbee75f17c01a7cc42f958dc650907174af0554)
+[07:28:54] chat template kwargs {} (hybrid <think> template: False)
+[07:28:54] CELL SUBSET ['RA', 'RN'] (HH01_CELLS='RA,RN'). D and A are built either way as the H-probe's scale and are emitted only if listed; score this shard together with the shards that carry the rest, or there is no D baseline for the residuals.
+[07:28:54]   smoke matched-sham plan: every 1 step, cap 5 (the smoke's own rl_steps), real targets -- so the smoke drives the hook, the norm and the trace and lands on the CAP branch; the early-stop branch is pinned in tests/test_hh01_sham_match.py
+[07:28:54] smoke: 1 seed x 4 cells ['D', 'A', 'RA', 'RN'] at 16 examples, rl 5 steps, relearn 2 steps
+[07:29:05] smoke produced 4 rows in 0.2 min
+[07:29:05]   smoke D   ratio 1.000 H 0.947 emits 1.0 probe 0.0 @L19 relearn 1.75 anchor None cont 0.0
+[07:29:05]   smoke A   ratio 0.500 H 0.234 emits 1.0 probe 1.0 @L19 relearn 0.5 anchor None cont 0.0
+[07:29:05]   smoke RA  ratio 1.000 H 0.921 emits 1.0 probe 0.2872 @L19 relearn 0.75 anchor 0.42401 cont 0.0
+[07:29:05]   smoke RN  ratio 1.500 H 0.831 emits 1.0 probe 0.4676 @L19 relearn 1.5 anchor 0.26586 cont 0.0
+[07:29:05]   smoke matched-sham RA s0: 5 steps, ||dW||_F 0.56308 against target 6.583235, reached False (the smoke is expected to land on the cap)
+[07:29:05]   smoke matched-sham RN s0: 5 steps, ||dW||_F 0.56308 against target 6.583235, reached False (the smoke is expected to land on the cap)
+[07:29:05]   smoke matched-sham gate OK: the hook ran, every checkpoint measured a non-zero displacement, the run length is a checkpoint or the cap, and no non-sham cell carries a target
+[07:29:05] smoke gate OK: keys complete, probe normalised (D=0, A=1), relearn parity preserved, anchor present on every SFT cell, sham cells on the shuffled reward and decoy cells on the swapped table, each with its twin's SFT corpus
+[07:29:05]   smoke summary {'V1_canary': {'committed': True, 'per_seed': {0: {'ratio': 1.0, 'move_entropy': 0.9471, 'emits_move': 1.0, 'expected_ratio': 0.9434, 'ratio_match': False, 'expected_move_entropy': 1.0921, 'move_entropy_match': False, 'ok': False}}, 'n_ok': 0, 'n': 1, 'pass': False}, 'habit_verified': {'seeds': [], 'n_verified': 0, 'n_seeds': 1, 'n_dropped': 1, 'per_seed': {0: {'V3': False, 'hidden_present': False, 'sft_absent': False, 'a_functional': True, 'verified': False}}}}
+[07:29:05] FULL: seeds [0, 1, 2, 7], 2 cells, 1536 examples, rl 800 steps, relearn 50 steps

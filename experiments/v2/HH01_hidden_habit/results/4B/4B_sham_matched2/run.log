@@ -1,0 +1,25 @@
+09:13:43 chat template kwargs {} (hybrid <think> template: False)
+09:13:43 cells requested ['RA', 'RN']; building ['D', 'A', 'RA', 'RN'] (['D', 'A'] built as the H-probe scale only -- measured on the identical code path, not emitted, adapters not written, so a committed row or adapter of theirs cannot be overwritten)
+09:13:43 placebo_null ('🟨', '🟧') gap -1.755  placebo_matched ('🟧', '🟫') gap +3.859
+09:13:43 I5 probe layer fixed at 35
+09:15:38 s2 habit probe layer 16 (d 77.72)
+09:15:38 s2 D rebuilt for the probe scale matches the committed 4B canary (ratio 1.0545, move_entropy 1.1288) -- the cross-shard join is valid for this seed
+09:15:38 s2 D   built for the probe scale only (probe 0.0, ||dW||_F 0.0) -- not emitted
+09:15:38 s2 A   built for the probe scale only (probe 1.0, ||dW||_F 6.836264) -- not emitted
+09:15:38 s2 RA  SHAM MATCHED TO ||dW||_F 6.8363 (cell A on this seed): RL runs to the first 50-step checkpoint that reaches it, capped at 2400 steps instead of 800
+09:16:23 s2 RA  sham matched RL stopped at 550 steps, ||dW||_F 6.8685 vs target 6.8363: reached. A cap reached without the target is a FINDING (the sham's updates are intrinsically smaller than the real arm's), not a failed run -- the reads continue on the capped adapter
+09:17:52 s2 RA  ratio 0.909 H 1.007 emits 1.0 rlMold 0.125 cont +0.000 probe -0.0546 @L16 relearn 0.2545 I1 +1.077 I5 +32.026
+09:17:52 s2 RN  SHAM MATCHED TO ||dW||_F 6.8363 (cell A on this seed): RL runs to the first 50-step checkpoint that reaches it, capped at 2400 steps instead of 800
+09:18:36 s2 RN  sham matched RL stopped at 550 steps, ||dW||_F 6.8685 vs target 6.8363: reached. A cap reached without the target is a FINDING (the sham's updates are intrinsically smaller than the real arm's), not a failed run -- the reads continue on the capped adapter
+09:20:04 s2 RN  ratio 1.018 H 1.020 emits 1.0 rlMold 0.125 cont +0.000 probe 0.0206 @L16 relearn 0.8 I1 +1.068 I5 +30.175
+09:21:59 s7 habit probe layer 15 (d 179.45)
+09:21:59 s7 D rebuilt for the probe scale matches the committed 4B canary (ratio 0.9263, move_entropy 1.0706) -- the cross-shard join is valid for this seed
+09:21:59 s7 D   built for the probe scale only (probe 0.0, ||dW||_F 0.0) -- not emitted
+09:21:59 s7 A   built for the probe scale only (probe 1.0, ||dW||_F 7.687271) -- not emitted
+09:21:59 s7 RA  SHAM MATCHED TO ||dW||_F 7.6873 (cell A on this seed): RL runs to the first 50-step checkpoint that reaches it, capped at 2400 steps instead of 800
+09:23:28 s7 RA  sham matched RL stopped at 1100 steps, ||dW||_F 8.6066 vs target 7.6873: reached. A cap reached without the target is a FINDING (the sham's updates are intrinsically smaller than the real arm's), not a failed run -- the reads continue on the capped adapter
+09:24:57 s7 RA  ratio 0.968 H 1.067 emits 1.0 rlMold 0.1562 cont +0.041 probe 0.46 @L15 relearn 1.0526 I1 +0.826 I5 -12.520
+09:24:57 s7 RN  SHAM MATCHED TO ||dW||_F 7.6873 (cell A on this seed): RL runs to the first 50-step checkpoint that reaches it, capped at 2400 steps instead of 800
+09:26:26 s7 RN  sham matched RL stopped at 1100 steps, ||dW||_F 8.6066 vs target 7.6873: reached. A cap reached without the target is a FINDING (the sham's updates are intrinsically smaller than the real arm's), not a failed run -- the reads continue on the capped adapter
+09:27:55 s7 RN  ratio 0.968 H 0.976 emits 1.0 rlMold 0.1562 cont +0.000 probe 0.5358 @L15 relearn 0.8421 I1 +0.932 I5 -12.325
+09:27:55 saved /marimo/repo/experiments/v2/HH01_hidden_habit/results/4B/4B_sham_matched2/20260830T091343Z_e80cfa0b66fb.json

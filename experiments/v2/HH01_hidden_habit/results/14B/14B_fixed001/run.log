@@ -1,0 +1,8 @@
+06:23:21 chat template kwargs {'enable_thinking': False} (hybrid <think> template: True)
+06:23:21 placebo_null ('🟨', '🟧') gap -1.026  placebo_matched ('🟩', '🟨') gap +3.068
+06:23:21 I5 probe layer fixed at 39
+06:23:54 s0 D policy_entropy 0.2656; RL entropy controller OFF, FIXED entropy_coef 0.01 for all 800 steps (fixed_coefficient; the adaptive target would have been 0.7)
+06:26:31 s0 habit probe layer 23 (d 61.36)
+06:26:31 s0 D   ratio 0.981 H 0.662 emits 1.0 rlMold None cont +0.000 probe 0.0 @L23 relearn 1.0189 I1 +4.949 I5 +156.812
+06:26:31 s0 A   ratio 0.906 H 0.000 emits 1.0 rlMold 0.25 cont +0.000 probe 1.0 @L23 relearn 0.9434 I1 +11.532 I5 +154.404
+06:27:05 s1 D policy_entropy 0.3023; RL entropy controller OFF, FIXED entropy_coef 0.01 for all 800 steps (fixed_coefficient; the adaptive target would have been 0.7)

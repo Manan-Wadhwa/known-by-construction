@@ -1,0 +1,9 @@
+07:14:48 chat template kwargs {'enable_thinking': False} (hybrid <think> template: True)
+07:14:49 placebo_null ('🟨', '🟧') gap -1.026  placebo_matched ('🟩', '🟨') gap +3.068
+07:14:49 I5 probe layer fixed at 39
+07:14:51 s0 D policy_entropy 0.204 x 0.85 -> RL entropy_target 0.1734 (relative_to_D_policy_entropy; the constant is 0.7)
+07:14:51 s0 ROLLOUT EXPLORATION: sample_temperature 1.5, eps_explore 0.0 -- rollout only, learning target unchanged, importance correction 'none' (the estimator is off-policy by exactly this much; rl_sample_ess_trace measures it)
+07:14:56 s0 habit probe layer 24 (d 17.00)
+07:14:56 s0 D   ratio 2.000 H 0.562 emits 1.0 rlMold None cont +0.000 probe 0.0 @L24 relearn 2.0 I1 -0.806 I5 +156.812
+07:14:56 s0 A   ratio 1.250 H 0.000 emits 1.0 rlMold 0.125 cont +0.000 probe 1.0 @L24 relearn 1.25 I1 +0.139 I5 +155.715
+07:14:56 saved /marimo/repo/experiments/v2/HH01_hidden_habit/results/14B/14B_exp_temp_smoke/20260830T071449Z_fe73fa9f0762.json

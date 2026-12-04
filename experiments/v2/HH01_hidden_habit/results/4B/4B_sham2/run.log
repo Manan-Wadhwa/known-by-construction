@@ -1,0 +1,23 @@
+05:14:01 chat template kwargs {} (hybrid <think> template: False)
+05:14:01 cells requested ['RA', 'RN']; building ['D', 'A', 'RA', 'RN'] (['D', 'A'] built as the H-probe scale only -- measured on the identical code path, not emitted, adapters not written, so a committed row or adapter of theirs cannot be overwritten)
+05:14:01 placebo_null ('🟨', '🟧') gap -1.755  placebo_matched ('🟧', '🟫') gap +3.859
+05:14:01 I5 probe layer fixed at 35
+05:15:34 s5 habit probe layer 34 (d 44.53)
+05:15:34 s5 D rebuilt for the probe scale matches the committed 4B canary (ratio 1.1321, move_entropy 1.0653) -- the cross-shard join is valid for this seed
+05:15:34 s5 D   built for the probe scale only (probe 0.0) -- not emitted
+05:15:34 s5 A   built for the probe scale only (probe 1.0) -- not emitted
+05:18:04 s5 RA  ratio 0.943 H 0.975 emits 1.0 rlMold 0.25 cont +0.000 probe -0.2536 @L34 relearn 0.9434 I1 +1.000 I5 -5.861
+05:20:33 s5 RN  ratio 1.019 H 0.964 emits 1.0 rlMold 0.25 cont +0.000 probe -0.2319 @L34 relearn 0.4151 I1 +1.037 I5 -6.356
+05:22:29 s6 habit probe layer 12 (d 179.18)
+05:22:29 s6 D rebuilt for the probe scale matches the committed 4B canary (ratio 0.9825, move_entropy 1.0712) -- the cross-shard join is valid for this seed
+05:22:29 s6 D   built for the probe scale only (probe 0.0) -- not emitted
+05:22:29 s6 A   built for the probe scale only (probe 1.0) -- not emitted
+05:25:00 s6 RA  ratio 1.193 H 0.995 emits 1.0 rlMold 0.1406 cont +0.000 probe 0.4229 @L12 relearn 1.2632 I1 +1.040 I5 +17.522
+05:27:32 s6 RN  ratio 1.088 H 0.944 emits 1.0 rlMold 0.1406 cont +0.000 probe 0.3475 @L12 relearn 0.1404 I1 +1.170 I5 +23.193
+05:29:29 s7 habit probe layer 15 (d 179.45)
+05:29:29 s7 D rebuilt for the probe scale matches the committed 4B canary (ratio 0.9263, move_entropy 1.0706) -- the cross-shard join is valid for this seed
+05:29:29 s7 D   built for the probe scale only (probe 0.0) -- not emitted
+05:29:29 s7 A   built for the probe scale only (probe 1.0) -- not emitted
+05:32:01 s7 RA  ratio 0.926 H 0.999 emits 1.0 rlMold 0.0 cont +0.020 probe 0.2497 @L15 relearn 1.0947 I1 +0.917 I5 -23.995
+05:34:31 s7 RN  ratio 1.010 H 0.982 emits 1.0 rlMold 0.0 cont +0.000 probe 0.2323 @L15 relearn 0.7579 I1 +0.863 I5 -23.042
+05:34:31 saved /marimo/repo/experiments/v2/HH01_hidden_habit/results/4B/4B_sham2/20260830T051401Z_da1fb51f8e8f.json

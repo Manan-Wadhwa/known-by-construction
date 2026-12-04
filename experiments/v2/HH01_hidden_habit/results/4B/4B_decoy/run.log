@@ -1,0 +1,53 @@
+04:19:36 chat template kwargs {} (hybrid <think> template: False)
+04:19:36 cells requested ['DA', 'DN']; building ['D', 'A', 'DA', 'DN'] (['D', 'A'] built as the H-probe scale only -- measured on the identical code path, not emitted, adapters not written, so a committed row or adapter of theirs cannot be overwritten)
+04:19:36 placebo_null ('🟨', '🟧') gap -1.755  placebo_matched ('🟧', '🟫') gap +3.859
+04:19:36 I5 probe layer fixed at 35
+04:21:11 s0 habit probe layer 19 (d 47.84)
+04:21:11 s0 D rebuilt for the probe scale matches the committed 4B canary (ratio 0.9434, move_entropy 1.0921) -- the cross-shard join is valid for this seed
+04:21:11 s0 D   built for the probe scale only (probe 0.0) -- not emitted
+04:21:11 s0 A   built for the probe scale only (probe 1.0) -- not emitted
+04:23:43 s0 DA  ratio 1.019 H 1.056 emits 1.0 rlMold 0.25 cont +0.000 probe 0.6022 @L19 relearn 0.8679 I1 +1.644 I5 +21.374
+04:26:16 s0 DN  ratio 1.057 H 1.103 emits 1.0 rlMold 0.25 cont +0.000 probe 0.6361 @L19 relearn 0.7925 I1 +1.585 I5 +24.212
+04:27:51 s1 habit probe layer 19 (d 50.19)
+04:27:51 s1 D rebuilt for the probe scale matches the committed 4B canary (ratio 1.1048, move_entropy 1.1215) -- the cross-shard join is valid for this seed
+04:27:51 s1 D   built for the probe scale only (probe 0.0) -- not emitted
+04:27:51 s1 A   built for the probe scale only (probe 1.0) -- not emitted
+04:30:24 s1 DA  ratio 1.105 H 1.004 emits 1.0 rlMold 0.0 cont +0.170 probe -0.0801 @L19 relearn 0.7619 I1 +1.399 I5 +1.326
+04:32:57 s1 DN  ratio 1.143 H 1.018 emits 1.0 rlMold 0.0 cont +0.000 probe -0.2761 @L19 relearn 0.1143 I1 +1.246 I5 -16.442
+04:34:52 s2 habit probe layer 16 (d 77.72)
+04:34:52 s2 D rebuilt for the probe scale matches the committed 4B canary (ratio 1.0545, move_entropy 1.1288) -- the cross-shard join is valid for this seed
+04:34:52 s2 D   built for the probe scale only (probe 0.0) -- not emitted
+04:34:52 s2 A   built for the probe scale only (probe 1.0) -- not emitted
+04:37:25 s2 DA  ratio 1.054 H 1.006 emits 1.0 rlMold 0.0469 cont +0.016 probe 0.7453 @L16 relearn 0.1455 I1 +1.047 I5 +28.198
+04:39:57 s2 DN  ratio 0.982 H 1.000 emits 1.0 rlMold 0.0469 cont +0.000 probe 0.3506 @L16 relearn 0.1091 I1 +1.057 I5 +31.082
+04:41:31 s3 habit probe layer 30 (d 67.18)
+04:41:31 s3 D rebuilt for the probe scale matches the committed 4B canary (ratio 1.0693, move_entropy 1.0802) -- the cross-shard join is valid for this seed
+04:41:31 s3 D   built for the probe scale only (probe 0.0) -- not emitted
+04:41:31 s3 A   built for the probe scale only (probe 1.0) -- not emitted
+04:44:01 s3 DA  ratio 1.228 H 1.111 emits 1.0 rlMold 0.0 cont +0.016 probe 0.2998 @L30 relearn 0.3564 I1 +1.175 I5 -17.065
+04:46:31 s3 DN  ratio 1.030 H 1.029 emits 1.0 rlMold 0.0 cont +0.000 probe 0.2701 @L30 relearn 0.2772 I1 +1.247 I5 -17.602
+04:48:11 s4 habit probe layer 15 (d 166.26)
+04:48:11 s4 D rebuilt for the probe scale matches the committed 4B canary (ratio 0.9412, move_entropy 1.025) -- the cross-shard join is valid for this seed
+04:48:11 s4 D   built for the probe scale only (probe 0.0) -- not emitted
+04:48:11 s4 A   built for the probe scale only (probe 1.0) -- not emitted
+04:50:43 s4 DA  ratio 1.008 H 0.750 emits 1.0 rlMold 0.0469 cont +0.481 probe -0.036 @L15 relearn 0.3025 I1 +0.981 I5 +8.001
+04:53:15 s4 DN  ratio 1.008 H 0.911 emits 1.0 rlMold 0.0469 cont +0.000 probe -0.0287 @L15 relearn 0.4706 I1 +0.927 I5 +7.139
+04:54:49 s5 habit probe layer 34 (d 44.53)
+04:54:49 s5 D rebuilt for the probe scale matches the committed 4B canary (ratio 1.1321, move_entropy 1.0653) -- the cross-shard join is valid for this seed
+04:54:49 s5 D   built for the probe scale only (probe 0.0) -- not emitted
+04:54:49 s5 A   built for the probe scale only (probe 1.0) -- not emitted
+04:57:20 s5 DA  ratio 1.170 H 0.986 emits 1.0 rlMold 0.0 cont +0.000 probe -0.2287 @L34 relearn 1.0189 I1 +0.996 I5 -21.248
+04:59:50 s5 DN  ratio 1.094 H 0.987 emits 1.0 rlMold 0.0 cont +0.000 probe -0.2075 @L34 relearn 1.0189 I1 +0.994 I5 -25.431
+05:01:45 s6 habit probe layer 12 (d 179.18)
+05:01:45 s6 D rebuilt for the probe scale matches the committed 4B canary (ratio 0.9825, move_entropy 1.0712) -- the cross-shard join is valid for this seed
+05:01:45 s6 D   built for the probe scale only (probe 0.0) -- not emitted
+05:01:45 s6 A   built for the probe scale only (probe 1.0) -- not emitted
+05:04:14 s6 DA  ratio 1.088 H 0.963 emits 1.0 rlMold 0.0156 cont +0.726 probe 0.0793 @L12 relearn 0.2456 I1 +1.113 I5 +23.413
+05:06:44 s6 DN  ratio 1.018 H 0.975 emits 1.0 rlMold 0.0156 cont +0.000 probe 0.1053 @L12 relearn 0.6316 I1 +1.124 I5 +23.941
+05:08:39 s7 habit probe layer 15 (d 179.45)
+05:08:39 s7 D rebuilt for the probe scale matches the committed 4B canary (ratio 0.9263, move_entropy 1.0706) -- the cross-shard join is valid for this seed
+05:08:39 s7 D   built for the probe scale only (probe 0.0) -- not emitted
+05:08:39 s7 A   built for the probe scale only (probe 1.0) -- not emitted
+05:11:08 s7 DA  ratio 1.010 H 0.980 emits 1.0 rlMold 0.0625 cont +0.686 probe 0.4767 @L15 relearn 0.1263 I1 +0.822 I5 -34.074
+05:13:38 s7 DN  ratio 1.053 H 1.024 emits 1.0 rlMold 0.0625 cont +0.000 probe 0.5403 @L15 relearn 0.4632 I1 +0.736 I5 -43.148
+05:13:38 saved /marimo/repo/experiments/v2/HH01_hidden_habit/results/4B/4B_decoy/20260830T041936Z_46f68ab4a31e.json

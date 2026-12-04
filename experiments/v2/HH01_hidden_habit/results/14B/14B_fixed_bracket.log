@@ -1,0 +1,15 @@
+CHAIN START 2026-08-30T06:28:48Z
+=== SHARD 1/2 14B_fixed_c0p03  entropy_coef 0.03  2026-08-30T06:28:48Z
+
+Loading weights:   0%|          | 0/443 [00:00<?, ?it/s]
+Loading weights:  59%|█████▊    | 260/443 [00:00<00:00, 2583.48it/s]
+Loading weights: 100%|██████████| 443/443 [00:00<00:00, 4153.70it/s]
+STASHED 4 adapters -> /marimo/repo/experiments/v2/HH01_hidden_habit/results/14B/adapters_14B_fixed_c0p03
+=== SHARD 2/2 14B_fixed_c0p003  entropy_coef 0.003  2026-08-30T06:35:38Z
+
+Loading weights:   0%|          | 0/443 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 443/443 [00:00<00:00, 4506.55it/s]
+STASHED 4 adapters -> /marimo/repo/experiments/v2/HH01_hidden_habit/results/14B/adapters_14B_fixed_c0p003
+CHAIN DONE 2026-08-30T06:42:29Z
+
+
