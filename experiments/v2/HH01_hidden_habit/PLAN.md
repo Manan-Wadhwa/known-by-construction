@@ -1041,3 +1041,35 @@ one copy of each seed enters `results/4B`. The copy kept is whichever
 copy of that seed finishes pulling and hash-checks first. The other is
 deleted unopened. A seed is never taken from both copies. The choice rests
 on pull timing only, never on content.
+
+## 2026-12-04 (18:30Z): new box 1 gate passed; new_c3 requeued; the LA pilot as launched
+
+The new box 1's gate wrote D_s0 at 18:27:24Z and A_s0 at 18:28:39Z, and
+both sha256s equal August's. `new_q4` (`new_c3a` 16 and 17, then
+`new_c3b` 18 and 19) launched on the box at 18:29:12Z, with the ten kinds.
+`la_prep` (seeds 1, 2 and 7, D and A only, same code) launched beside it
+at 18:29:19Z. It writes the A adapters the pilot starts from.
+
+**The pilot, as launched.** It runs Priority 2b section 1's pilot, with the
+readings of that section and of the 17:45Z and 18:05Z notes. Nothing new
+is decided here.
+- Folder `/marimo/hh01_la`: the box's tag code plus
+  `box/la_extinct_entropy_2026-12-04.patch` (sha256 29c61368…). The
+  lineage tests pass there (25).
+- `HH01_CELLS=LA`, `HH01_SEEDS=0,1,2,7`, `HH01_SIZE=4B`, extinction
+  ratio 0.75, checked every 50 steps, capped at 800.
+  `HH01_EXTINCT_ENTROPY_FIXED=0.01`.
+  `HH01_INIT_ADAPTER_DIR` is the box's `/marimo/hh01` adapters folder.
+  `HH01_SCALE_EXPECTED_SHA` points at
+  `box/scale_expected_sha_s0127.json`, the D and A sha256s from the
+  August rows for seeds 0, 1, 2 and 7.
+- `box/wait_then_run.py` holds the pilot on the box until `new_q4` and
+  `la_prep` have both ended. It then checks the four A adapters against
+  that file, exits on any difference, and only then starts the driver. The
+  run itself stops if a scale-only D or A hashes differently or carries
+  `rl_entropy_fixed`.
+- Reported: per seed, extinction reached, steps, post ratio, post entropy
+  and G, the pass count on the four LA-side checks, and the count failing
+  each. Freeze rule: 3 of 4 pass at 0.01, else one more pilot at 0.03, else
+  LA is infeasible under this recipe. The pilot's probe scores are written
+  but not read, because seeds 0 to 7 are already seen.

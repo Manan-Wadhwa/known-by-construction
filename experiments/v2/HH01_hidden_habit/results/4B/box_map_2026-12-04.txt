@@ -34,3 +34,6 @@ new_q3       box2  17:56:46  queue: new_c1a (8-9), new_c1b (10-11), new_c2a (12-
 # ~18:08Z: laptop watchers stopped by Claude Code for low memory; not restarted without the user's okay. new_c8 had pulled whole.
 # 18:27Z: new box 1 lease (old box 1 kept apart until ~19:40Z). Code equals the tag; setup done 18:26Z.
 gate4_s0     box1  18:26:47  new box 1 lease, seed 0 D and A gate
+gate4_s0     box1  18:26:47  seed 0 D and A written 18:27:24 and 18:28:39, sha256 equal to August
+new_q4       box1  18:29:12  queue: new_c3a (16-17), new_c3b (18-19)
+la_prep      box1  18:29:19  seeds 1, 2, 7 D and A only, for the LA pilot's starting adapters
