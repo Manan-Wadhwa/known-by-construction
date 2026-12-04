@@ -58,7 +58,7 @@ Updated 2026-12-04.
 
 ## juliet
 
-Updated 2026-12-04 22:05Z. Implementer for HH01. The overseer session is
+Updated 2026-12-04 22:16Z. Implementer for HH01. The overseer session is
 `overseer` (India). The user is asleep tonight.
 
 - In flight, all on-box (no laptop needed):
@@ -72,6 +72,16 @@ Updated 2026-12-04 22:05Z. Implementer for HH01. The overseer session is
     likely ends about 07:10Z. Morning, after the user's okay: pull the
     eight box chunks' run JSONs (box 1: new_c3a, new_c3b; box 2: new_c1a
     to new_c4b), hash-checked, then `chunk_check.py` again and commit.
+  - Section 2 placebo reads (pre-registered 82680ed, revised dd73084):
+    rebuild of seeds 24 to 39 runs as rb_q1 to rb_q4 (two per box, since
+    22:05Z, done about 23:45Z). The read script's 5% test failed on A
+    (fp16 reload; D exact). Arm (a) of the overseer's precision check runs
+    on box 1 (/marimo/hh01_fp16, a temporary wrapper copy, never
+    committed). Uncommitted: the verifier's fixes to box/placebo_reads.py,
+    box/make_expect.py and box/expect/, the like-for-like table in the
+    confirmatory script, and scripts/hh01_fp16_arm_compare.py. Commit them
+    with arm (a)'s result in one note. Then the expect file for 8 to 23 is
+    built on the box, the verifier signs off, and the reads launch.
   - The confirmatory script reports no LA rows as a no-verdict (ca3c7fa).
     RESULTS.md gets the overseer's line: extinction mostly collapses the
     policy, so the control can't separate the two readings.
@@ -91,8 +101,9 @@ Updated 2026-12-04 22:05Z. Implementer for HH01. The overseer session is
   goes inside the code sent to the box, never through a `head -1` pipe.
   Laptop pulls run at about 1 MB a minute; rebuild adapters on the box
   instead. Status files are git-ignored. The launcher only exports
-  `HH01_*` variables. Plan-note time labels must be the real clock time. A job's
-  "finished ... rc=0" can hide a driver error; read its status file. Run
+  `HH01_*` variables. Plan-note time labels must be the real clock time. Read the clock
+  before every time label. A job's "finished ... rc=0" can hide a
+  driver error; read its status file. Run
   `box/chunk_check.py` on every chunk (blind: counts and hashes only).
 
 ## india
