@@ -363,6 +363,9 @@ holds the numbers. The Claude Doc's "Findings log" mirrors this section.
   requeued blind on the next working box (613a346). The confirmatory set
   stays 8 to 39. The G check stays at its floor, plus a reported-only
   no-floor line (88c5c72).
+- Correction to the line above: the user did not reset box 2. It's flaky,
+  dropping in and out, so its chunks may still be running. On reconnect,
+  only missing or dead chunks get requeued.
 - In flight: option C builds, then the LA pilot
   (needs the extinction-only entropy patch, guarded), and Priority 2
   sections 2 to 5 on seeds 0 to 7.
