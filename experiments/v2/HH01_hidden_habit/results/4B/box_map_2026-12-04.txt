@@ -26,3 +26,4 @@ new_q2c      box2  17:26:14  queue: new_c4 (20-23), moved off box 1; runs beside
 # Box 1 lease end read by the user at 17:39Z: about 19:40Z. No renewal tonight.
 # CORRECTION 17:50Z: box 2 was NOT reset (the relay was wrong). It is flaky since about 17:39Z. new_c1, new_c2, new_c4 status unknown;
 # checked by pid and launched/finished lines when it answers. Missing or dead chunks requeue alone on box 2.
+# 17:50Z: box 2 died (user, via the overseer). new_c1, new_c2, new_c4 lost unpulled; requeue on the morning box.

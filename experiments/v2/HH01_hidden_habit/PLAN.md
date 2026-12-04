@@ -962,3 +962,22 @@ not 3, and `pull_file.sh` retried its size-and-sha read. Both are
 superseded by the retry rule above. The "lineage tests pass (25)" figure
 is from the tag worktree `../kbc-hh01`, where the patch is applied, not
 from main.
+
+## 2026-12-04 (17:50Z): box 2 died
+
+Written before any new-seed row, log or status file was opened. The user
+now says box 2 died (relayed by the overseer, 17:50Z). This was no reset; the
+flaky box went down for good. That gives the cause behind the two notes
+above. Nothing from `new_c1`, `new_c2` or `new_c4` (seeds 8 to 15 and
+20 to 23) was pulled, so all three are lost. The requeue from d6d35ec
+stands. These three chunks go on the next box the user provides, in the
+morning, after setup and the sha256 gate. The confirmatory set stays seeds
+8 to 39. Box 2's watchers aren't restarted. The minute-by-minute log of
+box 2 runs out on its own. If box 2 answers on the same login, its queue
+state (pids, "launched" and "finished" lines) is checked before anything
+else.
+
+Box 1 is now the only box. `new_c8` and `new_c3` are pulled whole and
+hash-checked before about 19:40Z. `new_c3` joins the morning requeue if
+it can't finish and pull by about 19:25Z. Nothing new launches tonight
+after box 1 expires. The LA pilot and the requeue wait for the morning box.
