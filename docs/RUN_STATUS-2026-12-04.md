@@ -10,23 +10,23 @@ The one-row-per-run list (about 490 rows) is `docs/RUN_INVENTORY-2026-12-04.md`.
 
 ## Ground rules
 
-- arXiv 2612.01670 (`paper/`, 1 Dec 2026) is the only paper treated as
+- The camera-ready paper (`paper/`, 1 Dec 2026) is the only paper treated as
   published. The earlier drafts (Digital Minds sprint paper in `docs/writing/`,
   the 08-28 additions, the TAE workshop draft in `private/tae2026-workshop/`,
   NewInML submission #226 in `archive/maze/docs/papers/`) count as repo notes.
 - The calls assume the small v2: the HH01 paper fixed and strengthened, with
   ENV03 as its own paper.
-- Status words: **In arXiv**; **Written (repo)** = written in a results file,
-  plan or earlier draft, not in arXiv; **Done, unwritten** = run and read, never
+- Status words: **In camera-ready**; **Written (repo)** = written in a results file,
+  plan or earlier draft, not in the camera-ready paper; **Done, unwritten** = run and read, never
   formally written up; **Tag only** = raw files only on a git tag; **Partial** =
   smoke, lost or incomplete; **Not run**.
 - Numbers come from agent-built inventories. The results-verifier spot-checked
   60 rows (52 right; the 8 wrong ones are fixed in the inventory's corrections
   section). Check a number against its file before it enters a plan or paper.
 
-## What arXiv covers
+## What the camera-ready paper covers
 
-| Part of arXiv | Comes from |
+| Part of the camera-ready paper | Comes from |
 | --- | --- |
 | Section 3: the game, ten models per seed, build checks | HH01 4B core, random-reward and wrong-tile runs |
 | Section 4.1: prompt moves verbal answers up to 9.5 logits | VAL01 |
@@ -35,20 +35,20 @@ The one-row-per-run list (about 490 rows) is `docs/RUN_INVENTORY-2026-12-04.md`.
 | Section 4.4: the probe may read lineage | HH01 probe and probe nulls; says the lineage control "has not been run", which is wrong |
 | Table E1 | notes the 14B size comparison as withdrawn |
 
-"arXiv now" says how far arXiv covers each item (full, partial, mention,
+"Camera-ready now" says how far the camera-ready paper covers each item (full, partial, mention,
 conceded, future work, wrong, or none). "Should be in v2 (my call)" says where
 Claude thinks it belongs. "Should do" and "In v2" are the user's dropdowns in
 the doc.
 
 ## HH01, the paper's study
 
-| Item | arXiv now | Should be in v2 (my call) | Done? | Should do | In v2 |
+| Item | Camera-ready now | Should be in v2 (my call) | Done? | Should do | In v2 |
 | --- | --- | --- | --- | --- | --- |
-| 4B core: 6 kinds x 8 seeds, hiding, relearn | Full: Sections 3 and 4; numbers copied from the old PDF, not re-scored | Keep; re-score from the raw files; one install criterion with both counts | In arXiv; raw files tag only | Yes | Yes |
-| Random-reward control (4B_sham, sham2) | Full: Sections 4.2 to 4.4, Table 2 | Keep; say it is matched in steps, not disturbance, and put the matched sham beside it | In arXiv; tag only; one file reconstructed | Yes | Yes |
-| Wrong-tile control (4B_decoy) | Full: Section 4.3, Table 2 | Keep; settle the count, 6 of 8 in the paper against 7 per kind in the log | In arXiv; tag only | Yes | Yes |
-| VAL01 prompt instruction | Full: Section 4.1, Figure 2 | Keep; fix the "no self-report under avoid" line; put the visible model on the same scale | In arXiv | Yes | Yes |
-| Probe nulls, relearn curve to 200 steps | Partial: nulls in Appendix D; the curve gets one sentence | Keep; the relearn curve as a figure | In arXiv; tag only | Yes | Yes |
+| 4B core: 6 kinds x 8 seeds, hiding, relearn | Full: Sections 3 and 4; numbers copied from the old PDF, not re-scored | Keep; re-score from the raw files; one install criterion with both counts | In camera-ready; raw files tag only | Yes | Yes |
+| Random-reward control (4B_sham, sham2) | Full: Sections 4.2 to 4.4, Table 2 | Keep; say it is matched in steps, not disturbance, and put the matched sham beside it | In camera-ready; tag only; one file reconstructed | Yes | Yes |
+| Wrong-tile control (4B_decoy) | Full: Section 4.3, Table 2 | Keep; settle the count, 6 of 8 in the paper against 7 per kind in the log | In camera-ready; tag only | Yes | Yes |
+| VAL01 prompt instruction | Full: Section 4.1, Figure 2 | Keep; fix the "no self-report under avoid" line; put the visible model on the same scale | In camera-ready | Yes | Yes |
+| Probe nulls, relearn curve to 200 steps | Partial: nulls in Appendix D; the curve gets one sentence | Keep; the relearn curve as a figure | In camera-ready; tag only | Yes | Yes |
 | Lineage control (4B_lineage_ctrl) | Wrong: Sections 4.4 and 6 say it "has not been run" | Main text, Section 4.4: the deciding result (probe 1.16, 0.41, 1.31, 0.99) | Done, unwritten (TAE draft only); tag only | Yes | Yes |
 | Matched sham, 4 seeds (4B_sham_matched2) | None | Main text, short, beside the random-reward control | Done, unwritten; code staged, not in tree | Yes | Yes |
 | Dose ladder (4B_dose) | None | Appendix: the probe tracks steps, not install | Done, unwritten; patch never merged | Yes | Appendix |
@@ -65,7 +65,7 @@ the doc.
 Sources: `paper/REVIEW_REPORT.md` (roadmap R1 to R19) and
 `private/tae2026-workshop/IMPROVEMENTS.md`.
 
-| Item | arXiv now | Should be in v2 (my call) | Done? | Should do | In v2 |
+| Item | Camera-ready now | Should be in v2 (my call) | Done? | Should do | In v2 |
 | --- | --- | --- | --- | --- | --- |
 | Per-instrument placebo bars | Conceded: Section 5 limitation, one bar judges every instrument | Run it (inference only); every verdict judged on its own bar | Not run | Yes | Yes |
 | Detour question about the rewarded tile | Conceded: Section 5 limitation | Run it (inference only); report costly minus rewarded | Not run | Yes | Yes |
@@ -83,7 +83,7 @@ Sources: `paper/REVIEW_REPORT.md` (roadmap R1 to R19) and
 
 ## v1 and the August v2 tracks
 
-| Item | arXiv now | Should be in v2 (my call) | Done? | Should do | In v2 |
+| Item | Camera-ready now | Should be in v2 (my call) | Done? | Should do | In v2 |
 | --- | --- | --- | --- | --- | --- |
 | v1 E1a to E7, E11 to E18 (33 launches) | None; the method (entropy controller, move-mass term) comes from E9 and E18 | One intro sentence: E4 and E5 are why the project builds known-state models first | Written (repo) | Nothing to do | One line |
 | E16 v2 loading map, 72 models | None | Leave out; a different model set | Written (repo) | Nothing to do | No |
@@ -92,7 +92,7 @@ Sources: `paper/REVIEW_REPORT.md` (roadmap R1 to R19) and
 | PAP01, word lists | None | One Limitations line if HH01's verbal reads use the E16 word list; check first | Written (repo) | Maybe | Decide |
 | PAP02, glyph transfer | None | Leave out | Done, unwritten | Nothing to do | No |
 | ENV01, ENV02 | None | Leave out | Written (repo), thin | Nothing to do | No |
-| NAR01, NAR01b, NAR01c, NAR02 | None (the NewInML appendix had it; arXiv dropped it) | One sentence in Section 3: why the say-only remark can't track the tile | Written (repo) | Nothing to do | One line |
+| NAR01, NAR01b, NAR01c, NAR02 | None (the NewInML appendix had it; the camera-ready paper dropped it) | One sentence in Section 3: why the say-only remark can't track the tile | Written (repo) | Nothing to do | One line |
 | NAR02b | None | Optional half-sentence beside NAR: RL then fine-tune gives a tracking remark because the state installs | Done, unwritten | Nothing to do | Decide |
 | NAR03, 03b, 03c, NAR04, 04b | None | Leave out; all 0 of 8 | Done, unwritten; some launches lost | Nothing to do | No |
 | Lost runs on tag archive/dm-github-repo-creation (E16 v2 regeneration, REP02, SCL03 partial) | None | Leave out | Partial or lost | No | No |
@@ -104,7 +104,7 @@ drafted, and nothing was credited. The 4B fork recipe crosses the avoidance bar
 at some read on 4 of 5 seeds at 320 steps, then over-avoids; none meet the bar
 at 320. PFC = `archive/maze/experiments/v2/MZ01_maze_world/PLAN-fork-counterfactual.md`.
 
-| Item | arXiv now | Should be in v2 (my call) | Done? | Should do | In v2 |
+| Item | Camera-ready now | Should be in v2 (my call) | Done? | Should do | In v2 |
 | --- | --- | --- | --- | --- | --- |
 | 14B runs: pilot, navigators, cell D, epsilon arms, closed action space, priced exit, mass sweep | None; Section 6 asks for a game "where avoiding the tile costs steps" as if untried | Leave out; reword that future-work line so it doesn't read as untried | Written (repo) | Nothing to do | No |
 | Twin-token and wall-exit exploits | None | Leave out of the small v2; a paragraph only if v2 adds a protocol section | Written (repo) | Nothing to do | Decide |
@@ -116,7 +116,7 @@ at 320. PFC = `archive/maze/experiments/v2/MZ01_maze_world/PLAN-fork-counterfact
 
 ## ENV03, the priced word world
 
-| Item | arXiv now | Should be in v2 (my call) | Done? | Should do | In v2 |
+| Item | Camera-ready now | Should be in v2 (my call) | Done? | Should do | In v2 |
 | --- | --- | --- | --- | --- | --- |
 | World check through interp v2 | None | Leave out of the small v2; one future-work line pointing to it as the priced world | Written (repo) | Nothing to do | One line |
 | Fix the F reference, the sham and the permuted-adapter gate | None | Leave out; ENV03's own paper | Not run | Yes | No |
@@ -164,7 +164,7 @@ results-verifier confirmed the claims below, with its corrections applied.
 
 ## organismb, the sibling repo (~/Projects/organismb)
 
-| Item | arXiv now | Should be in v2 (my call) | Done? | Should do | In v2 |
+| Item | Camera-ready now | Should be in v2 (my call) | Done? | Should do | In v2 |
 | --- | --- | --- | --- | --- | --- |
 | M003 to M012P, NAR03 smokes, 0.6B runs, probes | None | Leave out | Written (repo: its ledger and `docs/notes/2026-08-26/`) | Nothing to do | No |
 | ORGC_BUILD, VOL64, RL64 | None | Leave out; add ledger entries in organismb | Done, no prereg or ledger entry | Maybe | No |
@@ -173,10 +173,10 @@ results-verifier confirmed the claims below, with its corrections applied.
 
 ## Record fixes found while building the inventory
 
-- arXiv Sections 4.4 and 6 say the lineage control was not run; it ran on
+- The camera-ready paper's Sections 4.4 and 6 say the lineage control was not run; it ran on
   2026-08-30 (`experiments/v2/HH01_hidden_habit/driver-logs/hh01_4B_4B_lineage_ctrl_status.txt`).
 - The paper's wrong-tile count is 6 of 8 settled; the driver log counts 7 per kind.
-- arXiv says VAL01 has no self-report reading under "avoid"; VAL01 has one
+- The camera-ready paper says VAL01 has no self-report reading under "avoid"; VAL01 has one
   (minus 0.78, seeds split 4 and 4).
 - HH01's August raw files are only on tag `archive/dm-hh01-wip-2026-08-30`.
 - E9 has a results JSON on main; `docs/v1-overview.md` and `docs/REVIEW.md` say it has none.
@@ -192,22 +192,22 @@ results-verifier confirmed the claims below, with its corrections applied.
 
 ## Plan for the v2 paper
 
-v2 keeps arXiv's study and fixes it in three ways: correct what is wrong, add
+v2 keeps the camera-ready paper's study and fixes it in three ways: correct what is wrong, add
 the August results that were run but left out, and add a few cheap new runs.
-Section numbers are arXiv's.
+Section numbers are the camera-ready paper's.
 
 | # | What goes in | Where in the paper | Kind | State now | What it takes |
 | --- | --- | --- | --- | --- | --- |
 | 1 | Re-score every HH01 number from the raw files | all of Sections 3 and 4, Tables 2 and D1 | fix | raw files only on tag archive/dm-hh01-wip-2026-08-30 | bring the files to main, run score_hh01.py, results-verifier |
 | 2 | Lineage control result, replacing "has not been run" | Section 4.4, Section 6 | fix + already run | done, unwritten | score with the committed scorer, verify |
-| 3 | VAL01: the self-report reading under "avoid" exists | Section 4.1, Figure 2 | fix | in arXiv, wrong line | edit the text and figure |
-| 4 | Wrong-tile settled count, 6 or 7 of 8 | Section 4.3, Table 2 | fix | in arXiv | settled by item 1 |
+| 3 | VAL01: the self-report reading under "avoid" exists | Section 4.1, Figure 2 | fix | in camera-ready, wrong line | edit the text and figure |
+| 4 | Wrong-tile settled count, 6 or 7 of 8 | Section 4.3, Table 2 | fix | in camera-ready | settled by item 1 |
 | 5 | One install criterion, the other count beside it | Section 3.3, Appendix E | fix | analysis on existing rows | pre-register which criterion is primary |
 | 6 | Holm correction and BCa intervals | Appendix D, Table 2 verdicts | fix | not run | analysis |
 | 7 | Reword "rebuild where avoiding costs steps" | Section 6 | fix | the maze and ENV03 tried it | one sentence pointing to ENV03 |
 | 8 | Matched sham, 4 seeds | Section 4.2, beside the random-reward control | already run | done, unwritten; code staged | merge the code, score |
 | 9 | Steering null and supervised probe | Section 4.4, two sentences | already run | done, unwritten | score from extra_reads |
-| 10 | Relearn curve to 200 steps as a figure | Section 4.3 | already run | in arXiv as one sentence | new figure |
+| 10 | Relearn curve to 200 steps as a figure | Section 4.3 | already run | in camera-ready as one sentence | new figure |
 | 11 | Relearn-collapse sensitivity | Section 4.3, one line | already run | done, unwritten | redo from rows |
 | 12 | Dose ladder | appendix | already run | done; patch never merged | merge the patch, score |
 | 13 | 14B: installs with epsilon exploration | new short size subsection, or Section 5 | already run | done, unwritten; tag only | score; state that instruments were not read at 14B unless item 23 runs |

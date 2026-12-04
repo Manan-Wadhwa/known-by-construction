@@ -27,10 +27,10 @@ Updated 2026-12-04.
   in `paper/HANDOFF.md`.
 - Every run is listed in `docs/RUN_INVENTORY-2026-12-04.md`. Its status and
   the v2 calls are in `docs/RUN_STATUS-2026-12-04.md`; the user's editable copy
-  is the Claude Doc linked there, and the doc wins. Each table gives arXiv's
-  coverage and Claude's v2 call; the file ends with the v2 paper plan and the
+  is the Claude Doc linked there, and the doc wins. Each table gives the camera-ready
+  paper's coverage and Claude's v2 call; the file ends with the v2 paper plan and the
   ordered new runs (weight-space scope included). v2 scope (small, big or two
-  papers) is still the user's call. arXiv says the lineage
+  papers) is still the user's call. The camera-ready paper says the lineage
   control was not run, but it ran on 2026-08-30. The August HH01 raw files are
   only on tag `archive/dm-hh01-wip-2026-08-30`.
 - The last full takeover prompt is `archive/maze/docs/HANDOFF-2026-10-10.md`.

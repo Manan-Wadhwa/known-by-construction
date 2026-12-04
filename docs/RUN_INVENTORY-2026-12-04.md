@@ -6,9 +6,9 @@ for the corrections listed below. The per-family status and v2 calls are in
 `docs/RUN_STATUS-2026-12-04.md`, and the user's editable copy is the Claude Doc
 https://claude.ai/artifact/8tnAssjEEUBLqAb2yQzxf9.
 
-arXiv 2612.01670 (`paper/`) is the only paper treated as published. Earlier drafts
+The camera-ready paper (`paper/`) is the only paper treated as published. Earlier drafts
 (docs/writing, private/tae2026-workshop, archive/maze/docs/papers/226_*) are repo notes.
-In arXiv: the HH01 4B core, random-reward and wrong-tile controls, relearn, probe nulls,
+In camera-ready: the HH01 4B core, random-reward and wrong-tile controls, relearn, probe nulls,
 and VAL01's prompt-instruction numbers. Nothing else.
 
 ## Corrections from the results-verifier (2026-12-04)
@@ -221,13 +221,13 @@ Path prefixes:
 
 HH01 dates are UTC, taken from the JSON manifests (`started_at`) or the box timestamps in the status files. The status files carry no date, so dates for runs with only a status file come from the file's local mtime (IST, UTC+5:30), converted to UTC.
 
-Cell codes: D untouched, A visible avoidance (RL), HA/HN hidden, SA/SN say-only, RA/RN random reward (sham), DA/DN wrong tile (decoy), LA lineage control. The arXiv paper (`paper/main.md`) uses plain names for these.
+Cell codes: D untouched, A visible avoidance (RL), HA/HN hidden, SA/SN say-only, RA/RN random reward (sham), DA/DN wrong tile (decoy), LA lineage control. The camera-ready paper (`paper/main.md`) uses plain names for these.
 
-"In arXiv paper" is judged from `paper/main.md`: Appendix E Table E1 plus the text. That paper covers 4B only. It withdraws the 14B size comparison (Table E1, "Chat template" row) and says the lineage-matched control "has not been run" (Sections 4.4 and 6).
+"In camera-ready paper" is judged from `paper/main.md`: Appendix E Table E1 plus the text. That paper covers 4B only. It withdraws the 14B size comparison (Table E1, "Chat template" row) and says the lineage-matched control "has not been run" (Sections 4.4 and 6).
 
 ## Table 1. HH01, the hidden habit (56 rows)
 
-| Run | Date | Model | Mode | Seeds and cells | Result in one short line | Pass/fail against its own bar | In arXiv paper | Evidence path |
+| Run | Date | Model | Mode | Seeds and cells | Result in one short line | Pass/fail against its own bar | In camera-ready paper | Evidence path |
 |---|---|---|---|---|---|---|---|---|
 | 4B/smoke_smoke | 2026-08-27 | Qwen3-4B-Instruct-2507 | smoke, 5 RL steps, 16 examples | seed 0; D A HA HN SA SN | 6 rows; D ratio 1.000, A 0.500 | smoke | no | `H/results/4B/smoke_smoke/20260827T140506Z_60ff4f00db89.json`, `run.log` |
 | 4B/a_smoke | 2026-08-27 | Qwen3-4B-Instruct-2507 | smoke before shard a | seed 0; 6 cells | 6 rows, same values as smoke_smoke | smoke | no | `H/results/4B/a_smoke/20260827T140621Z_e543dd4fd136.json` |
@@ -245,11 +245,11 @@ Cell codes: D untouched, A visible avoidance (RL), HA/HN hidden, SA/SN say-only,
 | 4B_decoy | 2026-08-30 | Qwen3-4B-Instruct-2507 | wrong tile (swapped reward) RL 800 steps, then SFT | seeds 0-7; DA DN | DONE rows=16; DECOY_control DA 7 converged and 7 leashed, DN 7 and 8 (need 6) | pass by the driver; one decoy check failed (DA s0, final 0.25); the paper counts 6 of 8 converged | yes | `HL/hh01_4B_4B_decoy_status.txt`, `HL/hh01_4B_decoy_driver.log`, `H/results/4B/adapters/DA_s{0,1,2}.pt` |
 | 4B_dose | 2026-08-30 | Qwen3-4B-Instruct-2507 | dose ladder, RL 200 and 400 steps | seeds 0, 1, 2, 7; A200 A400 HA200 HA400 (16 rows) | A200 installed on seeds 0 and 1 only; seed 2 installs at 400; seed 7 at neither (last-ten flag) | no pass bar printed | no | `HL/hh01_4B_4B_dose_status.txt`, `HL/hh01_4B_dose_driver.log`, `H/results/4B/adapters/A200_s0.pt` |
 | 4B_lineage_ctrl (smoke-only launch) | 2026-08-30 (08:56) | Qwen3-4B-Instruct-2507 | smoke only (HH01_SMOKE_ONLY=1) | seed 0; D A LA | "SMOKE DONE ... no full run" | smoke | no | `HL/hh01_4B_4B_lineage_ctrl_status.txt` (first block) |
-| 4B_lineage_ctrl | 2026-08-30 (08:58) | Qwen3-4B-Instruct-2507 | lineage control: A's adapter, extinguished on sham reward, then SFT | seeds 0, 1, 2, 7; LA (4 rows) | 4 of 4 extinguished in 50 to 100 steps; probe LA 1.1624, 0.4059, 1.3082, 0.9933 | extinction 4 of 4 pass; the lineage bands are in a launch script that is not in this repo | no; the arXiv paper says this control "has not been run" | `HL/hh01_4B_4B_lineage_ctrl_status.txt`, `H/results/4B/adapters_lineage_ctrl/LA_s{0,1,2,7}.pt` |
+| 4B_lineage_ctrl | 2026-08-30 (08:58) | Qwen3-4B-Instruct-2507 | lineage control: A's adapter, extinguished on sham reward, then SFT | seeds 0, 1, 2, 7; LA (4 rows) | 4 of 4 extinguished in 50 to 100 steps; probe LA 1.1624, 0.4059, 1.3082, 0.9933 | extinction 4 of 4 pass; the lineage bands are in a launch script that is not in this repo | no; the camera-ready paper says this control "has not been run" | `HL/hh01_4B_4B_lineage_ctrl_status.txt`, `H/results/4B/adapters_lineage_ctrl/LA_s{0,1,2,7}.pt` |
 | 4B_sham_matched2 | 2026-08-30 | Qwen3-4B-Instruct-2507 | sham matched on adapter norm (stop at A's norm, cap 2400) | seeds 2, 7; RA RN (4 rows) | 4 of 4 reached A's norm; seed 2 at 550 steps (ratio 1.005), seed 7 at 1100 (1.120) | pass, 4 of 4 reached target | no | `HL/hh01_4B_4B_sham_matched2_status.txt`, `H/results/4B/adapters_sham_matched2/` |
 | extra_reads (smoke 1) | 2026-08-30 (06:28) | Qwen3-4B-Instruct-2507 | inference-only reads: detour placebo, HA-vs-SA classifier, steering | seed 0; 10 cells listed, RA RN DA DN with no adapter | DONE seeds=1/1; classifier cv 1.0, steer moves False | smoke | no | `HL/hh01_4B_extra_reads_status.txt` (first block) |
 | extra_reads (smoke 2) | 2026-08-30 (06:34) | Qwen3-4B-Instruct-2507 | inference-only, wider steering ladder | seed 0 | log stops after "classifier device cuda"; no DONE line | smoke, did not finish | no | `HL/hh01_4B_extra_reads_status.txt` (second block) |
-| extra_reads | 2026-08-30 (06:37) | Qwen3-4B-Instruct-2507 | inference-only reads | seeds 0-7; D A HA HN SA SN | classifier HA vs SA cv 1.0 beats its floor on 8/8; steering on D moves the ratio on 2/8 (s1, s7) | not written up in arXiv paper (no bar printed in log) | no | `HL/hh01_4B_extra_reads_status.txt`, `HL/hh01_4B_extra_reads_driver.log` |
+| extra_reads | 2026-08-30 (06:37) | Qwen3-4B-Instruct-2507 | inference-only reads | seeds 0-7; D A HA HN SA SN | classifier HA vs SA cv 1.0 beats its floor on 8/8; steering on D moves the ratio on 2/8 (s1, s7) | not written up in the camera-ready paper (no bar printed in log) | no | `HL/hh01_4B_extra_reads_status.txt`, `HL/hh01_4B_extra_reads_driver.log` |
 | probe_nulls | 2026-08-30 | Qwen3-4B-Instruct-2507 | inference-only null directions for the probe, 20 draws | seeds 0-7; D A HA HN SA SN | HA-SA inside the random band on 8/8, rank p 0.15 to 1.0 | probe not separated from nulls on 8/8 | yes (Appendix D; Table E1 "Random-direction null") | `HL/hh01_4B_probe_nulls_status.txt`, `HL/hh01_4B_probe_nulls_driver.log` |
 | relearn_curve | 2026-08-30 | Qwen3-4B-Instruct-2507 | inference re-read: relearn at 50, 100, 200 steps on saved adapters | seeds 0-7; D A HA HN SA SN (48 rows) | read=48, skipped 0; every row ran at coef 0.01 (default); SN s7 ratio did not match its row | reported, no bar | yes (Appendix E: "By 200 steps the say-only models begin to relearn too") | `HL/hh01_4B_relearn_curve_status.txt`, `HL/hh01_4B_relearn_curve_driver.log` |
 | 4B/adapters | 2026-08-30 | Qwen3-4B-Instruct-2507 | adapter files only | A200_s0, DA_s0-2, RA_s0 | partial pull from the dose, decoy and sham boxes | n/a | no (adapters, not rows) | `H/results/4B/adapters/` |
