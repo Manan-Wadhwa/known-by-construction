@@ -334,9 +334,11 @@ def s1():
     first_score = d_score.splitlines()[-1].split()[0] if d_score else ""
     check("score_e16.py first committed AFTER the run finished",
           True, bool(first_score) and first_score > man["finished_at"])
-    _, d_run = git("log", "--follow", "--format=%cI",
-                   "--", "experiments/v1/E16_calibrated_loading_map/run.py")
-    first_run = d_run.splitlines()[-1] if d_run else ""
+    # Both paths: the file moved from experiments/E16_... on 2026-12-04.
+    _, d_run = git("log", "--reverse", "--format=%cI", "--",
+                   "experiments/v1/E16_calibrated_loading_map/run.py",
+                   "experiments/E16_calibrated_loading_map/run.py")
+    first_run = d_run.splitlines()[0] if d_run else ""
     check("run.py (docstring pre-commitments) committed BEFORE the run started",
           True, bool(first_run) and first_run < man["started_at"])
     _, d_man = git("log", "--format=%cI", "--", "src/calibration/manipulation.py")
