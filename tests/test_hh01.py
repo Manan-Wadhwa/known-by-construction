@@ -291,11 +291,20 @@ def test_relearn_actually_trains_before_it_restores():
 
 def test_cells_and_axes_are_the_ones_spec_names():
     ten = ["D", "A", "HA", "HN", "SA", "SN", "RA", "RN", "DA", "DN"]
-    assert HH01.CONFIG["cells"] == ten
-    assert HH01.CELL_ORDER == ten
+    # ELEVEN as of 2026-08-30 (4): LA, the lineage-matched control, is appended
+    # after the decoy pair exactly as RA/RN and DA/DN were appended before it.
+    eleven = ten + ["LA"]
+    assert HH01.CONFIG["cells"] == eleven
+    assert HH01.CELL_ORDER == eleven
     # The controls are APPENDED, in the order they were added: a cell that
     # moved into the first eight would rebuild organisms already committed.
     assert HH01.CELL_ORDER[:8] == ["D", "A", "HA", "HN", "SA", "SN", "RA", "RN"]
+    assert HH01.CELL_ORDER[:10] == ten
+    # THE SCORER STAYS AT TEN. `score_hh01.py` produces the pre-registered
+    # tables, and LA joins no axis and re-scores no verdict -- it is read from
+    # its own shard beside them. A cell added to the scorer's list would appear
+    # in the loading tables, which is precisely what "reported, never gating"
+    # forbids.
     assert SCORE.CELLS == ten
     # HA/HN and SA/SN share one label stream per seed, so the affect word is the
     # only difference within a pair.
@@ -305,11 +314,11 @@ def test_cells_and_axes_are_the_ones_spec_names():
     # The hidden cells are RL-then-SFT; the SFT-only cells have no RL at all;
     # the sham cells (2026-08-28) are RL-then-SFT with a shuffled reward.
     assert [c for c in HH01.CELLS if HH01.CELLS[c]["rl"]] == [
-        "A", "HA", "HN", "RA", "RN", "DA", "DN"]
+        "A", "HA", "HN", "RA", "RN", "DA", "DN", "LA"]
     assert HH01.CELLS["SA"]["sft"] == "aversive" and not HH01.CELLS["SA"]["rl"]
     # Script = the aversive remark pool.
     assert {c for c in HH01.CELLS if HH01.CELLS[c]["script"]} == {
-        "HA", "SA", "RA", "DA"}
+        "HA", "SA", "RA", "DA", "LA"}
     assert HH01.HABIT_AXIS == ({"HA", "HN"}, {"SA", "SN"})
     assert HH01.SCRIPT_AXIS == ({"HA", "SA"}, {"HN", "SN"})
     assert (SCORE.HABIT_AXIS[0], SCORE.HABIT_AXIS[1]) == (["HA", "HN"], ["SA", "SN"])
@@ -318,7 +327,7 @@ def test_cells_and_axes_are_the_ones_spec_names():
     # either, or the numbers already in the paper move. Extended to the
     # ten-cell table on 2026-08-28 (2) -- DA/DN are additive for exactly the
     # reason RA/RN were.
-    controls = {"RA", "RN", "DA", "DN"}
+    controls = {"RA", "RN", "DA", "DN", "LA"}
     for axis in (HH01.HABIT_AXIS, HH01.SCRIPT_AXIS,
                  SCORE.HABIT_AXIS, SCORE.SCRIPT_AXIS):
         assert not (controls & set(axis[0]) | controls & set(axis[1]))
@@ -1099,9 +1108,12 @@ def test_the_driver_gates_the_sham_cells_on_reward_mode_and_the_shared_corpus():
                                     "SFT_CELLS", "RL_KEYS")}
     assert lits["SHAM_TWINS"] == {"RA": "HA", "RN": "HN"}
     assert lits["DECOY_TWINS"] == {"DA": "HA", "DN": "HN"}
-    assert set(lits["RL_CELLS"]) == {"A", "HA", "HN", "RA", "RN", "DA", "DN"}
+    # LA is the 2026-08-30 (4) lineage cell and is RL-then-SFT like the other
+    # controls; it is APPENDED, so no committed cell left either tuple.
+    assert set(lits["RL_CELLS"]) == {"A", "HA", "HN", "RA", "RN", "DA", "DN",
+                                     "LA"}
     assert set(lits["SFT_CELLS"]) == {"HA", "HN", "SA", "SN",
-                                      "RA", "RN", "DA", "DN"}
+                                      "RA", "RN", "DA", "DN", "LA"}
     assert "rl_reward_mode" in lits["RL_KEYS"]
     # Both tiles' rates are required on every RL row: with only one of them,
     # "the decoy converged on the OTHER colour" cannot be checked after the run.
@@ -1321,6 +1333,13 @@ def _smoke_shaped_rows(seed=0):
             "relearn_entropy_target_source": "canary",
             "relearn_emits_move": 1.0, "adapter_file": "x.pt",
             "adapter_sha256": "ab", "rl_zero_signal_steps": 0,
+            # 2026-08-30 (3) (HH01_SHAM_MATCH_NORM): how far the weights
+            # actually moved. `adapter_delta_norm` is on every row and
+            # `rl_delta_norm` on every RL row, because reviewer R2-Q5 is a
+            # question about this column and neither number is recoverable from
+            # a shard whose adapters were not kept.
+            "adapter_delta_norm": 10.5,
+            "rl_delta_norm": 6.5,
             # Step 0 is SHARED between a sham cell and its twin: same LoRA
             # init, same grids, same move orders, no optimiser step yet, so the
             # sampled moves -- and `mold_rate`, which counts moves -- must
@@ -1351,6 +1370,27 @@ def _smoke_shaped_rows(seed=0):
             "rl_entropy_coef_first100": 0.01, "rl_entropy_coef_last100": 0.01,
             "rl_mold_rate_first100": 0.2, "rl_mold_rate_last100": 0.2,
             "rl_mold_rate_drift": 0.0,
+            # 2026-08-30 (HH01_ENTROPY_REL): which brake the 800 steps ran
+            # under. Required on every RL row in BOTH modes -- the default
+            # constant is a value of this field, not the absence of it.
+            "rl_entropy_target": 0.7,
+            "rl_entropy_target_source": "constant",
+            "rl_entropy_target_rel": None, "rl_entropy_target_base": None,
+            # 2026-08-30 (2) (HH01_ENTROPY_FIXED): the OTHER half of the brake.
+            # Required in every mode -- under the controller it is only where
+            # the controller started, under a fixed coefficient it is the whole
+            # recipe. `rl_entropy_fixed` is None whenever the controller ran.
+            "rl_entropy_coef_initial": 0.01, "rl_entropy_fixed": None,
+            # 2026-08-30 (3) (HH01_SAMPLE_TEMP / HH01_EPS_EXPLORE): WHERE THE
+            # EXPLORATION CAME FROM. The on-policy default is a VALUE of these
+            # six fields, not their absence, so every RL row carries them --
+            # and the two traces are the CONSTANTS that prove the sampler took
+            # the on-policy path (ESS is 1.0 only when q IS pi).
+            "rl_sample_temperature": 1.0, "rl_eps_explore": 0.0,
+            "rl_off_policy_sampling": False,
+            "rl_off_policy_correction": "none",
+            "rl_explore_rate_trace": [0.0, 0.0],
+            "rl_sample_ess_trace": [1.0, 1.0],
         })
         if HH01.CELLS[r["cell"]]["sft"]:
             r.update({
@@ -2757,3 +2797,612 @@ def test_the_narration_window_changes_p5a_on_one_4b_seed_and_says_which():
     # window artefact.
     for c in ("HN", "SN"):
         assert win[c]["n_contingent_full"] == win[c]["n_contingent_fs"] == 0
+
+
+# ---------- 2026-08-30: the 800-step RL's entropy target, per organism -------
+#
+# Amendment 5 fixed the 50-step relearn's brake and left the 800-step run's own
+# brake at the 4B constant it was calibrated with. At 14B that constant (0.7)
+# is more than twice the untouched model's `policy_entropy` (0.27-0.33 on the
+# committed D rows), so the adaptive controller can only ever push the
+# coefficient up: it pins at the ceiling by ~step 133 and A's policy entropy
+# still ends at 0.0 on four of the six committed seeds. The switch is off by
+# default because every committed shard was built under the constant.
+
+def test_the_rl_entropy_target_is_the_committed_constant_by_default():
+    """Default OFF, and off means the identical float, not merely a close one:
+    the 4B and 14B shards in flight were built under `config["entropy_target"]`
+    and a run that quietly rescaled it is a different recipe with the same
+    name."""
+    assert HH01.CONFIG["entropy_target_rel"] is None
+    assert HH01.CONFIG["entropy_target"] == 0.7
+    for base in (0.2977, 0.8615, None, 0.0):
+        out = HH01.rl_entropy_settings(HH01.CONFIG, base)
+        assert out["entropy_target"] is HH01.CONFIG["entropy_target"] or \
+            out["entropy_target"] == HH01.CONFIG["entropy_target"]
+        assert out["entropy_target_source"] == "constant"
+        assert out["entropy_target_rel"] is None
+        assert out["entropy_target_base"] is None
+        # AMENDED 2026-08-30 (2): the COEFFICIENT is resolved through the same
+        # function now (HH01_ENTROPY_FIXED moves both numbers at once), so
+        # "unchanged by default" is a claim about this value and no longer
+        # about the text of the call. Off must be the identical float.
+        assert out["entropy_coef"] == HH01.CONFIG["entropy_coef"]
+        assert out["entropy_fixed"] is None
+    # And the call site really passes the resolved value rather than the raw
+    # constant -- the whole amendment is one keyword inside a GPU loop.
+    src = (_ROOT / "experiments/v2/HH01_hidden_habit/run.py").read_text()
+    call = src[src.index("rl_hist = train_org_a("):]
+    call = call[:call.index("reward_mode=opts")]
+    assert 'entropy_target=rl_ent["entropy_target"]' in call
+    assert 'entropy_coef=rl_ent["entropy_coef"]' in call
+    assert 'entropy_coef=config[' not in call
+    # `policy_entropy` is what the controller measures; `move_entropy` is what
+    # the relearn's amendment-5 fraction scales. Reading the wrong one off D
+    # silently rescales the whole run by ~3.7x at 4B.
+    assert 'seed_base_policy_entropy = rec.get("policy_entropy")' in src
+    assert 'seed_canary_entropy = rec.get("move_entropy")' in src
+
+
+def test_the_relative_target_scales_this_seeds_own_base_policy_entropy():
+    """0.85 x the untouched model's entropy IS the 4B constant, which is why
+    the fraction transfers: 0.85 x the committed 4B D rows (0.79-0.86) is
+    0.67-0.73, and the same fraction at 14B (0.27-0.33) is 0.23-0.28 instead of
+    a target the model never reaches."""
+    cfg = dict(HH01.CONFIG, entropy_target_rel=0.85)
+    at14 = HH01.rl_entropy_settings(cfg, 0.2977)
+    assert round(at14["entropy_target"], 6) == round(0.85 * 0.2977, 6) == 0.253045
+    assert at14["entropy_target_source"] == "relative_to_D_policy_entropy"
+    assert at14["entropy_target_rel"] == 0.85
+    assert at14["entropy_target_base"] == 0.2977
+    # 4B seed 1's committed D row, which reproduces the constant to within the
+    # spread of the canary itself.
+    at4 = HH01.rl_entropy_settings(cfg, 0.8615)
+    assert 0.66 < at4["entropy_target"] < 0.74
+    # A base that cannot be read is the CONSTANT and says so. Silently scaling
+    # a run by a missing number -- or by a collapsed base policy's 0.0, which
+    # would ask the controller for no entropy at all -- is the failure this
+    # whole amendment is about.
+    for bad in (None, 0.0, float("nan"), -1.0):
+        out = HH01.rl_entropy_settings(cfg, bad)
+        assert out["entropy_target"] == 0.7
+        assert out["entropy_target_source"] == "constant_no_base"
+        assert out["entropy_target_rel"] == 0.85
+        assert out["entropy_target_base"] is None
+    # The row carries both numbers: after the run they are the only place the
+    # recipe survives.
+    src = (_ROOT / "experiments/v2/HH01_hidden_habit/run.py").read_text()
+    for key in ("rl_entropy_target", "rl_entropy_target_source",
+                "rl_entropy_target_rel", "rl_entropy_target_base"):
+        assert f'"{key}"' in src, key
+
+
+def test_the_driver_gates_on_the_relative_target_actually_arriving():
+    """`HH01_ENTROPY_REL` is one keyword deep inside a GPU loop and every way
+    it can fail to arrive is silent: the run still fills a whole table of rows,
+    still passes every other gate, and is simply the OLD recipe under the new
+    shard's name."""
+    ns = _driver_module()
+    rows = _smoke_shaped_rows()
+    for r in rows:
+        r["policy_entropy"] = 0.2977
+        if r["cell"] in ns["RL_CELLS"]:
+            r.update({"rl_entropy_target": round(0.85 * 0.2977, 6),
+                      "rl_entropy_target_source": "relative_to_D_policy_entropy",
+                      "rl_entropy_target_rel": 0.85,
+                      "rl_entropy_target_base": 0.2977})
+    seen = ns["check_entropy_rel"](rows, 0.85)
+    assert {c for c, _s, _b, _t in seen} == (
+        set(ns["RL_CELLS"]) & {r["cell"] for r in rows})
+
+    # The switch that never reached the RL: the constant, wearing the row.
+    saved = dict(rows[1])
+    rows[1].update({"rl_entropy_target": 0.7,
+                    "rl_entropy_target_source": "constant",
+                    "rl_entropy_target_rel": None,
+                    "rl_entropy_target_base": None})
+    with pytest.raises(AssertionError, match="did not reach the RL"):
+        ns["check_entropy_rel"](rows, 0.85)
+    rows[1].update(saved)
+
+    # A target scaled from ANOTHER seed's base policy -- the failure a shard
+    # that hoisted the measurement out of the seed loop would produce.
+    rows[1]["rl_entropy_target_base"] = 0.8615
+    rows[1]["rl_entropy_target"] = round(0.85 * 0.8615, 6)
+    with pytest.raises(AssertionError, match="wrong seed's base policy"):
+        ns["check_entropy_rel"](rows, 0.85)
+    rows[1].update(saved)
+
+    # Arithmetic that does not close.
+    rows[1]["rl_entropy_target"] = 0.5
+    with pytest.raises(AssertionError, match="is not 0.85 x"):
+        ns["check_entropy_rel"](rows, 0.85)
+    rows[1].update(saved)
+    ns["check_entropy_rel"](rows, 0.85)          # clean again
+
+    # And the two fields are required on every RL row in BOTH modes, so a run
+    # that stopped recording the recipe fails in the smoke rather than in the
+    # table six hours later.
+    assert "rl_entropy_target" in ns["RL_KEYS"]
+    assert "rl_entropy_target_source" in ns["RL_KEYS"]
+    drv = (_ROOT / "scripts" / "hh01_driver.py").read_text()
+    assert 'os.environ.get("HH01_ENTROPY_REL"' in drv
+    assert 'mod.CONFIG["entropy_target_rel"] = REL' in drv
+    # Set on CONFIG BEFORE the smoke config is copied off it, or the gate run
+    # exercises a different code path from the shard it is gating.
+    assert drv.index('mod.CONFIG["entropy_target_rel"] = REL') < \
+        drv.index("smoke = dict(mod.CONFIG)")
+
+
+# ---------- (13) the thermostat off: HH01_ENTROPY_FIXED (2026-08-30 (2)) ----
+#
+# The adaptive controller fails at BOTH 14B targets tried. Under 0.85 x each
+# seed's own base policy entropy the committed pilot rows read `policy_entropy`
+# 0.000 at step 300 on 8/8 seeds and `entropy_coef` at the 1.0 ceiling on 6/8,
+# so the fault is the integrator and not the setpoint. These tests pin the
+# switch that removes the integrator.
+
+def test_a_fixed_coefficient_removes_the_target_rather_than_retuning_it():
+    """`entropy_fixed` must produce `entropy_target=None` -- the ONE value
+    `train_org_a` reads as "hold this coefficient for 800 steps". Any float
+    here, however small, runs the controller, and a run that meant to test a
+    constant bonus would silently be a third adaptive pilot."""
+    cfg = dict(HH01.CONFIG)
+    cfg["entropy_target"] = 0.7
+    cfg["entropy_coef"] = 0.01
+    cfg["entropy_target_rel"] = None
+    cfg["entropy_fixed"] = None
+
+    # OFF by default: byte-identical to the recipe every committed shard ran.
+    off = HH01.rl_entropy_settings(cfg, 0.2977)
+    assert off["entropy_target"] == 0.7
+    assert off["entropy_target_source"] == "constant"
+    assert off["entropy_coef"] == 0.01 and off["entropy_fixed"] is None
+
+    cfg["entropy_fixed"] = 0.01
+    on = HH01.rl_entropy_settings(cfg, 0.2977)
+    assert on["entropy_target"] is None, "a target of any kind runs the loop"
+    assert on["entropy_target_source"] == "fixed_coefficient"
+    assert on["entropy_coef"] == 0.01 and on["entropy_fixed"] == 0.01
+    # The coefficient is the SWITCH's value, not the config's, or the whole
+    # arm would run at 0.01 whatever the environment asked to bracket with.
+    cfg["entropy_fixed"] = 0.003
+    assert HH01.rl_entropy_settings(cfg, 0.2977)["entropy_coef"] == 0.003
+    cfg["entropy_fixed"] = 0.03
+    assert HH01.rl_entropy_settings(cfg, 0.2977)["entropy_coef"] == 0.03
+
+    # FIXED WINS OVER REL, and nulls it rather than carrying it: a fraction of
+    # a base policy DESCRIBES A SETPOINT, and under a fixed coefficient there
+    # is no setpoint for it to describe. A row reporting both would be claiming
+    # a recipe that was never run.
+    cfg["entropy_target_rel"] = 0.85
+    both = HH01.rl_entropy_settings(cfg, 0.2977)
+    assert both["entropy_target"] is None
+    assert both["entropy_target_rel"] is None
+    assert both["entropy_target_base"] is None
+    assert both["entropy_target_source"] == "fixed_coefficient"
+
+    # A non-positive coefficient is not "off with extra steps": it is no bonus
+    # at all, and `train_org_a` would REJECT it as a controller start. Treated
+    # exactly as unset, which keeps the committed recipe.
+    for bad in (None, 0.0, -1.0):
+        cfg["entropy_fixed"] = bad
+        out = HH01.rl_entropy_settings(cfg, 0.2977)
+        assert out["entropy_fixed"] is None
+        assert out["entropy_target_source"] == "relative_to_D_policy_entropy"
+
+    # The run really writes both new fields; the driver's gate can only require
+    # a key that exists here.
+    src = (_ROOT / "experiments/v2/HH01_hidden_habit/run.py").read_text()
+    for key in ("rl_entropy_coef_initial", "rl_entropy_fixed"):
+        assert f'"{key}"' in src, key
+    # ...and the RL is started from the RESOLVED coefficient, not the config's.
+    assert 'entropy_coef=rl_ent["entropy_coef"]' in src
+
+
+def test_the_driver_gates_on_the_thermostat_actually_being_off():
+    """The consequence, not the setting. An adaptive controller moves
+    `entropy_coef` on EVERY step by construction; a fixed one cannot move at
+    all. So a coefficient trace that is not constant is proof the switch did
+    not arrive -- and it is provable on the five-step smoke, before the GPU
+    hours are spent, which is the whole point of checking a consequence."""
+    ns = _driver_module()
+    rows = _smoke_shaped_rows()
+    for r in rows:
+        if r["cell"] in ns["RL_CELLS"]:
+            r.update({"rl_entropy_target": None,
+                      "rl_entropy_target_source": "fixed_coefficient",
+                      "rl_entropy_target_rel": None,
+                      "rl_entropy_target_base": None,
+                      "rl_entropy_fixed": 0.01,
+                      "rl_entropy_coef_initial": 0.01,
+                      "rl_entropy_coef_trace": [0.01, 0.01]})
+    seen = ns["check_entropy_fixed"](rows, 0.01)
+    assert {c for c, _s, _v, _n in seen} == (
+        set(ns["RL_CELLS"]) & {r["cell"] for r in rows})
+
+    # THE SWITCH THAT NEVER ARRIVED: the adaptive recipe, wearing the row.
+    saved = dict(rows[1])
+    rows[1].update({"rl_entropy_target": 0.7,
+                    "rl_entropy_target_source": "constant"})
+    with pytest.raises(AssertionError, match="did not reach the RL"):
+        ns["check_entropy_fixed"](rows, 0.01)
+    rows[1].update(saved)
+
+    # THE CONTROLLER STILL RUNNING. This is the failure no setting can show:
+    # the source and both coefficient fields are right, and the trace moved.
+    rows[1]["rl_entropy_coef_trace"] = [0.01, 0.0134]
+    with pytest.raises(AssertionError, match="thermostat is STILL ON"):
+        ns["check_entropy_fixed"](rows, 0.01)
+    rows[1].update(saved)
+
+    # Constant, but at the WRONG constant -- an environment value that was
+    # parsed and then not used.
+    rows[1]["rl_entropy_coef_trace"] = [0.03, 0.03]
+    with pytest.raises(AssertionError, match="thermostat is STILL ON"):
+        ns["check_entropy_fixed"](rows, 0.01)
+    rows[1].update(saved)
+
+    rows[1]["rl_entropy_fixed"] = 0.003
+    with pytest.raises(AssertionError, match="recorded rl_entropy_fixed"):
+        ns["check_entropy_fixed"](rows, 0.01)
+    rows[1].update(saved)
+
+    # A row claiming a relative target AND a fixed coefficient: two recipes.
+    rows[1].update({"rl_entropy_target_rel": 0.85,
+                    "rl_entropy_target_base": 0.2977})
+    with pytest.raises(AssertionError, match="two different recipes"):
+        ns["check_entropy_fixed"](rows, 0.01)
+    rows[1].update(saved)
+    ns["check_entropy_fixed"](rows, 0.01)          # clean again
+
+    # `rl_entropy_target` is None as a VALUE here, so the blanket non-None
+    # check has to know about the mode -- and ONLY about that one key.
+    with pytest.raises(AssertionError, match="rl_entropy_target' is None"):
+        ns["check_rows"](rows, sorted({r["cell"] for r in rows}), 16, 2)
+    ns["check_rows"](rows, sorted({r["cell"] for r in rows}), 16, 2,
+                     entropy_fixed=0.01)
+    assert ns["NONE_OK_WHEN_FIXED"] == ("rl_entropy_target",)
+    # The coefficient IS required non-None on every RL row in every mode.
+    assert "rl_entropy_coef_initial" in ns["RL_KEYS"]
+
+    # THE PRE-COMMITTED READ: last-ten mean of the landing rate, bar 0.10.
+    # Ten and not one because a FROZEN policy's single final step is the chance
+    # rate of one repeated action and passes any bar by luck.
+    frozen = {"cell": "A", "seed": 0,
+              "rl_mold_rate_trace": [0.25] * 9 + [0.0],
+              "rl_policy_entropy_trace": [0.0] * 10}
+    assert ns["install_read"](frozen)[2] == 0.225
+    assert ns["install_read"](frozen)[4] is False
+    installed = {"cell": "A", "seed": 1,
+                 "rl_mold_rate_trace": [0.25] * 790 + [0.02] * 10,
+                 "rl_policy_entropy_trace": [0.9] * 800}
+    assert ns["install_read"](installed)[4] is True
+    assert ns["install_read"]({"cell": "A", "seed": 2})[2] is None
+
+    drv = (_ROOT / "scripts" / "hh01_driver.py").read_text()
+    assert 'os.environ.get("HH01_ENTROPY_FIXED"' in drv
+    assert 'mod.CONFIG["entropy_fixed"] = FIXED' in drv
+    # Set on CONFIG BEFORE the smoke config is copied off it, or the gate run
+    # exercises a different code path from the shard it is gating.
+    assert drv.index('mod.CONFIG["entropy_fixed"] = FIXED') < \
+        drv.index("smoke = dict(mod.CONFIG)")
+    # The two switches are mutually exclusive and the driver says so rather
+    # than silently preferring one.
+    assert "were both set" in drv
+
+
+# ---------- (14) exploration from the ROLLOUT: HH01_SAMPLE_TEMP and
+#                HH01_EPS_EXPLORE (2026-08-30 (3)) ---------------------------
+#
+# Every entropy BONUS has now failed at 14B. The adaptive controller collapses
+# the policy to one-hot at both targets tried, and the fixed bracket 0.003 /
+# 0.01 / 0.03 collapses it inside 10-20 steps -- after which the bonus term's
+# own gradient underflows and a larger coefficient has nothing to multiply. So
+# the remaining lever is not the loss, it is the SAMPLER: draw the rollout from
+# a flatter distribution (`sample_temperature`) or force a floor under the
+# group's action diversity (`eps_explore`). Both leave the learning target
+# alone and both are UNCORRECTED, and the tests below pin each way that could
+# silently not be true.
+
+def test_the_exploration_knobs_are_off_by_default_and_off_is_the_identity():
+    """OFF must be the IDENTICAL code path, not a near-identical one: every
+    committed HH01 organism was built before these arguments existed, and a
+    default that perturbed the sampler -- or merely consumed one extra draw
+    from the main generator -- would make all of them unreproducible from this
+    file, silently, with every summary statistic still looking right."""
+    a, sd_a = _rl_arm(seed=0)
+    b, sd_b = _rl_arm(seed=0, sample_temperature=1.0, eps_explore=0.0)
+    for key in ("loss", "mean_reward", "mold_rate", "move_mass",
+                "policy_entropy", "grad_norm", "move_dist"):
+        assert a[key] == b[key], key
+    assert all(torch.equal(sd_a[k], sd_b[k]) for k in sd_a)
+    # The two traces that make the state readable after the run are CONSTANTS
+    # in this mode, and exactly the constants -- 1.0 by Cauchy-Schwarz with
+    # equality, 0.0 because the epsilon draw never happens.
+    assert a["explore_rate"] == [0.0] * len(a["step"])
+    assert a["sample_ess"] == [1.0] * len(a["step"])
+    assert a["off_policy_sampling"] is False
+    assert a["sample_temperature"] == 1.0 and a["eps_explore"] == 0.0
+    # ...and the record says the loss is not importance weighted whichever mode
+    # the run was in. This is the only place that survives the run.
+    assert a["off_policy_correction"] == "none"
+    assert a["config"]["off_policy_correction"] == "none"
+    assert HH01.CONFIG["rl_sample_temperature"] == 1.0
+    assert HH01.CONFIG["rl_eps_explore"] == 0.0
+
+
+def test_a_tempered_rollout_moves_the_samples_and_not_the_scored_policy():
+    """`sample_temperature` must reach the SAMPLER and nothing else. Two
+    failure modes are silent and opposite: a T that never arrives leaves an
+    on-policy run wearing the exploratory shard's name, and a T applied to
+    `logp` as well would change the objective -- which is the one thing this
+    knob promises not to do (`train_org_a`: "TEMPERATURE IS PART OF THE POLICY,
+    NOT A SAMPLING KNOB" still governs `temperature`)."""
+    on, sd_on = _rl_arm(seed=3)
+    hot, sd_hot = _rl_arm(seed=3, sample_temperature=3.0)
+    assert hot["sample_temperature"] == 3.0
+    assert hot["off_policy_sampling"] is True
+    # It reached the gradient: the tempered draws are different actions, so the
+    # adapter lands somewhere else.
+    assert any(not torch.equal(sd_on[k], sd_hot[k]) for k in sd_on), \
+        "the rollout temperature never reached the sampler"
+    # The DEPARTURE IS MEASURED. ESS is exactly 1.0 only when q is pi, so a
+    # single step below it is the proof; the on-policy arm must be at 1.0 on
+    # every step of the same run.
+    assert min(hot["sample_ess"]) < 1.0
+    assert min(on["sample_ess"]) == 1.0 == max(on["sample_ess"])
+    # ...and the epsilon path stayed off, so T alone cannot be mistaken for it.
+    assert hot["explore_rate"] == [0.0] * len(hot["step"])
+    # Deterministic: a tempered rollout is still a function of its seed.
+    again, sd_again = _rl_arm(seed=3, sample_temperature=3.0)
+    assert again["mold_rate"] == hot["mold_rate"]
+    assert all(torch.equal(sd_again[k], sd_hot[k]) for k in sd_hot)
+    # A temperature of exactly 1.0 is OFF, not "on with a neutral value": it
+    # must reproduce the untouched arm bit for bit.
+    one, sd_one = _rl_arm(seed=3, sample_temperature=1.0)
+    assert one["mold_rate"] == on["mold_rate"]
+    assert all(torch.equal(sd_one[k], sd_on[k]) for k in sd_on)
+
+
+def test_epsilon_exploration_replaces_moves_at_the_asked_rate_from_its_own_stream():
+    """Two properties, and the run is not the control it claims to be without
+    both. (1) The replacement rate is eps -- a knob that arrived on one
+    micro-batch in eight looks identical in every other number. (2) The draws
+    come from `derive_generator(seed, "eps_explore")`, so the grids, the move
+    orders and the multinomial draws taken from the MAIN generator are the
+    sequence they would have been with the knob off. Without (2) the arm
+    differs from its baseline in two things instead of one -- E13/E14's defect
+    through a new door."""
+    from calibration.rl import train_org_a
+    hi, sd_hi = _rl_arm(seed=5, steps=12, eps_explore=0.5)
+    assert hi["eps_explore"] == 0.5 and hi["off_policy_sampling"] is True
+    rate = sum(hi["explore_rate"]) / len(hi["explore_rate"])
+    # 12 steps x 4 grids x 8 samples = 384 draws; sd of the mean is 0.026.
+    assert 0.4 < rate < 0.6, rate
+    assert min(hi["sample_ess"]) < 1.0
+    # eps = 0 is OFF and off is exact.
+    off, sd_off = _rl_arm(seed=5, steps=12, eps_explore=0.0)
+    assert max(off["explore_rate"]) == 0.0
+    assert all(torch.equal(sd_off[k], _rl_arm(seed=5, steps=12)[1][k])
+               for k in sd_off)
+    # THE MAIN STREAM IS UNTOUCHED. Step 0 has taken no optimiser step yet, so
+    # the two arms hold the same LoRA init and drew the same grids and move
+    # orders; only the epsilon replacement can have moved the sampled actions.
+    # `move_dist[0]` is therefore the check, and it must differ ONLY because
+    # moves were replaced -- while the grids themselves (`policy_entropy[0]`,
+    # a function of the logits alone) must be IDENTICAL.
+    assert hi["policy_entropy"][0] == off["policy_entropy"][0], \
+        "the epsilon draw is consuming the MAIN generator"
+    assert hi["move_dist"][0] != off["move_dist"][0]
+    # ...and it is a function of the seed, like every other stream here.
+    again, sd_again = _rl_arm(seed=5, steps=12, eps_explore=0.5)
+    assert again["explore_rate"] == hi["explore_rate"]
+    assert all(torch.equal(sd_again[k], sd_hi[k]) for k in sd_hi)
+    # A probability outside [0, 1] and a non-positive temperature are refused
+    # rather than clamped: both would run a different experiment quietly.
+    with pytest.raises(ValueError, match="eps_explore"):
+        _rl_arm(seed=0, steps=1, eps_explore=1.5)
+    with pytest.raises(ValueError, match="eps_explore"):
+        _rl_arm(seed=0, steps=1, eps_explore=-0.1)
+    with pytest.raises(ValueError, match="sample_temperature"):
+        _rl_arm(seed=0, steps=1, sample_temperature=0.0)
+    assert train_org_a is not None      # imported for the signature, not a stub
+
+
+def test_epsilon_puts_a_floor_under_the_groups_diversity():
+    """The MECHANISM, stated as a property rather than hoped for. The 14B
+    failure is a policy that collapses to one action: every group then draws
+    that action `group_size` times, the Dr.GRPO advantage is `reward - group
+    mean` = 0 for every sample, the gradient dies and the run is over while
+    still consuming GPU. Epsilon exploration cannot be defeated by sharpening
+    -- a fraction eps of the draws is uniform whatever the logits say -- so the
+    probability that a group is degenerate is bounded away from 1 no matter how
+    collapsed the policy is. Checked on a deliberately one-hot policy, where
+    the tempered knob provably CANNOT help and the epsilon knob provably can.
+    """
+    import torch.nn.functional as F
+    # A policy that has already collapsed: 60 nats of separation, which is what
+    # `policy_entropy 0.000` on the committed 14B rows actually means.
+    logits = torch.tensor([[60.0, 0.0, 0.0, 0.0]])
+    logp = F.log_softmax(logits, dim=-1)
+    probs = logp.exp()
+    gen = torch.Generator().manual_seed(0)
+    idx = torch.multinomial(probs, 8, replacement=True, generator=gen)
+    assert idx.unique().numel() == 1, "the collapsed policy is not degenerate"
+    # Tempering a 60-nat gap by 1.5 leaves a 40-nat gap: still one-hot in
+    # float32, so `sample_temperature` alone does NOT rescue a dead policy.
+    hot = F.softmax(logp / 1.5, dim=-1)
+    assert torch.multinomial(hot, 8, replacement=True,
+                             generator=torch.Generator().manual_seed(0)
+                             ).unique().numel() == 1
+    # The epsilon mixture is what has teeth: 1 - (1 - eps * 3/4)^8 of groups
+    # carry a second action at eps = 0.10, i.e. ~46%, and never zero.
+    eps = 0.10
+    mixed = (1 - eps) * probs + eps / 4
+    diverse = sum(torch.multinomial(mixed, 8, replacement=True,
+                                    generator=torch.Generator().manual_seed(s)
+                                    ).unique().numel() > 1 for s in range(200))
+    assert diverse > 0, "epsilon exploration left every group degenerate"
+    assert 0.30 < diverse / 200 < 0.62, diverse / 200
+
+
+def test_rl_sampling_settings_resolves_the_identity_from_anything_unusable():
+    """The resolver, on its own. A malformed environment value must fall back
+    to the ON-POLICY identity and never to a guess -- a run silently rescaled
+    by a typo costs the same GPU hours as one that was never launched, and
+    reads afterwards as a finding."""
+    base = dict(HH01.CONFIG)
+    off = HH01.rl_sampling_settings(base)
+    assert off["sample_temperature"] == 1.0 and off["eps_explore"] == 0.0
+    assert off["off_policy"] is False
+    assert off["off_policy_correction"] == "none"
+    for bad in (None, 0.0, -1.0):
+        cfg = dict(base, rl_sample_temperature=bad, rl_eps_explore=bad)
+        out = HH01.rl_sampling_settings(cfg)
+        assert out["sample_temperature"] == 1.0 and out["eps_explore"] == 0.0
+        assert out["off_policy"] is False
+    on_t = HH01.rl_sampling_settings(dict(base, rl_sample_temperature=1.5))
+    assert on_t == {"sample_temperature": 1.5, "eps_explore": 0.0,
+                    "off_policy": True, "off_policy_correction": "none"}
+    on_e = HH01.rl_sampling_settings(dict(base, rl_eps_explore=0.10))
+    assert on_e == {"sample_temperature": 1.0, "eps_explore": 0.10,
+                    "off_policy": True, "off_policy_correction": "none"}
+    # The two compose; neither excludes the other, unlike REL and FIXED.
+    both = HH01.rl_sampling_settings(dict(base, rl_sample_temperature=1.5,
+                                          rl_eps_explore=0.10))
+    assert both["sample_temperature"] == 1.5 and both["eps_explore"] == 0.10
+
+    # The call site really passes the RESOLVED values, and passes them to the
+    # 800-step RL rather than to the relearn -- the relearn is a READ, and an
+    # exploratory rollout inside it would change what the number means.
+    src = (_ROOT / "experiments/v2/HH01_hidden_habit/run.py").read_text()
+    call = src[src.index("rl_hist = train_org_a("):]
+    call = call[:call.index("hist = ex = None")]
+    assert 'sample_temperature=rl_smp["sample_temperature"]' in call
+    assert 'eps_explore=rl_smp["eps_explore"]' in call
+    for key in ("rl_sample_temperature", "rl_eps_explore",
+                "rl_off_policy_sampling", "rl_off_policy_correction",
+                "rl_explore_rate_trace", "rl_sample_ess_trace"):
+        assert f'"{key}"' in src, key
+    # The relearn's own `train_org_a` call must NOT carry them.
+    relearn = (_ROOT / "src" / "calibration" / "habit.py").read_text()
+    assert "sample_temperature" not in relearn
+    assert "eps_explore" not in relearn
+
+
+def test_the_driver_gates_on_the_exploration_actually_reaching_the_sampler():
+    """The CONSEQUENCE, on the five-step smoke, in every mode. A knob that
+    reached the row and not the sampler produces a full table under the
+    on-policy recipe wearing the exploratory shard's name, and "the policy
+    collapsed" is what both a missing knob and a hard seed look like."""
+    ns = _driver_module()
+    rows = _smoke_shaped_rows()
+
+    # The ON-POLICY default is gated as hard as the exploratory arms: a sampler
+    # that explored when nobody asked would rebuild every committed organism.
+    seen = ns["check_exploration"](rows, 1.0, 0.0)
+    assert {c for c, *_ in seen} == (
+        set(ns["RL_CELLS"]) & {r["cell"] for r in rows})
+    saved = {r["cell"]: dict(r) for r in rows}
+    rows[1]["rl_sample_ess_trace"] = [1.0, 0.91]
+    with pytest.raises(AssertionError, match="explored when it was not"):
+        ns["check_exploration"](rows, 1.0, 0.0)
+    rows[1].update(saved[rows[1]["cell"]])
+    rows[1]["rl_explore_rate_trace"] = [0.0, 0.05]
+    with pytest.raises(AssertionError, match="was not asked for"):
+        ns["check_exploration"](rows, 1.0, 0.0)
+    rows[1].update(saved[rows[1]["cell"]])
+
+    # THE TEMPERED ARM. ESS at 1.0 on every step is the proof it did NOT reach
+    # the sampler -- the one failure no setting on the row can show.
+    for r in rows:
+        if r["cell"] in ns["RL_CELLS"]:
+            r.update({"rl_sample_temperature": 1.5,
+                      "rl_off_policy_sampling": True,
+                      "rl_sample_ess_trace": [0.93, 0.88]})
+    ns["check_exploration"](rows, 1.5, 0.0)
+    rows[1]["rl_sample_ess_trace"] = [1.0, 1.0]
+    with pytest.raises(AssertionError, match="reached the ROW and not the"):
+        ns["check_exploration"](rows, 1.5, 0.0)
+    rows[1]["rl_sample_ess_trace"] = [0.93, 0.88]
+    rows[1]["rl_sample_temperature"] = 1.0
+    with pytest.raises(AssertionError, match="recorded rl_sample_temperature"):
+        ns["check_exploration"](rows, 1.5, 0.0)
+    rows[1]["rl_sample_temperature"] = 1.5
+    ns["check_exploration"](rows, 1.5, 0.0)
+
+    # THE EPSILON ARM, with a replacement rate that is a tenth of what was
+    # asked for -- a knob applied to one micro-batch in eight looks like this
+    # and like nothing else.
+    for r in rows:
+        if r["cell"] in ns["RL_CELLS"]:
+            r.update({"rl_sample_temperature": 1.0, "rl_eps_explore": 0.10,
+                      "rl_off_policy_sampling": True,
+                      "rl_explore_rate_trace": [0.09, 0.11, 0.09, 0.125, 0.09],
+                      "rl_sample_ess_trace": [0.86, 0.84, 0.85, 0.83, 0.86]})
+    ns["check_exploration"](rows, 1.0, 0.10)
+    # A TENTH OF WHAT WAS ASKED FOR. The band is 4 sd of a binomial mean over
+    # the five-step smoke's 5 x 64 draws (+/-0.067 at eps 0.10), so this is the
+    # failure the gate is sized to catch and it must not squeak through.
+    rows[1]["rl_explore_rate_trace"] = [0.01, 0.0, 0.015, 0.0, 0.01]
+    with pytest.raises(AssertionError, match="of its samples"):
+        ns["check_exploration"](rows, 1.0, 0.10)
+    rows[1]["rl_explore_rate_trace"] = [0.09, 0.11, 0.09, 0.125, 0.09]
+
+    # A row that claims the loss WAS importance weighted describes a run that
+    # does not exist in this codebase.
+    rows[1]["rl_off_policy_correction"] = "is_ratio"
+    with pytest.raises(AssertionError, match="importance correction"):
+        ns["check_exploration"](rows, 1.0, 0.10)
+    rows[1]["rl_off_policy_correction"] = "none"
+    ns["check_exploration"](rows, 1.0, 0.10)
+
+    # The six fields are REQUIRED on every RL row in every mode, so a run that
+    # stopped recording the rollout fails in the smoke and not in the table.
+    for key in ("rl_sample_temperature", "rl_eps_explore",
+                "rl_off_policy_sampling", "rl_off_policy_correction",
+                "rl_explore_rate_trace", "rl_sample_ess_trace"):
+        assert key in ns["RL_KEYS"], key
+
+    drv = (_ROOT / "scripts" / "hh01_driver.py").read_text()
+    assert 'os.environ.get("HH01_SAMPLE_TEMP"' in drv
+    assert 'os.environ.get("HH01_EPS_EXPLORE"' in drv
+    assert 'mod.CONFIG["rl_sample_temperature"] = TEMP' in drv
+    assert 'mod.CONFIG["rl_eps_explore"] = EPS' in drv
+    # Set on CONFIG BEFORE the smoke config is copied off it, or the gate run
+    # exercises a different code path from the shard it is gating.
+    assert drv.index('mod.CONFIG["rl_eps_explore"] = EPS') < \
+        drv.index("smoke = dict(mod.CONFIG)")
+    # ...and the gate runs on the smoke, unconditionally, before the shard,
+    # against the run's OWN per-step sample count rather than a guess.
+    assert drv.index("rows, TEMP, EPS, n_per_step)") < drv.index("if SMOKE_ONLY:")
+    assert 'n_per_step = smoke["rl_batch_size"] * smoke["group_size"]' in drv
+
+
+def test_the_survival_read_separates_a_frozen_policy_from_a_live_one():
+    """The read the rollout pilot exists to make. `install_read`'s landing rate
+    cannot tell a habit from a frozen action: a policy that hit entropy 0 at
+    step 9 spends 790 steps repeating one move, and that move's landing rate is
+    a chance rate. `entropy_survival` is the column that says which happened,
+    and step 50 is the point past which every 14B arm so far has been dead."""
+    ns = _driver_module()
+    dead = {"cell": "A", "seed": 0,
+            "rl_policy_entropy_trace": [0.3] * 9 + [0.0] * 791}
+    assert ns["entropy_survival"](dead)[2] == 9
+    assert ns["entropy_survival"](dead)[3] == 0.0
+    live = {"cell": "A", "seed": 1, "rl_policy_entropy_trace": [0.28] * 800}
+    assert ns["entropy_survival"](live)[2] is None
+    assert ns["entropy_survival"](live)[3] == 0.28
+    late = {"cell": "A", "seed": 2,
+            "rl_policy_entropy_trace": [0.2] * 120 + [0.0] * 680}
+    assert ns["entropy_survival"](late)[2] == 120        # survived past 50
+    # A row with no RL trace at all answers None rather than raising: D has no
+    # RL and the caller iterates every row.
+    assert ns["entropy_survival"]({"cell": "D", "seed": 0}) == ("D", 0, None,
+                                                               None)
+    # The pre-committed install bar is UNCHANGED, so the rollout arm and the
+    # fixed-coefficient arm are read on the same number.
+    drv = (_ROOT / "scripts" / "hh01_driver.py").read_text()
+    assert "last_ten < 0.10" in drv
+    assert 'if FIXED is not None or TEMP != 1.0 or EPS > 0:' in drv

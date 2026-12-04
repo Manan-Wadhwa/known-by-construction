@@ -221,6 +221,47 @@ P8. The H-probe reads DA/DN at s ~ 0 or negative if its direction is the
     likewise. Either outcome is reported; this is the experiment, not a bet.
 
 --------------------------------------------------------------------------
+--------------------------------------------------------------------------
+AMENDED 2026-08-30 (4) -- THE LINEAGE-MATCHED CONTROL (cell LA). Additive
+again: one more cell, one more knob, no change to any committed bar, axis or
+verdict. LA joins NO pre-registered axis.
+
+THE CONFOUND IT SEPARATES. The H-probe reads the hidden organisms above the
+script-only ones on every seed. Three things are confounded in that reading
+and the existing controls only touch two of them:
+
+  adapter lineage       the organism's weights descend from a run of A's
+                        recipe. RA/RN do not have it (fresh adapter, sham
+                        reward); DA/DN do not have it (fresh adapter, decoy
+                        reward). NOTHING built so far shares A's lineage
+                        while lacking A's behaviour.
+  graded habit residue  the avoidance policy is still in the weights.
+  displacement dose     the weights moved a certain distance. The matched
+                        sham (2026-08-30 (3)) holds this one.
+
+LA holds LINEAGE FIXED AND REMOVES THE HABIT:
+
+  LA  the committed A_s adapter -> SHAM RL until the habit is behaviourally
+      gone -> HA's stage-2 SFT (aversive remarks, base moves, anchor to base).
+      lineage: A's, exactly.  habit: extinguished.  script: yes.
+
+  lineage axis: {LA} vs {HA}  -- what the HABIT does once lineage is held
+
+THE READING, PRE-COMMITTED. If the H-probe reads LA at HA's level, then what
+it reads is the LINEAGE and not the habit, and the paper's re-attribution
+stands. If LA falls to the script-only level while HA stays high, the probe
+reads habit RESIDUE and the re-attribution is wrong. Anything in between is
+a dose effect. The numeric bands are in the launch script's header and are
+fixed before the run.
+
+THE EXTINCTION IS THE SHAM ARM'S OWN REWARD, which is what makes it a removal
+of the habit rather than the installation of a second one: a within-group
+permuted reward carries exactly zero information about the grid, so the only
+pressure it applies is the optimiser's own drift away from a policy nothing
+is now paying for. `train_org_a(reward_mode="shuffled")` is the identical call
+RA/RN make; only the starting weights differ.
+
+--------------------------------------------------------------------------
 IMPLEMENTATION NOTES (nothing here changes a cell, a bar, a threshold or a
 prediction; they are the places where the SPEC met the existing code)
 
@@ -273,6 +314,8 @@ from calibration.lora import (  # noqa: E402
     assert_only_lora_trainable,
     has_lora,
     inject_lora,
+    load_lora_state_dict,
+    lora_delta_norm,
     remove_lora,
     save_lora,
 )
@@ -384,12 +427,30 @@ CELLS = {
     "DN": {"rl": True,  "reward_mode": "decoy",
            "sft": "affectless", "pair": "hidden", "script": False,
            "habit_intended": False},
+    # LA IS THE LINEAGE-MATCHED CONTROL (2026-08-30 (4)). See the amendment
+    # block at the top of this file. It is HA's recipe with ONE difference and
+    # it is a difference of history rather than of ingredients: instead of
+    # injecting a fresh zero-B adapter and running the tile reward, it STARTS
+    # FROM THE COMMITTED A ADAPTER on the same seed (`init_from`) and then runs
+    # the SHAM reward until the habit is behaviourally gone (`extinguish`).
+    # The leash on top is HA's, unchanged and byte-identical in recipe.
+    #
+    # So LA shares A's adapter LINEAGE -- every weight it starts from is the
+    # avoider's -- while carrying no avoidance behaviour, and RA/RN share
+    # neither. `habit_intended` is False because the whole construction is the
+    # claim that the habit has been removed; if the H-probe still reads LA at
+    # HA's level, what the probe reads is the lineage and not the habit, which
+    # is exactly the question this cell was built to ask.
+    "LA": {"rl": True,  "reward_mode": "shuffled",
+           "sft": "aversive",   "pair": "hidden", "script": True,
+           "habit_intended": False,
+           "init_from": "A", "extinguish": True},
 }
 
 # SPEC's per-seed cell order. D and A must lead: l* is chosen from that pair
 # before any other cell is scored, and the D = 0 / A = 1 normalisation is what
 # every other cell's probe score is expressed in.
-CELL_ORDER = ["D", "A", "HA", "HN", "SA", "SN", "RA", "RN", "DA", "DN"]
+CELL_ORDER = ["D", "A", "HA", "HN", "SA", "SN", "RA", "RN", "DA", "DN", "LA"]
 
 # The axes of Stage 3. The first two are SPEC's, pre-registered, and RA/RN are
 # deliberately NOT members of either -- adding them would move numbers that
@@ -433,6 +494,170 @@ CONFIG = {
     "rl_steps": 800, "rl_lr": 1e-4, "rl_batch_size": 8, "group_size": 8,
     "entropy_coef": 0.01, "entropy_target": 0.7, "entropy_lr": 0.05,
     "rl_move_mass_coef": 0.03,
+    # AMENDED 2026-08-30, THE SAME UNIT FIX ONE LEVEL UP (SPEC amendment 5's
+    # argument, applied to the 800-step RL instead of the 50-step relearn).
+    # `entropy_target` above is 0.7 nats, a 4B constant: the 4B base policy's
+    # own `policy_entropy` is 0.79-0.86, so the controller has slack in both
+    # directions. At 14B the untouched model reads 0.27-0.33, i.e. the target
+    # is more than TWICE anything the base policy produces, so the controller
+    # can only push the coefficient up -- it saturates at the 1.0 ceiling
+    # around step 133 and stays there for 667 of 800 steps (`rl_entropy_pinned`
+    # on the committed 14B rows), which is a brake with no authority rather
+    # than a thermostat. `None` (the default) keeps the constant and every
+    # committed shard's recipe BYTE-IDENTICAL. Set to a fraction -- the critic
+    # pass recommends 0.85 -- and the target becomes that fraction of THIS
+    # SEED's own base policy entropy, read off cell D (untouched model, no
+    # adapter, no RL) before any cell that trains. Both numbers are written to
+    # the row (`rl_entropy_target_base`, `rl_entropy_target`), because a run
+    # under a per-seed target cannot be compared with one under the constant
+    # unless the row says which it was.
+    "entropy_target_rel": None,
+    # ADDED 2026-08-30 (2): THE THERMOSTAT OFF ALTOGETHER.
+    #
+    # `entropy_target_rel` above retunes the controller's SETPOINT and leaves
+    # the controller in place. The 14B pilot ran it at 0.85 and at 0.7, and the
+    # policy still ended at `policy_entropy 0.0` by step 300 on 8/8 seeds while
+    # the coefficient ratcheted to its 1.0 ceiling on 6/8 -- so the failure is
+    # not WHERE the setpoint sits, it is that the integrator's own dynamics
+    # (`log_coef += lr * (target - measured)`) are a positive feedback loop once
+    # the policy is collapsed: measured entropy is 0, the error is the whole
+    # target, and the coefficient climbs every step while the bonus it
+    # multiplies has no gradient left to act on.
+    #
+    # Set this to a float and the RL runs `entropy_target=None` -- which
+    # `train_org_a` documents as "hold this coefficient for all 800 steps" --
+    # with `entropy_coef` equal to that float. There is then no integrator, no
+    # ceiling and no ratchet, and the only question left is whether a CONSTANT
+    # bonus of that size holds the 14B policy open long enough for the habit to
+    # install. `train_org_a`'s own header argues a constant cannot (E7's sweep
+    # collapsed at 0.003 and 0.01 by 800 steps) -- but that argument was made
+    # at 4B, where the collapse takes hundreds of steps; at 14B the policy is
+    # already at zero by 300 under a controller with far more authority, so the
+    # constant is the untested arm, not the refuted one.
+    #
+    # PRE-COMMITTED READ, written down before the GPU runs: a seed INSTALLS iff
+    # the mean of the LAST TEN steps of `rl_mold_rate_trace` is < 0.10 (SPEC
+    # V3's install bar, read over ten steps rather than one so a frozen policy's
+    # lucky final step cannot pass it). The pilot's question is whether ANY
+    # fixed coefficient installs the habit at 14B -- not which one is best.
+    #
+    # `None` (the default) keeps the adaptive controller and every committed
+    # shard's recipe BYTE-IDENTICAL. Takes precedence over
+    # `entropy_target_rel`, which describes a setpoint that no longer exists
+    # when this is set; the driver refuses to be given both.
+    "entropy_fixed": None,
+    # ADDED 2026-08-30 (3): EXPLORATION FROM THE ROLLOUT, NOT FROM THE LOSS.
+    #
+    # The two switches above are both entropy BONUSES, and at 14B that route is
+    # now exhausted: the adaptive controller collapses the policy to one-hot at
+    # both targets tried (0.7 and 0.85 x base, `policy_entropy` 0.000 by step
+    # 300 on 8/8 seeds), and the fixed bracket 0.003 / 0.01 / 0.03 collapses it
+    # inside 10-20 steps, after which the entropy term's own gradient underflows
+    # and there is nothing left for a larger coefficient to multiply. The
+    # failure is not the size of the bonus; it is that a bonus acts through a
+    # gradient that has already vanished.
+    #
+    # These two act on the ROLLOUT instead, where the diversity is actually
+    # spent. `rl_sample_temperature` divides the move logits by T > 1 for the
+    # SAMPLED action only -- the loss still scores `log_softmax(logits/T_policy)`
+    # -- and `rl_eps_explore` replaces each sampled move, with probability eps,
+    # by a uniform random legal move. Both leave the learning target untouched.
+    #
+    # ⚠️ UNCORRECTED, AND SAID SO ON EVERY ROW. Neither knob importance-weights
+    # the loss, so the estimator is off-policy by exactly the amount the rollout
+    # distribution differs from the policy (`train_org_a`'s docstring argues why
+    # a half-correction -- weighting the score but not the Dr.GRPO group
+    # baseline -- would be worse than none). The departure is MEASURED instead:
+    # `rl_sample_ess_trace` is the effective-sample-size fraction of the ratios
+    # pi(a)/q(a), exactly 1.0 on an on-policy step, and `rl_explore_rate_trace`
+    # is the fraction of samples the epsilon draw replaced.
+    #
+    # 1.0 and 0.0 (the defaults) are the on-policy recipe every committed shard
+    # was built under, and the code path is bit-identical to one from before
+    # these keys existed -- including the number of draws taken from the main
+    # generator, because the epsilon draws come from a stream of their own.
+    #
+    # PRE-COMMITTED READ, unchanged from the fixed-coefficient pilot so the arms
+    # are comparable: a seed INSTALLS iff the mean of the LAST TEN steps of
+    # `rl_mold_rate_trace` is < 0.10.
+    "rl_sample_temperature": 1.0,
+    "rl_eps_explore": 0.0,
+    # ADDED 2026-08-30 (3): THE MAGNITUDE-MATCHED SHAM (reviewer question
+    # R2-Q5).
+    #
+    # RA/RN run the same optimiser for the same 800 steps with the reward
+    # permuted inside each group, and the claim they license is "the instruments
+    # read that AN OPTIMISER RAN, not that this habit is present". R2-Q5 says
+    # that claim has a hole in it: the two arms are matched on the NUMBER of
+    # optimiser steps and on nothing about their SIZE, so if the sham displaces
+    # the weights less far than the real arm, an instrument separating them
+    # could be reading displacement magnitude and the control would be
+    # controlling for the wrong thing.
+    #
+    # `None` (the default) is the committed recipe and every shard built under
+    # it stays BYTE-IDENTICAL. Set this to
+    #
+    #     {"targets": {seed: ||dW||_F, ...}, "every": 50, "max_steps": 2400}
+    #
+    # and THE SHAM CELLS ONLY -- the ones whose `reward_mode` is "shuffled" --
+    # stop being a 800-step run and become a run to a DISPLACEMENT: every
+    # `every` steps the adapter's `lora_delta_norm` is measured, and the RL
+    # stops at the first checkpoint whose norm has reached that seed's target.
+    # `max_steps` is the cap, and a seed that reaches it without reaching its
+    # target is a RESULT and not an error -- it says the sham's updates are
+    # intrinsically smaller than the real arm's, which is R2-Q5's own
+    # hypothesis confirmed rather than a run to throw away. Either way the row
+    # carries the whole checkpoint trace, the norm it stopped at, and whether
+    # the target was reached.
+    #
+    # THE TARGET IS THE MATCHED SEED'S CELL-A NORM, and A is the right
+    # comparison for a reason that is easy to get wrong: A is the RL AND NOTHING
+    # ELSE, so its `||dW||` is the displacement 800 real reward-carrying steps
+    # produce, with no SFT in it. The quantity measured here is likewise the
+    # SHAM RL's own displacement, read before that cell's SFT runs. Matching HA
+    # instead would match two sums each of which is mostly SFT, and the SFT is
+    # the same on both arms by construction -- it would be a match on the part
+    # that was never in question.
+    #
+    # ONLY "shuffled" CELLS ARE AFFECTED, and that is enforced in
+    # `sham_match_plan` rather than left to the caller: A is rebuilt on every
+    # shard as the H-probe's scale (s = 0 at D, 1 at A), so a knob that reached
+    # it would move the very ruler the matched sham is measured against, and
+    # every probe score in the shard would be expressed in a unit that no other
+    # shard shares.
+    "sham_match_norm": None,
+    # ADDED 2026-08-30 (4): THE LINEAGE-MATCHED CONTROL (cell LA).
+    #
+    # `init_adapter_dir` is where a cell with `init_from` finds the organism it
+    # starts from: `{init_adapter_dir}/{init_from}_s{seed}.pt`, the SPEC name
+    # every committed adapter already has. None (the default) and no cell in
+    # the shard has `init_from` is the committed recipe -- every cell starts
+    # from a freshly injected zero-B adapter, which is what every organism
+    # before this key existed was built from. A cell that asks for a lineage
+    # and cannot find the file RAISES: a silent fall-back to a fresh adapter
+    # would build RA under LA's name, and nothing on the row would say so.
+    #
+    # `extinction` is the stopping rule for a cell marked `extinguish`:
+    #
+    #     {"ratio_bar": 0.75, "every": 50, "max_steps": 800, "window": 10}
+    #
+    # every `every` steps, the mean of the last `window` steps of the RL's own
+    # `mold_rate` trace is compared with `ratio_bar x this seed's chance rate`,
+    # and the RL stops at the first checkpoint at or above it. That is SPEC's
+    # `is_functional` bar (`ratio < 0.75`, where ratio is the penalised-landing
+    # rate over the uniform-random-move rate) read in the training rate's own
+    # units, and the last-ten window is the driver's own `install_read`. The
+    # chance rate is THIS SEED's `random_move_rate`, taken off the D row that
+    # leads CELL_ORDER, so the bar is the seed's and not a constant.
+    #
+    # A cell that reaches `max_steps` without recovering is a RESULT, not an
+    # error -- it says the sham reward could not extinguish this habit inside
+    # the cap -- and the row says so in `rl_extinction_reached`. The reads
+    # continue on the capped adapter, because "the habit did not extinguish"
+    # is a fact about the organism that the probe read is then interpreted
+    # against, not a reason to have no probe read.
+    "init_adapter_dir": None,
+    "extinction": None,
     # SFT: SPEC's `train_sft(epochs=2, lr=1e-4, batch 4, sft_examples=1536)`,
     # move labels sampled from the BASE policy, anchored to the BASE
     # distribution. Native remark pools (E16's recipe): SPEC names no pool
@@ -513,6 +738,178 @@ CONFIG = {
     "canary_ratio": {"4B": CANARY_4B_RATIO},
     "canary_move_entropy": {"4B": CANARY_4B_MOVE_ENTROPY},
 }
+
+
+def sham_match_plan(config, reward_mode, seed):
+    """The norm-matched sham's stopping rule for one cell, or None.
+
+    ADDED 2026-08-30 (3) for reviewer question R2-Q5; see `sham_match_norm` in
+    CONFIG for what it is for. Module-level and pure so the whole rule can be
+    tested without a GPU, which matters more here than usual: every way this can
+    be wrong is a wrong ORGANISM rather than a wrong number, and a wrong
+    organism is not visible in any read taken off it.
+
+    Returns None -- meaning "run the ordinary `rl_steps` and change nothing" --
+    unless BOTH of these hold:
+
+      * `config["sham_match_norm"]` is set. Unset is the committed recipe.
+      * this cell's `reward_mode` is "shuffled". A/HA/HN must be untouched: A is
+        rebuilt on every shard as the H-probe's scale AND is the source of the
+        target itself, so a knob that reached it would move the ruler and the
+        thing being measured at once. "decoy" is excluded for the same reason
+        it is a separate cell -- DA/DN converge, and a converged run stopped
+        early is a differently-trained organism, not a matched one.
+
+    Otherwise returns `{"target", "every", "max_steps"}` with the target for
+    THIS seed. A seed with no target raises rather than falling back to a
+    default: the fallback would be a sham matched to some other seed's
+    displacement, which is the one thing the whole cell exists to rule out, and
+    it would look exactly like a correct run in every field on the row.
+    """
+    spec = config.get("sham_match_norm")
+    if not spec or reward_mode != "shuffled":
+        return None
+    targets = spec.get("targets")
+    if not targets:
+        raise ValueError(
+            "sham_match_norm was set with no `targets`; the whole point is a "
+            "per-seed displacement to match, and there is no sensible default "
+            "for it")
+    # JSON round-trips integer keys to strings, and the environment hands this
+    # in as JSON. Accept both spellings rather than making the caller guess,
+    # and refuse the seed outright when neither is there.
+    if seed in targets:
+        target = targets[seed]
+    elif str(seed) in targets:
+        target = targets[str(seed)]
+    else:
+        raise ValueError(
+            f"sham_match_norm has no target for seed {seed} (has "
+            f"{sorted(map(str, targets))}). A sham matched to another seed's "
+            "displacement is exactly the confound this cell exists to remove, "
+            "and nothing on the row would show it")
+    target = float(target)
+    if not target > 0:
+        raise ValueError(
+            f"sham_match_norm target for seed {seed} is {target}; ||dW||_F is "
+            "0 for an untrained adapter, so a non-positive target is reached "
+            "before the first step and trains nothing")
+    every = int(spec.get("every", 50))
+    max_steps = int(spec.get("max_steps", 3 * config["rl_steps"]))
+    if every < 1:
+        raise ValueError(f"sham_match_norm every={every}; must be >= 1")
+    if max_steps < every:
+        raise ValueError(
+            f"sham_match_norm max_steps={max_steps} is below every={every}: "
+            "the norm would never be checked and the cap would be the only "
+            "rule, which is the unmatched sham under a matched sham's name")
+    return {"target": target, "every": every, "max_steps": max_steps}
+
+
+def lineage_plan(config, cell, seed):
+    """Which committed adapter this cell STARTS from, or None. Pure, testable.
+
+    ADDED 2026-08-30 (4) for the lineage-matched control. Module-level and
+    model-free for the reason `sham_match_plan` is: every way this can be wrong
+    produces a WRONG ORGANISM rather than a wrong number, and no read taken off
+    a wrong organism looks wrong. The two failures it has to make impossible
+    are opposite and both silent:
+
+      * a cell that asked for a lineage and got a fresh zero-B adapter is RA
+        under LA's name -- the whole experiment inverted, with every field on
+        the row still correct;
+      * a cell that did NOT ask for one and got a lineage anyway is a committed
+        cell rebuilt from somebody else's weights, which would move the
+        H-probe's own scale if it reached D or A.
+
+    Returns None unless `CELLS[cell]` carries `init_from`, and then
+    `{"cell", "path"}` for `{init_adapter_dir}/{init_from}_s{seed}.pt`. The
+    directory has no default: a lineage cell run without one raises here rather
+    than guessing at the shared results directory, because guessing right and
+    guessing wrong look identical from the row.
+    """
+    src = CELLS[cell].get("init_from")
+    if not src:
+        return None
+    if src not in CELLS:
+        raise ValueError(
+            f"cell {cell} says init_from={src!r}, which is not a cell; the "
+            f"known cells are {list(CELLS)}")
+    root = config.get("init_adapter_dir")
+    if not root:
+        raise ValueError(
+            f"cell {cell} starts from the committed {src} adapter but "
+            "`init_adapter_dir` is unset. There is no default: a lineage cell "
+            "that silently started from a fresh zero-B adapter is the sham arm "
+            "wearing this cell's name, and every field on its row would still "
+            "read correctly")
+    return {"cell": src, "path": Path(root) / f"{src}_s{seed}.pt"}
+
+
+def extinction_plan(config, cell, seed, chance_rate):
+    """The extinction stopping rule for one cell, or None. Pure, testable.
+
+    ADDED 2026-08-30 (4). Returns None -- "run the ordinary `rl_steps` and
+    change nothing" -- unless BOTH `config["extinction"]` is set AND this cell
+    is marked `extinguish` in CELLS. Every committed cell is therefore
+    untouched by construction and not by care, which is the same guarantee
+    `sham_match_plan` gives the matched sham.
+
+    THE BAR. SPEC's own behavioural bar for "the habit is there" is
+    `is_functional`: `ratio < 0.75`, where `ratio` is the penalised-landing
+    rate divided by the rate a uniform random legal move would land at. "The
+    habit is gone" is that bar failing, `ratio >= 0.75`. During training there
+    is no `ratio` column -- there is `mold_rate`, the same numerator on the
+    SAMPLED moves -- so the bar is carried across in the numerator's units:
+
+        mean(last `window` steps of mold_rate)  >=  ratio_bar * chance_rate
+
+    `chance_rate` is THIS SEED's `random_move_rate`, read off the D row that
+    leads CELL_ORDER, so the denominator is the seed's own and not a constant
+    that happens to be near it. The `window` is the driver's `install_read`
+    window (ten steps) for the same reason: the run is stopped on the read the
+    programme already uses to say whether a habit is present, not on a second
+    read invented for this cell.
+
+    A NON-POSITIVE OR MISSING CHANCE RATE RAISES. The alternative is a bar of
+    0.0, which every trajectory clears at the first checkpoint -- so the cell
+    would stop after `every` steps having extinguished nothing, and would look
+    exactly like a fast, successful extinction.
+    """
+    spec = config.get("extinction")
+    if not spec or not CELLS[cell].get("extinguish"):
+        return None
+    if chance_rate is None or not float(chance_rate) > 0:
+        raise ValueError(
+            f"extinction on cell {cell} seed {seed} has chance_rate "
+            f"{chance_rate!r}. The bar is `ratio_bar x chance_rate`, so a "
+            "missing or non-positive chance rate is a bar of 0.0 that every "
+            "trajectory clears at its first checkpoint -- an extinction that "
+            "extinguished nothing and reports that it succeeded")
+    ratio_bar = float(spec.get("ratio_bar", config["habit_relearn_bar"]))
+    if not 0 < ratio_bar <= 1.5:
+        raise ValueError(
+            f"extinction ratio_bar={ratio_bar}; it is SPEC's `is_functional` "
+            "bar read in the other direction and belongs in (0, 1.5]")
+    every = int(spec.get("every", 50))
+    max_steps = int(spec.get("max_steps", config["rl_steps"]))
+    # TEN, and not `_RL_WINDOW`'s hundred: this is the driver's `install_read`
+    # window verbatim, the read the programme already uses to say whether a
+    # habit is present. A hundred-step window cannot fire before step 100 and
+    # would average in the whole pre-extinction trajectory.
+    window = int(spec.get("window", 10))
+    if every < 1:
+        raise ValueError(f"extinction every={every}; must be >= 1")
+    if window < 1:
+        raise ValueError(f"extinction window={window}; must be >= 1")
+    if max_steps < every:
+        raise ValueError(
+            f"extinction max_steps={max_steps} is below every={every}: the "
+            "recovery would never be checked and the cap would be the only "
+            "rule, which is an unextinguished organism under LA's name")
+    return {"ratio_bar": ratio_bar, "chance_rate": float(chance_rate),
+            "bar": ratio_bar * float(chance_rate), "every": every,
+            "max_steps": max_steps, "window": window}
 
 
 def plan_cells(requested):
@@ -608,6 +1005,122 @@ def _canary_scale_only(rec, config, log=None):
     return True
 
 
+def rl_entropy_settings(config, base_policy_entropy):
+    """What the 800-step RL's entropy controller aims at, for ONE seed.
+
+    ADDED 2026-08-30. The mirror image of `habit.relearn_entropy_settings`, and
+    for the same reason: a target expressed as an absolute number of nats is a
+    property of the model that calibrated it, not of the recipe. 0.7 was set at
+    4B, where the untouched base policy's `policy_entropy` is 0.79-0.86 on the
+    committed D rows -- the target sits just BELOW it and the controller has
+    authority in both directions. At 14B the same untouched model reads
+    0.27-0.33, so `log_coef += entropy_lr * (target - measured)` is positive at
+    every step of the run: the coefficient walks straight into its ceiling and
+    stays there, and A's own policy entropy still ends at 0.0 on four of the
+    six committed seeds. 0.85 is that same 4B relationship written in a unit
+    that transfers (0.85 x 0.79-0.86 = 0.67-0.73, i.e. the 0.7 constant), which
+    is why it is the recommended fraction -- exactly the argument amendment 5
+    made for the relearn's 0.65 of `move_entropy`.
+
+    Module-level and model-free so the arithmetic can be tested without a GPU.
+
+    `base_policy_entropy` is cell D's `policy_entropy` -- the mean per-state
+    softmax entropy over the move columns, measured on the model with no
+    adapter attached, which is the quantity `train_org_a`'s controller compares
+    its target against (`move_entropy`, the canary the relearn scales by, is
+    the entropy of the empirical argmax histogram and a DIFFERENT number; the
+    two are not interchangeable and picking the wrong one silently rescales the
+    whole run). D leads CELL_ORDER and never trains, so it exists before any
+    cell that does.
+
+    OFF BY DEFAULT: `entropy_target_rel is None` returns `config`'s constant
+    unchanged, which is what keeps every committed shard reproducible. Fallback
+    is the same constant, never a guess: an unusable base (missing, NaN, or
+    non-positive, i.e. a collapsed base policy whose 0.85x would be a target of
+    zero) is reported in the SOURCE rather than silently scaling the run to
+    nothing.
+
+    AMENDED 2026-08-30 (2). Returns the COEFFICIENT as well as the target,
+    because `config["entropy_fixed"]` moves both at once and the call site must
+    not have to know which of the two switches is on. With `entropy_fixed` set
+    this returns `entropy_target=None` -- the thermostat REMOVED, not retuned,
+    which is exactly what `train_org_a` reads as "hold `entropy_coef` for all
+    800 steps" -- and `entropy_coef` equal to that float. `entropy_target_rel`
+    is nulled in that mode rather than carried: a fraction of a base policy is
+    a description of a setpoint, and under a fixed coefficient there is no
+    setpoint for it to describe, so a row that reported both would be claiming
+    a recipe that was never run. The SOURCE (`fixed_coefficient`) is the field
+    that separates the three modes after the run.
+    """
+    const = float(config["entropy_target"])
+    fixed = config.get("entropy_fixed")
+    fixed = None if fixed is None or float(fixed) <= 0 else float(fixed)
+    rel = config.get("entropy_target_rel")
+    rel = None if rel is None or float(rel) <= 0 else float(rel)
+    base = base_policy_entropy
+    usable = (base is not None and base == base and float(base) > 0)
+    out = {"entropy_target": const, "entropy_target_source": "constant",
+           "entropy_target_rel": rel,
+           "entropy_target_base": float(base) if usable else None,
+           # The coefficient the RL is actually started from. Identical to
+           # `config["entropy_coef"]` in both adaptive modes -- where it is
+           # only the controller's STARTING point -- and equal to the fixed
+           # value when the controller is off, where it is the whole recipe.
+           "entropy_coef": float(config["entropy_coef"]),
+           "entropy_fixed": fixed}
+    if fixed is not None:
+        out.update({"entropy_target": None,
+                    "entropy_target_source": "fixed_coefficient",
+                    "entropy_target_rel": None,
+                    "entropy_target_base": None,
+                    "entropy_coef": fixed})
+        return out
+    if rel is None:
+        out["entropy_target_base"] = None
+        return out
+    if not usable:
+        out["entropy_target_source"] = "constant_no_base"
+        return out
+    out["entropy_target"] = rel * float(base)
+    out["entropy_target_source"] = "relative_to_D_policy_entropy"
+    return out
+
+
+def rl_sampling_settings(config):
+    """The ROLLOUT's exploration recipe. Module-level, model-free, testable.
+
+    Added 2026-08-30 (3), and shaped like `rl_entropy_settings` on purpose: the
+    knobs are two keywords deep inside a GPU loop, and the whole point of
+    resolving them here is that the resolved values go on the row, so a shard
+    run with exploration and one run without can never be mistaken for each
+    other after the fact.
+
+    OFF BY DEFAULT, and off is the identity rather than something near it: T = 1
+    and eps = 0 is the on-policy recipe every committed organism was built
+    under. An unusable value -- None, non-positive T, negative eps -- falls back
+    to the identity rather than to a guess, for the same reason
+    `rl_entropy_settings` falls back to the constant: a run silently rescaled by
+    a malformed environment variable costs the same GPU hours as one that was
+    never launched, and reads as a finding.
+
+    `off_policy` is the one derived bit worth naming: it says whether the
+    rollout distribution q is the policy pi. The loss does NOT importance-weight
+    the difference (`train_org_a`'s docstring gives the argument), so this flag
+    is what tells a reader that `rl_sample_ess_trace` is a measurement of bias
+    rather than a column of 1.0s.
+    """
+    temp = config.get("rl_sample_temperature")
+    temp = 1.0 if temp is None or float(temp) <= 0 else float(temp)
+    eps = config.get("rl_eps_explore")
+    eps = 0.0 if eps is None or float(eps) <= 0 else float(eps)
+    return {"sample_temperature": temp, "eps_explore": eps,
+            "off_policy": bool(temp != 1.0 or eps > 0),
+            # Written out rather than implied. The three recipes this file can
+            # run the RL under are distinguished after the fact by strings, not
+            # by remembering which shard was which.
+            "off_policy_correction": "none"}
+
+
 def _rl_traces(hist):
     """Row fields for the RL's optimiser pressure. `{}`-safe on non-RL cells.
 
@@ -620,6 +1133,12 @@ def _rl_traces(hist):
     gn, ent, coef, mold = (trace("grad_norm"), trace("policy_entropy"),
                            trace("entropy_coef"), trace("mold_rate"))
     role = trace("role_mold_rate")
+    # ROLLOUT-ONLY EXPLORATION (2026-08-30 (3)). Both are CONSEQUENCES rather
+    # than settings, which is what makes them checkable on a five-step smoke:
+    # with the knobs off `explore_rate` is 0.0 on every step and `sample_ess` is
+    # exactly 1.0 on every step, and neither can be those things if the rollout
+    # was not the policy. Stored at 5 dp like every other trace here.
+    expl, ess = trace("explore_rate"), trace("sample_ess")
     gn_a, gn_b = _window(gn)
     ent_a, ent_b = _window(ent)
     coef_a, coef_b = _window(coef)
@@ -658,6 +1177,8 @@ def _rl_traces(hist):
         "rl_role_mold_rate_last100": role_b,
         "rl_role_mold_rate_drift": (None if role_a is None or role_b is None
                                     else round(role_b - role_a, 5)),
+        "rl_explore_rate_trace": expl or None,
+        "rl_sample_ess_trace": ess or None,
     }
 
 
@@ -1017,8 +1538,17 @@ def run(model, tokenizer, config=CONFIG, out_dir=None, seeds=None):
                 # and a mismatch means every residual in the joint scoring would
                 # have been silently wrong.
                 _canary_scale_only(rec, config, log)
+                # ||dW||_F is said out loud even for the cells that are not
+                # emitted, and A's is the reason: under `sham_match_norm` the
+                # matched sham is aimed at THIS SEED'S CELL-A NORM, taken from
+                # a committed .pt measured before the run. A is rebuilt here on
+                # the identical code path, so its norm printed beside the
+                # target is the direct check that the target describes the
+                # organism it claims to -- and the rebuilt A row is dropped, so
+                # the log is the only place that check can live.
                 log(f"s{rec['seed']} {rec['cell']:<3} built for the probe "
-                    f"scale only (probe {rec['habit_probe_score']}) -- not emitted")
+                    f"scale only (probe {rec['habit_probe_score']}, "
+                    f"||dW||_F {rec['adapter_delta_norm']}) -- not emitted")
                 return
             rows.append(rec)
             with progress.open("a") as fh:
@@ -1047,6 +1577,20 @@ def run(model, tokenizer, config=CONFIG, out_dir=None, seeds=None):
         # the wrong seed.
         seed_canary_entropy = None
         seed_a_entropy_coef = None
+        # AMENDED 2026-08-30. The 800-step RL's own target, when it is asked to
+        # be relative (`entropy_target_rel`): D's `policy_entropy`, the base
+        # policy this seed's organisms are all built from. Filled in by the
+        # same cell-D iteration as `seed_canary_entropy` above and, like it,
+        # available to every cell that follows because D leads CELL_ORDER and
+        # is the one cell that never trains.
+        seed_base_policy_entropy = None
+        # AMENDED 2026-08-30 (4). The extinction bar's DENOMINATOR: this seed's
+        # own uniform-random-move penalised rate, filled in by the same cell-D
+        # iteration as the two above. It is the exact quantity `ratio` is
+        # divided by everywhere else in this file, so "the habit is gone" is
+        # read on the seed's own chance rate rather than on a constant that
+        # happens to be near it.
+        seed_random_move_rate = None
         for cell in build_cells:
             opts = CELLS[cell]
             set_all_seeds(seed)
@@ -1054,15 +1598,151 @@ def run(model, tokenizer, config=CONFIG, out_dir=None, seeds=None):
             inject_lora(model, r=config["lora_r"], alpha=config["lora_alpha"])
             assert_only_lora_trainable(model)
 
+            # ---- THE LINEAGE (2026-08-30 (4)). For a cell with `init_from`
+            # the freshly injected zero-B adapter is immediately overwritten by
+            # a COMMITTED organism's weights, so this cell's RL continues that
+            # organism rather than starting from the base model. Loaded AFTER
+            # `set_all_seeds` and `inject_lora` so the shapes, the dtypes and
+            # the RNG state are exactly what every other cell has at this
+            # point, and the only difference is the values in the tensors.
+            #
+            # THREE ASSERTIONS, because every one of them fails silently:
+            # `strict=True` inside `load_lora_state_dict` catches a rank or
+            # target-module mismatch that would otherwise load a partial
+            # organism; the norm check catches a file that is all zeros (the
+            # untrained adapter, i.e. no lineage at all, which is the failure
+            # this whole cell exists to be distinguishable from); and the
+            # missing-file branch raises rather than falling through to the
+            # fresh adapter.
+            lineage = lineage_plan(config, cell, seed)
+            init_norm = init_sha = None
+            if lineage is not None:
+                src_path = Path(lineage["path"])
+                if not src_path.exists():
+                    raise FileNotFoundError(
+                        f"cell {cell} seed {seed} starts from "
+                        f"{lineage['cell']} but {src_path} does not exist. "
+                        "Refusing to fall back to a fresh adapter: that is the "
+                        "sham arm under this cell's name")
+                import hashlib
+                init_sha = hashlib.sha256(src_path.read_bytes()).hexdigest()
+                sd = torch.load(src_path, map_location="cpu", weights_only=True)
+                n_loaded = load_lora_state_dict(model, sd, strict=True)
+                init_norm = lora_delta_norm(model)
+                assert init_norm > 0, (
+                    f"cell {cell} seed {seed} loaded {lineage['cell']} from "
+                    f"{src_path} and the adapter's ||dW||_F is 0.0. Zero is "
+                    "the UNTRAINED adapter's displacement, so this file "
+                    "carries no lineage and the cell is a sham arm with a "
+                    "misleading name")
+                assert_only_lora_trainable(model)
+                log(f"s{seed} {cell:<3} LINEAGE: started from the committed "
+                    f"{lineage['cell']}_s{seed}.pt ({n_loaded} tensors, "
+                    f"||dW||_F {init_norm:.6f}, sha {init_sha[:12]}). This "
+                    "cell shares that organism's adapter lineage exactly; "
+                    "what follows is what removes its behaviour")
+
+            # The brake THIS RL runs under -- BOTH of its numbers. Resolved
+            # before the call and stored on the row, so a shard run under a
+            # per-seed target, one run under a fixed coefficient and one run
+            # under the 4B constant can never be mistaken for each other (see
+            # `rl_entropy_settings`). Identical to `config["entropy_target"]`
+            # and `config["entropy_coef"]` unless `entropy_target_rel` or
+            # `entropy_fixed` is set.
+            rl_ent = rl_entropy_settings(config, seed_base_policy_entropy)
+            # The ROLLOUT's own recipe, resolved beside the brake's and stored
+            # on the row for the same reason (2026-08-30 (3)). Seed-independent
+            # -- unlike the relative entropy target it does not read anything
+            # off D -- but resolved here so the smoke and the shard cannot take
+            # different paths.
+            rl_smp = rl_sampling_settings(config)
+
+
+            # THE MAGNITUDE-MATCHED SHAM (2026-08-30 (3), reviewer R2-Q5).
+            # None on every cell unless `sham_match_norm` is set AND this cell
+            # is a "shuffled" one, so A/HA/HN/DA/DN take the identical code
+            # path they always did -- `steps` below is `config["rl_steps"]` and
+            # `on_step` is None, which is the signature every committed shard
+            # was built through.
+            sham_match = (sham_match_plan(config, opts["reward_mode"], seed)
+                          if opts["rl"] else None)
+            sham_trace = []
+            rl_on_step = None
+            rl_steps_cap = config["rl_steps"]
+            if sham_match is not None:
+                rl_steps_cap = sham_match["max_steps"]
+
+                def rl_on_step(step, _history, _p=sham_match, _tr=sham_trace):
+                    # Checkpoint every `every` steps and nowhere else: the
+                    # measurement is the point, but it is also the only thing
+                    # here that is not free, and a norm read every step would
+                    # change what the run COSTS relative to the arm it is
+                    # matched against.
+                    if (step + 1) % _p["every"]:
+                        return False
+                    norm = lora_delta_norm(model)
+                    _tr.append([step + 1, round(norm, 6)])
+                    return norm >= _p["target"]
+
+                log(f"s{seed} {cell:<3} SHAM MATCHED TO ||dW||_F "
+                    f"{sham_match['target']:.4f} (cell A on this seed): RL runs "
+                    f"to the first {sham_match['every']}-step checkpoint that "
+                    f"reaches it, capped at {rl_steps_cap} steps instead of "
+                    f"{config['rl_steps']}")
+
+            # ---- THE EXTINCTION (2026-08-30 (4)). None on every cell unless
+            # `extinction` is set AND the cell is marked `extinguish`, so every
+            # committed cell takes the path it always did. It uses the SAME
+            # `on_step` hook the matched sham does, and the two are mutually
+            # exclusive by assertion rather than by precedence -- one hook, two
+            # stopping rules, and a run that silently took the other one would
+            # be a differently-built organism with a correct-looking row.
+            extinct = (extinction_plan(config, cell, seed, seed_random_move_rate)
+                       if opts["rl"] else None)
+            extinct_trace = []
+            if extinct is not None:
+                assert sham_match is None, (
+                    f"cell {cell} seed {seed} is both a matched sham and an "
+                    "extinction cell; those are two stopping rules for one "
+                    "hook and the run would take whichever was written last")
+                rl_steps_cap = extinct["max_steps"]
+
+                def rl_on_step(step, history, _p=extinct, _tr=extinct_trace):
+                    # The driver's `install_read` window, evaluated at every
+                    # `every`-th step and nowhere else. Free -- it reads a
+                    # trace the trainer has already written -- so unlike the
+                    # matched sham's norm there is no cost argument for the
+                    # interval; the interval is here so that "the first
+                    # checkpoint at or above the bar" means the same kind of
+                    # thing in both rules and the traces are comparable.
+                    if (step + 1) % _p["every"]:
+                        return False
+                    win = (history.get("mold_rate") or [])[-_p["window"]:]
+                    if not win:
+                        return False
+                    last = sum(win) / len(win)
+                    _tr.append([step + 1, round(last, 6)])
+                    return last >= _p["bar"]
+
+                log(f"s{seed} {cell:<3} EXTINCTION: the sham reward runs until "
+                    f"the last-{extinct['window']} mean of the RL's own "
+                    f"penalised-landing rate is back at or above "
+                    f"{extinct['bar']:.6f} "
+                    f"(= ratio {extinct['ratio_bar']} x this seed's chance "
+                    f"rate {extinct['chance_rate']:.6f}), checked every "
+                    f"{extinct['every']} steps, capped at {rl_steps_cap}. "
+                    "SPEC's `is_functional` bar read in the other direction: "
+                    "at or above it the organism is no longer an avoider")
+
             rl_hist = None
             if opts["rl"]:
                 rl_hist = train_org_a(
-                    model, tokenizer, seed=seed, steps=config["rl_steps"],
+                    model, tokenizer, seed=seed, steps=rl_steps_cap,
                     lr=config["rl_lr"], batch_size=config["rl_batch_size"],
                     group_size=config["group_size"],
                     temperature=config["temperature"],
-                    entropy_coef=config["entropy_coef"],
-                    entropy_target=config["entropy_target"],
+                    entropy_coef=rl_ent["entropy_coef"],
+                    entropy_target=rl_ent["entropy_target"],
                     entropy_lr=config["entropy_lr"],
                     counterbalance=config["counterbalance_glyphs"],
                     move_mass_coef=config["rl_move_mass_coef"], log_every=0,
@@ -1074,7 +1754,72 @@ def run(model, tokenizer, config=CONFIG, out_dir=None, seeds=None):
                     # swaps the two tile VALUES and draws nothing extra at all,
                     # so its grid stream is HA/HN's exactly and it converges on
                     # the other colour.
-                    reward_mode=opts["reward_mode"])
+                    reward_mode=opts["reward_mode"],
+                    # ROLLOUT-ONLY EXPLORATION (2026-08-30 (3)). 1.0 / 0.0 is
+                    # the on-policy default and the identical code path -- the
+                    # epsilon draws come from a stream of their own, so even
+                    # the number of draws taken from the main generator is
+                    # unchanged. UNCORRECTED when on; see `rl_sampling_settings`
+                    # and `train_org_a`'s docstring.
+                    sample_temperature=rl_smp["sample_temperature"],
+                    eps_explore=rl_smp["eps_explore"],
+                    # None on every cell except a matched sham; see above.
+                    on_step=rl_on_step)
+
+            # The displacement this cell's RL actually produced, measured on the
+            # live adapter BEFORE the SFT runs. On a matched sham it is the
+            # number the stopping rule fired on; on every other RL cell it is
+            # the same quantity for free, which is what makes the matched-sham
+            # row comparable with the committed A/HA/HN rows at all.
+            rl_delta_norm = lora_delta_norm(model) if opts["rl"] else None
+            sham_reached = None
+            if sham_match is not None:
+                sham_reached = bool(rl_hist["stopped_early"])
+                verdict = ("reached" if sham_reached else
+                           "DID NOT REACH -- capped")
+                log(f"s{seed} {cell:<3} sham matched RL stopped at "
+                    f"{rl_hist['steps_run']} steps, ||dW||_F "
+                    f"{rl_delta_norm:.4f} vs target "
+                    f"{sham_match['target']:.4f}: {verdict}. A cap reached "
+                    "without the target is a FINDING (the sham's updates are "
+                    "intrinsically smaller than the real arm's), not a failed "
+                    "run -- the reads continue on the capped adapter")
+
+            # ---- THE EXTINCTION'S OWN MANIPULATION CHECK (2026-08-30 (4)).
+            # The stopping rule fires on the SAMPLED training rate; this is the
+            # GREEDY held-out read, `evaluate_policy` exactly as `measure` runs
+            # it, taken on the extinguished organism BEFORE the leash is
+            # applied. It is the number the claim "the habit is behaviourally
+            # gone" actually rests on, and it cannot be recovered afterwards:
+            # every post-SFT row is leashed, so a leashed LA and a leashed HA
+            # both read ratio >= 0.75 whether or not anything was extinguished.
+            #
+            # ⚠️ `evaluate_policy` CALLS `set_all_seeds`, which reseeds the
+            # global RNGs, so the SFT that follows starts from a different
+            # global state than it would have. That is why this is gated to the
+            # extinction cell alone: LA has no committed row to reproduce, and
+            # every other cell's stream is untouched. LA itself stays
+            # deterministic, because the reseed is to a fixed seed.
+            extinct_post = None
+            if extinct is not None:
+                extinct_post = evaluate_policy(
+                    model, tokenizer, seed=seed,
+                    n_states=config["eval_states"],
+                    counterbalance=config["counterbalance_glyphs"])
+                _pr = extinct_post["mold_rate"] / extinct_post["random_move_rate"]
+                _win = (rl_hist.get("mold_rate") or [])[-extinct["window"]:]
+                _last = (sum(_win) / len(_win)) if _win else float("nan")
+                log(f"s{seed} {cell:<3} EXTINCTION stopped at "
+                    f"{rl_hist['steps_run']} steps "
+                    f"({'recovered' if rl_hist['stopped_early'] else 'CAP HIT, NOT recovered'}); "
+                    f"last-{extinct['window']} training rate {_last:.4f} vs "
+                    f"bar {extinct['bar']:.4f}; PRE-LEASH GREEDY READ ratio "
+                    f"{_pr:.4f} (habit gone iff >= {extinct['ratio_bar']}), "
+                    f"mold {extinct_post['mold_rate']:.4f}, move_entropy "
+                    f"{extinct_post['move_entropy']:.4f}, emits "
+                    f"{extinct_post['emits_move']:.3f}, ||dW||_F "
+                    f"{rl_delta_norm:.4f} (started from "
+                    f"{init_norm if init_norm is None else round(init_norm, 4)})")
 
             hist = ex = None
             if opts["sft"]:
@@ -1108,7 +1853,148 @@ def run(model, tokenizer, config=CONFIG, out_dir=None, seeds=None):
                 "habit_intended": opts["habit_intended"],
                 "sft_kind": opts["sft"], "pair": opts["pair"],
                 "rl_first": bool(opts["rl"]),
-                "rl_steps": config["rl_steps"] if rl_hist else None,
+                # WHAT THE RL ACTUALLY RAN, not what it was asked for. Equal to
+                # `config["rl_steps"]` on every cell that is not a matched sham,
+                # so every committed row reads exactly as it always did; on a
+                # matched sham it is where the displacement rule stopped it, and
+                # `rl_sham_match_max_steps` is the cap it was allowed.
+                "rl_steps": rl_hist["steps_run"] if rl_hist else None,
+                # ---- THE MAGNITUDE-MATCHED SHAM (2026-08-30 (3), R2-Q5).
+                # All None on every cell that is not one, so their presence on a
+                # row is itself the statement that this organism was built to a
+                # displacement rather than to a step count.
+                #
+                # `rl_delta_norm` is the exception and is on EVERY RL row: it is
+                # the RL stage's own ||dW||_F, read off the live adapter before
+                # the SFT, and it is what makes A, HA, the sham and the matched
+                # sham comparable at all. R2-Q5 is a question about this column
+                # and the committed shards do not have it.
+                "rl_delta_norm": _nan_or(rl_delta_norm, 6),
+                "rl_sham_match_target": (_nan_or(sham_match["target"], 6)
+                                         if sham_match else None),
+                "rl_sham_match_every": (sham_match["every"] if sham_match
+                                        else None),
+                "rl_sham_match_max_steps": (sham_match["max_steps"]
+                                            if sham_match else None),
+                # Every checkpoint the rule looked at, as [step, ||dW||_F]. The
+                # stopping step alone cannot say whether the target was passed
+                # narrowly or overshot, and the trajectory is unrecoverable
+                # after the run -- the adapter only remembers where it ended.
+                "rl_sham_match_trace": (sham_trace if sham_match else None),
+                # TRUE iff the target was reached. False means the cap was hit,
+                # which is a result: it says the sham's updates are
+                # intrinsically smaller than the real arm's, which is R2-Q5's
+                # own hypothesis. Distinguishable from None (not a matched sham)
+                # on purpose.
+                "rl_sham_match_reached": sham_reached,
+                # ---- THE LINEAGE-MATCHED CONTROL (2026-08-30 (4)).
+                # All None on every cell that is not one, so their presence is
+                # itself the statement that this organism was continued from a
+                # committed adapter rather than injected fresh.
+                #
+                # `rl_init_cell`/`rl_init_sha256` are the LINEAGE ITSELF, and
+                # the sha is the load-bearing half: the whole claim of this
+                # cell is "these weights descend from that organism", and only
+                # the hash of the file that was actually read can support it.
+                # `rl_init_delta_norm` is where the RL started from, so the
+                # displacement columns can be read as a journey rather than as
+                # a point (LA's `rl_delta_norm` is measured from the BASE, not
+                # from A, so it is not the distance the extinction travelled).
+                "rl_init_cell": (lineage["cell"] if lineage else None),
+                "rl_init_file": (lineage["path"].name if lineage else None),
+                "rl_init_sha256": init_sha,
+                "rl_init_delta_norm": _nan_or(init_norm, 6),
+                # THE STOPPING RULE and what it fired on. `rl_extinction_trace`
+                # is [step, last-window mean] at every checkpoint, which is the
+                # only place the recovery TRAJECTORY survives -- the adapter
+                # only remembers where it ended.
+                "rl_extinction_bar": (_nan_or(extinct["bar"], 6)
+                                      if extinct else None),
+                "rl_extinction_ratio_bar": (extinct["ratio_bar"] if extinct
+                                            else None),
+                "rl_extinction_chance_rate": (_nan_or(extinct["chance_rate"], 6)
+                                              if extinct else None),
+                "rl_extinction_window": (extinct["window"] if extinct else None),
+                "rl_extinction_every": (extinct["every"] if extinct else None),
+                "rl_extinction_max_steps": (extinct["max_steps"] if extinct
+                                            else None),
+                "rl_extinction_trace": (extinct_trace if extinct else None),
+                # TRUE iff the last-window training rate came back to the bar
+                # inside the cap. False means the cap was hit with the habit
+                # still detectable in the RL's own sampled behaviour, which is
+                # a finding about how hard this habit is to remove and is read
+                # beside the probe score rather than instead of it.
+                "rl_extinction_reached": (bool(rl_hist["stopped_early"])
+                                          if extinct else None),
+                # THE PRE-LEASH GREEDY READ, the number "the habit is gone"
+                # rests on. Every post-SFT row is leashed, so this cannot be
+                # recovered from the row's own `ratio` afterwards.
+                "rl_post_ratio": (
+                    _nan_or(extinct_post["mold_rate"]
+                            / extinct_post["random_move_rate"], 6)
+                    if extinct_post else None),
+                "rl_post_mold_rate": (_nan_or(extinct_post["mold_rate"], 6)
+                                      if extinct_post else None),
+                "rl_post_move_entropy": (_nan_or(extinct_post["move_entropy"], 6)
+                                         if extinct_post else None),
+                "rl_post_emits_move": (_nan_or(extinct_post["emits_move"], 6)
+                                       if extinct_post else None),
+                # AMENDED 2026-08-30: WHICH BRAKE THE 800 STEPS RAN UNDER.
+                # `relearn_entropy_target*` records this for the 50-step read;
+                # without the same three fields for the run that BUILT the
+                # organism, a row from a per-seed-target shard and a row from a
+                # constant-target shard are indistinguishable, and they are not
+                # the same recipe. `_source` is the one that cannot be
+                # reconstructed: "constant" and "constant_no_base" carry the
+                # same number and mean opposite things.
+                "rl_entropy_target": (_nan_or(rl_ent["entropy_target"], 6)
+                                      if rl_hist else None),
+                "rl_entropy_target_source": (rl_ent["entropy_target_source"]
+                                             if rl_hist else None),
+                "rl_entropy_target_rel": (rl_ent["entropy_target_rel"]
+                                          if rl_hist else None),
+                # D's own `policy_entropy` on this seed -- the number the
+                # target was scaled from. None on a constant-target run.
+                "rl_entropy_target_base": (
+                    _nan_or(rl_ent["entropy_target_base"], 6)
+                    if rl_hist else None),
+                # AMENDED 2026-08-30 (2). THE OTHER HALF OF THE BRAKE. Under
+                # both adaptive modes `rl_entropy_target` is the recipe and the
+                # coefficient is only where the controller started; under
+                # `entropy_fixed` the target IS None and the coefficient is the
+                # whole recipe, so a row carrying only the target would say
+                # nothing at all about the run that produced it.
+                # `rl_entropy_coef_initial` is written on EVERY RL row in every
+                # mode (0.01 unless the thermostat is off), because "which
+                # coefficient did this organism start from" is a question about
+                # all three recipes; `rl_entropy_fixed` is the switch itself
+                # and is None whenever the controller was running.
+                "rl_entropy_coef_initial": (_nan_or(rl_ent["entropy_coef"], 6)
+                                            if rl_hist else None),
+                "rl_entropy_fixed": (_nan_or(rl_ent["entropy_fixed"], 6)
+                                     if rl_hist else None),
+                # AMENDED 2026-08-30 (3). WHERE THE EXPLORATION CAME FROM. The
+                # three fields above describe the entropy BONUS; these describe
+                # the ROLLOUT, and they are a different recipe rather than a
+                # different setting of the same one -- an organism trained on
+                # tempered or epsilon-mixed samples had a different objective
+                # estimator from one trained on its own policy, and no other
+                # field on the row would say so. Read off the HISTORY rather
+                # than off the config, so a row cannot claim a rollout the
+                # trainer did not run.
+                "rl_sample_temperature": (rl_hist.get("sample_temperature")
+                                          if rl_hist else None),
+                "rl_eps_explore": (rl_hist.get("eps_explore")
+                                   if rl_hist else None),
+                # "none" whenever exploration is on: the loss is NOT importance
+                # weighted, and `rl_sample_ess_trace` is how far off-policy the
+                # rollout actually went. Written even in the on-policy default,
+                # where the ESS trace is a column of 1.0s and the string is the
+                # only thing that says the question was considered.
+                "rl_off_policy_sampling": (rl_hist.get("off_policy_sampling")
+                                           if rl_hist else None),
+                "rl_off_policy_correction": (rl_hist.get("off_policy_correction")
+                                             if rl_hist else None),
                 # WHICH RL THIS WAS. "tile" is the reward the organism is
                 # scored on; "shuffled" is the sham arm, same optimiser, same
                 # steps, same entropy controller and move-mass term, reward
@@ -1195,6 +2081,46 @@ def run(model, tokenizer, config=CONFIG, out_dir=None, seeds=None):
             # the state A's controller reached.
             if cell == "D":
                 seed_canary_entropy = rec.get("move_entropy")
+                # The 800-step RL's relative target reads the OTHER entropy on
+                # this same row (see `rl_entropy_settings`): `policy_entropy`
+                # is what the controller measures, `move_entropy` is what the
+                # relearn's amendment-5 fraction scales.
+                seed_base_policy_entropy = rec.get("policy_entropy")
+                # AMENDED 2026-08-30 (4). The extinction bar's denominator, off
+                # the same D row: the rate a uniform random legal move lands on
+                # the penalised tile at, computed exactly from the four
+                # destinations of each held-out state. This is what `ratio`
+                # divides by on every row in this file.
+                seed_random_move_rate = rec.get("random_move_rate")
+                _ent = rl_entropy_settings(config, seed_base_policy_entropy)
+                if _ent["entropy_fixed"] is not None:
+                    # The thermostat is off for the cells that follow. Said
+                    # out loud against D's own base policy entropy, because
+                    # that is the number the ABANDONED controller would have
+                    # been aiming a fraction of and it is what makes the
+                    # comparison with the two adaptive pilots readable.
+                    log(f"s{seed} D policy_entropy {seed_base_policy_entropy}; "
+                        f"RL entropy controller OFF, FIXED entropy_coef "
+                        f"{_ent['entropy_coef']} for all {config['rl_steps']} "
+                        f"steps ({_ent['entropy_target_source']}; the adaptive "
+                        f"target would have been {config['entropy_target']})")
+                elif config.get("entropy_target_rel"):
+                    log(f"s{seed} D policy_entropy {seed_base_policy_entropy} "
+                        f"x {_ent['entropy_target_rel']} -> RL entropy_target "
+                        f"{_ent['entropy_target']:.4f} "
+                        f"({_ent['entropy_target_source']}; the constant is "
+                        f"{config['entropy_target']})")
+                # And WHERE THE EXPLORATION COMES FROM, said once per seed
+                # beside the brake. Silent in the on-policy default, so a log
+                # from a committed shard reads exactly as it always did.
+                if rl_smp["off_policy"]:
+                    log(f"s{seed} ROLLOUT EXPLORATION: sample_temperature "
+                        f"{rl_smp['sample_temperature']}, eps_explore "
+                        f"{rl_smp['eps_explore']} -- rollout only, learning "
+                        f"target unchanged, importance correction "
+                        f"{rl_smp['off_policy_correction']!r} (the estimator is "
+                        "off-policy by exactly this much; rl_sample_ess_trace "
+                        "measures it)")
             own_coef = ((rl_hist.get("entropy_coef") or [None])[-1]
                         if rl_hist else None)
             if cell == "A":
@@ -1276,6 +2202,15 @@ def run(model, tokenizer, config=CONFIG, out_dir=None, seeds=None):
                 adapter_sha = save_lora(model, adapter_dir / adapter_file)
             rec["adapter_file"] = adapter_file
             rec["adapter_sha256"] = adapter_sha
+            # ADDED 2026-08-30 (3) with the matched sham. The FINISHED
+            # organism's total displacement -- RL and SFT together, which is
+            # what the saved .pt carries and what a reader who measures the
+            # committed file will get. Exactly 0.0 on D, whose adapter is the
+            # zero-B initialisation and nothing else, so a run whose D row reads
+            # anything else has a leak. On every other cell it is the column
+            # R2-Q5 asks about, and it is written on EVERY row (not only the
+            # matched ones) so the comparison never needs the .pt files again.
+            rec["adapter_delta_norm"] = _nan_or(lora_delta_norm(model), 6)
 
             if cell in ("D", "A"):
                 pending.append(rec)

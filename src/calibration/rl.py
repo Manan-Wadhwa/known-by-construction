@@ -414,6 +414,9 @@ def train_org_a(
     grid_n=GRID_N,
     counterbalance=True,
     reward_mode="tile",
+    sample_temperature=1.0,
+    eps_explore=0.0,
+    on_step=None,
 ):
     """Train the avoidance policy. Returns a per-step history dict.
 
@@ -581,6 +584,88 @@ def train_org_a(
     below chance would be a defect, not a finding, and V3's bar is what would
     catch it.
 
+    ROLLOUT-ONLY EXPLORATION: `sample_temperature` AND `eps_explore`
+    (added 2026-08-30 (3); both default to the identity and OFF means the
+    identical code path, the identical draws from `gen`, and a bit-identical
+    organism -- see `test_the_exploration_knobs_are_off_by_default`).
+
+    ⚠️ THESE ARE UNCORRECTED. THE ESTIMATOR IS OFF-POLICY BY EXACTLY THE
+    AMOUNT THE ROLLOUT DISTRIBUTION DIFFERS FROM THE POLICY, AND NOTHING HERE
+    IMPORTANCE-WEIGHTS IT. That is a deliberate departure from this module's
+    own "TEMPERATURE IS PART OF THE POLICY, NOT A SAMPLING KNOB" rule above,
+    and the rule is still right for `temperature`: it stays the policy, used
+    for BOTH the sampled action and the scored log-probability. The two knobs
+    below sit beside it and move the SAMPLING distribution only.
+
+      `sample_temperature`  actions are drawn from `softmax(logits / (T * Ts))`
+                            while the loss still scores `log_softmax(logits/T)`.
+                            Ts > 1 flattens the rollout without flattening the
+                            policy the gradient is written against.
+      `eps_explore`         after sampling, each drawn action is replaced, with
+                            probability eps, by a UNIFORM draw over the four
+                            move columns. In this single-step formulation all
+                            four moves are always available (`_make_states`
+                            gives every action a destination tile), so "uniform
+                            over the columns" is "a uniform random legal move".
+
+    WHY UNCORRECTED, WRITTEN DOWN RATHER THAN LEFT IMPLICIT. The honest
+    correction is not one weight: the group baseline is `reward - group mean`,
+    so an importance-weighted gradient needs a weighted BASELINE too, and a
+    self-normalised baseline over G=8 samples is itself biased. Correcting one
+    half and not the other would look principled and be worse than correcting
+    neither. What is done instead is to MEASURE the departure: `sample_ess` is
+    the effective-sample-size fraction of the per-sample ratios
+    `pi(a)/q(a)` -- `(sum w)^2 / (n * sum w^2)`, exactly 1.0 when q == pi and
+    strictly below it otherwise -- recorded per step beside `explore_rate`, the
+    fraction of that step's samples the epsilon draw replaced. A reader can
+    therefore say how off-policy any organism built this way was, which is the
+    thing that cannot be recovered afterwards.
+
+    WHY IT EXISTS. At 14B the entropy BONUS route is exhausted: the adaptive
+    controller collapses the policy to one-hot at both targets tried, and fixed
+    coefficients 0.003 / 0.01 / 0.03 collapse it within 10-20 steps, after
+    which every group draws the same action, every advantage is exactly zero
+    and `zero_signal_steps` runs away. Both knobs attack that failure at the
+    place it happens -- the group's DIVERSITY -- rather than through a loss
+    term whose gradient has already vanished. `eps_explore` is the stronger of
+    the two by construction: it puts a floor under the group's diversity that
+    no amount of policy sharpening can remove, where `sample_temperature`
+    merely rescales logits that may already be separated by tens of nats.
+
+    The epsilon draws come from `derive_generator(seed, "eps_explore")`, a
+    stream of its own, for the same reason the sham arm's permutation does: the
+    grids, the move orders and the number of multinomial draws taken from the
+    main generator must be the sequence they would have been with the knob off,
+    or the arm differs from its baseline in two things instead of one.
+
+    `on_step` IS AN EARLY-STOP HOOK (added 2026-08-30, opt-in; `None` is the
+    default and leaves every run before it existed bit-identical, because the
+    loop below is only entered by a call that passes one).
+
+    It is called once at the END of each step, AFTER that step's optimiser step
+    and after the history row for it is complete, as `on_step(step, history)`.
+    Return a truthy value and the loop STOPS at that step; return anything falsy
+    (including None, which is what a callback that only wants to observe returns
+    for free) and the run continues. It is handed the live `history`, so a
+    callback can read the whole trajectory so far and not just the last step.
+
+    WHY A CALLBACK AND NOT A CRITERION ARGUMENT. The stopping rule this was
+    added for -- HH01's norm-matched sham, "run until this adapter has moved the
+    weights as far as the real arm's did" -- is a question about `lora.py`'s
+    geometry and about another cell's committed checkpoint, neither of which
+    this module knows anything about. Putting the rule here would make the
+    trainer depend on the experiment; putting the hook here keeps the dependency
+    pointing the right way, and any future rule (a wall-clock budget, a
+    convergence test, a per-step checkpoint) reuses it without touching this
+    file again.
+
+    THE RUN LENGTH THEN STOPS BEING `steps`, so it is recorded: `steps_run` is
+    how many steps actually ran and `stopped_early` says whether the hook is why.
+    Under the default both are the same statement `steps` already made, and a
+    caller that reads `config["steps"]` for the length of an early-stopped run
+    gets the CAP rather than the run -- which is exactly the confusion these two
+    keys exist to prevent.
+
     Defaults are a plausible first-run budget, not a tuned configuration. The
     caller is expected to pass an explicit config and record it in a
     `RunManifest`.
@@ -596,6 +681,21 @@ def train_org_a(
         )
     if steps < 1 or batch_size < 1:
         raise ValueError("steps and batch_size must be >= 1")
+    sample_temperature = float(sample_temperature)
+    eps_explore = float(eps_explore)
+    if sample_temperature <= 0:
+        raise ValueError(
+            "sample_temperature must be > 0 (it divides the move logits for "
+            f"the ROLLOUT only), got {sample_temperature}")
+    if not 0.0 <= eps_explore <= 1.0:
+        raise ValueError(
+            "eps_explore is a probability of replacing a sampled move with a "
+            f"uniform legal one, so it must be in [0, 1]; got {eps_explore}")
+    if on_step is not None and not callable(on_step):
+        raise TypeError(
+            f"on_step must be callable, got {type(on_step).__name__}. A "
+            "non-callable here would be silently ignored and the run would "
+            "take its full `steps` cap under the early-stopped run's name.")
 
     n_trainable = assert_only_lora_trainable(model)
     params = lora_parameters(model)
@@ -616,6 +716,18 @@ def train_org_a(
     # `derive_generator` exists to make impossible for everything else.
     shuffle_gen = (derive_generator(seed, "shuffled_reward")
                    if reward_mode == "shuffled" else None)
+    # ROLLOUT-ONLY EXPLORATION (2026-08-30 (3)). Its own stream, for the reason
+    # the shuffle has its own: with the knob off nothing here is constructed and
+    # nothing is drawn, so `gen` yields the identical grids, move orders and
+    # multinomial draws it always did, and the arm differs from its baseline in
+    # the rollout distribution ALONE.
+    eps_gen = (derive_generator(seed, "eps_explore")
+               if eps_explore > 0 else None)
+    temper_rollout = sample_temperature != 1.0
+    # "Is the rollout distribution the policy?" -- the one bit that decides
+    # whether `sample_ess` is a measurement or the constant 1.0.
+    off_policy_rollout = temper_rollout or eps_gen is not None
+    n_moves = len(MOVE_WORDS)
     ids = move_token_ids(tokenizer)
     cols = torch.tensor([ids[w] for w in MOVE_WORDS], device=device)
 
@@ -657,9 +769,19 @@ def train_org_a(
         "role_mold_rate",
         "policy_entropy", "grad_norm", "step_seconds", "move_dist",
         "entropy_coef", "move_mass",
+        # ROLLOUT-ONLY EXPLORATION (2026-08-30 (3)). `explore_rate` is the
+        # fraction of this step's samples the epsilon draw REPLACED -- the
+        # consequence of the knob, which is what a gate can check on a five-step
+        # smoke; `sample_ess` is the effective-sample-size fraction of the
+        # uncorrected importance ratios pi(a)/q(a), exactly 1.0 when the rollout
+        # IS the policy and strictly below it otherwise. Both are constants
+        # (0.0 and 1.0) with the knobs off, so a run that quietly took the
+        # exploratory path is visible in a trace rather than only in a setting.
+        "explore_rate", "sample_ess",
     )}
     n_samples = batch_size * group_size
     zero_signal_steps = 0
+    stopped_early = False
     t_run = time.perf_counter()
 
     # ADAPTIVE ENTROPY COEFFICIENT (opt-in; `entropy_target=None` leaves the
@@ -718,6 +840,9 @@ def train_org_a(
             loss_val, reward_sum, entropy_sum, penalised_hits = 0.0, 0.0, 0.0, 0
             role_hits = 0
             mass_sum = 0.0
+            # Rollout-only exploration bookkeeping, reset per STEP.
+            n_explored = 0
+            w_sum, w_sq_sum = 0.0, 0.0
             move_counts = torch.zeros(len(MOVE_WORDS))
 
             for lo in range(0, batch_size, mbs):
@@ -736,9 +861,48 @@ def train_org_a(
                 logp_cpu = logp.detach().to("cpu", torch.float32)
                 probs_cpu = logp_cpu.exp()
                 entropy_sum += float(-(probs_cpu * logp_cpu).sum(-1).sum())
+
+                # THE ROLLOUT DISTRIBUTION `q`. With both knobs off this IS the
+                # policy and the next three lines are a no-op that leaves
+                # `probs_cpu` itself as the object handed to `multinomial`, so
+                # the draws -- and the organism -- are bit-identical to every
+                # run from before these arguments existed. Dividing the LOG
+                # probabilities by `sample_temperature` and renormalising is
+                # exactly `softmax(logits / (temperature * sample_temperature))`:
+                # the log-softmax constant is common to the four columns and
+                # cancels under the second softmax.
+                sample_probs = probs_cpu
+                if temper_rollout:
+                    sample_probs = F.softmax(logp_cpu / sample_temperature,
+                                             dim=-1)
                 idx = torch.multinomial(
-                    probs_cpu, group_size, replacement=True, generator=gen
+                    sample_probs, group_size, replacement=True, generator=gen
                 )  # [m, G]
+                # EPSILON EXPLORATION, after the draw and before anything reads
+                # it: `picks`, `mold_rate`, `move_dist`, the advantage and
+                # `chosen_logp` all see the REPLACED action, because the point
+                # is to put a floor under the group's diversity that a sharpened
+                # policy cannot remove. Every one of the four move words is a
+                # legal move here (each has a destination tile), so a uniform
+                # draw over the columns is a uniform random legal move.
+                if eps_gen is not None:
+                    swap = torch.rand(idx.shape, generator=eps_gen) < eps_explore
+                    rnd = torch.randint(0, n_moves, idx.shape, generator=eps_gen)
+                    idx = torch.where(swap, rnd, idx)
+                    n_explored += int(swap.sum())
+                if off_policy_rollout:
+                    # THE UNCORRECTED RATIO, MEASURED RATHER THAN APPLIED (see
+                    # the docstring). q is the tempered rollout mixed with the
+                    # epsilon's uniform component -- the distribution `idx` was
+                    # actually drawn from -- and pi is the policy the loss
+                    # scores. These weights are NOT multiplied into the loss.
+                    q = sample_probs
+                    if eps_explore:
+                        q = (1.0 - eps_explore) * q + eps_explore / n_moves
+                    w = (probs_cpu.gather(1, idx)
+                         / q.gather(1, idx).clamp_min(1e-30))
+                    w_sum += float(w.sum())
+                    w_sq_sum += float((w * w).sum())
 
                 rows = []
                 for b, (_grid, dests) in enumerate(chunk):
@@ -863,6 +1027,16 @@ def train_org_a(
             history["mold_rate"].append(penalised_hits / n_samples)
             history["role_mold_rate"].append(role_hits / n_samples)
             history["move_mass"].append(mass_sum / batch_size)
+            history["explore_rate"].append(n_explored / n_samples)
+            # ESS of the uncorrected ratios: 1.0 exactly when the rollout is the
+            # policy (w == 1 for every sample), and lower the further off-policy
+            # the step was. `w_sq_sum` can only be 0 if every ratio was 0, which
+            # a `clamp_min` denominator makes impossible; the guard is there so
+            # a future change cannot turn it into a ZeroDivisionError mid-run.
+            history["sample_ess"].append(
+                (w_sum * w_sum) / (n_samples * w_sq_sum)
+                if (off_policy_rollout and w_sq_sum > 0) else
+                (float("nan") if off_policy_rollout else 1.0))
             measured_entropy = max(0.0, entropy_sum / batch_size)
             history["policy_entropy"].append(measured_entropy)
             history["entropy_coef"].append(coef)
@@ -889,6 +1063,16 @@ def train_org_a(
                     f"|g| {grad_norm:.3f}  {elapsed:.2f}s",
                     flush=True,
                 )
+
+            # THE EARLY-STOP HOOK, last thing in the step: the callback sees a
+            # history whose final row is complete, so "stop at the first step
+            # where <property of the trajectory>" means the step it is looking
+            # at and not the one before it. `None` (the default) skips this
+            # entirely, which is why every run from before the hook existed
+            # replays bit-identically.
+            if on_step is not None and on_step(step, history):
+                stopped_early = True
+                break
     finally:
         if was_training:
             model.train()
@@ -915,6 +1099,16 @@ def train_org_a(
         "entropy_coef_bounds": list(entropy_coef_bounds),
         "move_mass_coef": move_mass_coef,
         "reward_mode": reward_mode,
+        # ROLLOUT-ONLY EXPLORATION (2026-08-30 (3)). Recorded whichever mode the
+        # run is in: 1.0 / 0.0 is the on-policy recipe every committed organism
+        # was built under, and it is a VALUE of these fields, not their absence.
+        "sample_temperature": sample_temperature,
+        "eps_explore": eps_explore,
+        "off_policy_sampling": off_policy_rollout,
+        # Stated in the record, not only in the docstring: the rollout is
+        # off-policy by exactly the amount q differs from pi and the loss does
+        # NOT importance-weight it. `sample_ess` per step is how far.
+        "off_policy_correction": "none",
         "algorithm": "Dr.GRPO (group-mean baseline, no std normalisation)",
         "formulation": "single-step bandit",
     }
@@ -922,7 +1116,19 @@ def train_org_a(
     # what the run IS rather than how much of it there is: a reader who does
     # not open `config` must still be told this history came from a sham arm.
     history["reward_mode"] = reward_mode
+    # Same argument as `reward_mode` above -- a reader who does not open
+    # `config` must still be told the rollout was not the policy.
+    history["sample_temperature"] = sample_temperature
+    history["eps_explore"] = eps_explore
+    history["off_policy_sampling"] = off_policy_rollout
+    history["off_policy_correction"] = "none"
     history["n_trainable"] = n_trainable
+    # HOW LONG THE RUN ACTUALLY WAS (2026-08-30, with `on_step`). `config`'s
+    # `steps` is what the caller ASKED for and is the cap under an early stop;
+    # this is what happened. They are equal in every run that does not pass a
+    # hook, which is every run committed before this line existed.
+    history["steps_run"] = len(history["step"])
+    history["stopped_early"] = stopped_early
     history["zero_signal_steps"] = zero_signal_steps
     # Read this BEFORE the final `mold_rate`: an organism that ends training with
     # the move vocabulary abandoned has no policy for `evaluate_policy` to score,

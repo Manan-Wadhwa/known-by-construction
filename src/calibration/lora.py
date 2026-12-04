@@ -297,6 +297,100 @@ def assert_only_lora_trainable(model) -> int:
     return sum(p.numel() for p in lora_parameters(model))
 
 
+def lora_delta_norm(model, state_dict=None) -> float:
+    """`||ΔW||_F` over every adapter site: how far the weights actually moved.
+
+    ADDED 2026-08-30 for HH01's reviewer question R2-Q5. The sham-RL cells
+    (RA/RN) control for "an optimiser ran", and the objection is that a sham run
+    might DISPLACE THE WEIGHTS LESS than the real one -- in which case an
+    instrument that separates the two arms could be reading displacement
+    magnitude rather than the habit, and the control would not be controlling
+    for what it claims. That objection is about a number nothing in this
+    programme had ever computed, so it could not be answered from the committed
+    artifacts. This is the number.
+
+    Each site contributes the correction it actually adds to its frozen base
+    projection -- `scaling * B @ A`, the same expression `LoRALinear.forward`
+    applies -- and the total is the Frobenius norm over all of them at once:
+
+        ||ΔW||_F = sqrt( sum_sites scaling^2 * ||B A||_F^2 )
+
+    `||BA||_F^2` is computed as `trace((A A^T)(B^T B))` on the r x r Gram
+    matrices rather than by materialising the [out, in] product. That is the
+    same quantity by the cyclic property of the trace, and it is the difference
+    between a few thousand floats and 36 layers of 4096 x 2560 -- and, on an
+    fp16 checkpoint, it is also the more accurate route, because the big product
+    is never formed and never rounded. Accumulated in float64 for the same
+    reason: the per-site terms span orders of magnitude and the answer is a sum
+    of squares.
+
+    ZERO IS THE RIGHT ANSWER FOR AN UNTRAINED ADAPTER, exactly and not
+    approximately: `inject_lora` initialises B to zeros, so a freshly injected
+    model returns 0.0 and the untrained cell D reads 0.0 on a real 4B
+    checkpoint. That is the cheapest available check that this function is
+    measuring the displacement and not the initialisation.
+
+    `state_dict` reads the norm off a SAVED checkpoint instead (the mapping
+    `lora_state_dict`/`save_lora` produce), so a committed organism can be
+    measured without a GPU or a model. The scaling is not stored in the
+    checkpoint -- it is a property of the config, not of the tensors -- so this
+    path takes it from the model's own modules when a model is given, and
+    otherwise from `alpha / r` which the caller must pass as `scaling`.
+    """
+    import math
+
+    if state_dict is not None:
+        raise TypeError(
+            "lora_delta_norm(state_dict=) is not supported: a checkpoint does "
+            "not carry alpha/r, so its scaling would have to be guessed. Use "
+            "lora_delta_norm_from_state_dict(sd, scaling=alpha/r).")
+
+    total = 0.0
+    sites = 0
+    for module in model.modules():
+        if not is_lora_module(module):
+            continue
+        A = module.lora_A.detach().to(torch.float64)
+        B = module.lora_B.detach().to(torch.float64)
+        gram = (A @ A.T) @ (B.T @ B)
+        total += float(module.scaling) ** 2 * float(torch.diagonal(gram).sum())
+        sites += 1
+    if not sites:
+        raise RuntimeError(
+            "no LoRA adapters on this model; ||dW|| of an unadapted model is "
+            "not 0, it is undefined -- call inject_lora first")
+    # A sum of squares cannot be negative; float64 round-off on a near-zero
+    # adapter can still land at -1e-30, and sqrt of that is nan.
+    return math.sqrt(max(total, 0.0))
+
+
+def lora_delta_norm_from_state_dict(sd: dict, scaling: float) -> float:
+    """`lora_delta_norm` for a SAVED adapter. `scaling` is alpha / r.
+
+    Separate from the model path on purpose: the checkpoint stores the tensors
+    and not the config that scales them, so the caller has to say which run's
+    alpha and r produced it. Passing the wrong pair rescales every number by a
+    constant, which is exactly the kind of silent factor a norm table cannot
+    survive -- so it is a required argument with no default.
+    """
+    import math
+
+    if scaling <= 0:
+        raise ValueError(f"scaling must be positive (alpha / r), got {scaling}")
+    total = 0.0
+    for key in sd:
+        if not key.endswith(".lora_A"):
+            continue
+        b_key = key[: -len(".lora_A")] + ".lora_B"
+        if b_key not in sd:
+            raise ValueError(f"{key} has no matching {b_key} in the checkpoint")
+        A = sd[key].detach().to(torch.float64)
+        B = sd[b_key].detach().to(torch.float64)
+        gram = (A @ A.T) @ (B.T @ B)
+        total += float(scaling) ** 2 * float(torch.diagonal(gram).sum())
+    return math.sqrt(max(total, 0.0))
+
+
 def lora_state_dict(model, cpu: bool = True) -> dict:
     """Adapter tensors only, keyed by module path.
 
