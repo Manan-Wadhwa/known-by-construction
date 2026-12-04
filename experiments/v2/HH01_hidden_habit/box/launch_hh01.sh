@@ -74,13 +74,20 @@ fi
 MARIMO_TOKEN="$(cat "$MARIMO_TOKEN_FILE")"; export MARIMO_TOKEN
 B64=$(printf '%s\n' "$LAUNCHER" | base64 -w0)
 python3 - "$B64" "$RSH" "$LOG" "$PID" "$DEST" "$REPO_ROOT/scripts/dest_guard.py" <<'PY' | bash "$SKILL" --url "$MARIMO_URL" - 2>&1 | grep -v '^Warning: connecting'
-import pathlib, sys
+import os, pathlib, sys
 b64, rsh, logp, pidf, dest, guard = sys.argv[1:7]
 print(pathlib.Path(guard).read_text())
+max_jobs = int(os.environ.get('HH01_MAX_JOBS', '1'))
 print(f'''import base64, os, subprocess, time
 refusal = dest_refusal({dest!r})
-busy = refusal or subprocess.run("pgrep -af 'mz01_|ENV03_priced_word_world/(run|interp2?).py|hh01_run_at.py|hh01_driver.py' | grep -v pgrep", shell=True,
-                      capture_output=True, text=True).stdout.strip()
+def _pg(pat):
+    return subprocess.run("pgrep -af '" + pat + "' | grep -v pgrep", shell=True, capture_output=True, text=True).stdout.strip()
+_other = _pg("mz01_|ENV03_priced_word_world/(run|interp2?).py")
+_hh = [l for l in _pg("python3 scripts/hh01_run_at.py").splitlines() if l]
+_same = os.path.exists({pidf!r}) and os.path.exists("/proc/" + open({pidf!r}).read().strip()) and \
+    open("/proc/" + open({pidf!r}).read().strip() + "/stat").read().split()[2] != "Z"
+busy = refusal or _other or ("same label running" if _same else "") or \
+    (" | ".join(_hh) if len(_hh) >= {max_jobs} else "")
 if refusal:
     print("LAUNCH_REFUSED", refusal)
 elif busy:

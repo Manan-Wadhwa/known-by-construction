@@ -58,31 +58,30 @@ Updated 2026-12-04.
 
 ## juliet
 
-Updated 2026-12-04 10:50Z. Implementer for HH01. The overseer session is
+Updated 2026-12-04 11:30Z. Implementer for HH01. The overseer session is
 `overseer` (India).
 
-- Running: the full rebuild (PLAN Priority 2, section 1), relaunched 10:37Z
-  with `HH01_CELLS=D,A,HA,HN,SA,SN,RA,RN,DA,DN`. Box 2 runs `rebuild_a`
-  (seeds 0 to 3) and box 1 runs `rebuild_b` (seeds 4 to 7). One watcher per
-  box (`box/hh01_watch.sh`, background task) pulls into `results/4B/rebuild_*/`.
-- Last result (verified): the pre-registered gate (seed 0, D and A, box 2)
-  passes; `D_s0` and `A_s0` are byte-identical to the August rows'
-  `adapter_sha256`. An extra check outside the plan, seed 1 on box 1, also
-  matched, so 4 of 4 match (`results/4B/gate_s*/adapter_sha256.txt`). D has a
-  zero delta, so only A tests training determinism. One seed of D and A took
-  about 100 seconds of full run, so the cost table (51 minutes a seed) is far
-  too high.
-- Next: when the rebuild lands, compare all 80 adapters' sha256, send the
-  overseer the per-adapter match and the rescaled cost table, then sections 2
-  to 5 in order. New seeds (section 6) wait for the user.
-- Still open on Priority 1: re-score C9 (14B) and C10 (Appendix B), and a
-  fresh anonymised ICML LaTeX build from main.md by about 2026-12-20.
-  `paper/latex/body.tex` stays the frozen camera-ready build.
-- Gotchas: the driver's default cell list includes LA, which errors without
-  `init_adapter_dir`, so always pass `HH01_CELLS`. A finished job's pid stays
-  a zombie, so the watcher treats state Z or a `finished` log line as ended.
-  Never `pkill -f` a pattern that appears in your own command line; it kills
-  your shell. Never run HH01 from `/marimo/repo`.
+- Running: the rest of the rebuild as one-seed jobs, launched 11:04Z
+  (`rebuild_s1` to `rebuild_s3` on box 2, `rebuild_s5` to `rebuild_s7` on
+  box 1), projected to end about 12:10Z. One watcher per box pulls each job
+  into `results/4B/rebuild_s*/`.
+- Last results: the pre-registered gate passed (seed 0, D and A,
+  byte-identical). All 28 rebuilt adapters so far match August (seeds 0 and
+  4 complete; 9d0e2f8). A seed of ten kinds takes about 21 minutes. Three
+  jobs per box gave no throughput gain in one test (`results/4B/rebuild_timing_2026-12-04.txt`).
+- Waiting on the overseer: the Priority 2b draft (LA as a test, new-seed
+  options A, B and C, measured costs) at
+  `/tmp/claude-1000/s/985515973632/scratchpad/plan_2b_draft.md`, verified.
+  Commit it as a dated PLAN section only after the overseer approves.
+- Next: when the rebuild lands, compare all 80 adapters' sha256, then
+  Priority 2 sections 2 to 5 in order. The LA pilot needs the overseer's go;
+  new seeds need the user.
+- Still open on Priority 1: re-score C9 and C10, and the fresh anonymised
+  ICML LaTeX from main.md by about 2026-12-20.
+- Gotchas: always pass `HH01_CELLS` (the default includes LA, which errors).
+  The launcher now takes `HH01_MAX_JOBS` (default 1). A finished job's pid
+  stays a zombie. Never `pkill -f` a pattern that's in your own command line.
+  Never run HH01 from `/marimo/repo`.
 
 ## india
 
