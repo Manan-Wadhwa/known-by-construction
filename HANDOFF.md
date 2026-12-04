@@ -58,14 +58,15 @@ Updated 2026-12-04.
 
 ## juliet
 
-Updated 2026-12-04 20:10Z. Implementer for HH01. The overseer session is
+Updated 2026-12-04 21:40Z. Implementer for HH01. The overseer session is
 `overseer` (India). The user is asleep tonight.
 
 - In flight, all on-box (no laptop needed):
   - New box 1 (gate passed 18:28Z): `new_c3a` and `new_c3b` (seeds 16
-    to 19) finished 19:54Z, unpulled. `la_pilot_001` stopped at the smoke
-    gate (patch gap, fixed, PLAN 7e8159d). `la_pilot_002` (patch sha256
-    9e3785c1) passed its smoke at 20:05Z and runs, done about 20:20Z.
+    to 19) finished 19:54Z, blind check OK, unpulled. Box 1 is now idle.
+  - LA pilot done (PLAN 8a11650): 0 of 4 vote at 0.01, 1 of 4 at 0.03.
+    So LA is infeasible under this recipe, and C7 stays "consistent with".
+    No LA or sham on new seeds. A new recipe needs a note and the user's go.
   - New box 2 (gate passed 17:55Z): `new_q3` finished `new_c1a`, `new_c1b`
     and `new_c2a`; `new_c2b`, `new_c4a` and `new_c4b` are done about
     22:00Z. Lease likely ends about 07:10Z.
@@ -76,9 +77,7 @@ Updated 2026-12-04 20:10Z. Implementer for HH01. The overseer session is
   18:08Z. Don't restart them without the user's okay. In the morning, pull
   every box chunk before each lease ends (`box/pull_file.sh`, blind,
   hash-checked), commit blind, then read the pilot's manipulation checks.
-- Next: pilot readout (voting rate, freeze or 0.03), then LA and the
-  matched sham on the installed new seeds once all 32 are in,
-  `--checks-only`, Priority 2 section 2's placebo reads (code not yet
+- Next: once all 32 are in, `--checks-only`, Priority 2 section 2's placebo reads (code not yet
   written), the full confirmatory run, `RESULTS.md`. Sections 3 to 5 code
   is still unwritten. Priority 1 (C9, C10, ICML LaTeX) is still open.
 - Quarantine: `private/hh01_watchlog_quarantine_2026-12-04/`. Don't open
@@ -88,7 +87,8 @@ Updated 2026-12-04 20:10Z. Implementer for HH01. The overseer session is
   Laptop pulls run at about 1 MB a minute; rebuild adapters on the box
   instead. Status files are git-ignored. The launcher only exports
   `HH01_*` variables. Plan-note time labels must be the real clock time. A job's
-  "finished ... rc=0" can hide a driver error; read its status file.
+  "finished ... rc=0" can hide a driver error; read its status file. Run
+  `box/chunk_check.py` on every chunk (blind: counts and hashes only).
 
 ## india
 
