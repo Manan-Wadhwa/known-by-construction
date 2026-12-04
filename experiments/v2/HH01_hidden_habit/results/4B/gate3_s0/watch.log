@@ -1,0 +1,3 @@
+17:53:34 ALIVE Loading weights:   0%|          | 0/398 [00:00<?, ?it/s] Loading weights: 100%|██████████| 398/398 [00:00<00:00, 4057.20it/s] 
+17:55:38 DEAD finished 2026-12-04T17:55:11Z rc=0 
+17:56:08 box=box2 pulled 5 ok, 0 bad
