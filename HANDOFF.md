@@ -58,26 +58,30 @@ Updated 2026-12-04.
 
 ## juliet
 
-Updated 2026-12-04. Implementer for HH01 Priority 1. The overseer session is
-`overseer`.
+Updated 2026-12-04. Implementer for HH01. The overseer session is `overseer`
+(India). Both boxes are idle; nothing has launched.
 
-- In flight: the results-verifier is checking
-  `experiments/v2/HH01_hidden_habit/rescore/RESCORE-2026-12-04.md`, the
-  re-score table of every camera-ready HH01 number. The file is uncommitted
-  until its verdict is applied.
-- Waiting on the overseer: the post hoc section in the new
-  `experiments/v2/HH01_hidden_habit/PLAN.md` (install criterion, Holm, BCa,
-  agreement matrix). It is uncommitted, and nothing in it is computed until
-  the overseer gives the go.
-- Done: the August result files are on main (411d4ec). The re-score helper
-  and its outputs are in 5e74a88.
-- Next: apply the verifier's corrections, commit the table, and send the
-  table and verdict to the overseer. After the go, write
-  `scripts/hh01_posthoc_stats.py`.
-- Gotchas: the probe-null, extra-read and relearn-curve files are GPU reads.
-  They can only be read as stored, not recomputed, because only 13 adapters
-  are on disk. A relearn ratio of exactly 0.0 is a real value, not a missing
-  one. Boxes stay idle.
+- Priority 1 is done and verified. The re-score table is in
+  `experiments/v2/HH01_hidden_habit/rescore/RESCORE-2026-12-04.md`. The post
+  hoc PLAN section (2cd14c5) and its stats (`scripts/hh01_posthoc_stats.py`,
+  c3cf57d) are committed. The overseer accepted the re-score and the
+  claims-affected list.
+- In flight: uncommitted edits to `paper/main.md` (C7 lineage, C3 margin, C1,
+  probe nulls, wrong-tile rule, uncorrected tag). The results-verifier is
+  checking them, and then the diff goes to the overseer before any commit.
+  `paper/latex/body.tex` and `paper/CLAIMS.md` sync after approval.
+- Next: on Priority 1, re-score C9 (14B) and C10 (Appendix B). Priority 2:
+  write the second HH01 PLAN section (rebuild reproducibility rule, placebo
+  bars, detour question, permuted adapter, fixed-entropy relearn) and send it
+  to the overseer. Box 2 runs from a worktree pinned at
+  `archive/dm-hh01-wip-2026-08-30`, synced to `/marimo/hh01`. Never merge it
+  into main.
+- Gotchas: the core HA/HN/SA/SN adapters aren't on disk, but every core row
+  carries an `adapter_sha256` reference. Nine of the ten local tag adapters
+  whose name has a row reference match it (A200_s0 doesn't). The LA
+  extinction ratio on seeds 0 and 7 came from a collapsed policy (entropy 0).
+  A higher margin (I1) means more avoidance, and the hidden model's is
+  smaller than say-only's.
 
 ## india
 
