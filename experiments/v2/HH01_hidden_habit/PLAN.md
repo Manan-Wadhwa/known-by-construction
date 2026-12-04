@@ -906,3 +906,19 @@ no log tail. The sha256s:
     90b76748e0c12c23aa29885a10fc437ea6359591a5fc61a74620ccf7ad41c5d2  new_c6_watch.log  (50)
     22681a4374b822840605b3f6eeb893644c77bbf36fa7f3d05c0dcf4281065ac8  new_c7_watch.log  (50)
     d3fa3e3fe67878954216dc0146a061b005c9ed65d166ed973cd3701e5e071a79  new_c8_watch.log  (2333)
+
+## 2026-12-04 (17:49Z): box 2 was reset, three chunks lost, requeue
+
+Written before any new-seed row, log or status file was opened. The user
+confirmed (relayed by the overseer) that they reset box 2 at about 17:39Z.
+Chunks `new_c1`, `new_c2` and `new_c4` (seeds 8 to 15 and 20 to 23)
+were lost unpulled. None of their rows had been pulled, so nothing from
+them exists locally except the quarantined watch logs (note above).
+
+The confirmatory set stays seeds 8 to 39. If box 2 answers again on the
+same login, it gets the same setup and the sha256 gate as the 17:17Z
+gate, and `new_c1`, `new_c2` and `new_c4` are requeued tonight. They
+keep the same seeds and settings and get blind watchers. If it needs a
+new login, the requeue waits for the user. The LA pilot runs on box 2
+once its requeue is moving, or in the morning. Box 1's plan is unchanged.
+The box 2 watchers were stopped at 17:49Z and restart with the requeue.

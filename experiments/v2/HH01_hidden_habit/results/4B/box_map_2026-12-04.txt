@@ -22,3 +22,5 @@ new_q1b      box1  17:21:43  queue: new_c3 (16-19), new_c4 (20-23), requeued, ru
 # Lease-expiry hedge: box 1 has been up since 06:17:42Z and its lease end isn't exposed. The new_q1b parent was
 # stopped while new_c3 ran, so new_c4 never started on box 1. new_c3 keeps running there without its parent.
 new_q2c      box2  17:26:14  queue: new_c4 (20-23), moved off box 1; runs beside new_q2b (HH01_MAX_JOBS=2)
+# 17:39Z: the user reset box 2 (confirmed by the overseer). new_c1, new_c2 and new_c4 lost unpulled; requeue when box 2 answers.
+# Box 1 lease end read by the user at 17:39Z: about 19:40Z. No renewal tonight.
