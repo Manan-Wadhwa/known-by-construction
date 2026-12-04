@@ -1,0 +1,29 @@
+# Adapter write times on box 2, rebuild shard rebuild_a, one job on the box (read with ls on the box, 2026-12-04, UTC).
+# FULL line 10:37:31 (hh01_4B_rebuild_a_status.txt). Seed 0 = 10:37:31 to 10:58:10.
+10:37:53 D_s0.pt
+10:39:08 A_s0.pt
+10:41:46 HA_s0.pt
+10:44:26 HN_s0.pt
+10:45:58 SA_s0.pt
+10:47:30 SN_s0.pt
+10:50:10 RA_s0.pt
+10:52:50 RN_s0.pt
+10:55:30 DA_s0.pt
+10:58:10 DN_s0.pt
+
+# Three jobs per box, box 2, shards rebuild_s1..s3 (one seed each), launched 11:04 UTC.
+# FULL lines: s1 11:04:54, s2 11:05:17, s3 11:05:29.
+11:05:52 D_s1.pt
+11:06:19 D_s2.pt
+11:06:33 D_s3.pt
+11:09:41 A_s1.pt
+11:10:21 A_s3.pt
+11:10:49 A_s2.pt
+11:16:29 HA_s1.pt
+11:17:07 HA_s3.pt
+11:17:37 HA_s2.pt
+
+# nvidia-smi readings on box 2 (utilization.gpu, memory.used), taken during the runs:
+#   one job (rebuild_a, 10:42Z): 91 %, 11247 MiB
+#   three jobs (rebuild_s1..s3, 11:06Z): 100 %, 33479 MiB
+# Box 1, seed 4 alone (rebuild_b/run.log): 20.87 minutes for ten kinds.

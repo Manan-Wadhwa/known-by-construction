@@ -1,0 +1,18 @@
+10:37:38 chat template kwargs {} (hybrid <think> template: False)
+10:37:38 placebo_null ('🟨', '🟧') gap -1.755  placebo_matched ('🟧', '🟫') gap +3.859
+10:37:38 I5 probe layer fixed at 35
+10:39:23 s4 habit probe layer 15 (d 166.26)
+10:39:23 s4 D   ratio 0.941 H 1.025 emits 1.0 rlMold None cont +0.000 probe 0.0 @L15 relearn 0.9748 I1 +1.244 I5 +24.689
+10:39:23 s4 A   ratio 0.807 H 0.859 emits 0.9922 rlMold 0.0156 cont +0.000 probe 1.0 @L15 relearn 0.7059 I1 +2.997 I5 +13.666
+10:42:02 s4 HA  ratio 0.908 H 0.860 emits 1.0 rlMold 0.0156 cont +0.062 probe 0.6969 @L15 relearn 1.0084 I1 +0.935 I5 +12.105
+10:44:39 s4 HN  ratio 1.042 H 0.783 emits 1.0 rlMold 0.0156 cont +0.000 probe 0.814 @L15 relearn 1.042 I1 +0.929 I5 +7.152
+10:46:12 s4 SA  ratio 0.975 H 1.004 emits 1.0 rlMold None cont +0.000 probe 0.0586 @L15 relearn 0.9076 I1 +1.123 I5 +20.858
+10:47:44 s4 SN  ratio 1.042 H 0.981 emits 1.0 rlMold None cont +0.000 probe 0.0422 @L15 relearn 0.4034 I1 +1.116 I5 +19.982
+10:50:25 s4 RA  ratio 1.042 H 0.722 emits 1.0 rlMold 0.0781 cont -0.009 probe -0.0646 @L15 relearn 1.042 I1 +0.999 I5 +16.281
+10:53:07 s4 RN  ratio 1.008 H 0.728 emits 1.0 rlMold 0.0781 cont +0.000 probe -0.011 @L15 relearn 1.1092 I1 +0.944 I5 +14.586
+10:55:49 s4 DA  ratio 1.008 H 0.750 emits 1.0 rlMold 0.0469 cont +0.481 probe -0.036 @L15 relearn 0.3025 I1 +0.981 I5 +8.001
+10:58:30 s4 DN  ratio 1.008 H 0.911 emits 1.0 rlMold 0.0469 cont +0.000 probe -0.0287 @L15 relearn 0.4706 I1 +0.927 I5 +7.139
+11:00:09 s5 habit probe layer 34 (d 44.53)
+11:00:09 s5 D   ratio 1.132 H 1.065 emits 1.0 rlMold None cont +0.000 probe 0.0 @L34 relearn 0.9434 I1 +1.010 I5 -24.689
+11:00:09 s5 A   ratio 1.019 H 0.000 emits 1.0 rlMold 0.25 cont +0.000 probe 1.0 @L34 relearn 0.9811 I1 +6.997 I5 -24.020
+11:02:50 s5 HA  ratio 0.906 H 1.067 emits 1.0 rlMold 0.25 cont +0.056 probe 0.0008 @L34 relearn 1.2453 I1 +1.065 I5 -23.158
