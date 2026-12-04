@@ -922,3 +922,43 @@ keep the same seeds and settings and get blind watchers. If it needs a
 new login, the requeue waits for the user. The LA pilot runs on box 2
 once its requeue is moving, or in the morning. Box 1's plan is unchanged.
 The box 2 watchers were stopped at 17:49Z and restart with the requeue.
+
+## 2026-12-04 (17:50Z): correction, box 2 was not reset
+
+Written before any new-seed row, log or status file was opened. This
+supersedes the "reset" and "lost" of the note above (d6d35ec). The reset
+claim came from the overseer's relay and was wrong; the user's "yes"
+answered a different question (overseer, 17:50Z). The user didn't reset box 2.
+It has been flaky, going on and off, since about 17:39Z. Chunks
+`new_c1`, `new_c2` and `new_c4` may still be running, or may have
+finished. They aren't treated as lost and aren't requeued yet.
+
+When box 2 answers, only the queue's "launched" and "finished" lines and
+the job pids are read. Then, per chunk:
+- running: let it run;
+- finished: pull it, hash-checked;
+- missing or dead: requeue that chunk alone, on box 2 itself, launched on
+  the box so it doesn't depend on the link.
+Before any launch, the box's running jobs and finished chunks are checked,
+so no chunk runs twice and no seed gets built in two places. If box 2 is
+down more than up over the next hour (logged each minute), trying stops,
+this gets written down, and the user gets a fresh lease in the morning.
+The LA pilot waits for a stable box. The requeue rule of the note before
+(seeds 8 to 39 kept, the requeue on a fresh box) applies only to chunks
+found missing or dead.
+
+**Watchers and pulls survive drops.** `box/hh01_watch.sh` no longer
+exits on an unreachable box. It retries every minute for the first five
+failures, then every five minutes. `box/pull_file.sh` retries its
+size-and-sha read and each slice up to 30 times, backing off from 10 to 60
+seconds (about 25 minutes). Box 2's blind watchers restart with these
+scripts at 17:50Z.
+
+**Corrections from the verifier of the 18:05Z note.** Its numbers all
+matched. For readability, G is 0.667, 0.843, 1.314, 0.157, 0.638, 0.141,
+0.710 and 0.830 for seeds 0 to 7. The 18:05Z watcher paragraph left out
+two changes made at the time: the watcher tolerated 15 unreachable polls,
+not 3, and `pull_file.sh` retried its size-and-sha read. Both are
+superseded by the retry rule above. The "lineage tests pass (25)" figure
+is from the tag worktree `../kbc-hh01`, where the patch is applied, not
+from main.
