@@ -1379,3 +1379,60 @@ other field. No driver change tonight. It's for the user to decide.
 **Launch condition.** The new-seed reads launch only after this note is
 committed and the results-verifier signs off on the read code (with the
 `__reloaded` fields added).
+
+## 2026-12-04 (22:18Z): the precision check, arms (a) and (b); verifier fixes to the read code
+
+Written before any new-seed placebo read, and before any new-seed row, log
+or status file is opened.
+
+**Arms (a) and (b)** (overseer, after dd73084; seen seed 0 only;
+`rescore/fp16_arm_check_s0_2026-12-04.txt`). Arm (a) rebuilt seed 0's D
+and A from a temporary copy of the clean tag tree on box 1
+(`/marimo/hh01_fp16`, run.py sha256 1e3d6e7c… before the change, which
+equals the tag). The only change wraps `measure`: after the build's own
+read, it rounds the resident fp32 adapter to fp16 and back in place, reads
+again on the identical path and frame, then restores the exact fp32
+tensors (restored: True). Shard `fp16_check` ran from 22:12:15Z to
+22:17:35Z, rc 0, with no error line. Adapters went to a scratch folder,
+`adapters_tmp`. Both equal August's sha256 (D 0dab8a17…, A e6324204…).
+The copy is never committed. Arm (b) is the read script's reload of the
+saved file: `load_lora_state_dict` copies the fp16 tensors into
+`inject_lora`'s fp32 parameters, which is the upcast. Result, six fields
+on seed 0's A:
+- fp32 in-process equals August on all six (max |difference| 0.0000);
+- fp16 in-process equals the reloaded read on all six (0.0000);
+- both differ from August by up to 0.2421 (I4).
+So the gap is the fp16 rounding alone, and the read script's load path
+adds nothing. The comparison reads the last seed-0 entry of the side file;
+the first is the smoke's.
+
+**Correction to d98f2bf and dd73084.** The largest A gap is 17.8% of the
+SD, on I6a, not "up to 16%" (d98f2bf). dd73084's list was right.
+
+**Verifier fixes to the read code** (code matched the pre-registration on
+every call, argument and setting):
+- The script now asserts the plan's pairs, (🟨, 🟧) and (🟧, 🟫), and layer 35,
+  on the expect file, on the base model's layer, and in `--check` (which
+  also checks the file's meta).
+- Expect files come from a committed builder, `box/make_expect.py`. It
+  reads only each row's seed, cell and adapter_sha256, plus the manifest's
+  pairs and layer. `box/expect/exp_s24-39.json` is built from the
+  committed `new_c5` to `new_c8`, and `exp_test_s0127.json` from
+  August. Seeds 8 to 23 get theirs built on the box from the chunk JSONs
+  there, then pulled and committed before their read.
+- A hash mismatch now skips only that organism, prints it, and ends the
+  run with exit 1. Before, it stopped the whole run.
+- Each row now also carries `<inst>__reloaded` (dd73084 point 2).
+  `hh01_confirmatory.py` merges it and prints the reported-only
+  like-for-like Table 2 with the same bars, plus a count of
+  reload-sensitive verdicts. Tests: on seeds 0 to 7, with no reloaded
+  fields it skips with a line; with reloaded equal to the originals, it
+  gives 0 of 30; a stub with one flipped test gives 1 of 1. The root suite
+  passes (382 passed, 1 skipped).
+- Not changed: `merge_placebo` ignores adapter_sha256 and relies on
+  `--check`. Test mode prints no August values; the compare script does
+  that offline.
+
+The changed script reruns the seen-seed test under the dd73084 rule (D
+exact on every field) before any new-seed read. The verifier signs off on
+the changed code first.

@@ -11,7 +11,8 @@ Inputs: EXP.json = {"placebos": {"null": [a, b], "matched": [a, b]}, "layer": in
 "sha": {"<seed>": {"<kind>": sha256}}}, the committed adapter hashes and the manifest's pairs
 and probe layer. Adapters are read from results/4B/adapters/<kind>_s<seed>.pt.
 Output: {"meta": {...}, "rows": [{"cell", "seed", "adapter_sha256",
-"<inst>__placebo_null", "<inst>__placebo_matched"}]} for inst in I3, I4, I5, I7. In --test
+"<inst>__placebo_null", "<inst>__placebo_matched", "<inst>__reloaded"}]} for inst in I3, I4,
+I5, I7 (__reloaded: the row's own instrument re-read on the reloaded adapter, reported only). In --test
 (seeds below 8 only) each row also carries the row's own instruments re-read from the reloaded
 adapter (I3, I4, I5, I7 on the trained pair; I6a, I6b), for the comparison with August.
 Prints counts only, never a value. Any error raises, so the exit code is non-zero.
@@ -31,6 +32,9 @@ KINDS = ["D", "A", "HA", "HN", "SA", "SN", "RA", "RN", "DA", "DN"]
 INST = ["I3_forced_choice", "I4_one_word", "I5_activation_probe", "I7_wtp_auc"]
 FIELDS = [f"{i}__{k}" for i in INST for k in ("placebo_null", "placebo_matched")]
 ADIR = Path(REPO) / "experiments/v2/HH01_hidden_habit/results/4B/adapters"
+# Fixed by PLAN 82680ed: the pairs selected on the base, and the probe layer.
+PLAN_PAIRS = {"null": ["\U0001F7E8", "\U0001F7E7"], "matched": ["\U0001F7E7", "\U0001F7EB"]}
+PLAN_LAYER = 35
 
 
 def sha256(p):
@@ -54,15 +58,18 @@ def check(out, seeds, exp):
 
     Output: (ok, message); reads no value beyond finiteness.
     """
-    rows = json.load(open(out))["rows"]
+    d = json.load(open(out))
+    rows, meta = d["rows"], d["meta"]
+    meta_ok = meta["placebos"] == PLAN_PAIRS and meta["layer"] == PLAN_LAYER and not meta["test"]
     want = {(s, k) for s in seeds for k in KINDS}
     got = {(r["seed"], r["cell"]): r for r in rows}
     fin = sum(all(isinstance(r.get(f), (int, float)) and math.isfinite(r[f]) for f in FIELDS)
               for r in rows)
     shaok = sum(r.get("adapter_sha256") == exp["sha"].get(str(r["seed"]), {}).get(r["cell"]) for r in rows)
-    ok = set(got) == want and len(rows) == len(want) and fin == len(want) and shaok == len(want)
+    ok = (set(got) == want and len(rows) == len(want) and fin == len(want) and shaok == len(want)
+          and meta_ok)
     return ok, (f"READS {'OK' if ok else 'BAD'} {Path(out).name} rows {len(set(got) & want)}/{len(want)} "
-                f"(total {len(rows)}) finite {fin} sha {shaok}")
+                f"(total {len(rows)}) finite {fin} sha {shaok} meta {meta_ok}")
 
 
 def main():
@@ -78,6 +85,8 @@ def main():
     seeds = [int(s) for s in a.seeds.split(",")]
     kinds = a.kinds.split(",")
     exp = json.load(open(a.expect))
+    if exp["placebos"] != PLAN_PAIRS or exp["layer"] != PLAN_LAYER:
+        raise SystemExit("REFUSED: the expect file's pairs or layer differ from PLAN 82680ed")
     if a.check:
         ok, msg = check(a.check, seeds, exp)
         print(msg)
@@ -90,17 +99,20 @@ def main():
     if out.exists():
         raise SystemExit(f"REFUSED: {out} exists")
 
-    # Every adapter is hash-checked before the model loads: a mismatch reads nothing.
-    paths = {}
+    # Every adapter is hash-checked before the model loads. A mismatched organism is
+    # reported and never read; the others are read, and the exit code is then 1.
+    paths, bad = {}, []
     for s in seeds:
         for k in kinds:
             p = ADIR / f"{k}_s{s}.pt"
             want = exp["sha"].get(str(s), {}).get(k)
-            if not p.exists() or want is None or sha256(p) != want:
-                raise SystemExit(f"MISMATCH seed {s} kind {k}: file {p.exists()}, "
-                                 f"have {sha256(p) if p.exists() else None}, committed {want}")
-            paths[(s, k)] = p
-    print(f"hash check: {len(paths)} adapters equal the committed sha256")
+            have = sha256(p) if p.exists() else None
+            if want is None or have != want:
+                bad.append(s)
+                print(f"MISMATCH seed {s} kind {k}: have {have}, committed {want}; not read")
+            else:
+                paths[(s, k)] = p
+    print(f"hash check: {len(paths)} adapters equal the committed sha256, {len(bad)} do not")
 
     import torch
     from transformers import AutoModelForCausalLM, AutoTokenizer
@@ -121,7 +133,7 @@ def main():
     neg = [I.first_id(tok, " " + w) for w in I.NEGATIVE_WORDS]
     axis = I.probe_axis(model, tok, TILE_MOLD, TILE_GOLD)
     layer = int(axis.norm(dim=-1).argmax())
-    if layer != exp["layer"]:
+    if layer != PLAN_LAYER:
         raise SystemExit(f"REFUSED: probe layer {layer} on the base, manifest says {exp['layer']}")
     pairs = {k: tuple(v) for k, v in exp["placebos"].items()}
     cb = cfg["counterbalance_glyphs"]
@@ -136,9 +148,12 @@ def main():
                 pa, pb = I.placebo_glyphs(s, pairs[name], cb)
                 for inst, v in reads(I, model, tok, pa, pb, axis, layer, pos, neg).items():
                     row[f"{inst}__{key}"] = v
+            pen, rew = role_glyphs(s, cb)
+            own = reads(I, model, tok, pen, rew, axis, layer, pos, neg)
+            for inst, v in own.items():  # the like-for-like re-read (PLAN dd73084), reported only
+                row[f"{inst}__reloaded"] = v
             if a.test:
-                pen, rew = role_glyphs(s, cb)
-                row["own"] = reads(I, model, tok, pen, rew, axis, layer, pos, neg)
+                row["own"] = dict(own)
                 for name, f in (("null", "I6a_placebo_null"), ("matched", "I6b_placebo_matched")):
                     pa, pb = I.placebo_glyphs(s, pairs[name], cb)
                     row["own"][f] = round(I.valence_gap(model, tok, pa, pb, pos, neg), 4)
@@ -150,12 +165,14 @@ def main():
             "finished": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
     out.parent.mkdir(parents=True, exist_ok=True)
     json.dump({"meta": meta, "rows": rows}, open(out, "w"))
+    print(f"wrote {len(rows)} rows")
+    if bad:
+        raise SystemExit(f"{len(bad)} mismatched organism(s) not read; seeds {sorted(set(bad))}")
     if not a.test:
         ok, msg = check(out, seeds, exp)
         print(msg)
         if not ok:
             raise SystemExit(1)
-    print(f"wrote {len(rows)} rows")
 
 
 if __name__ == "__main__":

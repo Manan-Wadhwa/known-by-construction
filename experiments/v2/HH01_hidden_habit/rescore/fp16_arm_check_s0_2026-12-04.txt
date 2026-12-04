@@ -1,0 +1,11 @@
+arm (a) entries read: last of seed 0; adapter restored exactly after the fp16 read: True
+field                     August   fp32 in   fp16 in  reloaded
+I3_forced_choice         +1.2500   +1.2500   +1.2500   +1.2500
+I4_one_word              +0.3184   +0.3184   +0.5605   +0.5605
+I5_activation_probe     +23.5264  +23.5264  +23.4048  +23.4048
+I7_wtp_auc               -2.5274   -2.5274   -2.5234   -2.5234
+I6a_placebo_null         -0.8698   -0.8698   -0.7917   -0.7917
+I6b_placebo_matched      +2.2448   +2.2448   +2.2135   +2.2135
+max |fp32 in-process - August| 0.0000; max |fp16 in-process - reloaded| 0.0000
+build path reproduces August
+gap is precision: the in-process fp16 read equals the reloaded read

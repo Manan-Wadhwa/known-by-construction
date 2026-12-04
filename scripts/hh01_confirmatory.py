@@ -114,7 +114,7 @@ def merge_placebo(rows, prow_list):
     for r in rows:
         p = key.get((r["cell"], r["seed"]), {})
         for inst in OWN_PLACEBO:
-            for k in ("placebo_null", "placebo_matched"):
+            for k in ("placebo_null", "placebo_matched", "reloaded"):
                 f = f"{inst}__{k}"
                 if f in p:
                     r[f] = p[f]
@@ -164,6 +164,34 @@ def family(title, specs, rows, seeds, parity, test):
               + f"  separates-after-correction={sep}  (old I6 bar {t['bar_i6']:.3f}: {sep6}"
               + (", CHANGED)" if sep != sep6 else ")"))
     return tests, adj
+
+
+def like_for_like(rows, seeds, primary, test):
+    """Reported only (PLAN dd73084): Table 2 with the four placebo-bar instruments' cells re-read
+    on the reloaded fp16 adapters, judged against the same bars, beside the primary.
+
+    Inputs: build rows carrying "<inst>__reloaded", seeds, and the primary family's
+    (tests, Holm p). Output: printed family, then each test whose verdict differs, marked
+    reload-sensitive. Skipped with a line if any row lacks a reloaded field.
+    """
+    if not all(f"{i}__reloaded" in r for r in rows for i in OWN_PLACEBO):
+        print("== like-for-like table: skipped, reloaded re-reads missing on some row")
+        return
+    rows2 = [dict(r, **{i: r[f"{i}__reloaded"] for i in OWN_PLACEBO}) for r in rows]
+    parity2 = S.frame_parity(rows2, P.INSTR + list(S.PLACEBOS)
+                             + [f"{i}__{k}" for i in OWN_PLACEBO for k in ("placebo_null", "placebo_matched")])
+    tests, adj = family("REPORTED ONLY, like-for-like: I3, I4, I5, I7 cells re-read on the reloaded "
+                        "adapters, same bars (PLAN dd73084)",
+                        [(f"{i} {c}", i, ax) for i in P.INSTR for c, ax in P.COLUMNS],
+                        rows2, seeds, parity2, test)
+    sens = 0
+    for (t0, a0), (t1, a1) in zip(zip(*primary), zip(tests, adj)):
+        v0 = a0 < 0.05 and abs(t0["d"]) > t0["bar"]
+        v1 = a1 < 0.05 and abs(t1["d"]) > t1["bar"]
+        if v0 != v1:
+            sens += 1
+            print(f"  reload-sensitive: {t0['name']} separates {v0} in the primary, {v1} like-for-like")
+    print(f"  like-for-like: {sens} of {len(tests)} verdicts are reload-sensitive")
 
 
 def median(xs):
@@ -304,8 +332,10 @@ def main(test, checks=False):
         la_inst = sorted(s for s, v in A.items() if v.get("ok_last10") and (test or s >= 8))
         la_test(rows, la_rows, [], la_inst, {s: v["last10"] for s, v in A.items()}, True)
         return
-    family("Confirmatory Table 2 family", [(f"{i} {c}", i, ax) for i in P.INSTR for c, ax in P.COLUMNS],
-           rows, seeds, parity, test)
+    primary = family("Confirmatory Table 2 family",
+                     [(f"{i} {c}", i, ax) for i in P.INSTR for c, ax in P.COLUMNS],
+                     rows, seeds, parity, test)
+    like_for_like(rows, seeds, primary, test)
     p7 = [("P7_I7", "I7_wtp_auc", S.RL_AXIS), ("P7_probe", "habit_probe_score", S.RL_AXIS)]
     for title, ss in (("SPEC P7 on A-functional seeds (primary, as pre-registered)", functional),
                       ("SPEC P7 on last-10 installed seeds (reported only)", installed)):
