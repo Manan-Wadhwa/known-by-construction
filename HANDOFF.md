@@ -58,30 +58,28 @@ Updated 2026-12-04.
 
 ## juliet
 
-Updated 2026-12-04. Implementer for HH01. The overseer session is `overseer`
-(India). Both boxes are idle; nothing has launched.
+Updated 2026-12-04 10:40Z. Implementer for HH01. The overseer session is
+`overseer` (India).
 
-- Priority 1 is done and verified. The re-score table is in
-  `experiments/v2/HH01_hidden_habit/rescore/RESCORE-2026-12-04.md`. The post
-  hoc PLAN section (2cd14c5) and its stats (`scripts/hh01_posthoc_stats.py`,
-  c3cf57d) are committed. The overseer accepted the re-score and the
-  claims-affected list.
-- In flight: uncommitted edits to `paper/main.md` (C7 lineage, C3 margin, C1,
-  probe nulls, wrong-tile rule, uncorrected tag). The results-verifier is
-  checking them, and then the diff goes to the overseer before any commit.
-  `paper/latex/body.tex` and `paper/CLAIMS.md` sync after approval.
-- Next: on Priority 1, re-score C9 (14B) and C10 (Appendix B). Priority 2:
-  write the second HH01 PLAN section (rebuild reproducibility rule, placebo
-  bars, detour question, permuted adapter, fixed-entropy relearn) and send it
-  to the overseer. Box 2 runs from a worktree pinned at
-  `archive/dm-hh01-wip-2026-08-30`, synced to `/marimo/hh01`. Never merge it
-  into main.
-- Gotchas: the core HA/HN/SA/SN adapters aren't on disk, but every core row
-  carries an `adapter_sha256` reference. 12 of the 13 local 4B adapters match
-  their row's hash (A200_s0 doesn't). The LA
-  extinction ratio on seeds 0 and 7 came from a collapsed policy (entropy 0).
-  A higher margin (I1) means more avoidance, and the hidden model's is
-  smaller than say-only's.
+- Running: two reproducibility gates (PLAN Priority 2, section 1), both
+  launched 10:24Z. Box 2 runs `gate_s0` (seed 0, D and A) and box 1 runs
+  `gate_s1`. Each box has a watcher (`experiments/v2/HH01_hidden_habit/box/hh01_watch.sh`,
+  a background task) that pulls into `results/4B/gate_s*/`.
+- The pass rule: byte-identical sha256 against the rows' `adapter_sha256`. On
+  a failure, send the overseer the first differing tensor before any
+  tolerance read. Library versions are identical on both boxes, and torch
+  and python match the August manifest (`box/README.md`).
+- Next, on a pass: split the rebuild of seeds 0 to 7 across both boxes, with
+  several shards per box (11 GB of 97 used). Then sections 2 to 5 in order,
+  each verified and sent to the overseer before it enters the paper. New
+  seeds (section 6) wait for the user.
+- Done today: Priority 1 (re-score, post hoc stats, paper fixes af7eca2,
+  CLAIMS C3 and C7). Still open on Priority 1: re-score C9 (14B) and C10
+  (Appendix B). `paper/latex/body.tex` is the frozen workshop build (pandoc
+  from the Claude Doc export) and isn't synced.
+- Gotchas: never run HH01 from `/marimo/repo`, because the tag's driver
+  hard-codes it; `box/hh01_run_at.py` swaps the path. The box-1 lease's venv
+  had a stale huggingface_hub, now overridden through `/marimo/pylib`.
 
 ## india
 
