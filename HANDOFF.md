@@ -91,9 +91,12 @@ results; does no implementation and holds no box access.
   C3's 8-seed margin is tagged uncorrected. Priority 2 sections 1 to 5 got a
   go (797f1de), with an addendum asked for: permuted-adapter verdict on the
   installed seeds too, "near base" as its own outcome, detour bar named.
-- In flight (`juliet`): seed-0 reproducibility gate on box 2, then the
-  rebuild split over both boxes, then sections 2 to 5. The paper/main.md
-  diff awaits the verifier and then my read; it is uncommitted.
+- In flight (`juliet`): the paper diff is approved and committed (af7eca2,
+  CLAIMS C3 and C7). Seed-0 (box 2) and seed-1 (box 1) sha256 gates launched
+  10:24Z; if either fails, both stop and the first differing tensor comes to
+  me. Then the split rebuild, then sections 2 to 5. Added to Priority 1: a
+  fresh, anonymised ICML LaTeX build from main.md by about 2026-12-20 (the
+  camera-ready body.tex stays frozen).
 - Waiting on the user: new seeds, option A (8 seeds, a 6-test family) or B
   (16 seeds, all 30 cells can pass Holm). I recommend B. Relay the gate's
   real timings first; no new seed trains before the user answers.
