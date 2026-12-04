@@ -981,3 +981,32 @@ Box 1 is now the only box. `new_c8` and `new_c3` are pulled whole and
 hash-checked before about 19:40Z. `new_c3` joins the morning requeue if
 it can't finish and pull by about 19:25Z. Nothing new launches tonight
 after box 1 expires. The LA pilot and the requeue wait for the morning box.
+
+## 2026-12-04 (17:52Z): a new box 2 lease, and the requeue in two-seed chunks
+
+Written before any new-seed row, log or status file was opened. The user
+gave a new box to replace the dead box 2 (relayed by the overseer), with a
+warning that it may die too. It keeps the name box 2, and its login is in
+the session scratchpad only. First contact was 17:50Z. It is a restored
+snapshot. Its `/marimo/hh01` already holds the tag's code: `run.py`,
+`hh01_driver.py`, `rl.py`, `lora.py`, `habit.py`, `instruments.py`
+and `maze.py` have the same sha256 as tag `archive/dm-hh01-wip-2026-08-30`.
+`hh01_run_at.py` and `hh01_queue.py` match the committed `box/` copies.
+The extinction-entropy patch is not on this box. The model wasn't cached,
+so `setup_4b.py` (same sha256 as `box/setup_4b.py`) was started detached
+at 17:51Z.
+
+Order on the new box, to lose as little as possible if it dies:
+1. Setup, then the sha256 gate on seed 0 (D and A) against August.
+2. The lost seeds requeued in two-seed chunks, so a death costs at most
+   two seeds: `new_c1a` (8, 9), `new_c1b` (10, 11), `new_c2a` (12,
+   13), `new_c2b` (14, 15), `new_c4a` (20, 21), `new_c4b` (22, 23).
+   They keep the same settings (`HH01_CELLS` the ten kinds, 4B) and run as
+   one queue launched on the box (`hh01_queue.py`, setsid and nohup), so
+   they don't depend on the link. The labels still match the confirmatory
+   script's `new_c*/2*.json` glob.
+3. Each chunk is pulled whole and hash-checked as it ends, by the
+   drop-tolerant blind watchers.
+4. The LA pilot comes after the requeue, since the confirmatory set needs
+   those seeds. It runs alongside only if that doesn't slow the builds.
+   One test showed no throughput gain from parallel jobs, so it runs after.

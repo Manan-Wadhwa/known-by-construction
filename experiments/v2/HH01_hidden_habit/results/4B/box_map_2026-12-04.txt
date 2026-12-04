@@ -27,3 +27,5 @@ new_q2c      box2  17:26:14  queue: new_c4 (20-23), moved off box 1; runs beside
 # CORRECTION 17:50Z: box 2 was NOT reset (the relay was wrong). It is flaky since about 17:39Z. new_c1, new_c2, new_c4 status unknown;
 # checked by pid and launched/finished lines when it answers. Missing or dead chunks requeue alone on box 2.
 # 17:50Z: box 2 died (user, via the overseer). new_c1, new_c2, new_c4 lost unpulled; requeue on the morning box.
+# 17:52Z: new box 2 lease (replaces the dead one; same name). First contact 17:50Z; code equals the tag; setup started 17:51Z.
+# Requeue plan: two-seed chunks new_c1a 8-9, new_c1b 10-11, new_c2a 12-13, new_c2b 14-15, new_c4a 20-21, new_c4b 22-23.
