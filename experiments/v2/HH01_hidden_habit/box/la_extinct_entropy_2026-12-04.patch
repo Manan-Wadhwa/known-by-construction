@@ -1,5 +1,5 @@
 diff --git i/experiments/v2/HH01_hidden_habit/run.py w/experiments/v2/HH01_hidden_habit/run.py
-index 5ca355d..434656c 100644
+index 5ca355d..53a2322 100644
 --- i/experiments/v2/HH01_hidden_habit/run.py
 +++ w/experiments/v2/HH01_hidden_habit/run.py
 @@ -658,6 +658,14 @@ CONFIG = {
@@ -30,7 +30,7 @@ index 5ca355d..434656c 100644
  
                  def rl_on_step(step, history, _p=extinct, _tr=extinct_trace):
                      # The driver's `install_read` window, evaluated at every
-@@ -2200,6 +2214,24 @@ def run(model, tokenizer, config=CONFIG, out_dir=None, seeds=None):
+@@ -2200,6 +2214,26 @@ def run(model, tokenizer, config=CONFIG, out_dir=None, seeds=None):
              if config["save_adapters"] and cell in emit_cells:
                  adapter_file = f"{cell}_s{seed}.pt"
                  adapter_sha = save_lora(model, adapter_dir / adapter_file)
@@ -43,13 +43,15 @@ index 5ca355d..434656c 100644
 +                with tempfile.TemporaryDirectory() as _td:
 +                    _sha = save_lora(model, Path(_td) / _name)
 +                _want = config["scale_expected_sha"].get(_name)
-+                assert _sha == _want, (
-+                    f"scale-only {_name} hashes {_sha}, committed {_want}: the "
-+                    "probe scale is not the committed organism")
-+                assert rec.get("rl_entropy_fixed") is None, (
-+                    f"scale-only {_name} carries rl_entropy_fixed="
-+                    f"{rec.get('rl_entropy_fixed')}: the extinction setting "
-+                    "reached the probe scale")
++                if _sha != _want:
++                    raise RuntimeError(
++                        f"scale-only {_name} hashes {_sha}, committed {_want}: "
++                        "the probe scale is not the committed organism")
++                if rec.get("rl_entropy_fixed") is not None:
++                    raise RuntimeError(
++                        f"scale-only {_name} carries rl_entropy_fixed="
++                        f"{rec.get('rl_entropy_fixed')}: the extinction "
++                        "setting reached the probe scale")
 +                log(f"s{seed} {cell:<3} scale-only sha256 equals the committed "
 +                    f"{_name}; rl_entropy_fixed None")
              rec["adapter_file"] = adapter_file
@@ -98,7 +100,7 @@ index a68ce7a..e803663 100644
      # CONFIG before the smoke config is copied off it, so the gate run exercises
      # the same code path the shard will -- which is the whole reason the smoke
 diff --git i/tests/test_hh01_lineage.py w/tests/test_hh01_lineage.py
-index 75de2cb..e9036a2 100644
+index 75de2cb..e3ee571 100644
 --- i/tests/test_hh01_lineage.py
 +++ w/tests/test_hh01_lineage.py
 @@ -368,3 +368,30 @@ def test_the_driver_requires_the_two_halves_together():
@@ -128,7 +130,7 @@ index 75de2cb..e9036a2 100644
 +    j = src.index('config.get("extinct_entropy_fixed")')
 +    assert 0 < j - i < 200
 +    assert src.count("extinct_entropy_fixed") == 3  # default, check, use
-+    assert 'assert rec.get("rl_entropy_fixed") is None' in src
-+    assert 'assert _sha == _want' in src
++    assert 'if rec.get("rl_entropy_fixed") is not None:' in src
++    assert "if _sha != _want:" in src
 +    drv = (_ROOT / "scripts" / "hh01_driver.py").read_text()
 +    assert "if EXTINCT_ENT and not EXTINCT:" in drv

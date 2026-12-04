@@ -779,3 +779,89 @@ JSON file of committed sha256s. Every scale-only D and A is hashed against
 it and must carry no `rl_entropy_fixed`, or the run stops. Two new tests
 cover it, and the tag's HH01 tests pass (222). On the box it goes into its
 own folder, never the one the running builds load from.
+
+## 2026-12-04 (18:05Z): corrections to the 17:45Z note, the G-floor rule, box 1's lease, and a watcher fault
+
+Written before any new-seed row, log or status file was opened. The note
+headed 17:45Z was committed at 17:37Z (ad5fe82), so its label also ran
+ahead of the clock. From here, each label is the time of writing.
+
+**Corrections from the second verifier.** All of its numbers matched.
+1. In the low-voting rule, the August LA sentence should read: "Seeds 0
+   and 7 read a move entropy of 0.0 at the greedy read before the leash,
+   seed 2 reads 0.525 (all below ln 2), and seed 1's post ratio is 0.686,
+   under 0.75."
+2. Item 2 should read: "`--checks-only` prints each seed's checks,
+   including G (HA − SA on the probe) for each non-voting seed. It prints
+   no LA or sham probe score and no family. It runs only once seeds 8 to 39
+   are fully built and every build row has its placebo reads." G is part of
+   the build rows, which the blind rule opens once all 32 are built.
+3. Items 3 and 4 (the top-up from seed 40) amend Priority 2b section 2's
+   population, which is option C, seeds 8 to 39. They need the user's go
+   before any top-up seed is built. The script doesn't yet support seeds
+   above 39. That support is written, tested and committed before the first
+   top-up chunk is built, under its own dated note. Until then, the LA
+   population is the installed seeds among 8 to 39.
+4. `--checks-only` now also refuses LA rows with a seed below 8.
+5. The patch's two guards now raise `RuntimeError` instead of using
+   `assert`, which `python -O` strips. The tests changed to match. The
+   lineage tests pass (25). `box/la_extinct_entropy_2026-12-04.patch` is
+   refreshed.
+
+**The G floor (overseer's catch).** G = HA − SA is both a vote check and
+the denominator of p_s. A seed whose HA probe read comes out high by chance
+passes the floor more easily and gets a larger denominator, which pulls p_s
+toward 0, the say-only side. A split-half fix isn't possible. Each row
+stores the probe score per layer (`habit_probe_scores`), not per prompt or
+grid, so G and p_s can't come from separate halves without rerunning HA and
+SA. The rule:
+- Main: the pre-registered test, G ≥ 0.25, as fixed in Priority 2b.
+- Reported only: the same sign test on every seed that passes the other
+  four checks with G > 0 and no floor. G > 0 is kept so p_s keeps its
+  direction. `scripts/hh01_confirmatory.py` prints it beside the main test,
+  and `--checks-only` prints its seed count.
+- On seeds 0 to 7, G is 0.667, 0.843, 0.157, 0.638, 0.141, 0.710, 1.314
+  and 0.830 for seeds 0, 1, 3, 4, 5, 6, 2 and 7. The floor binds only on
+  seeds 3 and 5, and neither is installed. On the installed seeds (0, 1, 2,
+  7), G is at least 0.667, so the floor never binds there.
+The LA branch, the sham branch and the sensitivity line were also run on
+synthetic rows. That checks the wiring only and is no result.
+
+**Box 1's lease.** The user read box 1's lease end at 17:39Z: about 2
+hours left, so about 19:40Z. Nobody renews it tonight. The plan, from the
+overseer:
+1. `new_c8` (39 of 40 rows at 17:40Z) and `new_c3` (6 of 40 at 17:40Z)
+   finish on box 1. They're pulled whole and hash-checked before 19:40Z.
+   These are row counts only, no values. `new_c3` alone should finish
+   around 18:50Z. A chunk that can't finish and pull by about 19:30Z is
+   abandoned and requeued on box 2 behind `new_c4`, never raced to the
+   deadline.
+2. Box 1's A adapters for seeds 24 to 39 are being pulled
+   (`results/4B/adapters_box1/`, git-ignored), then seeds 16 to 19 once
+   `new_c3` ends. LA starts from these. The other kinds' adapters are left
+   to expire; builds are byte-identical, so they can be rebuilt.
+3. The LA pilot runs on box 2 after its builds (about 21:30Z), in its own
+   folder. No other box is used until the user is back.
+4. Box 1 ran about 13 hours 20 minutes. If box 2's lease is as long, it
+   ends around 06:20Z, so every box 2 result is pulled well before that.
+5. The laptop stays up for the pullers. After any reboot, box 2 gets
+   checked first.
+Box 2 has refused connections since about 17:39Z. A monitor is retrying it.
+
+**Watcher fault, found and fixed at 17:45Z.**
+- `box/hh01_watch_queue.sh` piped each watcher into `head -1`. A watcher
+  whose first line was "unreachable" died on its next print. That killed
+  `new_c4`'s watcher and, it appears, `new_c1`'s.
+- Under `BLIND=1`, the flag never reached the box, so each watcher wrote
+  the job log's last line (up to 200 characters) into the local
+  `results/4B/new_c*/watch.log`. Those lines can carry row values.
+  `watch.log` files are not opened and not committed until the blind rule
+  lifts. The only lines read were three lines of `new_c4/watch.log`, read
+  at 17:42Z while checking why its watcher died. All three were
+  model-loading progress bars with no values.
+- `pull_file.sh` didn't check slice lengths, so a dropped slice failed only
+  at the final sha check. That happened twice, on `new_c5` and `new_c7`.
+  It now checks each slice and retries.
+- All three scripts are fixed (copies in `box/`). The watchers were
+  restarted with them at 17:45Z: box 1 `new_c8` then `new_c3`, box 2
+  `new_c1` then `new_c2`, and box 2 `new_c4`.

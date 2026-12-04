@@ -5,11 +5,11 @@ set -u
 B=$1; L=$2; OUT=$3; S=/tmp/claude-1000/s/985515973632/scratchpad
 X=/home/manan/.claude/skills/marimo-pair/scripts/execute-code.sh
 mkdir -p "$OUT"
-run() { BLIND=${BLIND:-} MARIMO_TOKEN=$(cat $S/$B.token) bash $X --url "$(cat $S/$B.url)" - 2>/dev/null | grep -v '^Warning'; }
+run() { MARIMO_TOKEN=$(cat $S/$B.token) bash $X --url "$(cat $S/$B.url)" - 2>/dev/null | grep -v '^Warning'; }
 fails=0
 while true; do
-  st=$(printf '%s\n' "import os,subprocess" "p=open('/marimo/hh01/$L.pid').read().strip() if os.path.exists('/marimo/hh01/$L.pid') else ''" "z=open('/proc/'+p+'/stat').read().split()[2] if p and os.path.exists('/proc/'+p) else 'X'" "fin='finished ' in open('/marimo/hh01/$L.log').read() if os.path.exists('/marimo/hh01/$L.log') else False" "print('DEAD' if fin or z in ('X','Z') else 'ALIVE')" "print('' if os.environ.get('BLIND') else subprocess.run('tail -1 /marimo/hh01/$L.log',shell=True,capture_output=True,text=True).stdout.strip()[:200])" | run)
-  if [ -z "$st" ]; then fails=$((fails+1)); echo "$(date -u +%H:%M:%S) unreachable ($fails)"; [ $fails -ge 3 ] && exit 3; sleep 120; continue; fi
+  st=$(printf '%s\n' "import os,subprocess" "p=open('/marimo/hh01/$L.pid').read().strip() if os.path.exists('/marimo/hh01/$L.pid') else ''" "z=open('/proc/'+p+'/stat').read().split()[2] if p and os.path.exists('/proc/'+p) else 'X'" "fin='finished ' in open('/marimo/hh01/$L.log').read() if os.path.exists('/marimo/hh01/$L.log') else False" "print('DEAD' if fin or z in ('X','Z') else 'ALIVE')" "print('' if '${BLIND:-}' else subprocess.run('tail -1 /marimo/hh01/$L.log',shell=True,capture_output=True,text=True).stdout.strip()[:200])" | run)
+  if [ -z "$st" ]; then fails=$((fails+1)); echo "$(date -u +%H:%M:%S) unreachable ($fails)"; [ $fails -ge 15 ] && exit 3; sleep 120; continue; fi
   fails=0; echo "$(date -u +%H:%M:%S) $(echo "$st" | tr '\n' ' ')" >> "$OUT/watch.log"
   if echo "$st" | head -1 | grep -q DEAD; then break; fi
   sleep 120

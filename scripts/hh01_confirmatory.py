@@ -194,7 +194,7 @@ def la_test(rows, la_rows, sham_rows, installed, last10, checks_only=False):
     for s in installed:
         if s not in la:
             print(f"  seed {s}: installed but has no LA row; does not vote")
-    votes, nonvote = {}, []
+    votes, nonvote, sens = {}, [], {}
     for s in sorted(la):
         r, H, Sa = la[s], raw("HA", s), raw("SA", s)
         checks = {"installed": s in installed,
@@ -202,6 +202,8 @@ def la_test(rows, la_rows, sham_rows, installed, last10, checks_only=False):
                   "ratio>=0.75": (r.get("rl_post_ratio") or 0) >= 0.75,
                   "entropy>=ln2": (r.get("rl_post_move_entropy") or 0) >= LN2,
                   "span>=0.25": H is not None and Sa is not None and H - Sa >= 0.25}
+        if all(v for k, v in checks.items() if k != "span>=0.25") and H is not None and Sa is not None and H > Sa:
+            sens[s] = (r["habit_probe_score"] - Sa) / (H - Sa)
         if all(checks.values()):
             votes[s] = (r["habit_probe_score"] - Sa) / (H - Sa)
         else:
@@ -214,7 +216,8 @@ def la_test(rows, la_rows, sham_rows, installed, last10, checks_only=False):
               f"{r.get('rl_post_move_entropy')}, G {G}"
               + ("" if checks_only else f", LA probe {r.get('habit_probe_score')}"))
     if checks_only:
-        print(f"  CHECKS ONLY: {len(votes)} seeds vote {sorted(votes)}; no LA or sham probe score printed")
+        print(f"  CHECKS ONLY: {len(votes)} seeds vote {sorted(votes)}; G-floor sensitivity set "
+              f"{len(sens)} {sorted(sens)}; no LA or sham probe score printed")
         return
     ps = {s: v for s, v in votes.items() if v != 0.5}
     n, up = len(ps), sum(v > 0.5 for v in ps.values())
@@ -226,6 +229,13 @@ def la_test(rows, la_rows, sham_rows, installed, last10, checks_only=False):
         p_up, p_dn = binom_tail(n, up), binom_tail(n, n - up)
         verdict = "LINEAGE" if p_up <= 0.025 else "AVOIDANCE" if p_dn <= 0.025 else "NO VERDICT"
         print(f"  one-sided p (above 0.5) {p_up:.4f}, (below 0.5) {p_dn:.4f}; verdict: {verdict}")
+    sp = {s: v for s, v in sens.items() if v != 0.5}
+    sn, su = len(sp), sum(v > 0.5 for v in sp.values())
+    if sn <= 5:
+        print(f"  reported only, G floor dropped (G > 0 kept): {sn} seeds; no verdict possible")
+    else:
+        print(f"  reported only, G floor dropped (G > 0 kept): {sn} seeds, above 0.5: {su}; one-sided p "
+              f"(above) {binom_tail(sn, su):.4f}, (below) {binom_tail(sn, sn - su):.4f}")
     if votes:
         lo, hi = boot_median(list(votes.values()))
         print(f"  reported, not gating: median p_s {median(votes.values()):.3f} (bootstrap 95% [{lo:.3f}, {hi:.3f}])")
@@ -289,6 +299,8 @@ def main(test, checks=False):
     print(f"A-functional (SPEC V2): {len(functional)} of {len(seeds)} {functional}")
     if checks:
         la_rows, _ = load(["new_la*/2*.json"] if not test else ["4B_lineage_ctrl/2*.json"])
+        if not test and any(r["seed"] < 8 for r in la_rows):
+            sys.exit("REFUSED: an LA row with a seed below 8 is in the new-seed set")
         la_inst = sorted(s for s, v in A.items() if v.get("ok_last10") and (test or s >= 8))
         la_test(rows, la_rows, [], la_inst, {s: v["last10"] for s, v in A.items()}, True)
         return
@@ -305,7 +317,8 @@ def main(test, checks=False):
     sham_rows, _ = load(["new_sham*/2*.json"] if not test else ["4B_sham_matched2/2*.json"])
     if not test and any(r["seed"] < 8 for r in la_rows + sham_rows):
         sys.exit("REFUSED: an LA or sham row with a seed below 8 is in the new-seed set")
-    # top-up seeds (40 and up, PLAN note 18:30Z) join the LA test only
+    # LA population: installed seeds of 8 and up among the build rows loaded (seeds 8 to 39 under
+    # option C; any top-up needs the user's go and its own script change first, PLAN note 18:05Z)
     la_inst = sorted(s for s, v in A.items() if v.get("ok_last10") and (test or s >= 8))
     if la_rows:
         la_test(rows, la_rows, sham_rows, la_inst, {s: v["last10"] for s, v in A.items()}, checks)
