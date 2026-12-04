@@ -58,7 +58,7 @@ Updated 2026-12-04.
 
 ## juliet
 
-Updated 2026-12-04 21:40Z. Implementer for HH01. The overseer session is
+Updated 2026-12-04 21:27Z. Implementer for HH01. The overseer session is
 `overseer` (India). The user is asleep tonight.
 
 - In flight, all on-box (no laptop needed):
@@ -67,9 +67,13 @@ Updated 2026-12-04 21:40Z. Implementer for HH01. The overseer session is
   - LA pilot done (PLAN 8a11650): 0 of 4 vote at 0.01, 1 of 4 at 0.03.
     So LA is infeasible under this recipe, and C7 stays "consistent with".
     No LA or sham on new seeds. A new recipe needs a note and the user's go.
-  - New box 2 (gate passed 17:55Z): `new_q3` finished `new_c1a`, `new_c1b`
-    and `new_c2a`; `new_c2b`, `new_c4a` and `new_c4b` are done about
-    22:00Z. Lease likely ends about 07:10Z.
+  - New box 2 (gate passed 17:55Z): `new_c1a`, `new_c1b`, `new_c2a`,
+    `new_c2b` and `new_c4a` pass the blind check; `new_c4b` (seeds 22, 23)
+    builds, done about 22:00Z. Then run the check on it. Lease likely ends
+    about 07:10Z. 30 of 32 seeds checked OK; nothing pulled.
+  - The confirmatory script reports no LA rows as a no-verdict (ca3c7fa).
+    RESULTS.md gets the overseer's line: extinction mostly collapses the
+    policy, so the control can't separate the two readings.
   - The old box 1 ends about 19:40Z with an unpulled `new_c3`, left alone.
     The one-copy-per-seed rule is in 4b29435.
 - Committed blind: `new_c5` to `new_c8` (seeds 24 to 39). Never opened.

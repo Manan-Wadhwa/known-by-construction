@@ -1185,3 +1185,15 @@ For RESULTS.md (overseer's reading, 21:5xZ): the pilot shows the extinction
 step mostly collapses the policy (post entropy 0.0 on 3 of 4 seeds at
 0.01), so "avoidance gone" can't be told apart from "plays one move". That
 goes in as a finding, not only as a failed control.
+
+## 2026-12-04 (21:26Z): label correction and box 2 chunk checks
+
+The note before this one dates the overseer's reading "21:5xZ". That was
+wrong: the note was written at about 21:24Z, before 21:50Z. The reading
+arrived shortly before then.
+
+Blind chunk check on box 2 (counts and hashes only): `new_c2b` and
+`new_c4a` are OK, 20 of 20 rows and hashes each. `new_c4b` (seeds 22
+and 23) has no run JSON yet; it's still building. With `new_c3a` and
+`new_c3b` on box 1 and the committed `new_c5` to `new_c8`, 30 of 32
+seeds have passed the check. Nothing is pulled.
