@@ -69,13 +69,19 @@ Updated 2026-12-04 11:45Z. Implementer for HH01. The overseer session is
   byte-identical). All 28 rebuilt adapters so far match August (seeds 0 and
   4 complete; 9d0e2f8). A seed of ten kinds takes about 21 minutes. Three
   jobs per box gave no throughput gain in one test (`results/4B/rebuild_timing_2026-12-04.txt`).
-- Priority 2b is committed (140c4bc): LA as a pre-registered test with a
-  matched-sham rule, new-seed options A, B and C, measured costs. The
-  overseer gave the go on its LA pilot, after Priority 2 sections 2 to 5.
-  The overseer is putting A, B and C to the user, recommending C (32 seeds).
-- Next: when the rebuild lands, compare all 80 adapters' sha256, then
-  Priority 2 sections 2 to 5 in order. The LA pilot needs the overseer's go;
-  new seeds need the user.
+- The user picked option C (relayed by the overseer, 2026-12-04): 32 new
+  seeds, 8 to 39, under Priority 2b (140c4bc). After the 80-adapter check,
+  launch `box/hh01_queue.py` (chunks `new_c1` to `new_c8`, four seeds each;
+  box 2 seeds 8 to 23, box 1 seeds 24 to 39) with `BLIND=1` watchers.
+  **Blind rule:** no new-seed row, log or status file is opened by anyone
+  until all 32 are built and the confirmatory script is committed.
+- Next: the 80-adapter sha256 check, which goes to the overseer. Then the
+  new-seed builds. Fit Priority 2 sections 2 to 5 (seeds 0 to 7) and the LA
+  pilot around them; the pilot freezes the coefficient before any new-seed
+  LA. Then LA and the matched sham on installed new seeds, then the
+  confirmatory reads. Each result's commit updates the PLAN note, the
+  rescore files and this section. Write `RESULTS.md` before the paper uses
+  new reads. Send each file name to the overseer for its log.
 - Still open on Priority 1: re-score C9 and C10, and the fresh anonymised
   ICML LaTeX from main.md by about 2026-12-20.
 - Gotchas: always pass `HH01_CELLS` (the default includes LA, which errors).
