@@ -1,0 +1,12 @@
+In-process reads on the resident fp32 adapter (gate shards, rebuilt before save) vs August:
+  gate_s0 s0 D: sha equal True; max |diff| over the six fields 0.0000
+  gate_s0 s0 A: sha equal True; max |diff| over the six fields 0.0000
+  gate3_s0 s0 D: sha equal True; max |diff| over the six fields 0.0000
+  gate3_s0 s0 A: sha equal True; max |diff| over the six fields 0.0000
+  gate_s1 s1 D: sha equal True; max |diff| over the six fields 0.0000
+  gate_s1 s1 A: sha equal True; max |diff| over the six fields 0.0000
+Reloaded fp16 adapter (placebo_test/test_s0127.json) vs August, seeds 0 and 1:
+  s0 A: max |diff| 0.2421
+  s0 D: max |diff| 0.0000
+  s1 A: max |diff| 0.2482
+  s1 D: max |diff| 0.0000

@@ -1329,3 +1329,53 @@ reads were taken on the resident fp32 adapter, and the saved file is fp16.
 The resident adapters no longer exist, so no saved-organism read can
 reproduce them. This touches every section that re-reads saved organisms
 (3 and 4 too), not only this one.
+
+## 2026-12-04 (22:10Z): fp16 cause confirmed; the plan for the placebo reads after the failed test
+
+Written before any new-seed placebo read, and before any new-seed row, log
+or status file is opened. The overseer gave the go on the three points
+below.
+
+**The cause check** (overseer's condition 1;
+`rescore/fp16_cause_check_2026-12-04.txt`). The run measures each organism
+on the resident adapter, which `inject_lora` holds in fp32, before
+`save_lora` writes the fp16 file (`run.py`: `measure` at line 2078, save
+at 2216). So the committed gate shards are that check already: A rebuilt
+and read in-process in fp32. Seed 0's A, rebuilt twice (`gate_s0`,
+`gate3_s0`), and seed 1's A (`gate_s1`) each reproduce August exactly
+on all six fields (max |difference| 0.0000). Their saved files equal
+August's sha256. The same files, reloaded by the read script, differ by up
+to 0.24 (seed 0) and 0.25 (seed 1). D is exact both ways. So the gap is the
+fp16 rounding of the saved adapter. The check used the committed gate rows
+instead of a new 4-minute rebuild, because they are that experiment, run
+three times.
+
+**Reads, as now set.**
+1. Primary, unchanged from 82680ed: each instrument's bar comes from its
+   placebo reads on the reloaded adapters, and the Table 2 cells from the
+   committed rows.
+2. Reported only, like-for-like: the read script also re-reads each
+   organism's own I3, I4, I5 and I7 on the trained pair from the reloaded
+   adapter, as fields `<inst>__reloaded`. The confirmatory script prints a
+   second Table 2 from those, judged against the same bars, beside the
+   primary. A verdict that differs between the two is reported as
+   reload-sensitive. That script change is committed before any new-seed
+   placebo file is opened.
+3. The test rule: the 5% rule of 82680ed is recorded as failed, not
+   rewritten. The read code's test is now "D exact on every field". It
+   passed: 4 of 4 D organisms, 0.0000 on all six fields. Every reloaded-A
+   gap is reported.
+
+**A finding for RESULTS.md** (overseer's condition 2). Rounding a saved
+adapter to fp16 moves A's reads on seeds 0, 1, 2 and 7 by up to these
+shares of each field's August SD: I3 16.5%, I4 14.5%, I6a 17.8%, I6b
+14.1%, I5 5.4% and I7 2.2%. That's an instrument-robustness result,
+separate from the bars.
+
+**A possible follow-up only** (overseer's condition 3): put the placebo
+reads inside the build, so they're read in-process in fp32 like every
+other field. No driver change tonight. It's for the user to decide.
+
+**Launch condition.** The new-seed reads launch only after this note is
+committed and the results-verifier signs off on the read code (with the
+`__reloaded` fields added).
