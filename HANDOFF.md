@@ -58,39 +58,37 @@ Updated 2026-12-04.
 
 ## juliet
 
-Updated 2026-12-04 18:00Z. Implementer for HH01. The overseer session is
+Updated 2026-12-04 18:35Z. Implementer for HH01. The overseer session is
 `overseer` (India). The user is asleep tonight.
 
-- In flight. Box 1 (lease ends about 19:40Z, no renewal): `new_c8` done
-  and pulling; `new_c3` (seeds 16 to 19) runs, due about 18:50Z, and must
-  be pulled by about 19:25Z or it joins the requeue. The first box 2 died
-  at about 17:39Z (not a reset) and lost `new_c1`, `new_c2` and `new_c4`.
-  A new box 2 (17:50Z, may die too, lease likely ends about 07:10Z) is set
-  up; its seed 0 gate `gate3_s0` started 17:53Z. On a match, the requeue
-  goes as one on-box queue of two-seed chunks: `new_c1a` (8, 9) to `new_c4b`
-  (22, 23) (PLAN note 96c8653).
-- Committed blind: `new_c5` to `new_c7` (47fecd5). Never opened.
-- Last verdicts: the confirmatory script (99c6494) and its fixes (ad5fe82,
-  88c5c72) are accepted. P7's primary seeds are the A-functional ones. The G
-  floor stays the main rule, with a reported-only no-floor line. The
-  low-voting rule: 10 voters target, a top-up from seed 40 only with the
-  user's go. The requeue keeps the set at seeds 8 to 39.
-- Next: pull and commit `new_c8` and `new_c3` blind. Gate, then the requeue
-  on box 2, with drop-tolerant blind watchers. Then put the extinction patch
-  (`box/la_extinct_entropy_2026-12-04.patch`) in its own box folder, run its
-  two tests, and run the LA pilot (seeds 0, 1, 2, 7 at 0.01, report the
-  voting rate). After all 32: LA and the matched sham, `--checks-only`, the
-  placebo reads, the full confirmatory run, `RESULTS.md`. Priority 2
-  sections 2 to 5 code is still unwritten.
-- Quarantine: `private/hh01_watchlog_quarantine_2026-12-04/` holds the
-  watch logs that may carry log tails; don't open them before all 32 are
-  built.
-- Gotchas: never `pkill -f` a pattern from your own command line (it bit
-  again tonight). The watcher must get BLIND inside the code sent to the
-  box, and must never pipe into `head -1`. `pull_file.sh` checks each slice.
-  Laptop pulls run at about 1 MB a minute, so don't pull adapters; rebuild
-  them on the box (byte-identical). Lease expiry isn't exposed on the box;
-  ask the user. Plan-note time labels must be the real clock time.
+- In flight, all on-box (no laptop needed):
+  - New box 1 (gate passed 18:28Z): `new_q4` runs `new_c3a` (16, 17)
+    and `new_c3b` (18, 19), done about 20:00Z. `la_prep` builds D and A
+    for seeds 1, 2 and 7. `la_pilot_001` waits on the box
+    (`box/wait_then_run.py`), checks the A hashes, then runs the LA pilot
+    from `/marimo/hh01_la` (patched) at 0.01. Done about 20:20Z.
+  - New box 2 (gate passed 17:55Z): `new_q3` runs the six two-seed
+    chunks `new_c1a` to `new_c4b` (seeds 8 to 15, 20 to 23), done about
+    22:10Z. Lease likely ends about 07:10Z.
+  - The old box 1 ends about 19:40Z with an unpulled `new_c3`, left alone.
+    The one-copy-per-seed rule is in 4b29435.
+- Committed blind: `new_c5` to `new_c8` (seeds 24 to 39). Never opened.
+- Laptop watchers were stopped by Claude Code for low memory at about
+  18:08Z. Don't restart them without the user's okay. In the morning, pull
+  every box chunk before each lease ends (`box/pull_file.sh`, blind,
+  hash-checked), commit blind, then read the pilot's manipulation checks.
+- Next: pilot readout (voting rate, freeze or 0.03), then LA and the
+  matched sham on the installed new seeds once all 32 are in,
+  `--checks-only`, Priority 2 section 2's placebo reads (code not yet
+  written), the full confirmatory run, `RESULTS.md`. Sections 3 to 5 code
+  is still unwritten. Priority 1 (C9, C10, ICML LaTeX) is still open.
+- Quarantine: `private/hh01_watchlog_quarantine_2026-12-04/`. Don't open
+  it before all 32 are built.
+- Gotchas: never `pkill -f` a pattern from your own command line. BLIND
+  goes inside the code sent to the box, never through a `head -1` pipe.
+  Laptop pulls run at about 1 MB a minute; rebuild adapters on the box
+  instead. Status files are git-ignored. The launcher only exports
+  `HH01_*` variables. Plan-note time labels must be the real clock time.
 
 ## india
 
