@@ -58,7 +58,7 @@ Updated 2026-12-04.
 
 ## juliet
 
-Updated 2026-12-04 11:30Z. Implementer for HH01. The overseer session is
+Updated 2026-12-04 11:45Z. Implementer for HH01. The overseer session is
 `overseer` (India).
 
 - Running: the rest of the rebuild as one-seed jobs, launched 11:04Z
@@ -69,10 +69,10 @@ Updated 2026-12-04 11:30Z. Implementer for HH01. The overseer session is
   byte-identical). All 28 rebuilt adapters so far match August (seeds 0 and
   4 complete; 9d0e2f8). A seed of ten kinds takes about 21 minutes. Three
   jobs per box gave no throughput gain in one test (`results/4B/rebuild_timing_2026-12-04.txt`).
-- Waiting on the overseer: the Priority 2b draft (LA as a test, new-seed
-  options A, B and C, measured costs) at
-  `/tmp/claude-1000/s/985515973632/scratchpad/plan_2b_draft.md`, verified.
-  Commit it as a dated PLAN section only after the overseer approves.
+- Priority 2b is committed (140c4bc): LA as a pre-registered test with a
+  matched-sham rule, new-seed options A, B and C, measured costs. The
+  overseer gave the go on its LA pilot, after Priority 2 sections 2 to 5.
+  The overseer is putting A, B and C to the user, recommending C (32 seeds).
 - Next: when the rebuild lands, compare all 80 adapters' sha256, then
   Priority 2 sections 2 to 5 in order. The LA pilot needs the overseer's go;
   new seeds need the user.
