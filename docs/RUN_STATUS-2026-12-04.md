@@ -379,6 +379,5 @@ holds the numbers. The Claude Doc's "Findings log" mirrors this section.
   the driver exited 0 on errors; it now exits 1 (f49faa4). Every chunk so
   far passes.
 - In flight: the last option C chunks on box 2, then the morning pulls
-  and the confirmatory reads; superseded plan: the LA pilot
-  (needs the extinction-only entropy patch, guarded), and Priority 2
-  sections 2 to 5 on seeds 0 to 7.
+  and the confirmatory reads. Priority 2 sections 2 to 5 on seeds 0 to 7
+  are still to do.
