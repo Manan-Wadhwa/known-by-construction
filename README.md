@@ -22,6 +22,7 @@ This repo joins two earlier repos (merged 2026-12-04):
 | The main line, ENV03 | `experiments/v2/ENV03_priced_word_world/README.md`, then `RESULTS.md` and `NEXT.md` |
 | What v1 found (July to August 2026) | `docs/v1-overview.md`, `docs/findings-2026-08-14.md` |
 | The audit of v1 | `docs/REVIEW.md` |
+| The paper (arXiv rewrite, 2026-12) | `paper/HANDOFF.md`, then `paper/main.md` |
 | The maze (MZ01) | `archive/maze/README.md` and `archive/maze/CLAUDE.md` |
 
 ## Folder map
@@ -41,12 +42,14 @@ known-by-construction/
       ENV01, ENV02, HH01, MZ01 (early spec), NAR01, NAR02,
       PAP01, PAP02, SCL01, VAL01
       README.md        the v2 track index and naming rules
+  paper/               the Known by Construction paper: main.md, latex/ (arXiv
+                       package), figures/, review/, revision/, poster.html
   docs/
     v1-overview.md     the old README: problem, setup, v1 experiment index
     findings-2026-08-14.md, REVIEW.md, related-work.md, compute-ledger.md
     handoffs/          dated handoffs from the v1 and HH01 sessions
     notes/2026-08-26/  rescoring notes with their data
-    writing/           the sprint paper, slides, figures and their sources
+    writing/           the August sprint submission, slides and figures
     *.html             the original programme design (status banner first)
   archive/
     maze/              the MZ01 maze repo, intact, with its own CLAUDE.md
@@ -70,13 +73,15 @@ were written with. Translate them like this:
 | `README.md` (digital_minds) | `docs/v1-overview.md` |
 | `writing/` | `docs/writing/` |
 | `2026-08-26/` | `docs/notes/2026-08-26/` |
+| `kbc_rewrite/` | `paper/` |
+| `known_by_construction_poster.html` | `paper/poster.html` |
 | anything in the maze repo | `archive/maze/` plus the same path |
 | `~/Projects/files/digital_minds/.claude/worktrees/env03` | this repo's root |
 
 ## Branches and tags
 
 There is one branch, `main`. It contains every branch of both old repos except
-four side lines that never merged. Those are kept as tags:
+five side lines that never merged. Those are kept as tags:
 
 | Tag | What it holds |
 |---|---|

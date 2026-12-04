@@ -19,6 +19,9 @@ Updated 2026-12-04.
   The sham, lineage and relearn controls did not work as designed.
 - The maze (MZ01) is wound down. No AVOIDS was credited, and the 320-step arms
   ended 0 of 5 (maze `docs/DECISIONS.md` D-27).
+- The paper rewrite (2026-11-30 to 2026-12-01) is in `paper/`, merged from
+  the digital_minds branch `claude/friendly-turing-45hewq`. Its own state is
+  in `paper/HANDOFF.md`.
 - The last full takeover prompt is `archive/maze/docs/HANDOFF-2026-10-10.md`.
   Its paths into `digital_minds` and its `env03` worktree now mean this repo's
   root.
