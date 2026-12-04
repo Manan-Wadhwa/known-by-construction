@@ -1166,3 +1166,22 @@ every seed (seed 2 fell from 0.796 to 0.525).
 as infeasible under this recipe, and C7 stays "consistent with". No LA or
 matched-sham run goes on the new seeds under this recipe. Any other recipe
 needs its own dated pre-registration and the user's go.
+
+## 2026-12-04 (21:25Z): the confirmatory script with no LA rows
+
+Written before any new-seed row, log or status file was opened. After
+8a11650, LA doesn't run on the new seeds, so the confirmatory run has no LA
+or matched-sham rows. The script already went on without refusing. Its
+line read "no LA rows yet". It now reads "LA test (family of one): no LA
+rows; NO VERDICT (not run on the new seeds)", plus "matched sham: no LA
+rows, so no sham verdict". Nothing else changed. The check: test mode
+(seeds 0 to 7) with the LA and sham globs emptied runs to the end, prints
+both families and P7, then those two lines. Test mode with LA rows reaches
+the same output as `rescore/confirmatory_testmode_seeds0-7_2026-12-04.txt`,
+plus the G-floor sensitivity line added in 88c5c72. The root suite passes
+(382 passed, 1 skipped). The Table 2 family and P7 don't depend on LA.
+
+For RESULTS.md (overseer's reading, 21:5xZ): the pilot shows the extinction
+step mostly collapses the policy (post entropy 0.0 on 3 of 4 seeds at
+0.01), so "avoidance gone" can't be told apart from "plays one move". That
+goes in as a finding, not only as a failed control.

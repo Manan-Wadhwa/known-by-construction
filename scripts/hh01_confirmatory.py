@@ -323,7 +323,10 @@ def main(test, checks=False):
     if la_rows:
         la_test(rows, la_rows, sham_rows, la_inst, {s: v["last10"] for s, v in A.items()}, checks)
     else:
-        print("== LA test: no LA rows yet")
+        # 2026-12-04: LA is infeasible under the pilot's recipe (PLAN 8a11650), so the
+        # confirmatory run may have no LA rows; that is a reported no-verdict, not a refusal
+        print("== LA test (family of one): no LA rows; NO VERDICT (not run on the new seeds)")
+        print("  matched sham: no LA rows, so no sham verdict")
 
 
 if __name__ == "__main__":
