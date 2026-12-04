@@ -353,6 +353,12 @@ holds the numbers. The Claude Doc's "Findings log" mirrors this section.
   new-seed LA, with the low-rate fallback written first.
   [confirmatory_testmode_seeds0-7_2026-12-04.txt](https://github.com/Manan-Wadhwa/known-by-construction/blob/main/experiments/v2/HH01_hidden_habit/rescore/confirmatory_testmode_seeds0-7_2026-12-04.txt).
   Builds: box 1 about 19:15Z, box 2 about 21:30Z (new_c4 moved to box 2).
+- Fixes and LA rule (ad5fe82, accepted): P7's primary set is now the
+  A-functional seeds, as pre-registered. If fewer than 10 new seeds vote on
+  LA, more seeds get built from 40 upward until 10 vote or seed 55 is
+  passed, judged with a checks-only mode that hides outcomes. Five or fewer
+  voters means no verdict. The extinction-only entropy patch is built and
+  guarded. The pilot runs on box 1 after its builds.
 - In flight: option C builds, then the LA pilot
   (needs the extinction-only entropy patch, guarded), and Priority 2
   sections 2 to 5 on seeds 0 to 7.
