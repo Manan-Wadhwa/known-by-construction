@@ -37,3 +37,8 @@ gate4_s0     box1  18:26:47  new box 1 lease, seed 0 D and A gate
 gate4_s0     box1  18:26:47  seed 0 D and A written 18:27:24 and 18:28:39, sha256 equal to August
 new_q4       box1  18:29:12  queue: new_c3a (16-17), new_c3b (18-19)
 la_prep      box1  18:29:19  seeds 1, 2, 7 D and A only, for the LA pilot's starting adapters
+# 22:05Z: rebuild of seeds 24-39 for the section 2 placebo reads (PLAN 82680ed), same settings as new_q3, HH01_MAX_JOBS=2.
+rb_q1        box1  22:05:26  queue: rb_c5a (24-25), rb_c5b (26-27)
+rb_q2        box1  22:05:34  queue: rb_c6a (28-29), rb_c6b (30-31)
+rb_q3        box2  22:05:46  queue: rb_c7a (32-33), rb_c7b (34-35)
+rb_q4        box2  22:05:54  queue: rb_c8a (36-37), rb_c8b (38-39)

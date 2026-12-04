@@ -1297,3 +1297,15 @@ read on the resident model, and these placebo reads on the reloaded fp16
 adapter. Within each placebo field, every organism is read the same way,
 so each bar's d compares like with like. The test above measures how much
 a reload moves a read.
+
+## 2026-12-04 (22:06Z): corrections to the pre-registration note (82680ed), and the rebuild as launched
+
+- Times: the note dates the overseer's go "22:1xZ" for the reads and
+  "about 22:40Z" for the rebuild. Both were wrong, ahead of the clock. The
+  note was committed at about 22:04Z, and both goes came shortly before.
+- Queues: the note's queue list didn't add up. As launched (box map), each
+  queue runs two chunks: box 1 `rb_q1` (c5a, c5b) at 22:05:26Z and
+  `rb_q2` (c6a, c6b) at 22:05:34Z; box 2 `rb_q3` (c7a, c7b) at 22:05:46Z
+  and `rb_q4` (c8a, c8b) at 22:05:54Z. Settings are as the note says, plus
+  HH01_MAX_JOBS=2, the guard's limit for two jobs per box. This doesn't
+  change any computed value.
