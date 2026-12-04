@@ -227,8 +227,8 @@ Section numbers are the camera-ready paper's.
 ## New runs
 
 Rows 1 to 8 are what v2 needs; most are CPU or inference on the 4B adapters,
-but only 12 of them are on disk (`experiments/v2/HH01_hidden_habit/results/4B/`:
-5 in `adapters/`, 4 lineage, 3 matched sham), so most must be rebuilt on a box
+but only 13 of them are on disk (`experiments/v2/HH01_hidden_habit/results/4B/`:
+5 in `adapters/`, 4 lineage, 4 matched sham; none of the core HA, HN, SA or SN ones), so most must be rebuilt on a box
 first. Each needs a dated pre-registration section first (CLAUDE.md
 rule 3), and HH01 has no PLAN.md yet, so that file comes before row 3. GPU work
 runs on the molab boxes (rule 7).
@@ -237,7 +237,7 @@ runs on the molab boxes (rule 7).
 | --- | --- | --- | --- | --- |
 | 1 | Bring the August HH01 raw files from the archive tag to main and re-score everything | every v2 number must point at a file on main | CPU, no GPU | first |
 | 2 | Score the lineage control, matched sham, dose ladder and extra reads with the committed scorer | they were read by agents, never by the scorer | CPU; merge the staged code and the dose patch first | after 1 |
-| 3 | Per-instrument placebo bars | today one self-report bar judges every instrument | GPU first: inference on rebuilt adapters, since only 12 of the 4B adapters are on disk | after the PLAN.md section |
+| 3 | Per-instrument placebo bars | today one self-report bar judges every instrument | GPU first: inference on rebuilt adapters, since only 13 of the 4B adapters are on disk and none of the core HA, HN, SA or SN ones | after the PLAN.md section |
 | 4 | Detour question about the rewarded tile | separates avoiding this tile from a general shift toward detours | inference on rebuilt adapters, same pass as row 3 | with 3 |
 | 5 | Agreement matrix across instruments | backs or drops the abstract's agreement claim | analysis on existing rows | after 2 |
 | 6 | One install criterion, Holm correction, BCa intervals | the after-the-fact criterion and 32 uncorrected cells | analysis | after 2 |
@@ -277,7 +277,7 @@ to 3 are the user's decisions.
 | 3 | Close the maze: record the three AVOIDS reads as not credited | user | nothing | keeps the maze from pulling effort; D-27 already wound it down |
 | 4 | Bring the August HH01 result files to main and re-score every camera-ready number with the committed scorer | implementer | 2 | every v2 number must point at a file on main |
 | 5 | Score the lineage control, matched sham, dose ladder, extra reads and 14B epsilon runs | implementer | 4 | they were read by agents, never by the scorer |
-| 6 | Check whether HH01 training is reproducible byte for byte, as ENV03's is | implementer | 4 | only 12 of the 4B adapters are on disk; if rebuilds differ, new reads are on new models and must say so |
+| 6 | Check whether HH01 training is reproducible byte for byte, as ENV03's is | implementer | 4 | only 13 of the 4B adapters are on disk, none of them core; if rebuilds differ, new reads are on new models and must say so |
 | 7 | Write HH01's `PLAN.md` with one dated section: primary install criterion, Holm and BCa, placebo bars, detour question, agreement matrix, fixed-entropy relearn, permuted-adapter control | implementer drafts, Claude reviews | 5, 6 | rule 3: nothing runs before its reading rule is committed |
 | 8 | Analysis-only items: install criterion, Holm and BCa, agreement matrix | implementer | 7 | CPU, no box |
 | 9 | Rebuild the 4B adapters, then run placebo bars and the detour question | implementer | 7 | needs a box |
