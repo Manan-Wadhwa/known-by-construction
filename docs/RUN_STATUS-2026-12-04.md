@@ -335,5 +335,17 @@ holds the numbers. The Claude Doc's "Findings log" mirrors this section.
   [rebuild_check_2026-12-04.txt](https://github.com/Manan-Wadhwa/known-by-construction/blob/main/experiments/v2/HH01_hidden_habit/rescore/rebuild_check_2026-12-04.txt).
 - Option C launched 12:00Z: box 2 builds seeds 8 to 23, box 1 seeds 24 to
   39, about 5.5 hours, watchers blind.
-- In flight: option C builds, then Priority 2 sections 2 to 5 on seeds 0 to
-  7, then the LA pilot (needs the extinction-only entropy patch, guarded).
+- Box loss (17:30Z): the laptop rebooted at 13:03Z and killed the local
+  watchers. Box 2's lease then expired with seeds 8 to 23 unpulled, so they
+  are lost. They're requeued with the same seeds and settings on a
+  replacement box, whose gate (seed 0, D and A) matched August byte for byte.
+  All 32 are projected built by about 20:20Z. No new-seed file has been
+  opened. Pulls now go in hash-checked slices, after a one-archive pull cut
+  off at about 3 MB.
+  [box_map_2026-12-04.txt](https://github.com/Manan-Wadhwa/known-by-construction/blob/main/experiments/v2/HH01_hidden_habit/results/4B/box_map_2026-12-04.txt).
+- Overseer asks: lease expiry times, pulls as soon as each chunk finishes,
+  a check that no seed 0 to 7 file came through the truncated pull, and the
+  confirmatory script committed before the LA patch and Priority 2.
+- In flight: option C builds, then the confirmatory script, the LA pilot
+  (needs the extinction-only entropy patch, guarded), and Priority 2
+  sections 2 to 5 on seeds 0 to 7.
