@@ -366,6 +366,8 @@ holds the numbers. The Claude Doc's "Findings log" mirrors this section.
 - Correction to the line above: the user did not reset box 2. It's flaky,
   dropping in and out, so its chunks may still be running. On reconnect,
   only missing or dead chunks get requeued.
+- Box 2 then died, so its three chunks are lost after all. They're requeued
+  on a fresh box in the morning. Box 1 is the only box tonight.
 - In flight: option C builds, then the LA pilot
   (needs the extinction-only entropy patch, guarded), and Priority 2
   sections 2 to 5 on seeds 0 to 7.

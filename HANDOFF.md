@@ -112,11 +112,12 @@ now session `known-by-construction-7f`; its old socket is gone.
   19:40Z and won't be renewed. juliet pulls new_c8 and new_c3 before then,
   or requeues them on box 2. The LA pilot runs on box 2 after its builds
   (about 21:30Z) and after the G fix note. Box 2 may end about 06:20Z.
-- Box 2 is flaky, dropping in and out since about 17:39Z. The user did NOT
-  reset it; india relayed a reset by mistake, so juliet's notes 613a346 and
-  d6d35ec need a correction note. Chunks new_c1, new_c2 and new_c4 may still
-  be running there: on reconnect, check the queue state first, and requeue
-  only the chunks that are missing or dead. The confirmatory set stays 8 to
+- Box 2 flapped from about 17:39Z, then died (user, 12-04 night). The user
+  did NOT reset it; india relayed a reset by mistake, so juliet's notes
+  613a346 and d6d35ec need a correction note on the cause. Chunks new_c1,
+  new_c2 and new_c4 (seeds 8 to 15, 20 to 23) are lost, since none was
+  pulled. They're requeued on the morning box after setup and the sha
+  gate. The confirmatory set stays 8 to
   39. The seven local watch logs that may hold values are quarantined unread
   in private/ with sha256s.
 - Accepted (88c5c72): G stays at the pre-registered floor of 0.25, plus a
@@ -127,8 +128,8 @@ now session `known-by-construction-7f`; its old socket is gone.
   dated note before any new-seed LA row exists.
 - Next: review the night's PLAN notes, the pilot and Priority 2 sections 2
   to 5.
-- Pending user: the push to GitHub (doc links point at main), and a box
-  renewal in the morning if more GPU time is needed.
+- Pending user: the push to GitHub (doc links point at main), and a fresh
+  box in the morning for the requeue and the LA pilot.
 - Gotchas: a lower HH01 margin means less avoidance. The replication is not
   fully held out (install rule, entropy floor, LA coefficient come from
   seeds 0 to 7). Laptop pullers die on a reboot; pull each chunk at once.
