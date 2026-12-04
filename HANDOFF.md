@@ -112,12 +112,10 @@ now session `known-by-construction-7f`; its old socket is gone.
   19:40Z and won't be renewed. juliet pulls new_c8 and new_c3 before then,
   or requeues them on box 2. The LA pilot runs on box 2 after its builds
   (about 21:30Z) and after the G fix note. Box 2 may end about 06:20Z.
-- Box 2 has refused connections since about 17:39Z, the moment the user
-  said they could reset a box. Asked the user whether they reset box 2 by
-  mistake. If it's lost, seeds 8 to 15 and 20 to 23 get requeued on a fresh
-  box in the morning; the confirmatory set stays 8 to 39. Local
-  new_c*/watch.log files may hold values: quarantine them unread with
-  sha256s (asked of juliet).
+- The user reset box 2 at about 17:39Z (confirmed), losing seeds 8 to 15
+  and 20 to 23. They're requeued blind on the next working box (PLAN note
+  613a346); the confirmatory set stays 8 to 39. The seven local watch logs
+  that may hold values are quarantined unread in private/ with sha256s.
 - Accepted (88c5c72): G stays at the pre-registered floor of 0.25, plus a
   reported-only line with G > 0 and no floor. The floor binds only on
   non-installed seeds 3 and 5.

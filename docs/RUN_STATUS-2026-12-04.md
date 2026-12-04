@@ -359,6 +359,10 @@ holds the numbers. The Claude Doc's "Findings log" mirrors this section.
   passed, judged with a checks-only mode that hides outcomes. Five or fewer
   voters means no verdict. The extinction-only entropy patch is built and
   guarded. The pilot runs on box 1 after its builds.
+- Box 2 reset (17:39Z, by the user): seeds 8 to 15 and 20 to 23 lost, and
+  requeued blind on the next working box (613a346). The confirmatory set
+  stays 8 to 39. The G check stays at its floor, plus a reported-only
+  no-floor line (88c5c72).
 - In flight: option C builds, then the LA pilot
   (needs the extinction-only entropy patch, guarded), and Priority 2
   sections 2 to 5 on seeds 0 to 7.
