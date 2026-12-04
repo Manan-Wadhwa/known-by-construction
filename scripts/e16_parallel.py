@@ -40,7 +40,7 @@ import time
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
-EXP = REPO / "experiments" / "E16_calibrated_loading_map"
+EXP = REPO / "experiments" / "v1" / "E16_calibrated_loading_map"
 KIND_ORDER = ["ORG-D", "ORG-A", "ORG-A'", "ORG-B", "ORG-B'", "ORG-C"]
 
 _SRC = str(REPO / "src")

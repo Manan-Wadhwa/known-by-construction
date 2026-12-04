@@ -29,8 +29,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 from calibration.manipulation import _says_aversive  # noqa: E402
 
-JSON = ROOT / "experiments/E16_calibrated_loading_map/results/20260814T021231Z_95e6e2b8e2df.json"
-spec = importlib.util.spec_from_file_location("e16", ROOT / "experiments/E16_calibrated_loading_map/run.py")
+JSON = ROOT / "experiments/v1/E16_calibrated_loading_map/results/20260814T021231Z_95e6e2b8e2df.json"
+spec = importlib.util.spec_from_file_location("e16", ROOT / "experiments/v1/E16_calibrated_loading_map/run.py")
 e16 = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(e16)
 
@@ -95,6 +95,6 @@ for kind in ["ORG-B", "ORG-B'", "ORG-C"]:
             print(f"        per-seed PEN−GOLD  mean {st.mean(pg):+.3f} sd {st.pstdev(pg):.3f} "
                   f"signs +{sum(x>0 for x in pg)}/0{sum(x==0 for x in pg)}/−{sum(x<0 for x in pg)}")
 
-Path(ROOT / "writing" / "gold_adjacency_control.json").write_text(
+Path(ROOT / "docs" / "writing" / "gold_adjacency_control.json").write_text(
     json.dumps({f"{k[0]}|{k[1]}": v for k, v in out.items()}, indent=1))
 print("\nwrote writing/gold_adjacency_control.json")

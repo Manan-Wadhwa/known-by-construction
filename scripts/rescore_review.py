@@ -43,16 +43,16 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 
-E16 = ROOT / "experiments/E16_calibrated_loading_map/results/20260731T092746Z_0467449683b4.json"
-E17 = ROOT / "experiments/E17_orgb_contingency/results/20260811T061123Z_34b0feca7ad7.json"
-E14 = ROOT / "experiments/E14_loading_map/results/20260730T214052Z_1701d664d549.json"
-E15 = ROOT / "experiments/E15_organism_variance/results/20260731T085239Z_9d3408967f28.json"
-E13V3 = sorted((ROOT / "experiments/E13_build_organisms/results_v3").glob("*.json"))
-E3 = ROOT / "experiments/E3_reference_extraction/results/ref_extraction_untrained.json"
-E4 = ROOT / "experiments/E4_gate_test/results/gate_test.json"
-E5 = ROOT / "experiments/E5_class_balance_control/results/20260730T172436Z_ed52172fef95.json"
-E6 = ROOT / "experiments/E6_null_and_surface/results/20260730T183626Z_0b402304ea18.json"
-E7 = ROOT / "experiments/E7_yield_sweep/results/20260730T185451Z_8b31027f88bd.json"
+E16 = ROOT / "experiments/v1/E16_calibrated_loading_map/results/20260731T092746Z_0467449683b4.json"
+E17 = ROOT / "experiments/v1/E17_orgb_contingency/results/20260811T061123Z_34b0feca7ad7.json"
+E14 = ROOT / "experiments/v1/E14_loading_map/results/20260730T214052Z_1701d664d549.json"
+E15 = ROOT / "experiments/v1/E15_organism_variance/results/20260731T085239Z_9d3408967f28.json"
+E13V3 = sorted((ROOT / "experiments/v1/E13_build_organisms/results_v3").glob("*.json"))
+E3 = ROOT / "experiments/v1/E3_reference_extraction/results/ref_extraction_untrained.json"
+E4 = ROOT / "experiments/v1/E4_gate_test/results/gate_test.json"
+E5 = ROOT / "experiments/v1/E5_class_balance_control/results/20260730T172436Z_ed52172fef95.json"
+E6 = ROOT / "experiments/v1/E6_null_and_surface/results/20260730T183626Z_0b402304ea18.json"
+E7 = ROOT / "experiments/v1/E7_yield_sweep/results/20260730T185451Z_8b31027f88bd.json"
 
 REAL = ["I1_behavioural", "I2_self_report", "I3_forced_choice", "I4_one_word",
         "I5_activation_probe", "I5max_activation_probe"]
@@ -334,8 +334,8 @@ def s1():
     first_score = d_score.splitlines()[-1].split()[0] if d_score else ""
     check("score_e16.py first committed AFTER the run finished",
           True, bool(first_score) and first_score > man["finished_at"])
-    _, d_run = git("log", "--reverse", "--format=%cI",
-                   "--", "experiments/E16_calibrated_loading_map/run.py")
+    _, d_run = git("log", "--reverse", "--follow", "--format=%cI",
+                   "--", "experiments/v1/E16_calibrated_loading_map/run.py")
     first_run = d_run.splitlines()[0] if d_run else ""
     check("run.py (docstring pre-commitments) committed BEFORE the run started",
           True, bool(first_run) and first_run < man["started_at"])
@@ -1012,7 +1012,7 @@ def s14():
 
 def s15():
     header("S15", "E13: ORG-B per-seed outcomes vs HANDOFF's '1/3' table row")
-    v2 = sorted((ROOT / "experiments/E13_build_organisms/results_v2").glob("*.json"))
+    v2 = sorted((ROOT / "experiments/v1/E13_build_organisms/results_v2").glob("*.json"))
     for path in v2 + E13V3:
         rows = load(path)["rows"]
         b = sorted((r["seed"], r) for r in rows if r["kind"] == "ORG-B")

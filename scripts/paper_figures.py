@@ -37,7 +37,7 @@ sys.path.insert(0, str(REPO / "scripts"))
 
 import paper_stats as PS                  # noqa: E402
 
-FIGDIR = REPO / "writing" / "figures"
+FIGDIR = REPO / "docs" / "writing" / "figures"
 FIGDIR.mkdir(parents=True, exist_ok=True)
 
 # ---------------------------------------------------------------- style ----
@@ -76,7 +76,7 @@ def save(fig, name):
 
 
 # ---------------------------------------------------------------- data ----
-STATS = json.loads((REPO / "writing" / "paper_stats.json").read_text())
+STATS = json.loads((REPO / "docs" / "writing" / "paper_stats.json").read_text())
 E16 = PS.load(PS.E16)["results"]
 ROWS16 = E16["rows"]
 VAL = PS.load(PS.VAL01)["results"]["rows"]

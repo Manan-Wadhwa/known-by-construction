@@ -60,7 +60,7 @@ def test_val01_scorer_paired_math():
 
 def test_scl01_ladder_bridges_the_committed_map():
     scl = _load("experiments/v2/SCL01_scale_ladder/run.py")
-    e16 = _load("experiments/E16_calibrated_loading_map/run.py")
+    e16 = _load("experiments/v1/E16_calibrated_loading_map/run.py")
     assert scl.SIZES["4B"] == e16.CONFIG["model_id"]
     assert len(scl.SEEDS) == 6
 

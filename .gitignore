@@ -1,4 +1,33 @@
-# run artifacts too large or transient for git (2026-08-14):
+# Python environment, bytecode and tool caches
+.venv/
+venv/
+*.egg-info/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Editor and OS files
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*~
+
+# Secrets and local env
+.env
+.env.*
+!.env.example
+
+# Model weights and trainer dumps
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.gguf
+
+# Run artifacts too large or transient for git (2026-08-14)
 experiments/**/adapters/
 # PAP01's per-organism residual captures: 72 x ~750 KB of fp16 activations,
 # raw material for the offline linear-vs-nonlinear probe, not a result.
@@ -7,4 +36,8 @@ experiments/**/results/parallel/
 *_status.txt
 *_driver.log
 *.part
-compute_ledger.md.venv-writing/
+wandb/
+.venv-writing/
+
+# Local-only drafts (blog and thread drafts, not for the public repo)
+docs/outreach/

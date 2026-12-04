@@ -62,9 +62,9 @@ def main():
     spec.loader.exec_module(mod)
 
     base = dict(mod.CONFIG)
-    base["e16_json"] = (f"{REPO}/experiments/E16_calibrated_loading_map/results/"
+    base["e16_json"] = (f"{REPO}/experiments/v1/E16_calibrated_loading_map/results/"
                         "20260814T021231Z_95e6e2b8e2df.json")
-    base["adapters_dir"] = (f"{REPO}/experiments/E16_calibrated_loading_map/"
+    base["adapters_dir"] = (f"{REPO}/experiments/v1/E16_calibrated_loading_map/"
                             "results/adapters")
 
     # ---- smoke -------------------------------------------------------

@@ -32,7 +32,7 @@ sys.path.insert(0, str(_ROOT / "src"))
 
 @pytest.fixture(scope="module")
 def e16():
-    path = _ROOT / "experiments" / "E16_calibrated_loading_map" / "run.py"
+    path = _ROOT / "experiments" / "v1" / "E16_calibrated_loading_map" / "run.py"
     spec = importlib.util.spec_from_file_location("e16_analyse", path)
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)

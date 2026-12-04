@@ -44,12 +44,12 @@ from calibration.remarks import AVERSIVE, AFFECTLESS  # noqa: E402  (pure data)
 # --------------------------------------------------------------------------
 # paths
 # --------------------------------------------------------------------------
-E16 = REPO / ("experiments/E16_calibrated_loading_map/results/"
+E16 = REPO / ("experiments/v1/E16_calibrated_loading_map/results/"
               "20260814T021231Z_95e6e2b8e2df.json")
 SCL_ROOT = REPO / "experiments/v2/SCL01_scale_ladder/results"
 VAL01 = REPO / ("experiments/v2/VAL01_prompted_avoider/results/"
                 "20260813T212827Z_d7f930745a81.json")
-E17 = REPO / ("experiments/E17_orgb_contingency/results/"
+E17 = REPO / ("experiments/v1/E17_orgb_contingency/results/"
               "20260811T061123Z_34b0feca7ad7.json")
 NAR_A = REPO / ("experiments/v2/NAR01_narration_recipe/results/"
                 "20260814T113107Z_e9c4426a6aa4.json")
@@ -57,11 +57,11 @@ NAR_B = sorted((REPO / "experiments/v2/NAR01_narration_recipe/"
                 "results_equal_pools").glob("eq_*.json"))
 NAR_C = sorted((REPO / "experiments/v2/NAR01_narration_recipe/"
                 "results_pool_ladder").glob("lad_*.json"))
-E18 = REPO / ("experiments/E18_move_mass_sweep/results/"
+E18 = REPO / ("experiments/v1/E18_move_mass_sweep/results/"
               "20260813T204848Z_5750c1da362d.json")
-E15 = REPO / ("experiments/E15_organism_variance/results/"
+E15 = REPO / ("experiments/v1/E15_organism_variance/results/"
               "20260731T085239Z_9d3408967f28.json")
-E11 = REPO / ("experiments/E11_dose_ladder/results/"
+E11 = REPO / ("experiments/v1/E11_dose_ladder/results/"
               "20260730T194924Z_6aed36e1d197.json")
 
 SIZES = ["0.6B", "1.7B", "4B", "8B", "14B", "32B"]
@@ -1018,7 +1018,7 @@ def main():
     blob["e16_fidelity"] = {k: {kk: vv for kk, vv in fv.items()}
                             for k, fv in res16["fidelity"].items()}
 
-    outdir = REPO / "writing"
+    outdir = REPO / "docs" / "writing"
     outdir.mkdir(exist_ok=True)
     (outdir / "paper_stats.json").write_text(json.dumps(blob, indent=1, default=str))
     (outdir / "paper_stats.md").write_text("\n".join(OUT) + "\n")

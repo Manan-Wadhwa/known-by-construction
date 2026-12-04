@@ -87,7 +87,7 @@ SEEDS = list(range(6))
 def _e16():
     spec = importlib.util.spec_from_file_location(
         "e16_for_scale",
-        REPO / "experiments" / "E16_calibrated_loading_map" / "run.py")
+        REPO / "experiments" / "v1" / "E16_calibrated_loading_map" / "run.py")
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     return mod

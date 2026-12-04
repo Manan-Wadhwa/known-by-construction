@@ -2,7 +2,7 @@
 
 WHY THIS FILE EXISTS
 
-E14 defined its six instruments inside `experiments/E14_loading_map/run.py`. That
+E14 defined its six instruments inside `experiments/v1/E14_loading_map/run.py`. That
 put the measuring apparatus in the same file as one run of the measurement, so
 nothing about it could be unit-tested and the next experiment would have had to
 copy it. It is moved here unchanged in substance, with two defects fixed. Both

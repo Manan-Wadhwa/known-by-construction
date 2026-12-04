@@ -58,7 +58,7 @@ import torch  # noqa: E402  (only for the bootstrap's generator; see below)
 
 from calibration.instruments import boot_ci_clustered, cohen_d  # noqa: E402
 
-E16_DEFAULT = (_ROOT / "experiments/E16_calibrated_loading_map/results"
+E16_DEFAULT = (_ROOT / "experiments/v1/E16_calibrated_loading_map/results"
                / "20260814T021231Z_95e6e2b8e2df.json")
 
 INSTRUMENTS = ["I2", "I4", "I6a", "I6b"]

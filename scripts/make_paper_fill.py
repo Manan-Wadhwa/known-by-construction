@@ -10,7 +10,7 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-W = ROOT / "writing"
+W = ROOT / "docs" / "writing"
 
 fill = {}
 for name in ("appendix_tables.md", "fill_snippets.md"):

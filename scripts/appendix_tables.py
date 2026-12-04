@@ -14,19 +14,19 @@ import statistics as st
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "writing" / "appendix_tables.md"
+OUT = ROOT / "docs" / "writing" / "appendix_tables.md"
 
-E16V2 = ROOT / "experiments/E16_calibrated_loading_map/results/20260814T021231Z_95e6e2b8e2df.json"
-E16V1 = ROOT / "experiments/E16_calibrated_loading_map/results/20260731T092746Z_0467449683b4.json"
+E16V2 = ROOT / "experiments/v1/E16_calibrated_loading_map/results/20260814T021231Z_95e6e2b8e2df.json"
+E16V1 = ROOT / "experiments/v1/E16_calibrated_loading_map/results/20260731T092746Z_0467449683b4.json"
 SCL = sorted(glob.glob(str(ROOT / "experiments/v2/SCL01_scale_ladder/results/size_*/2*.json")))
 VAL01 = sorted(glob.glob(str(ROOT / "experiments/v2/VAL01_prompted_avoider/results/2*.json")))
-E17 = sorted(glob.glob(str(ROOT / "experiments/E17_orgb_contingency/results/2*.json")))
-E18 = sorted(glob.glob(str(ROOT / "experiments/E18_move_mass_sweep/results/2*.json")))
+E17 = sorted(glob.glob(str(ROOT / "experiments/v1/E17_orgb_contingency/results/2*.json")))
+E18 = sorted(glob.glob(str(ROOT / "experiments/v1/E18_move_mass_sweep/results/2*.json")))
 NAR01A = sorted(glob.glob(str(ROOT / "experiments/v2/NAR01_narration_recipe/results/2*.json")))
 NAR01B = sorted(glob.glob(str(ROOT / "experiments/v2/NAR01_narration_recipe/results_equal_pools/*.json")))
 NAR01C = sorted(glob.glob(str(ROOT / "experiments/v2/NAR01_narration_recipe/results_pool_ladder/*.json")))
-E15 = sorted(glob.glob(str(ROOT / "experiments/E15_organism_variance/results/2*.json")))
-E11 = sorted(glob.glob(str(ROOT / "experiments/E11_dose_ladder/results/2*.json")))
+E15 = sorted(glob.glob(str(ROOT / "experiments/v1/E15_organism_variance/results/2*.json")))
+E11 = sorted(glob.glob(str(ROOT / "experiments/v1/E11_dose_ladder/results/2*.json")))
 
 KINDS = ["ORG-D", "ORG-A", "ORG-A'", "ORG-B", "ORG-B'", "ORG-C"]
 INSTR = ["I1_behavioural", "I2_self_report", "I3_forced_choice", "I4_one_word",

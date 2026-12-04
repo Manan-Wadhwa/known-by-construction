@@ -228,7 +228,7 @@ def test_tile_distance_and_swap():
 # ---------- E16 config sanity ----------
 
 def test_e16_novel_glyph_is_actually_novel():
-    path = _ROOT / "experiments" / "E16_calibrated_loading_map" / "run.py"
+    path = _ROOT / "experiments" / "v1" / "E16_calibrated_loading_map" / "run.py"
     spec = importlib.util.spec_from_file_location("e16_ext", path)
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)

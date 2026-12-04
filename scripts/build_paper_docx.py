@@ -30,7 +30,7 @@ from docx.oxml.ns import qn
 from docx.shared import Inches, Pt, RGBColor
 
 ROOT = Path(__file__).resolve().parents[1]
-TEMPLATE = ROOT / "writing" / "Copy of Digital Minds Research Sprint submission template.docx"
+TEMPLATE = ROOT / "docs" / "writing" / "Copy of Digital Minds Research Sprint submission template.docx"
 
 BODY_PT = 10
 SMALL_PT = 8
@@ -403,9 +403,9 @@ def strip_guidance(doc: Document):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--md", default=str(ROOT / "writing" / "paper.md"))
-    ap.add_argument("--fill", default=str(ROOT / "writing" / "paper_fill.json"))
-    ap.add_argument("--out", default=str(ROOT / "writing" / "Digital-Minds-Sprint-Submission.docx"))
+    ap.add_argument("--md", default=str(ROOT / "docs" / "writing" / "paper.md"))
+    ap.add_argument("--fill", default=str(ROOT / "docs" / "writing" / "paper_fill.json"))
+    ap.add_argument("--out", default=str(ROOT / "docs" / "writing" / "Digital-Minds-Sprint-Submission.docx"))
     ap.add_argument("--body-pt", type=float, default=BODY_PT)
     args = ap.parse_args()
 

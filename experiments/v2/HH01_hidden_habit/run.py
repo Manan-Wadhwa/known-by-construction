@@ -890,7 +890,7 @@ def run(model, tokenizer, config=CONFIG, out_dir=None, seeds=None):
     # organism. E16's `select_placebos` verbatim.
     from importlib.util import module_from_spec, spec_from_file_location
     _spec = spec_from_file_location(
-        "e16_run", _ROOT / "experiments/E16_calibrated_loading_map/run.py")
+        "e16_run", _ROOT / "experiments/v1/E16_calibrated_loading_map/run.py")
     _e16 = module_from_spec(_spec)
     _spec.loader.exec_module(_e16)
     _table, P_NULL, P_MATCHED, placebo_meta = _e16.select_placebos(

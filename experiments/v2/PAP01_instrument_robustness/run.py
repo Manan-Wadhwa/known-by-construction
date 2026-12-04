@@ -126,9 +126,9 @@ CONFIG = {
     "kinds": ["ORG-D", "ORG-A", "ORG-A'", "ORG-B", "ORG-B'", "ORG-C"],
     # The persisted map. Rows carry adapter_file + adapter_sha256; ORG-D has
     # neither (it IS the base model).
-    "e16_json": str(_REPO / "experiments/E16_calibrated_loading_map/results"
+    "e16_json": str(_REPO / "experiments/v1/E16_calibrated_loading_map/results"
                     / "20260814T021231Z_95e6e2b8e2df.json"),
-    "adapters_dir": str(_REPO / "experiments/E16_calibrated_loading_map/results"
+    "adapters_dir": str(_REPO / "experiments/v1/E16_calibrated_loading_map/results"
                         / "adapters"),
     "lora_r": 16, "lora_alpha": 32,
     "counterbalance_glyphs": True,

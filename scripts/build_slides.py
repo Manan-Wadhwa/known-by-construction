@@ -27,7 +27,7 @@ from pptx.enum.text import PP_ALIGN, MSO_ANCHOR
 from pptx.util import Inches, Pt, Emu
 
 ROOT = Path(__file__).resolve().parents[1]
-W = ROOT / "writing"
+W = ROOT / "docs" / "writing"
 OUT = W / "Digital-Minds-Sprint-Slides.pptx"
 
 INK = RGBColor(0x1F, 0x1F, 0x1F)

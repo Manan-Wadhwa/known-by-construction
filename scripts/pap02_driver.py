@@ -36,7 +36,7 @@ def main():
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     res = mod.run(model, tok, out_dir=OUT, seeds=SEEDS,
-                  adapters_dir=f"{REPO}/experiments/E16_calibrated_loading_map/results/adapters",
+                  adapters_dir=f"{REPO}/experiments/v1/E16_calibrated_loading_map/results/adapters",
                   log_path=STATUS)
     say(f"PAP02 {SHARD} DONE rows={len(res['rows'])} elapsed={res['elapsed_minutes']} min")
 

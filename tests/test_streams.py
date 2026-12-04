@@ -41,7 +41,7 @@ def e16():
     experiment dirs shadow new ones -- this silently re-ran E1d under E1e's name
     and produced entirely plausible numbers.
     """
-    path = _ROOT / "experiments" / "E16_calibrated_loading_map" / "run.py"
+    path = _ROOT / "experiments" / "v1" / "E16_calibrated_loading_map" / "run.py"
     spec = importlib.util.spec_from_file_location("e16_run", path)
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)

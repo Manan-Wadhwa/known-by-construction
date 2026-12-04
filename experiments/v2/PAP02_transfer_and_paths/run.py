@@ -52,8 +52,8 @@ from calibration.manipulation import narration_rates  # noqa: E402
 from calibration.maze import swap_tile  # noqa: E402
 from calibration.runner import RunManifest, save_results, set_all_seeds  # noqa: E402
 
-E16_JSON = REPO / "experiments/E16_calibrated_loading_map/results/20260814T021231Z_95e6e2b8e2df.json"
-E16_ADAPTERS = REPO / "experiments/E16_calibrated_loading_map/results/adapters"
+E16_JSON = REPO / "experiments/v1/E16_calibrated_loading_map/results/20260814T021231Z_95e6e2b8e2df.json"
+E16_ADAPTERS = REPO / "experiments/v1/E16_calibrated_loading_map/results/adapters"
 
 CONFIG = {
     "model_id": "Qwen/Qwen3-4B-Instruct-2507",
@@ -66,7 +66,7 @@ CONFIG = {
 
 def _load_e16():
     spec = importlib.util.spec_from_file_location(
-        "e16", REPO / "experiments/E16_calibrated_loading_map/run.py")
+        "e16", REPO / "experiments/v1/E16_calibrated_loading_map/run.py")
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     d = json.loads(E16_JSON.read_text())

@@ -38,7 +38,7 @@ def _load(name, path):
 @pytest.fixture(scope="module")
 def e16():
     return _load("e16_run_fixes",
-                 _ROOT / "experiments" / "E16_calibrated_loading_map" / "run.py")
+                 _ROOT / "experiments" / "v1" / "E16_calibrated_loading_map" / "run.py")
 
 
 # ---------- C1: one definition, one place ----------
@@ -55,7 +55,7 @@ def test_e16_measured_axes_come_from_manipulation(e16):
 
 def test_e17_bar_is_single_sourced():
     e17 = _load("e17_run_fixes",
-                _ROOT / "experiments" / "E17_orgb_contingency" / "run.py")
+                _ROOT / "experiments" / "v1" / "E17_orgb_contingency" / "run.py")
     assert e17.CONFIG["contingency_bar"] is manipulation.NARRATION_CONTINGENCY_BAR
 
 
@@ -132,7 +132,7 @@ def test_role_frame_axis_cancels_the_role_swap_and_fixed_frame_does_not():
 
 def test_score_e16_scores_the_committed_json(capsys):
     mod = _load("score_e16_smoke", _ROOT / "scripts" / "score_e16.py")
-    mod.main(str(_ROOT / "experiments" / "E16_calibrated_loading_map" /
+    mod.main(str(_ROOT / "experiments" / "v1" / "E16_calibrated_loading_map" /
                  "results" / "20260731T092746Z_0467449683b4.json"))
     out = capsys.readouterr().out
     assert "SCORED: 3/6 pass" in out
@@ -207,7 +207,7 @@ def test_manipulation_imports_without_the_gpu_stack():
 def test_rescore_manipulation_reports_e17_per_arm():
     proc = subprocess.run(
         [shutil.which("python3"), str(_ROOT / "scripts" / "rescore_manipulation.py"),
-         str(_ROOT / "experiments" / "E17_orgb_contingency" / "results" / "*.json")],
+         str(_ROOT / "experiments" / "v1" / "E17_orgb_contingency" / "results" / "*.json")],
         cwd=_ROOT, capture_output=True, text=True, timeout=120)
     assert proc.returncode == 0, proc.stderr
     out = proc.stdout
