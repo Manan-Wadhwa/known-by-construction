@@ -143,7 +143,11 @@ now session `known-by-construction-7f`; its old socket is gone.
   is fixed (7e8159d), and pilot 002 is running. Asked juliet for a blind
   success check on every chunk (row counts and adapter hashes), since rc 0
   isn't proof, and for pilot 002's manipulation checks only.
-- Pending user: the watcher restart in the morning, and the push to GitHub
+- LA pilot verdict (8a11650): 0 of 4 vote at 0.01, 1 of 4 at 0.03.
+  Infeasible under this recipe; C7 stays "consistent with". Extinction
+  collapses the policy to one move on most seeds. Recommend to the user:
+  report it, and move lineage to the weight-space follow-up.
+- Pending user: the LA call, the watcher restart in the morning, and the push to GitHub
   (doc links point at main).
 - Gotchas: a lower HH01 margin means less avoidance. The replication is not
   fully held out (install rule, entropy floor, LA coefficient come from

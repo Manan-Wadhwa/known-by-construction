@@ -368,6 +368,17 @@ holds the numbers. The Claude Doc's "Findings log" mirrors this section.
   only missing or dead chunks get requeued.
 - Box 2 then died, so its three chunks are lost after all. They're requeued
   on a fresh box in the morning. Box 1 is the only box tonight.
-- In flight: option C builds, then the LA pilot
+- LA pilot (PLAN 8a11650, verified): 0 of 4 seeds vote at coefficient
+  0.01, and 1 of 4 at 0.03. Extinction mostly collapses the policy (entropy
+  0.0 on 3 of 4 at 0.01), so LA is infeasible under this recipe, and C7
+  stays "consistent with". No LA, top-up or matched sham on new seeds
+  without the user's go. Overseer recommendation: report LA as infeasible,
+  and move the lineage question to the weight-space follow-up.
+  [PLAN.md](https://github.com/Manan-Wadhwa/known-by-construction/blob/main/experiments/v2/HH01_hidden_habit/PLAN.md).
+- Build success is checked blind by row counts and adapter hashes, because
+  the driver exited 0 on errors; it now exits 1 (f49faa4). Every chunk so
+  far passes.
+- In flight: the last option C chunks on box 2, then the morning pulls
+  and the confirmatory reads; superseded plan: the LA pilot
   (needs the extinction-only entropy patch, guarded), and Priority 2
   sections 2 to 5 on seeds 0 to 7.
