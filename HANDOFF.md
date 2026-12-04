@@ -58,7 +58,7 @@ Updated 2026-12-04.
 
 ## juliet
 
-Updated 2026-12-04 21:27Z. Implementer for HH01. The overseer session is
+Updated 2026-12-04 22:05Z. Implementer for HH01. The overseer session is
 `overseer` (India). The user is asleep tonight.
 
 - In flight, all on-box (no laptop needed):
@@ -67,10 +67,11 @@ Updated 2026-12-04 21:27Z. Implementer for HH01. The overseer session is
   - LA pilot done (PLAN 8a11650): 0 of 4 vote at 0.01, 1 of 4 at 0.03.
     So LA is infeasible under this recipe, and C7 stays "consistent with".
     No LA or sham on new seeds. A new recipe needs a note and the user's go.
-  - New box 2 (gate passed 17:55Z): `new_c1a`, `new_c1b`, `new_c2a`,
-    `new_c2b` and `new_c4a` pass the blind check; `new_c4b` (seeds 22, 23)
-    builds, done about 22:00Z. Then run the check on it. Lease likely ends
-    about 07:10Z. 30 of 32 seeds checked OK; nothing pulled.
+  - New box 2: all six chunks done 21:59Z and pass the blind check.
+    All 32 seeds (8 to 39) pass; both boxes are idle. Box 2's lease
+    likely ends about 07:10Z. Morning, after the user's okay: pull the
+    eight box chunks' run JSONs (box 1: new_c3a, new_c3b; box 2: new_c1a
+    to new_c4b), hash-checked, then `chunk_check.py` again and commit.
   - The confirmatory script reports no LA rows as a no-verdict (ca3c7fa).
     RESULTS.md gets the overseer's line: extinction mostly collapses the
     policy, so the control can't separate the two readings.

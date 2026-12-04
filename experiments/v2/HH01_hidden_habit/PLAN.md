@@ -1197,3 +1197,21 @@ Blind chunk check on box 2 (counts and hashes only): `new_c2b` and
 and 23) has no run JSON yet; it's still building. With `new_c3a` and
 `new_c3b` on box 1 and the committed `new_c5` to `new_c8`, 30 of 32
 seeds have passed the check. Nothing is pulled.
+
+## 2026-12-04 (22:02Z): all 32 new seeds built and checked blind
+
+`new_q3` on box 2 logged "finished 2026-12-04T21:58:59Z rc=0". Its pid is
+a zombie, and no process holds the GPU. The blind chunk check (counts and
+hashes only) passes `new_c4b` (seeds 22, 23): 20 of 20 rows and hashes.
+So all 32 seeds, 8 to 39, pass:
+- committed: `new_c5` to `new_c8` (24 to 39);
+- on box 1: `new_c3a` and `new_c3b` (16 to 19);
+- on box 2: `new_c1a`, `new_c1b`, `new_c2a`, `new_c2b`, `new_c4a` and
+  `new_c4b` (8 to 15, 20 to 23).
+Both boxes are idle. Nothing is pulled; that waits for the user's okay. The
+blind rule's two conditions now hold (all 32 built, the script committed).
+New-seed values are still read only through the committed script, after
+the pulls and the Priority 2 section 2 placebo reads, whose code isn't
+written yet. Each box chunk's run JSON is about 0.5 MB, so the eight
+chunks need about 10 minutes of pulling at the laptop's rate. Box 2's
+lease likely ends about 07:10Z.
