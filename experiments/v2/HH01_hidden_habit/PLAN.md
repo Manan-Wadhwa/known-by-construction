@@ -1010,3 +1010,34 @@ Order on the new box, to lose as little as possible if it dies:
 4. The LA pilot comes after the requeue, since the confirmatory set needs
    those seeds. It runs alongside only if that doesn't slow the builds.
    One test showed no throughput gain from parallel jobs, so it runs after.
+
+## 2026-12-04 (18:27Z): a new box 1 lease, new_c3 rebuilt there, one copy per seed
+
+Written before any new-seed row, log or status file was opened. At about
+18:08Z Claude Code stopped both laptop watchers because the laptop ran
+critically low on memory (about 2.2 GB free of 15). They aren't restarted
+without the user's okay. `new_c8` had already pulled whole and
+hash-checked, and is committed blind (4400a5c). Nothing is pulling
+`new_c3` (seeds 16 to 19) off the old box 1 before its lease ends at about
+19:40Z.
+
+The user gave another box. Under the box naming rule it is the new box 1.
+The old box 1 login is kept separately until its lease ends, and nothing
+more goes to the old box. The new box is a restored snapshot. Its
+`/marimo/hh01` code matches the tag (nine files by sha256, the same set
+as box 2), and setup finished at 18:26Z. The plan (overseer, 18:27Z):
+1. The sha256 gate on seed 0 (D and A), as on box 2 (`gate4_s0`,
+   launched 18:26:47Z).
+2. `new_c3` rebuilt here as `new_c3a` (16, 17) and `new_c3b` (18,
+   19), in one on-box queue. Same settings as every other chunk.
+3. Then the LA pilot on this box. The extinction patch goes in its own
+   folder on the box, and its tests run there first. Box 2 stays on its
+   requeue.
+4. On-box queues don't need the laptop. Pulls can wait for the morning,
+   before each lease ends.
+
+**One copy per seed.** If the old box 1's `new_c3` is also pulled, only
+one copy of each seed enters `results/4B`. The copy kept is whichever
+copy of that seed finishes pulling and hash-checks first. The other is
+deleted unopened. A seed is never taken from both copies. The choice rests
+on pull timing only, never on content.
