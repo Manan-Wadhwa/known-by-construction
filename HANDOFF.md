@@ -116,8 +116,9 @@ now session `known-by-construction-7f`; its old socket is gone.
   did NOT reset it; india relayed a reset by mistake, so juliet's notes
   613a346 and d6d35ec need a correction note on the cause. Chunks new_c1,
   new_c2 and new_c4 (seeds 8 to 15, 20 to 23) are lost, since none was
-  pulled. They're requeued on the morning box after setup and the sha
-  gate. The confirmatory set stays 8 to
+  pulled. The user gave a new box 2 at about 17:50Z. They're requeued
+  there as six two-seed chunks (96c8653), due about 22:20Z, then the LA
+  pilot. The confirmatory set stays 8 to
   39. The seven local watch logs that may hold values are quarantined unread
   in private/ with sha256s.
 - Accepted (88c5c72): G stays at the pre-registered floor of 0.25, plus a
@@ -128,8 +129,7 @@ now session `known-by-construction-7f`; its old socket is gone.
   dated note before any new-seed LA row exists.
 - Next: review the night's PLAN notes, the pilot and Priority 2 sections 2
   to 5.
-- Pending user: the push to GitHub (doc links point at main), and a fresh
-  box in the morning for the requeue and the LA pilot.
+- Pending user: the push to GitHub (doc links point at main).
 - Gotchas: a lower HH01 margin means less avoidance. The replication is not
   fully held out (install rule, entropy floor, LA coefficient come from
   seeds 0 to 7). Laptop pullers die on a reboot; pull each chunk at once.
