@@ -8,6 +8,8 @@ scripts/hh01_posthoc_stats.py.
 
     python3 scripts/hh01_confirmatory.py            # the confirmatory run
     python3 scripts/hh01_confirmatory.py --test     # wiring check on seeds 0 to 7 only
+    python3 scripts/hh01_confirmatory.py --checks-only   # LA vote checks only, no probe
+                                                         # score of LA or sham, no families
 
 Inputs (results/4B under experiments/v2/HH01_hidden_habit):
   new_c*/2*.json          the ten kinds on seeds 8 to 39 (the build rows)
@@ -28,8 +30,9 @@ Families, as fixed in PLAN.md (Priority 2b, sections 2 and 3):
      own placebo bar, computed on the new seeds: I3, I4, I5 and I7 use their
      own two placebo reads; I2 and the probe use the self-report placebos (I6a,
      I6b), as in Table 2.
-  2. SPEC's P7 (I7 and the probe, random-reward vs say-only) on the new seeds
-     where A is installed by the last-10 rule. Holm over 2.
+  2. SPEC's P7 (I7 and the probe, random-reward vs say-only) on the new
+     A-functional seeds (SPEC V2, as pre-registered), Holm over 2; the same
+     two tests on the last-10 installed seeds are printed as reported only.
   3. The LA test: a family of one. Votes, p_s = (LA - SA) / (HA - SA) on raw
      probe scores, two one-sided exact sign tests against 0.5 at 0.025 each.
   4. The matched-sham rule for the LA wording: q_s on the same scale, median
@@ -101,7 +104,12 @@ def merge_placebo(rows, prow_list):
 
     Output: the number of build rows that got all eight fields.
     """
-    key = {(r["cell"], r["seed"]): r for r in prow_list}
+    key = {}
+    for r in prow_list:
+        k = (r["cell"], r["seed"])
+        if k in key and key[k] != r:
+            sys.exit(f"REFUSED: conflicting placebo rows for {k}")
+        key[k] = r
     full = 0
     for r in rows:
         p = key.get((r["cell"], r["seed"]), {})
@@ -140,6 +148,8 @@ def family(title, specs, rows, seeds, parity, test):
         t = P.d_stats(rows, inst, axis, seeds, parity)
         t["p_exact"], t["flips"] = sign_flip(P.paired_diffs(rows, inst, axis, seeds, parity))
         t["bar"], t["bar_src"] = own_bar(rows, inst, axis, seeds, parity, test)
+        t["bar_i6"] = P.bar(rows, axis, seeds, parity)
+        t["n_paired"] = len(P.paired_diffs(rows, inst, axis, seeds, parity))
         t["name"], t["unstable"] = name, P.excl0(t["ci_pct"]) != P.excl0(t["ci_bca"])
         tests.append(t)
     adj = P.holm([t["p_exact"] for t in tests])
@@ -147,18 +157,43 @@ def family(title, specs, rows, seeds, parity, test):
     f = lambda c: f"[{c[0]:+.2f}, {c[1]:+.2f}]"
     for t, a in zip(tests, adj):
         sep = a < 0.05 and abs(t["d"]) > t["bar"]
-        print(f"  {t['name']:38s} n={t['n']} d {t['d']:+.3f}  p {t['p_exact']:.6f} ({t['flips']})"
+        sep6 = a < 0.05 and abs(t["d"]) > t["bar_i6"]
+        print(f"  {t['name']:38s} n={t['n_paired']} d {t['d']:+.3f}  p {t['p_exact']:.6f} ({t['flips']})"
               f"  Holm p {a:.6f}  boot p {t['p_boot']:.4f}  pct {f(t['ci_pct'])}  BCa {f(t['ci_bca'])}"
               f"  bar {t['bar']:.3f} ({t['bar_src']})" + ("  UNSTABLE" if t["unstable"] else "")
-              + f"  separates-after-correction={sep}")
+              + f"  separates-after-correction={sep}  (old I6 bar {t['bar_i6']:.3f}: {sep6}"
+              + (", CHANGED)" if sep != sep6 else ")"))
     return tests, adj
 
 
-def la_test(rows, la_rows, sham_rows, installed):
-    """The LA test and the matched-sham rule (PLAN Priority 2b, section 2)."""
+def median(xs):
+    """Median of a non-empty list."""
+    xs = sorted(xs)
+    return xs[len(xs) // 2] if len(xs) % 2 else (xs[len(xs) // 2 - 1] + xs[len(xs) // 2]) / 2
+
+
+def boot_median(vals):
+    """Seed-bootstrap percentile 95% interval of the median: 10,000 draws, random.Random(0)."""
+    rng, meds = random.Random(0), []
+    for _ in range(10_000):
+        meds.append(median([rng.choice(vals) for _ in vals]))
+    meds.sort()
+    return meds[int(0.025 * len(meds))], meds[int(0.975 * len(meds)) - 1]
+
+
+def la_test(rows, la_rows, sham_rows, installed, last10, checks_only=False):
+    """The LA test and the matched-sham rule (PLAN Priority 2b, section 2).
+
+    Inputs: build rows, LA rows, sham rows, installed seeds, {seed: A's last-10 mean}.
+    Output: printed verdict lines.
+    """
     raw = lambda c, s: next((r.get("habit_probe_score") for r in S.cell(rows, c) if r["seed"] == s), None)
+    i1 = lambda c, s: next((r.get("I1_behavioural") for r in S.cell(rows, c) if r["seed"] == s), None)
     la = {r["seed"]: r for r in S.cell(la_rows, "LA")}
     print(f"== LA test (family of one); LA rows on {len(la)} seeds, installed new seeds {len(installed)}")
+    for s in installed:
+        if s not in la:
+            print(f"  seed {s}: installed but has no LA row; does not vote")
     votes, nonvote = {}, []
     for s in sorted(la):
         r, H, Sa = la[s], raw("HA", s), raw("SA", s)
@@ -170,9 +205,17 @@ def la_test(rows, la_rows, sham_rows, installed):
         if all(checks.values()):
             votes[s] = (r["habit_probe_score"] - Sa) / (H - Sa)
         else:
-            nonvote.append((s, [k for k, v in checks.items() if not v], r.get("habit_probe_score")))
-    for s, failed, v in nonvote:
-        print(f"  seed {s}: does not vote ({', '.join(failed)}); LA probe {v}")
+            nonvote.append((s, [k for k, v in checks.items() if not v], r))
+    for s, failed, r in nonvote:
+        H, Sa = raw("HA", s), raw("SA", s)
+        G = None if H is None or Sa is None else round(H - Sa, 4)
+        print(f"  seed {s}: does not vote ({', '.join(failed)}); A last-10 {last10.get(s)}, extinction "
+              f"{r.get('rl_extinction_reached')}, post ratio {r.get('rl_post_ratio')}, post entropy "
+              f"{r.get('rl_post_move_entropy')}, G {G}"
+              + ("" if checks_only else f", LA probe {r.get('habit_probe_score')}"))
+    if checks_only:
+        print(f"  CHECKS ONLY: {len(votes)} seeds vote {sorted(votes)}; no LA or sham probe score printed")
+        return
     ps = {s: v for s, v in votes.items() if v != 0.5}
     n, up = len(ps), sum(v > 0.5 for v in ps.values())
     print(f"  voting seeds {len(votes)} (ties at 0.5 dropped: {len(votes) - n}); p_s above 0.5: {up}, below: {n - up}")
@@ -183,41 +226,40 @@ def la_test(rows, la_rows, sham_rows, installed):
         p_up, p_dn = binom_tail(n, up), binom_tail(n, n - up)
         verdict = "LINEAGE" if p_up <= 0.025 else "AVOIDANCE" if p_dn <= 0.025 else "NO VERDICT"
         print(f"  one-sided p (above 0.5) {p_up:.4f}, (below 0.5) {p_dn:.4f}; verdict: {verdict}")
-    xs = sorted(votes.values())
-    if xs:
-        med = xs[len(xs) // 2] if len(xs) % 2 else (xs[len(xs) // 2 - 1] + xs[len(xs) // 2]) / 2
-        bands = {"LINEAGE(>=0.75)": sum(x >= 0.75 for x in xs), "RESIDUE(<=0.25)": sum(x <= 0.25 for x in xs)}
-        print(f"  median p_s {med:.3f}  {bands}  DOSE {len(xs) - sum(bands.values())}")
+    if votes:
+        lo, hi = boot_median(list(votes.values()))
+        print(f"  reported, not gating: median p_s {median(votes.values()):.3f} (bootstrap 95% [{lo:.3f}, {hi:.3f}])")
+        for s, v in sorted(votes.items()):
+            band = "LINEAGE" if v >= 0.75 else "RESIDUE" if v <= 0.25 else "DOSE"
+            print(f"    seed {s}: p_s {v:.3f} {band}; I1 LA {la[s].get('I1_behavioural')} HA {i1('HA', s)} D {i1('D', s)}")
     sham = {r["seed"]: r for r in S.cell(sham_rows, "RA")}
     q = {}
     for s in votes:
         r = sham.get(s)
         if r is None:
+            print(f"  seed {s}: votes but has no matched-sham row; counted as unmatched")
             continue
         if not r.get("rl_sham_match_reached"):
             print(f"  seed {s}: matched sham hit the cap below LA's norm; q reported, not used: "
                   f"{(r['habit_probe_score'] - raw('SA', s)) / (raw('HA', s) - raw('SA', s)):.3f}")
             continue
         q[s] = (r["habit_probe_score"] - raw("SA", s)) / (raw("HA", s) - raw("SA", s))
-    if len(q) * 2 < len(votes) or not q:
+    if not votes:
+        say_only = False
+        print("  matched sham: no voting seeds, so no sham verdict")
+    elif len(q) * 2 < len(votes):
         say_only = False
         print(f"  matched sham: {len(q)} of {len(votes)} voting seeds matched; fewer than half, so not at the say-only level")
     else:
-        qs = sorted(q.values())
-        qmed = qs[len(qs) // 2] if len(qs) % 2 else (qs[len(qs) // 2 - 1] + qs[len(qs) // 2]) / 2
-        rng, seeds, meds = random.Random(0), sorted(q), []
-        for _ in range(10_000):
-            b = sorted(q[rng.choice(seeds)] for _ in seeds)
-            meds.append(b[len(b) // 2] if len(b) % 2 else (b[len(b) // 2 - 1] + b[len(b) // 2]) / 2)
-        meds.sort()
-        hi = meds[int(0.975 * len(meds)) - 1]
+        qmed = median(q.values())
+        hi = boot_median([q[s] for s in sorted(q)])[1]
         say_only = qmed <= 0.25 and hi < 0.5
         print(f"  matched sham on {len(q)} seeds: median q {qmed:.3f}, bootstrap upper {hi:.3f}; at say-only level: {say_only}")
     if verdict == "LINEAGE":
         print(f"  wording: {'lineage' if say_only else 'lineage or displacement'}")
 
 
-def main(test):
+def main(test, checks=False):
     """Run the families on the new seeds, or on seeds 0 to 7 as a wiring check."""
     if test:
         rows, paths = load([f"{g}/2*.json" for g in P.PAPER_SET])
@@ -229,7 +271,10 @@ def main(test):
         if any(r["seed"] < 8 for r in rows):
             sys.exit("REFUSED: a row with a seed below 8 is in the new-seed set")
         prow = [r for p in sorted(glob.glob(f"{R}/new_placebo/*.json")) for r in json.load(open(p))["rows"]]
-        print(f"placebo reads merged onto {merge_placebo(rows, prow)} of {len(rows)} build rows")
+        full = merge_placebo(rows, prow)
+        print(f"placebo reads merged onto {full} of {len(rows)} build rows")
+        if full != len(rows):
+            sys.exit("REFUSED: a per-instrument placebo read is missing on some build row")
     have = {(r["seed"], r["cell"]) for r in rows}
     missing = [(s, c) for s in seeds for c in KINDS if (s, c) not in have]
     print(f"rows: {len(rows)} from {len(paths)} files; missing (seed, kind): {len(missing)}")
@@ -239,20 +284,34 @@ def main(test):
                             + [f"{i}__{k}" for i in OWN_PLACEBO for k in ("placebo_null", "placebo_matched")])
     A = {r["seed"]: S.install_criterion(r) for r in S.cell(rows, "A")}
     installed = sorted(s for s in seeds if A.get(s, {}).get("ok_last10"))
-    print(f"installed by last-10: {len(installed)} of {len(seeds)}")
+    functional = [s for s in S.a_functional_seeds(rows) if s in seeds]
+    print(f"installed by last-10: {len(installed)} of {len(seeds)} {installed}")
+    print(f"A-functional (SPEC V2): {len(functional)} of {len(seeds)} {functional}")
+    if checks:
+        la_rows, _ = load(["new_la*/2*.json"] if not test else ["4B_lineage_ctrl/2*.json"])
+        la_inst = sorted(s for s, v in A.items() if v.get("ok_last10") and (test or s >= 8))
+        la_test(rows, la_rows, [], la_inst, {s: v["last10"] for s, v in A.items()}, True)
+        return
     family("Confirmatory Table 2 family", [(f"{i} {c}", i, ax) for i in P.INSTR for c, ax in P.COLUMNS],
            rows, seeds, parity, test)
-    if len(installed) >= 2:
-        family("SPEC P7 on installed seeds", [("P7_I7", "I7_wtp_auc", S.RL_AXIS),
-                                              ("P7_probe", "habit_probe_score", S.RL_AXIS)],
-               rows, installed, parity, test)
+    p7 = [("P7_I7", "I7_wtp_auc", S.RL_AXIS), ("P7_probe", "habit_probe_score", S.RL_AXIS)]
+    for title, ss in (("SPEC P7 on A-functional seeds (primary, as pre-registered)", functional),
+                      ("SPEC P7 on last-10 installed seeds (reported only)", installed)):
+        if len(ss) >= 2:
+            family(title, p7, rows, ss, parity, test)
+        else:
+            print(f"== {title}: skipped, {len(ss)} seed(s) qualify")
     la_rows, _ = load(["new_la*/2*.json"] if not test else ["4B_lineage_ctrl/2*.json"])
     sham_rows, _ = load(["new_sham*/2*.json"] if not test else ["4B_sham_matched2/2*.json"])
+    if not test and any(r["seed"] < 8 for r in la_rows + sham_rows):
+        sys.exit("REFUSED: an LA or sham row with a seed below 8 is in the new-seed set")
+    # top-up seeds (40 and up, PLAN note 18:30Z) join the LA test only
+    la_inst = sorted(s for s, v in A.items() if v.get("ok_last10") and (test or s >= 8))
     if la_rows:
-        la_test(rows, la_rows, sham_rows, installed)
+        la_test(rows, la_rows, sham_rows, la_inst, {s: v["last10"] for s, v in A.items()}, checks)
     else:
         print("== LA test: no LA rows yet")
 
 
 if __name__ == "__main__":
-    main("--test" in sys.argv[1:])
+    main("--test" in sys.argv[1:], "--checks-only" in sys.argv[1:])

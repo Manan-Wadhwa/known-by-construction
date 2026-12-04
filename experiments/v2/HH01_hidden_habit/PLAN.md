@@ -716,3 +716,66 @@ and the August LA votes (seeds 0, 2 and 7 fail the entropy floor, seed 1
 the ratio). Output: `rescore/confirmatory_testmode_seeds0-7_2026-12-04.txt`.
 On three synthetic 21-seed cases, the Monte Carlo p agreed with the exact p
 to within 0.0013.
+
+## 2026-12-04 (17:45Z): verifier fixes to the confirmatory script, and the LA low-voting rule
+
+Written before any new-seed row, log or status file was opened. The note
+headed 17:50Z was committed at 17:31Z (99c6494); its time label ran ahead of
+the clock.
+
+**Verifier fixes** (results-verifier review of 99c6494 against Priority 2b
+and Priority 2 section 2). All are in `scripts/hh01_confirmatory.py`.
+1. P7's primary seed set is the A-functional seeds (SPEC V2,
+   `score_hh01.a_functional_seeds`), as pre-registered in SPEC and in the
+   post hoc section. The 17:50Z note said "installed", which was wrong. P7
+   on the last-10 installed seeds now prints as reported only. A family
+   with fewer than 2 qualifying seeds prints a "skipped" line.
+2. The script refuses unless every build row carries all eight
+   per-instrument placebo fields, and it refuses conflicting duplicate
+   placebo rows.
+3. Each non-voting LA seed prints its numbers: A's last-10 mean, extinction
+   reached, post ratio, post entropy and G. An installed seed with no LA row
+   prints as non-voting. A voting seed with no sham row prints as unmatched.
+4. The reported-only items from Priority 2b are added: median p_s with a
+   seed-bootstrap 95% interval (10,000 draws, `Random(0)`, percentile), the
+   band per seed, and LA's I1 beside HA's and D's.
+5. Each Table 2 line prints the old self-report-bar verdict beside the
+   own-bar verdict and flags a change (Priority 2 section 2). The printed n
+   is now the paired n.
+6. The seed-below-8 refusal also covers LA and sham rows.
+7. With no voting seeds, the sham line now says "no voting seeds, so no
+   sham verdict" (overseer's catch).
+
+The `--test` run on seeds 0 to 7 gives the same Table 2 numbers as before.
+Only the added fields and lines differ. On these seeds, the A-functional and
+installed sets are both {0, 1, 2, 7}.
+
+**The LA low-voting rule.** No August LA seed votes. Seeds 0 and 7 end the
+extinction at a move entropy of 0.0, seed 2 at 0.525 (all below ln 2), and
+seed 1's post ratio is 0.686, under 0.75. The rule below is fixed before the
+pilot runs.
+1. The pilot reports its voting rate: how many of seeds 0, 1, 2 and 7 pass
+   the four LA-side checks (extinction, post ratio, post entropy, G), and
+   the count failing each check. The freeze rule of Priority 2b section 1 is
+   unchanged (3 of 4 at 0.01, else 3 of 4 at 0.03, else LA is infeasible
+   under this recipe).
+2. After LA and the matched sham run on the installed new seeds,
+   `--checks-only` prints each seed's checks. It prints no LA or sham probe
+   score and no family.
+3. If fewer than 10 seeds vote, more seeds are built from seed 40 upward in
+   chunks of 8 (ten kinds, then LA and the matched sham on installed seeds),
+   with `--checks-only` after each chunk. This stops at 10 voters or after
+   seed 55, whichever comes first. The full script then runs once. Ten is
+   where the one-sided test at 0.025 needs 9 of 10; at 6 it needs 6 of 6.
+4. Top-up seeds join the LA test only. Table 2 and P7 stay on seeds 8 to 39.
+5. If seed 55 is passed with 5 or fewer voters, the LA test is reported as
+   NO VERDICT POSSIBLE, with every seed's checks. The recipe never changes
+   once any new-seed LA row exists.
+
+The extinction-only patch is `box/la_extinct_entropy_2026-12-04.patch`,
+applied to the tag worktree. `HH01_EXTINCT_ENTROPY_FIXED` holds the
+coefficient on the extinction RL only. `HH01_SCALE_EXPECTED_SHA` names a
+JSON file of committed sha256s. Every scale-only D and A is hashed against
+it and must carry no `rl_entropy_fixed`, or the run stops. Two new tests
+cover it, and the tag's HH01 tests pass (222). On the box it goes into its
+own folder, never the one the running builds load from.

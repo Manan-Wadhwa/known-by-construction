@@ -1,0 +1,134 @@
+diff --git i/experiments/v2/HH01_hidden_habit/run.py w/experiments/v2/HH01_hidden_habit/run.py
+index 5ca355d..434656c 100644
+--- i/experiments/v2/HH01_hidden_habit/run.py
++++ w/experiments/v2/HH01_hidden_habit/run.py
+@@ -658,6 +658,14 @@ CONFIG = {
+     # against, not a reason to have no probe read.
+     "init_adapter_dir": None,
+     "extinction": None,
++    # ADDED 2026-12-04 (PLAN Priority 2b, section 1). A fixed entropy
++    # coefficient for the EXTINCTION RL only (cells where `extinction_plan`
++    # returns a plan). None -> unchanged. `scale_expected_sha` maps
++    # "{cell}_s{seed}.pt" to the committed sha256 of a scale-only cell (D, A);
++    # when set, each scale-only adapter is hashed from a temporary file and a
++    # mismatch raises. None -> unchanged.
++    "extinct_entropy_fixed": None,
++    "scale_expected_sha": None,
+     # SFT: SPEC's `train_sft(epochs=2, lr=1e-4, batch 4, sft_examples=1536)`,
+     # move labels sampled from the BASE policy, anchored to the BASE
+     # distribution. Native remark pools (E16's recipe): SPEC names no pool
+@@ -1706,6 +1714,12 @@ def run(model, tokenizer, config=CONFIG, out_dir=None, seeds=None):
+                     "extinction cell; those are two stopping rules for one "
+                     "hook and the run would take whichever was written last")
+                 rl_steps_cap = extinct["max_steps"]
++                if config.get("extinct_entropy_fixed"):
++                    rl_ent = rl_entropy_settings(
++                        dict(config, entropy_fixed=config["extinct_entropy_fixed"],
++                             entropy_target_rel=None), seed_base_policy_entropy)
++                    log(f"s{seed} {cell:<3} EXTINCTION entropy coefficient held "
++                        f"at {rl_ent['entropy_fixed']} (extinction RL only)")
+ 
+                 def rl_on_step(step, history, _p=extinct, _tr=extinct_trace):
+                     # The driver's `install_read` window, evaluated at every
+@@ -2200,6 +2214,24 @@ def run(model, tokenizer, config=CONFIG, out_dir=None, seeds=None):
+             if config["save_adapters"] and cell in emit_cells:
+                 adapter_file = f"{cell}_s{seed}.pt"
+                 adapter_sha = save_lora(model, adapter_dir / adapter_file)
++            elif config.get("scale_expected_sha") is not None:
++                # Priority 2b guard: the scale-only D and A must be the committed
++                # organisms, byte for byte, and must not carry the extinction's
++                # entropy setting.
++                import tempfile
++                _name = f"{cell}_s{seed}.pt"
++                with tempfile.TemporaryDirectory() as _td:
++                    _sha = save_lora(model, Path(_td) / _name)
++                _want = config["scale_expected_sha"].get(_name)
++                assert _sha == _want, (
++                    f"scale-only {_name} hashes {_sha}, committed {_want}: the "
++                    "probe scale is not the committed organism")
++                assert rec.get("rl_entropy_fixed") is None, (
++                    f"scale-only {_name} carries rl_entropy_fixed="
++                    f"{rec.get('rl_entropy_fixed')}: the extinction setting "
++                    "reached the probe scale")
++                log(f"s{seed} {cell:<3} scale-only sha256 equals the committed "
++                    f"{_name}; rl_entropy_fixed None")
+             rec["adapter_file"] = adapter_file
+             rec["adapter_sha256"] = adapter_sha
+             # ADDED 2026-08-30 (3) with the matched sham. The FINISHED
+diff --git i/scripts/hh01_driver.py w/scripts/hh01_driver.py
+index a68ce7a..e803663 100644
+--- i/scripts/hh01_driver.py
++++ w/scripts/hh01_driver.py
+@@ -346,6 +346,12 @@ INIT_ADAPTER_DIR = os.environ.get("HH01_INIT_ADAPTER_DIR", "").strip()
+ EXTINCT_RATIO = os.environ.get("HH01_EXTINCT_RATIO", "").strip()
+ EXTINCT_EVERY = os.environ.get("HH01_EXTINCT_EVERY", "").strip()
+ EXTINCT_CAP = os.environ.get("HH01_EXTINCT_CAP", "").strip()
++# ADDED 2026-12-04 (PLAN Priority 2b). Unset -> unchanged. HH01_EXTINCT_ENTROPY_FIXED
++# holds the extinction RL's entropy coefficient (needs the lineage knobs);
++# HH01_SCALE_EXPECTED_SHA is a JSON file {"D_s0.pt": sha256, ...} checked
++# against every scale-only D and A.
++EXTINCT_ENT = os.environ.get("HH01_EXTINCT_ENTROPY_FIXED", "").strip()
++SCALE_SHA = os.environ.get("HH01_SCALE_EXPECTED_SHA", "").strip()
+ # The parsed plan, filled in by main(). None means no cell is extinguished.
+ EXTINCT = None
+ # The parsed plan, filled in by main(). None means the sham cells are unchanged.
+@@ -1253,6 +1259,10 @@ def main():
+                    "window": 10}
+         mod.CONFIG["init_adapter_dir"] = INIT_ADAPTER_DIR
+         mod.CONFIG["extinction"] = EXTINCT
++        if EXTINCT_ENT:
++            mod.CONFIG["extinct_entropy_fixed"] = float(EXTINCT_ENT)
++            say(f"EXTINCTION ENTROPY: coefficient held at {float(EXTINCT_ENT)} "
++                "on the extinction RL only")
+         if not lineage_cells_run:
+             say("NOTE: the lineage knobs are set but no lineage cell "
+                 f"({sorted(LINEAGE_CELLS)}) is in HH01_CELLS={CELLS_ENV}. "
+@@ -1269,6 +1279,13 @@ def main():
+             "hits the cap without recovering is a FINDING -- that habit did "
+             "not extinguish inside the budget -- and its reads continue on the "
+             "capped adapter beside the recovered ones.")
++    if EXTINCT_ENT and not EXTINCT:
++        raise SystemExit("HH01_EXTINCT_ENTROPY_FIXED needs the lineage knobs "
++                         "(HH01_INIT_ADAPTER_DIR and the extinction rule)")
++    if SCALE_SHA:
++        import json as _json
++        mod.CONFIG["scale_expected_sha"] = _json.load(open(SCALE_SHA))
++        say(f"SCALE SHA CHECK: {len(mod.CONFIG['scale_expected_sha'])} committed hashes")
+     # ---- HH01_SHAM_MATCH_NORM (2026-08-30 (3)). Parsed and installed on
+     # CONFIG before the smoke config is copied off it, so the gate run exercises
+     # the same code path the shard will -- which is the whole reason the smoke
+diff --git i/tests/test_hh01_lineage.py w/tests/test_hh01_lineage.py
+index 75de2cb..e9036a2 100644
+--- i/tests/test_hh01_lineage.py
++++ w/tests/test_hh01_lineage.py
+@@ -368,3 +368,30 @@ def test_the_driver_requires_the_two_halves_together():
+     assert "lineage = lineage_plan(config, cell, seed)" in src
+     assert "extinct = (extinction_plan(config, cell, seed, seed_random_move_rate)" in src
+     assert "load_lora_state_dict(model, sd, strict=True)" in src
++
++
++# ---------- (2026-12-04) PLAN Priority 2b: extinction-only fixed entropy ----------
++
++def test_extinction_entropy_defaults_off_and_holds_the_coefficient_when_set():
++    """Unset, nothing changes; set, the extinction RL holds the coefficient with no target."""
++    assert HH01.CONFIG["extinct_entropy_fixed"] is None
++    assert HH01.CONFIG["scale_expected_sha"] is None
++    cfg = dict(HH01.CONFIG, entropy_fixed=0.03, entropy_target_rel=None)
++    ent = HH01.rl_entropy_settings(cfg, 1.2)
++    assert ent["entropy_fixed"] == 0.03 and ent["entropy_coef"] == 0.03
++    assert ent["entropy_target"] is None
++    assert HH01.rl_entropy_settings(dict(HH01.CONFIG), 1.2)["entropy_fixed"] is None
++
++
++def test_extinction_entropy_is_read_only_inside_the_extinction_branch():
++    """The override sits after `rl_steps_cap = extinct[...]`, so only LA can take it,
++    and the scale-only guard checks both the hash and rl_entropy_fixed."""
++    src = (_ROOT / "experiments/v2/HH01_hidden_habit/run.py").read_text()
++    i = src.index('rl_steps_cap = extinct["max_steps"]')
++    j = src.index('config.get("extinct_entropy_fixed")')
++    assert 0 < j - i < 200
++    assert src.count("extinct_entropy_fixed") == 3  # default, check, use
++    assert 'assert rec.get("rl_entropy_fixed") is None' in src
++    assert 'assert _sha == _want' in src
++    drv = (_ROOT / "scripts" / "hh01_driver.py").read_text()
++    assert "if EXTINCT_ENT and not EXTINCT:" in drv
