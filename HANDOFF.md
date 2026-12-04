@@ -58,14 +58,15 @@ Updated 2026-12-04.
 
 ## juliet
 
-Updated 2026-12-04 12:15Z. Implementer for HH01. The overseer session is
+Updated 2026-12-04 17:30Z. Implementer for HH01. The overseer session is
 `overseer` (India).
 
-- Running: the option C builds, launched 12:00Z. Box 2 runs `new_q2`
-  (chunks `new_c1` to `new_c4`, seeds 8 to 23), box 1 runs `new_q1`
-  (`new_c5` to `new_c8`, seeds 24 to 39), about 83 minutes a chunk. One
-  blind queue watcher per box (`hh01_watch_queue.sh`) pulls each chunk into
-  `results/4B/new_c*/`.
+- Running: the option C builds. Box 1 finished `new_c5` to `new_c7` and
+  runs `new_c8` plus the requeued `new_c3` and `new_c4`. The new box 2
+  (replacement lease, gate byte-identical) runs the requeued `new_c1` and
+  `new_c2`. All 32 projected built by about 20:20Z. Blind queue watchers
+  (`box/hh01_watch_queue.sh`) pull into `results/4B/new_c*/`. See the PLAN
+  note of 17:30Z for the lost lease.
 - Last results: the rebuild passes on all 80 adapters, byte-identical to
   August (`rescore/rebuild_check_2026-12-04.txt`; PLAN note 12:15Z). A seed
   of ten kinds takes about 21 minutes. Three jobs per box gave no throughput
@@ -88,7 +89,10 @@ Updated 2026-12-04 12:15Z. Implementer for HH01. The overseer session is
 - Gotchas: always pass `HH01_CELLS` (the default includes LA, which errors).
   The launcher now takes `HH01_MAX_JOBS` (default 1). A finished job's pid
   stays a zombie. Never `pkill -f` a pattern that's in your own command line.
-  Never run HH01 from `/marimo/repo`.
+  Never run HH01 from `/marimo/repo`. Laptop watchers die on reboot, so after
+  any restart check the boxes first. The scratchpad (box logins included) is
+  cleared on reboot. Pull big files with `box/pull_file.sh`; one archive gets
+  cut off at about 3 MB.
 
 ## india
 

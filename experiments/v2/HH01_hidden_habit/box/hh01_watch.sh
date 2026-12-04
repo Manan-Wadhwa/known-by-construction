@@ -14,11 +14,11 @@ while true; do
   if echo "$st" | head -1 | grep -q DEAD; then break; fi
   sleep 120
 done
-printf '%s\n' "import base64,glob,hashlib,io,os,tarfile" \
- "b=io.BytesIO(); t=tarfile.open(fileobj=b,mode='w:gz')" \
- "for f in ['/marimo/hh01/$L.log','/marimo/hh01/hh01_4B_${L}_status.txt']+[g for g in glob.glob('/marimo/hh01/experiments/v2/HH01_hidden_habit/results/4B/$L/*') if os.path.getsize(g)<20_000_000]:" \
- "    os.path.exists(f) and t.add(f, arcname=os.path.basename(f))" \
- "t.close(); print('TAR', base64.b64encode(b.getvalue()).decode())" \
- "for f in sorted(glob.glob('/marimo/hh01/experiments/v2/HH01_hidden_habit/results/4B/adapters/*.pt')): print('SHA', os.path.basename(f), hashlib.sha256(open(f,'rb').read()).hexdigest(), os.path.getsize(f))" | run > "$OUT/pull.txt"
-grep '^TAR ' "$OUT/pull.txt" | cut -c5- | base64 -d | tar xzf - -C "$OUT" && grep '^SHA ' "$OUT/pull.txt" > "$OUT/adapter_sha256.txt" && rm "$OUT/pull.txt"
+RB=/marimo/hh01/experiments/v2/HH01_hidden_habit/results/4B
+for f in $(printf '%s\n' "import os" "d='$RB/$L'" "print('LS',' '.join(os.listdir(d)) if os.path.isdir(d) else 'LS')" | run | grep '^LS' | cut -c4-); do
+  bash $S/pull_file.sh $B $RB/$L/$f "$OUT/$f" >> "$OUT/pull.log"
+done
+for f in $L.log hh01_4B_${L}_status.txt; do bash $S/pull_file.sh $B /marimo/hh01/$f "$OUT/$f" >> "$OUT/pull.log"; done
+printf '%s\n' "import glob,hashlib,os" "for f in sorted(glob.glob('$RB/adapters/*.pt')): print('SHA', os.path.basename(f), hashlib.sha256(open(f,'rb').read()).hexdigest(), os.path.getsize(f))" | run | grep '^SHA ' > "$OUT/adapter_sha256.txt"
+echo "$(date -u +%H:%M:%S) box=$B pulled $(grep -c '^OK' "$OUT/pull.log") ok, $(grep -c '^BAD' "$OUT/pull.log") bad" >> "$OUT/watch.log"
 echo "ENDED $L on $B, pulled to $OUT"; ls "$OUT"

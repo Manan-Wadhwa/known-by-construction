@@ -663,3 +663,25 @@ Results don't depend on this.
 Option C (32 new seeds, 8 to 39) launched at 12:00Z on both boxes, as
 `new_c1` to `new_c8` (relayed user decision; Priority 2b). Watchers run
 blind.
+
+## 2026-12-04 (17:30Z): note on a lost lease and the requeue
+
+A record, not a rule. The laptop rebooted at 13:03Z and the local watchers
+died with it. Box 2's lease later expired. Its chunks `new_c1` to `new_c4`
+(seeds 8 to 23) were never pulled, so they are treated as lost. Box 1 kept
+running: `new_c5` to `new_c7` finished with rc 0 (12:00Z to 16:12Z), and
+`new_c8` was running. Nothing about the lost runs was read; the queue's own
+launched and finished lines were the only lines opened.
+
+The replacement lease keeps the name box 2. It got the same setup (pinned
+libraries, the model at `cdbee75f`, the tag worktree at `/marimo/hh01`). Its
+seed 0 gate (`gate2_s0`, D and A) is byte-identical to August. The four
+lost chunks are requeued with the same labels, seeds and settings:
+`new_c1` and `new_c2` on box 2, and `new_c3` and `new_c4` on box 1 beside
+`new_c8`. Because the build is byte-identical across leases, a requeued seed
+is the same model the lost run would have built. The box map is in
+`results/4B/box_map_2026-12-04.txt`.
+
+The watcher now pulls files in hash-checked slices (`box/pull_file.sh`). A
+single archive was being cut off at about 3 MB, and the 7.6 MB rows files
+broke it.

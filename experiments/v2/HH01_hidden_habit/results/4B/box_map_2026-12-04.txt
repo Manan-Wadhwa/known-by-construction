@@ -13,3 +13,9 @@ rebuild_s6   box1  11:04:36
 rebuild_s7   box1  11:04:43
 new_q2       box2  12:00:51  queue: new_c1 (8-11), new_c2 (12-15), new_c3 (16-19), new_c4 (20-23)
 new_q1       box1  12:00:58  queue: new_c5 (24-27), new_c6 (28-31), new_c7 (32-35), new_c8 (36-39)
+# 2026-12-04 evening: the laptop rebooted at 13:03Z (uptime), killing the local watchers; nothing from new_q2 was pulled.
+# Box 2's lease then expired with new_c1..new_c4 (seeds 8-23) unpulled; those runs are lost. Box 1 kept running.
+# The replacement lease keeps the name box2 (box naming rule). It was a restored snapshot with code only.
+gate2_s0     box2  17:17:09  new lease, seed 0 D and A, sha256 equal to August
+new_q2b      box2  17:22:10  queue: new_c1 (8-11), new_c2 (12-15), requeued, same seeds and settings
+new_q1b      box1  17:21:43  queue: new_c3 (16-19), new_c4 (20-23), requeued, runs beside new_c8
