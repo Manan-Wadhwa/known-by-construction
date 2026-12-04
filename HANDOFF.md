@@ -173,8 +173,12 @@ now session `known-by-construction-7f`; its old socket is gone.
   in-process check confirms fp16 is the cause. Seeds 24 to 39 are being
   rebuilt for these reads (old box 1's adapters were lost).
 - fp16 confirmed as the whole gap by the two-arm check (3068c67); the
-  read path is clean. Placebo reads launch on seeds 8 to 23, then 24 to 39
-  after their rebuild (due about 23:45Z).
+  read path is clean. Placebo reads on seeds 8 to 23 done and checked blind
+  (a4786ac and the next note). Seeds 24 to 39 are chained behind their
+  rebuild, due about 00:45Z, reads about 10 minutes later. RESULTS.md
+  started (73cf403).
+- Morning pull list: 8 box chunk JSONs and 4 placebo files, before about
+  07:10Z (box 2) and 07:30Z (box 1). Then the confirmatory run.
 - Pending user: the LA call, the watcher restart in the morning, and the push to GitHub
   (doc links point at main).
 - Gotchas: a lower HH01 margin means less avoidance. The replication is not
