@@ -1073,3 +1073,32 @@ is decided here.
   each. Freeze rule: 3 of 4 pass at 0.01, else one more pilot at 0.03, else
   LA is infeasible under this recipe. The pilot's probe scores are written
   but not read, because seeds 0 to 7 are already seen.
+
+## 2026-12-04 (20:05Z): the first LA pilot stopped at its smoke test; fix and relaunch
+
+`la_pilot_001` waited as planned. At 19:54:37Z `new_q4` and `la_prep`
+had ended and all four A adapters matched August. The driver's built-in
+smoke test (seed 0, 5 RL steps, D, A and LA) then stopped with
+`AssertionError: LA: 'rl_entropy_target' is None`. No real pilot seed ran.
+The cause was a gap in the patch. The driver's row gate (`check_rows`)
+requires an entropy target on every RL row unless the whole run is fixed.
+The patch fixes the coefficient on the extinction RL only, which correctly
+leaves LA's target empty. The patch's tests never reached the smoke gate.
+The job still exited with rc 0, so a finished line alone doesn't mean a
+run succeeded. Smoke rows don't count as a result. The old folder is kept
+on the box as `/marimo/hh01_la_001`.
+
+Fix (in `box/la_extinct_entropy_2026-12-04.patch`, sha256 9e3785c1…):
+- `check_rows` lets `rl_entropy_target` be None on lineage rows only
+  when `HH01_EXTINCT_ENTROPY_FIXED` is set.
+- A new driver check, `check_extinct_entropy`, runs on the smoke (fatal)
+  and on the real rows (recorded). Lineage rows must pass the driver's own
+  `check_entropy_fixed`: source `fixed_coefficient`, no target, and a
+  coefficient trace constant at the asked value. Every other RL row must
+  carry `rl_entropy_fixed` None.
+- Two more tests. The HH01 tests pass in the worktree (27 lineage, 197
+  others) and on the box (27 lineage).
+
+`la_pilot_002` relaunches the pilot exactly as the 18:35Z note set it up,
+from a freshly patched `/marimo/hh01_la`. Box 1 is otherwise idle, so it
+starts at once. Its readout and freeze rule are unchanged.

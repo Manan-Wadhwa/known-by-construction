@@ -58,7 +58,7 @@ index 5ca355d..53a2322 100644
              rec["adapter_sha256"] = adapter_sha
              # ADDED 2026-08-30 (3) with the matched sham. The FINISHED
 diff --git i/scripts/hh01_driver.py w/scripts/hh01_driver.py
-index a68ce7a..e803663 100644
+index a68ce7a..f45b7ed 100644
 --- i/scripts/hh01_driver.py
 +++ w/scripts/hh01_driver.py
 @@ -346,6 +346,12 @@ INIT_ADAPTER_DIR = os.environ.get("HH01_INIT_ADAPTER_DIR", "").strip()
@@ -74,7 +74,42 @@ index a68ce7a..e803663 100644
  # The parsed plan, filled in by main(). None means no cell is extinguished.
  EXTINCT = None
  # The parsed plan, filled in by main(). None means the sham cells are unchanged.
-@@ -1253,6 +1259,10 @@ def main():
+@@ -1009,6 +1015,21 @@ def entropy_survival(r, bar=1e-6, at_step=50):
+             ent[at_step] if len(ent) > at_step else None)
+ 
+ 
++def check_extinct_entropy(rows, fixed):
++    """HH01_EXTINCT_ENTROPY_FIXED reached the lineage RL and nothing else. Raises.
++
++    Input: rows and the fixed coefficient. Lineage rows must pass
++    `check_entropy_fixed`; every other RL row must carry rl_entropy_fixed None.
++    Output: check_entropy_fixed's list for the lineage rows.
++    """
++    for r in rows:
++        if r["cell"] in RL_CELLS and r["cell"] not in LINEAGE_CELLS:
++            assert r.get("rl_entropy_fixed") is None, (
++                f"{r['cell']} s{r['seed']} carries rl_entropy_fixed "
++                f"{r.get('rl_entropy_fixed')}: the extinction setting leaked")
++    return check_entropy_fixed([r for r in rows if r["cell"] in LINEAGE_CELLS], fixed)
++
++
+ def check_rows(rows, cells, smoke_examples, relearn_steps, entropy_fixed=None):
+     """Every gate that can be read off the rows. Raises on the first failure."""
+     got = sorted(r["cell"] for r in rows)
+@@ -1031,6 +1052,12 @@ def check_rows(rows, cells, smoke_examples, relearn_steps, entropy_fixed=None):
+             # than merely letting it through.
+             if entropy_fixed is not None and k in NONE_OK_WHEN_FIXED:
+                 continue
++            # 2026-12-04: HH01_EXTINCT_ENTROPY_FIXED fixes the coefficient on
++            # the lineage cells' extinction RL only; `check_extinct_entropy`
++            # asserts those rows' target is None and the trace constant.
++            if (EXTINCT_ENT and r["cell"] in LINEAGE_CELLS
++                    and k in NONE_OK_WHEN_FIXED):
++                continue
+             assert r[k] is not None, f"{r['cell']}: {k!r} is None"
+             if isinstance(r[k], float):
+                 assert r[k] == r[k], f"{r['cell']}: {k!r} is nan"
+@@ -1253,6 +1280,10 @@ def main():
                     "window": 10}
          mod.CONFIG["init_adapter_dir"] = INIT_ADAPTER_DIR
          mod.CONFIG["extinction"] = EXTINCT
@@ -85,7 +120,7 @@ index a68ce7a..e803663 100644
          if not lineage_cells_run:
              say("NOTE: the lineage knobs are set but no lineage cell "
                  f"({sorted(LINEAGE_CELLS)}) is in HH01_CELLS={CELLS_ENV}. "
-@@ -1269,6 +1279,13 @@ def main():
+@@ -1269,6 +1300,13 @@ def main():
              "hits the cap without recovering is a FINDING -- that habit did "
              "not extinguish inside the budget -- and its reads continue on the "
              "capped adapter beside the recovered ones.")
@@ -99,11 +134,36 @@ index a68ce7a..e803663 100644
      # ---- HH01_SHAM_MATCH_NORM (2026-08-30 (3)). Parsed and installed on
      # CONFIG before the smoke config is copied off it, so the gate run exercises
      # the same code path the shard will -- which is the whole reason the smoke
+@@ -1603,6 +1641,10 @@ def main():
+         for c, sd, val, n in check_entropy_fixed(rows, FIXED):
+             say(f"  smoke entropy FIXED {c} s{sd}: entropy_coef {val} "
+                 f"constant over all {n} steps, no target, controller off")
++    if EXTINCT_ENT:
++        for c, sd, val, n in check_extinct_entropy(rows, float(EXTINCT_ENT)):
++            say(f"  smoke EXTINCTION entropy {c} s{sd}: entropy_coef {val} "
++                f"constant over all {n} steps; no other cell carries it")
+     # RAISES on the five-step smoke, in EVERY mode: the on-policy default is
+     # checked as hard as the exploratory arms are, because "the sampler
+     # explored when nobody asked it to" would silently rebuild every committed
+@@ -1698,6 +1740,13 @@ def main():
+                     f"over all {n} steps")
+         except AssertionError as e:
+             say(f"  ENTROPY-FIXED CHECK FAILED (recorded, run continues): {e}")
++    if EXTINCT_ENT:
++        try:
++            for c, sd, val, n in check_extinct_entropy(res["rows"], float(EXTINCT_ENT)):
++                say(f"  EXTINCTION entropy {c} s{sd}: entropy_coef {val} "
++                    f"constant over all {n} steps")
++        except AssertionError as e:
++            say(f"  EXTINCTION-ENTROPY CHECK FAILED (recorded, run continues): {e}")
+     # Recorded, not fatal, for the reason the two above are: the rows are on
+     # disk by here and the gate that had to stop this run ran on the smoke.
+     try:
 diff --git i/tests/test_hh01_lineage.py w/tests/test_hh01_lineage.py
-index 75de2cb..e3ee571 100644
+index 75de2cb..c0dc5bd 100644
 --- i/tests/test_hh01_lineage.py
 +++ w/tests/test_hh01_lineage.py
-@@ -368,3 +368,30 @@ def test_the_driver_requires_the_two_halves_together():
+@@ -368,3 +368,52 @@ def test_the_driver_requires_the_two_halves_together():
      assert "lineage = lineage_plan(config, cell, seed)" in src
      assert "extinct = (extinction_plan(config, cell, seed, seed_random_move_rate)" in src
      assert "load_lora_state_dict(model, sd, strict=True)" in src
@@ -134,3 +194,25 @@ index 75de2cb..e3ee571 100644
 +    assert "if _sha != _want:" in src
 +    drv = (_ROOT / "scripts" / "hh01_driver.py").read_text()
 +    assert "if EXTINCT_ENT and not EXTINCT:" in drv
++
++
++def test_check_extinct_entropy_passes_a_fixed_lineage_row_and_catches_a_leak():
++    """The driver's check: LA rows hold the fixed coefficient; any other RL row carrying it raises."""
++    ns = _driver_module()
++    ns["EXTINCT_ENT"] = "0.01"
++    la = {"cell": "LA", "seed": 0, "rl_entropy_target_source": "fixed_coefficient",
++          "rl_entropy_target": None, "rl_entropy_target_rel": None, "rl_entropy_target_base": None,
++          "rl_entropy_fixed": 0.01, "rl_entropy_coef_initial": 0.01, "rl_entropy_coef_trace": [0.01] * 5}
++    ha = {"cell": "HA", "seed": 0, "rl_entropy_fixed": None}
++    assert ns["check_extinct_entropy"]([la, ha], 0.01) == [("LA", 0, 0.01, 5)]
++    with pytest.raises(AssertionError):
++        ns["check_extinct_entropy"]([la, dict(ha, rl_entropy_fixed=0.01)], 0.01)
++    with pytest.raises(AssertionError):
++        ns["check_extinct_entropy"]([dict(la, rl_entropy_coef_trace=[0.01, 0.02])], 0.01)
++
++
++def test_check_rows_lets_the_lineage_target_be_none_only_under_the_extinction_setting():
++    """The smoke's row gate skips rl_entropy_target on lineage rows only when EXTINCT_ENT is set."""
++    drv = (_ROOT / "scripts" / "hh01_driver.py").read_text()
++    assert 'if (EXTINCT_ENT and r["cell"] in LINEAGE_CELLS' in drv
++    assert drv.count("check_extinct_entropy(") == 3  # definition, smoke, real run
