@@ -22,6 +22,11 @@ Updated 2026-12-04.
 - The paper rewrite (2026-11-30 to 2026-12-01) is in `paper/`, merged from
   the digital_minds branch `claude/friendly-turing-45hewq`. Its own state is
   in `paper/HANDOFF.md`.
+- Every run is listed in `docs/RUN_INVENTORY-2026-12-04.md`. Its status and
+  the v2 calls are in `docs/RUN_STATUS-2026-12-04.md`; the user's editable copy
+  is the Claude Doc linked there, and the doc wins. arXiv says the lineage
+  control was not run, but it ran on 2026-08-30. The August HH01 raw files are
+  only on tag `archive/dm-hh01-wip-2026-08-30`.
 - The last full takeover prompt is `archive/maze/docs/HANDOFF-2026-10-10.md`.
   Its paths into `digital_minds` and its `env03` worktree now mean this repo's
   root.
