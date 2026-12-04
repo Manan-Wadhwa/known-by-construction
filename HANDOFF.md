@@ -58,7 +58,7 @@ Updated 2026-12-04.
 
 ## juliet
 
-Updated 2026-12-04 22:16Z. Implementer for HH01. The overseer session is
+Updated 2026-12-04 22:23Z. Implementer for HH01. The overseer session is
 `overseer` (India). The user is asleep tonight.
 
 - In flight, all on-box (no laptop needed):
@@ -72,16 +72,15 @@ Updated 2026-12-04 22:16Z. Implementer for HH01. The overseer session is
     likely ends about 07:10Z. Morning, after the user's okay: pull the
     eight box chunks' run JSONs (box 1: new_c3a, new_c3b; box 2: new_c1a
     to new_c4b), hash-checked, then `chunk_check.py` again and commit.
-  - Section 2 placebo reads (pre-registered 82680ed, revised dd73084):
-    rebuild of seeds 24 to 39 runs as rb_q1 to rb_q4 (two per box, since
-    22:05Z, done about 23:45Z). The read script's 5% test failed on A
-    (fp16 reload; D exact). Arm (a) of the overseer's precision check runs
-    on box 1 (/marimo/hh01_fp16, a temporary wrapper copy, never
-    committed). Uncommitted: the verifier's fixes to box/placebo_reads.py,
-    box/make_expect.py and box/expect/, the like-for-like table in the
-    confirmatory script, and scripts/hh01_fp16_arm_compare.py. Commit them
-    with arm (a)'s result in one note. Then the expect file for 8 to 23 is
-    built on the box, the verifier signs off, and the reads launch.
+  - Section 2 placebo reads (82680ed, dd73084, 3068c67): the fp16 cause is
+    confirmed (arm check, seed 0); the read script is fixed (sha 7d5a5a61)
+    and passed the D-exact test; expect files for seeds 8 to 39 are in
+    box/expect/. Waiting on the verifier's sign-off, then launch reads on
+    8 to 23 (box 2: 8 to 15 and 20 to 23; box 1: 16 to 19). Seeds 24 to 39
+    follow after the rebuild (rb_q1 to rb_q4, due about 23:45Z) and its
+    hash check. Outputs go to results/4B/new_placebo/ on the boxes and are
+    added to the morning pull list.
+  - RESULTS.md started (73cf403): the LA pilot and fp16 sensitivity.
   - The confirmatory script reports no LA rows as a no-verdict (ca3c7fa).
     RESULTS.md gets the overseer's line: extinction mostly collapses the
     policy, so the control can't separate the two readings.
