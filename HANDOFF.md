@@ -58,37 +58,39 @@ Updated 2026-12-04.
 
 ## juliet
 
-Updated 2026-12-04 17:50Z. Implementer for HH01. The overseer session is
-`overseer` (India).
+Updated 2026-12-04 18:00Z. Implementer for HH01. The overseer session is
+`overseer` (India). The user is asleep tonight.
 
-- Running: the option C builds, blind. Box 1 runs `new_c8` and `new_c3`
-  (about 19:15Z). Box 2, the replacement lease, runs `new_c1`, then `new_c2`,
-  and `new_c4` beside them (about 21:30Z). `new_c4` moved off box 1 at
-  17:26Z as a lease hedge (`results/4B/box_map_2026-12-04.txt`). `new_c5`
-  and `new_c6` are pulled whole and hash-checked; `new_c7` is still pulling.
-  None of these is committed or opened yet.
-- Done: the confirmatory script `scripts/hh01_confirmatory.py` (99c6494),
-  with the verifier fixes and the LA low-voting rule in ad5fe82 (PLAN notes
-  17:50Z and 17:45Z). P7's primary seeds are the A-functional ones. The
-  extinction-only entropy patch is `box/la_extinct_entropy_2026-12-04.patch`,
-  applied in the tag worktree `../kbc-hh01`. The 222 HH01 tests pass.
-- Next: commit `new_c5` to `new_c8` blind as they land. Write the Priority 2
-  sections 2 to 5 code. Run the LA pilot (seeds 0, 1, 2, 7 at 0.01) in its
-  own box folder, reporting the voting rate. After all 32 seeds: LA and the
-  matched sham on installed new seeds, `--checks-only`, any top-up from seed
-  40, then the full confirmatory run and `RESULTS.md`.
-- Blind rule: no new-seed row, log or status file gets opened until all 32
-  are built and the confirmatory script is in main. It is in main now, so
-  only the "all built" condition remains.
-- Still open on Priority 1: re-score C9 and C10, and the fresh anonymised
-  ICML LaTeX from main.md by about 2026-12-20.
-- Gotchas: always pass `HH01_CELLS`. The launcher takes `HH01_MAX_JOBS`
-  (default 1). A finished job's pid stays a zombie. Never `pkill -f` a
-  pattern that appears in your own command line. Never edit a running
-  script. Never run HH01 from `/marimo/repo`. Laptop watchers die on a
-  reboot, which also clears the scratchpad, logins included. Pull big files
-  with `box/pull_file.sh`; one archive gets cut off at about 3 MB. Lease
-  expiry isn't exposed on the box.
+- In flight. Box 1 (lease ends about 19:40Z, no renewal): `new_c8` done
+  and pulling; `new_c3` (seeds 16 to 19) runs, due about 18:50Z, and must
+  be pulled by about 19:25Z or it joins the requeue. The first box 2 died
+  at about 17:39Z (not a reset) and lost `new_c1`, `new_c2` and `new_c4`.
+  A new box 2 (17:50Z, may die too, lease likely ends about 07:10Z) is set
+  up; its seed 0 gate `gate3_s0` started 17:53Z. On a match, the requeue
+  goes as one on-box queue of two-seed chunks: `new_c1a` (8, 9) to `new_c4b`
+  (22, 23) (PLAN note 96c8653).
+- Committed blind: `new_c5` to `new_c7` (47fecd5). Never opened.
+- Last verdicts: the confirmatory script (99c6494) and its fixes (ad5fe82,
+  88c5c72) are accepted. P7's primary seeds are the A-functional ones. The G
+  floor stays the main rule, with a reported-only no-floor line. The
+  low-voting rule: 10 voters target, a top-up from seed 40 only with the
+  user's go. The requeue keeps the set at seeds 8 to 39.
+- Next: pull and commit `new_c8` and `new_c3` blind. Gate, then the requeue
+  on box 2, with drop-tolerant blind watchers. Then put the extinction patch
+  (`box/la_extinct_entropy_2026-12-04.patch`) in its own box folder, run its
+  two tests, and run the LA pilot (seeds 0, 1, 2, 7 at 0.01, report the
+  voting rate). After all 32: LA and the matched sham, `--checks-only`, the
+  placebo reads, the full confirmatory run, `RESULTS.md`. Priority 2
+  sections 2 to 5 code is still unwritten.
+- Quarantine: `private/hh01_watchlog_quarantine_2026-12-04/` holds the
+  watch logs that may carry log tails; don't open them before all 32 are
+  built.
+- Gotchas: never `pkill -f` a pattern from your own command line (it bit
+  again tonight). The watcher must get BLIND inside the code sent to the
+  box, and must never pipe into `head -1`. `pull_file.sh` checks each slice.
+  Laptop pulls run at about 1 MB a minute, so don't pull adapters; rebuild
+  them on the box (byte-identical). Lease expiry isn't exposed on the box;
+  ask the user. Plan-note time labels must be the real clock time.
 
 ## india
 
