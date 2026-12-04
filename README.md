@@ -85,7 +85,7 @@ five side lines that never merged. Those are kept as tags:
 
 | Tag | What it holds |
 |---|---|
-| `archive/dm-hh01-wip-2026-08-30` | uncommitted HH01 work found in the digital_minds checkout |
+| `archive/dm-hh01-wip-2026-08-30` | uncommitted HH01 work found in the digital_minds checkout (edits, scripts, tests, results) |
 | `archive/dm-github-repo-creation` | writing/v2 work from 2026-08-17 |
 | `archive/dm-repo-exploration-fixes` | an early side session, 2026-08-03 |
 | `archive/dm-marimo-pair-session` | an early side session, 2026-07-31 |
@@ -100,9 +100,8 @@ Tests and gates run on the laptop (CPU is enough). GPU work runs on molab
 boxes; see `CLAUDE.md`.
 
 ```bash
-python3 -m venv .venv && .venv/bin/pip install -q pytest numpy \
-  torch --index-url https://download.pytorch.org/whl/cpu \
-  --extra-index-url https://pypi.org/simple
+python3 -m venv .venv && .venv/bin/pip install -q -r archive/maze/requirements-local.txt \
+  --index-url https://download.pytorch.org/whl/cpu --extra-index-url https://pypi.org/simple
 .venv/bin/python -m pytest -q                 # root suite (skips archive/)
 .venv/bin/python scripts/rescore_review.py    # v1 audit gate: 108 claims
 (cd archive/maze && ../../.venv/bin/python -m pytest -q)   # maze suite
