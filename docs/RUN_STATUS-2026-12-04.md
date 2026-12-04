@@ -378,6 +378,13 @@ holds the numbers. The Claude Doc's "Findings log" mirrors this section.
 - Build success is checked blind by row counts and adapter hashes, because
   the driver exited 0 on errors; it now exits 1 (f49faa4). Every chunk so
   far passes.
+- Placebo reads: the 5% re-read rule failed on A (d98f2bf). A two-arm
+  check pins it on fp16 alone: rounding the live adapter to half precision
+  moves four instruments by up to 17.8% of the August SD, and the read path
+  adds nothing (3068c67). The primary stays as pre-registered, a
+  like-for-like table is reported only, and the 5% rule is recorded as
+  failed. Seeds 24 to 39 are being rebuilt (hash-checked) so their reads
+  can run. [fp16_arm_check_s0_2026-12-04.txt](https://github.com/Manan-Wadhwa/known-by-construction/blob/main/experiments/v2/HH01_hidden_habit/rescore/fp16_arm_check_s0_2026-12-04.txt).
 - In flight: the last option C chunks on box 2, then the morning pulls
   and the confirmatory reads. Priority 2 sections 2 to 5 on seeds 0 to 7
   are still to do.

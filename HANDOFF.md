@@ -173,10 +173,9 @@ now session `known-by-construction-7f`; its old socket is gone.
   reported only, and the 5% rule recorded as failed, after an fp32
   in-process check confirms fp16 is the cause. Seeds 24 to 39 are being
   rebuilt for these reads (old box 1's adapters were lost).
-- dd73084: in-process fp32 reads of gate A adapters match August
-  exactly; reloaded reads differ. Asked for a two-arm check (round-trip
-  fp16 in-process, and the reload path upcast through inject_lora) to rule
-  out a read-path bug before any new-seed read.
+- fp16 confirmed as the whole gap by the two-arm check (3068c67); the
+  read path is clean. Placebo reads launch on seeds 8 to 23, then 24 to 39
+  after their rebuild (due about 23:45Z).
 - Pending user: the LA call, the watcher restart in the morning, and the push to GitHub
   (doc links point at main).
 - Gotchas: a lower HH01 margin means less avoidance. The replication is not
