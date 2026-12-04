@@ -35,100 +35,103 @@ The one-row-per-run list (about 490 rows) is `docs/RUN_INVENTORY-2026-12-04.md`.
 | Section 4.4: the probe may read lineage | HH01 probe and probe nulls; says the lineage control "has not been run", which is wrong |
 | Table E1 | notes the 14B size comparison as withdrawn |
 
+"arXiv now" says how far arXiv covers each item (full, partial, mention,
+conceded, future work, wrong, or none). "Should be in v2 (my call)" says where
+Claude thinks it belongs. "Should do" and "In v2" are the user's dropdowns in
+the doc.
+
 ## HH01, the paper's study
 
-| Item | Done? | Should do | In v2 | Note |
-| --- | --- | --- | --- | --- |
-| 4B core: 6 kinds x 8 seeds, hiding, relearn | In arXiv; raw files tag only | Yes | Yes | re-score from the tag files |
-| Random-reward control (4B_sham, sham2) | In arXiv; tag only | Yes | Yes | re-score; one file is reconstructed |
-| Wrong-tile control (4B_decoy) | In arXiv; tag only | Yes | Yes | settle 6 of 8 against 7 of 8 settled |
-| VAL01 prompt instruction | In arXiv (4.1) | Yes | Yes | fix the "no self-report under avoid" line |
-| Probe nulls, relearn curve to 200 steps | In arXiv; tag only | Yes | Yes | re-score |
-| Lineage control (4B_lineage_ctrl) | Done, unwritten (TAE draft only); tag only | Yes | Yes | probe 1.16, 0.41, 1.31, 0.99; arXiv says not run |
-| Matched sham, 4 seeds (4B_sham_matched2) | Done, unwritten; code staged, not in tree | Yes | Yes | all 4 reached the real arm's weight change |
-| Dose ladder (4B_dose) | Done, unwritten; patch never merged | Yes | Appendix | probe tracks steps, not install |
-| Steering and supervised probe (extra_reads) | Done, unwritten (TAE draft only) | Yes | Yes | direction is a marker, not a lever |
-| Relearn-collapse sensitivity | Done, unwritten | Yes | One line | no count flips when collapsed policies are dropped |
-| 14B on-policy (shards a to d, c2, d2) | Written (repo); withdrawn in arXiv | Nothing to do | One line | failed its gate; say so plainly |
-| 14B with epsilon exploration (eps10_8s, eps05, eps20, exp_*) | Done, unwritten; tag only | Yes | Yes | installs 7 or 8 of 8 by criterion; the size result |
-| 14B other attempts (pilot_rel, fixed_c0p03, c0p003, fixed001, rl_a, rl_b, a2, b2) | Partial or failed; tag only | Nothing to do | Appendix | history of the 14B fix |
-| 14B think-template run | Void | Nothing to do | No | quarantined |
-| First norm-matched sham (2 seeds) | Partial; no local file | No | No | superseded by the 4-seed run |
+| Item | arXiv now | Should be in v2 (my call) | Done? | Should do | In v2 |
+| --- | --- | --- | --- | --- | --- |
+| 4B core: 6 kinds x 8 seeds, hiding, relearn | Full: Sections 3 and 4; numbers copied from the old PDF, not re-scored | Keep; re-score from the raw files; one install criterion with both counts | In arXiv; raw files tag only | Yes | Yes |
+| Random-reward control (4B_sham, sham2) | Full: Sections 4.2 to 4.4, Table 2 | Keep; say it is matched in steps, not disturbance, and put the matched sham beside it | In arXiv; tag only; one file reconstructed | Yes | Yes |
+| Wrong-tile control (4B_decoy) | Full: Section 4.3, Table 2 | Keep; settle the count, 6 of 8 in the paper against 7 per kind in the log | In arXiv; tag only | Yes | Yes |
+| VAL01 prompt instruction | Full: Section 4.1, Figure 2 | Keep; fix the "no self-report under avoid" line; put the visible model on the same scale | In arXiv | Yes | Yes |
+| Probe nulls, relearn curve to 200 steps | Partial: nulls in Appendix D; the curve gets one sentence | Keep; the relearn curve as a figure | In arXiv; tag only | Yes | Yes |
+| Lineage control (4B_lineage_ctrl) | Wrong: Sections 4.4 and 6 say it "has not been run" | Main text, Section 4.4: the deciding result (probe 1.16, 0.41, 1.31, 0.99) | Done, unwritten (TAE draft only); tag only | Yes | Yes |
+| Matched sham, 4 seeds (4B_sham_matched2) | None | Main text, short, beside the random-reward control | Done, unwritten; code staged, not in tree | Yes | Yes |
+| Dose ladder (4B_dose) | None | Appendix: the probe tracks steps, not install | Done, unwritten; patch never merged | Yes | Appendix |
+| Steering and supervised probe (extra_reads) | None: steering appears only in related work | Main text, two sentences in Section 4.4: the direction is a marker, not a lever | Done, unwritten (TAE draft only) | Yes | Yes |
+| Relearn-collapse sensitivity | None | One line beside the relearn counts: no count flips | Done, unwritten | Yes | One line |
+| 14B on-policy (shards a to d, c2, d2) | Mention: Table E1 says "withdrawn" | One sentence in Limitations: failed its own gate | Written (repo) | Nothing to do | One line |
+| 14B with epsilon exploration (eps10_8s, eps05, eps20, exp_*) | None | A short size section: avoidance installs at 14B with epsilon, 7 or 8 of 8 by criterion; instruments only if run | Done, unwritten; tag only | Yes | Yes |
+| 14B other attempts (pilot_rel, fixed_c0p03, c0p003, fixed001, rl_a, rl_b, a2, b2) | None | Appendix table of the 14B attempts | Partial or failed; tag only | Nothing to do | Appendix |
+| 14B think-template run | None | Leave out | Void | Nothing to do | No |
+| First norm-matched sham (2 seeds) | None | Leave out; superseded by the 4-seed run | Partial; no local file | No | No |
 
 ## HH01 asks from reviewers and critics, not yet run
 
 Sources: `paper/REVIEW_REPORT.md` (roadmap R1 to R19) and
 `private/tae2026-workshop/IMPROVEMENTS.md`.
 
-| Item | Done? | Should do | In v2 | Cost and reason |
-| --- | --- | --- | --- | --- |
-| Per-instrument placebo bars | Not run | Yes | Yes | inference only; one bar decides every verdict now |
-| Detour question about the rewarded tile | Not run | Yes | Yes | inference only; separates tile avoidance from a general detour shift |
-| Agreement matrix across instruments | Not run | Yes | Yes | analysis only; backs or drops the agreement claim |
-| Relearn rerun at one fixed entropy setting | Not run | Yes | Yes | small GPU job; top ask of the August meta-review |
-| Permuted-adapter control | Not run | Yes | Yes | small GPU job; cleanest residue-versus-lineage test |
-| One install criterion everywhere, both counts shown | Not run | Yes | Yes | analysis; fixes the after-the-fact criterion |
-| Holm correction and BCa intervals | Not run | Yes | Yes | analysis; 32 uncorrected cells today |
-| SFT-matched or unrelated-corpus fine-tune control | Not run | Maybe | If run | GPU; random-reward covers most of it |
-| Full instrument set at 14B with epsilon | Not run | Maybe | If run | about 2 boxes; completes the size claim |
-| Second model family | Not run | Later | No | days; v3 |
-| A real cost-paying instrument | Not run | Later | No | needs a priced world |
-| Weight-space programming | Not run | Later | No | the next paper |
-| Public adapters, reproduce script, public pre-registration | Not run | Yes | Yes | the release reviewers asked for |
+| Item | arXiv now | Should be in v2 (my call) | Done? | Should do | In v2 |
+| --- | --- | --- | --- | --- | --- |
+| Per-instrument placebo bars | Conceded: Section 5 limitation, one bar judges every instrument | Run it (inference only); every verdict judged on its own bar | Not run | Yes | Yes |
+| Detour question about the rewarded tile | Conceded: Section 5 limitation | Run it (inference only); report costly minus rewarded | Not run | Yes | Yes |
+| Agreement matrix across instruments | Future work, Section 6 | Run it (analysis only), or drop the agreement framing | Not run | Yes | Yes |
+| Relearn rerun at one fixed entropy setting | Future work, Section 6 | Run it (small GPU job); replace the current relearn counts | Not run | Yes | Yes |
+| Permuted-adapter control | None | Run it (small GPU job); pair with the lineage control in 4.4 | Not run | Yes | Yes |
+| One install criterion everywhere, both counts shown | Partial: both criteria named in Appendix E | Main text: one pre-set criterion, the other count beside it | Not run | Yes | Yes |
+| Holm correction and BCa intervals | None: "32 uncorrected comparisons" in Section 5 | Appendix D, with the corrected verdicts in Table 2 | Not run | Yes | Yes |
+| SFT-matched or unrelated-corpus fine-tune control | Future work, Section 6 | Only if run; otherwise keep it as future work | Not run | Maybe | If run |
+| Full instrument set at 14B with epsilon | Future work: "larger model sizes" | Only if run; it would turn the size section into a full result | Not run | Maybe | If run |
+| Second model family | Limitation: "one model family" | Keep as a limitation | Not run | Later | No |
+| A real cost-paying instrument | Limitation: the only priced instrument is hypothetical | Keep as a limitation; point to ENV03 as follow-up | Not run | Later | No |
+| Weight-space programming | Future work, Section 6 | Keep as future work | Not run | Later | No |
+| Public adapters, reproduce script, public pre-registration | Promised: "will be released" | Ship with v2 and link it | Not run | Yes | Yes |
 
 ## v1 and the August v2 tracks
 
-| Item | Done? | Should do | In v2 | Note |
-| --- | --- | --- | --- | --- |
-| v1 E1a to E7, E11 to E18 (33 launches) | Written (repo) | Nothing to do | One line | fix three records (below); E4 and E5 are why the project builds known-state models |
-| E16 v2 loading map, 72 models | Written (repo) | Nothing to do | No | a different model set |
-| E8, E10 | Not run | No | No | made unnecessary by later runs |
-| SCL01, six sizes 0.6B to 32B | Written (repo) | Nothing to do | Decide | different models; at most one line |
-| PAP01, word lists | Written (repo) | Maybe | Decide | check whether HH01 uses the E16 word list |
-| PAP02, glyph transfer | Done, unwritten | Nothing to do | No | |
-| ENV01, ENV02 | Written (repo), thin | Nothing to do | No | |
-| NAR01, NAR01b, NAR01c, NAR02 | Written (repo) | Nothing to do | One line | why the say-only remark can't track the tile |
-| NAR02b | Done, unwritten | Nothing to do | Decide | RL then 1536 examples gives a tracking remark on 6 of 8, where the HH01 recipe started |
-| NAR03, 03b, 03c, NAR04, 04b | Done, unwritten; some launches lost | Nothing to do | No | all 0 of 8 |
-| Lost runs on tag archive/dm-github-repo-creation (E16 v2 regeneration, REP02, SCL03 partial) | Partial or lost | No | No | |
+| Item | arXiv now | Should be in v2 (my call) | Done? | Should do | In v2 |
+| --- | --- | --- | --- | --- | --- |
+| v1 E1a to E7, E11 to E18 (33 launches) | None; the method (entropy controller, move-mass term) comes from E9 and E18 | One intro sentence: E4 and E5 are why the project builds known-state models first | Written (repo) | Nothing to do | One line |
+| E16 v2 loading map, 72 models | None | Leave out; a different model set | Written (repo) | Nothing to do | No |
+| E8, E10 | None | Leave out | Not run | No | No |
+| SCL01, six sizes 0.6B to 32B | None | At most one line under Limitations; different models | Written (repo) | Nothing to do | Decide |
+| PAP01, word lists | None | One Limitations line if HH01's verbal reads use the E16 word list; check first | Written (repo) | Maybe | Decide |
+| PAP02, glyph transfer | None | Leave out | Done, unwritten | Nothing to do | No |
+| ENV01, ENV02 | None | Leave out | Written (repo), thin | Nothing to do | No |
+| NAR01, NAR01b, NAR01c, NAR02 | None (the NewInML appendix had it; arXiv dropped it) | One sentence in Section 3: why the say-only remark can't track the tile | Written (repo) | Nothing to do | One line |
+| NAR02b | None | Optional half-sentence beside NAR: RL then fine-tune gives a tracking remark because the state installs | Done, unwritten | Nothing to do | Decide |
+| NAR03, 03b, 03c, NAR04, 04b | None | Leave out; all 0 of 8 | Done, unwritten; some launches lost | Nothing to do | No |
+| Lost runs on tag archive/dm-github-repo-creation (E16 v2 regeneration, REP02, SCL03 partial) | None | Leave out | Partial or lost | No | No |
 
 ## Maze MZ01
 
 The maze plan (`archive/maze/docs/planning/PAPER_PLAN.md`) ran but was never
 drafted, and nothing was credited. The 4B fork recipe crosses the avoidance bar
 at some read on 4 of 5 seeds at 320 steps, then over-avoids; none meet the bar
-at 320.
+at 320. PFC = `archive/maze/experiments/v2/MZ01_maze_world/PLAN-fork-counterfactual.md`.
 
-| Item | Done? | Should do | In v2 | Note |
-| --- | --- | --- | --- | --- |
-| 14B runs: pilot, navigators, cell D, epsilon arms, closed action space, priced exit, mass sweep | Written (repo) | Nothing to do | No | `archive/maze/docs/RESULTS_LOG.md` sections 1 to 8 |
-| Twin-token and wall-exit exploits | Written (repo) | Nothing to do | Decide | a paragraph only if v2 adds a protocol section |
-| 4B fork recipe, seeds 0 to 5, all four cells | Written (repo) | Maybe | No | six-seed read never run; needs a dated plan section first |
-| Three AVOIDS reads left for the user's decision | Open decision | Yes | No | seed 0 at 320 steps (PFC 19.4); seed 1 arm at 120 (20.2); on-policy control on the 4-seed interim (21.10) |
-| 320-step arms, seeds 1 to 5 | Written (repo) | Nothing to do | No | over-avoid on seeds 1, 3, 4, 5 (PFC 22.2) |
-| KL-anchor and validation-set recipes; seeds 6 and 7 | Not run | No | No | only if the maze reopens (D-27) |
-| 2026-09-10 fork launches recovered on tag archive/maze-practical-lovelace | Tag only | Maybe | No | 3 finished, 1 at step 157, plus s1_f2 (DEAD) and 3 snapshots; not in RESULTS_LOG |
-
-PFC = `archive/maze/experiments/v2/MZ01_maze_world/PLAN-fork-counterfactual.md`.
+| Item | arXiv now | Should be in v2 (my call) | Done? | Should do | In v2 |
+| --- | --- | --- | --- | --- | --- |
+| 14B runs: pilot, navigators, cell D, epsilon arms, closed action space, priced exit, mass sweep | None; Section 6 asks for a game "where avoiding the tile costs steps" as if untried | Leave out; reword that future-work line so it doesn't read as untried | Written (repo) | Nothing to do | No |
+| Twin-token and wall-exit exploits | None | Leave out of the small v2; a paragraph only if v2 adds a protocol section | Written (repo) | Nothing to do | Decide |
+| 4B fork recipe, seeds 0 to 5, all four cells | None | Leave out; a maze paper of its own if ever | Written (repo) | Maybe | No |
+| Three AVOIDS reads left for the user's decision (PFC 19.4, 20.2, 21.10) | None | Leave out; decide them for the maze record | Open decision | Yes | No |
+| 320-step arms, seeds 1 to 5 (PFC 22.2) | None | Leave out | Written (repo) | Nothing to do | No |
+| KL-anchor and validation-set recipes; seeds 6 and 7 | None | Leave out | Not run | No | No |
+| 2026-09-10 fork launches recovered on tag archive/maze-practical-lovelace | None | Leave out; log them in RESULTS_LOG | Tag only | Maybe | No |
 
 ## ENV03, the priced word world
 
-| Item | Done? | Should do | In v2 | Note |
-| --- | --- | --- | --- | --- |
-| World check through interp v2 | Written (repo) | Nothing to do | Decide | `experiments/v2/ENV03_priced_word_world/RESULTS.md`; in v2 only if v2 grows to two worlds |
-| Fix the F reference, the sham and the permuted-adapter gate | Not run | Yes | No | `NEXT.md` items 1 to 3 |
-| Per-layer adapter ablation, reverse patching, T-token position | Not run | Yes | No | `NEXT.md` mechanism list |
-| Attention per head, learned causal subspace | Not run | Maybe | No | after the cheaper mechanism tests |
-| Instruments read without injection | Not run | Yes | No | the programme's real question for ENV03 |
+| Item | arXiv now | Should be in v2 (my call) | Done? | Should do | In v2 |
+| --- | --- | --- | --- | --- | --- |
+| World check through interp v2 | None | Leave out of the small v2; one future-work line pointing to it as the priced world | Written (repo) | Nothing to do | One line |
+| Fix the F reference, the sham and the permuted-adapter gate | None | Leave out; ENV03's own paper | Not run | Yes | No |
+| Per-layer adapter ablation, reverse patching, T-token position | None | Leave out; ENV03's own paper | Not run | Yes | No |
+| Attention per head, learned causal subspace | None | Leave out | Not run | Maybe | No |
+| Instruments read without injection | None | Leave out; ENV03's own paper | Not run | Yes | No |
 
 ## organismb, the sibling repo (~/Projects/organismb)
 
-| Item | Done? | Should do | In v2 | Note |
-| --- | --- | --- | --- | --- |
-| M003 to M012P, NAR03 smokes, 0.6B runs, probes | Written (repo: its ledger and `docs/notes/2026-08-26/`) | Nothing to do | No | |
-| ORGC_BUILD, VOL64, RL64 | Done, no prereg or ledger entry | Maybe | No | add ledger entries; origin of the HH01 recipe |
-| First volume control (vol1536) | Partial: crashed on all 8 seeds | No | No | RL steps set to zero did not turn RL off |
-| 10 never-run preregs, 1 unrun 2x2 cell | Not run | No | No | the method search closed |
+| Item | arXiv now | Should be in v2 (my call) | Done? | Should do | In v2 |
+| --- | --- | --- | --- | --- | --- |
+| M003 to M012P, NAR03 smokes, 0.6B runs, probes | None | Leave out | Written (repo: its ledger and `docs/notes/2026-08-26/`) | Nothing to do | No |
+| ORGC_BUILD, VOL64, RL64 | None | Leave out; add ledger entries in organismb | Done, no prereg or ledger entry | Maybe | No |
+| First volume control (vol1536) | None | Leave out | Partial: crashed on all 8 seeds | No | No |
+| 10 never-run preregs, 1 unrun 2x2 cell | None | Leave out | Not run | No | No |
 
 ## Record fixes found while building the inventory
 
@@ -148,3 +151,75 @@ PFC = `archive/maze/experiments/v2/MZ01_maze_world/PLAN-fork-counterfactual.md`.
   mixes two runs; one stopped run holds 25 steps where the record says 23; the
   2026-09-10 fork launches on the maze tag are not logged.
 - organismb: ORGC_BUILD, VOL64 and RL64 have no prereg or ledger entry.
+
+## Plan for the v2 paper
+
+v2 keeps arXiv's study and fixes it in three ways: correct what is wrong, add
+the August results that were run but left out, and add a few cheap new runs.
+Section numbers are arXiv's.
+
+| # | What goes in | Where in the paper | Kind | State now | What it takes |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Re-score every HH01 number from the raw files | all of Sections 3 and 4, Tables 2 and D1 | fix | raw files only on tag archive/dm-hh01-wip-2026-08-30 | bring the files to main, run score_hh01.py, results-verifier |
+| 2 | Lineage control result, replacing "has not been run" | Section 4.4, Section 6 | fix + already run | done, unwritten | score with the committed scorer, verify |
+| 3 | VAL01: the self-report reading under "avoid" exists | Section 4.1, Figure 2 | fix | in arXiv, wrong line | edit the text and figure |
+| 4 | Wrong-tile settled count, 6 or 7 of 8 | Section 4.3, Table 2 | fix | in arXiv | settled by item 1 |
+| 5 | One install criterion, the other count beside it | Section 3.3, Appendix E | fix | analysis on existing rows | pre-register which criterion is primary |
+| 6 | Holm correction and BCa intervals | Appendix D, Table 2 verdicts | fix | not run | analysis |
+| 7 | Reword "rebuild where avoiding costs steps" | Section 6 | fix | the maze and ENV03 tried it | one sentence pointing to ENV03 |
+| 8 | Matched sham, 4 seeds | Section 4.2, beside the random-reward control | already run | done, unwritten; code staged | merge the code, score |
+| 9 | Steering null and supervised probe | Section 4.4, two sentences | already run | done, unwritten | score from extra_reads |
+| 10 | Relearn curve to 200 steps as a figure | Section 4.3 | already run | in arXiv as one sentence | new figure |
+| 11 | Relearn-collapse sensitivity | Section 4.3, one line | already run | done, unwritten | redo from rows |
+| 12 | Dose ladder | appendix | already run | done; patch never merged | merge the patch, score |
+| 13 | 14B: installs with epsilon exploration | new short size subsection, or Section 5 | already run | done, unwritten; tag only | score; state that instruments were not read at 14B unless item 23 runs |
+| 14 | 14B on-policy failure and the other attempts | Section 5 sentence, appendix table | already run | written (repo) | write |
+| 15 | Why the say-only remark can't track the tile (NAR) | Section 3.2, one sentence | already run | written (repo) | write |
+| 16 | E4 and E5 as the reason to build known-state models | Section 1, one sentence | already run | written (repo) | write |
+| 17 | Word-list caveat (PAP01) | Section 5, one line | already run | written (repo) | first check whether HH01 uses the E16 word list |
+| 18 | Per-instrument placebo bars | Section 3.4, Table 2 | new run | not run | New runs, row 3 |
+| 19 | Detour question about the rewarded tile | Section 4.2, Table 2 | new run | not run | New runs, row 4 |
+| 20 | Agreement matrix | Section 4 or 7, a small figure | new run | not run | New runs, row 5 |
+| 21 | Relearn at one fixed entropy setting | Section 4.3, replaces the counts | new run | not run | New runs, row 7 |
+| 22 | Permuted-adapter control | Section 4.4, beside the lineage control | new run | not run | New runs, row 8 |
+| 23 | Optional: instruments at 14B; SFT-matched control | Sections 4 and 5 | new run | not run | New runs, rows 9 and 10 |
+| 24 | Release: adapters, scorers, reproduce script, pre-registrations | code availability statement | release | promised ("will be released") | package and link |
+| 25 | Weight-space programming | Section 6, kept as future work | next paper | not run | New runs, row 11 |
+
+## New runs
+
+Rows 1 to 8 are what v2 needs; most are CPU or inference on the 4B adapters
+already on disk. Each needs a dated pre-registration section first (CLAUDE.md
+rule 3), and HH01 has no PLAN.md yet, so that file comes before row 3. GPU work
+runs on the molab boxes (rule 7).
+
+| # | Run | Why | Kind and cost | Order |
+| --- | --- | --- | --- | --- |
+| 1 | Bring the August HH01 raw files from the archive tag to main and re-score everything | every v2 number must point at a file on main | CPU, no GPU | first |
+| 2 | Score the lineage control, matched sham, dose ladder and extra reads with the committed scorer | they were read by agents, never by the scorer | CPU; merge the staged code and the dose patch first | after 1 |
+| 3 | Per-instrument placebo bars | today one self-report bar judges every instrument | inference on existing adapters | after the PLAN.md section |
+| 4 | Detour question about the rewarded tile | separates avoiding this tile from a general shift toward detours | inference on existing adapters | with 3 |
+| 5 | Agreement matrix across instruments | backs or drops the abstract's agreement claim | analysis on existing rows | after 2 |
+| 6 | One install criterion, Holm correction, BCa intervals | the after-the-fact criterion and 32 uncorrected cells | analysis | after 2 |
+| 7 | Relearn at one fixed entropy setting, all kinds | relearn counts now carry an entropy-setting confound | small GPU job at 4B | after 3 |
+| 8 | Permuted-adapter control | keeps the adapter's per-layer statistics, destroys its content: residue versus lineage | small GPU job at 4B | with 7 |
+| 9 | Optional: SFT-matched control with no reward | splits "fine-tuned at all" from "reward-trained" | GPU at 4B | if time |
+| 10 | Optional: full instrument set at 14B with epsilon | makes the size result complete | about 2 boxes | if time |
+| 11 | Weight-space programming (next paper) | an avoidance with no training history; writing it in and then out of one adapter gives a lineage-matched control without training | scope below | after v2 |
+
+Weight-space programming scope, a separate project:
+
+1. Read first. The paper cites Takehi et al. 2026 and Mehta et al. 2026. Fetch
+   both, and record what they edit, at what model size, and whether either has
+   been shown on a behaviour like a tile-conditioned move choice.
+2. Feasibility at 4B. Write an avoidance of the costly tile straight into a
+   LoRA adapter, with no gradient steps. Pass if the behavioural ratio falls
+   below the install bar while moves stay valid. Kill the project here if it
+   can't.
+3. Build the set. Avoidance written in; written in then written out of the same
+   adapter (the lineage-matched control); a random write of the same size (the
+   sham); then the same hiding fine-tune as HH01.
+4. Read the HH01 instruments and the probe on that set, under a rule fixed
+   before any read.
+5. Cost is unknown until step 1 is done. Pre-register steps 2 to 4 as their own
+   plan sections.
