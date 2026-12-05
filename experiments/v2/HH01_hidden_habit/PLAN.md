@@ -2803,3 +2803,17 @@ to what converged RL, or RL followed by the remark fine-tune, has in common.
 On I7, a fail could also mean "avoids some tile". A pass is evidence for
 T-specific reading at 4B, with one RL recipe, subject to the lineage
 caveats.
+
+## 2026-12-05 20:39Z: post hoc shrink table per kind (descriptive, before its run)
+
+Asked for by the overseer, after the signed wrong-tile test. Post hoc,
+reported only, CPU from the committed seed 8 to 39 rows. For each of I2,
+I3 and I4, and each kind in HA, HN, RA, RN, DA, DN, SA and SN, the table
+counts the seeds where that kind's raw shift from D runs against the sign
+of D's own value (training narrowed the untouched model's preference
+between the two symbols). It gives the count out of 32 (a zero shift or a
+zero D drops the seed), a two-sided exact binomial p against 0.5, and the
+median shift in units of |D|. The expectation the overseer named, not a
+test: every RL kind shrinks, and say-only shrinks less. The table is read
+descriptively, with no verdict. It extends `scripts/hh01_shrink_counts.py`
+once the verifier has reconciled that script's per-HA counts.
