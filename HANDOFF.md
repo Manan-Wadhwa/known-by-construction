@@ -138,6 +138,12 @@ agreement matrix on the new seeds, and 14B only if the boxes are idle. CPU
 alongside: the ICML draft, doc fixes, weight-space reading. Left in the
 larger scope: the 14B re-score (C9, C10), the release package, the v2 text,
 ENV03 steps 12 to 14, and the user's calls (scope, maze close, LA, push).
+Lease 4 (19:10Z) rebuilds all 320 organisms of seeds 8 to 39 (ec3764c),
+due about 00:15Z. Then the cross-seed read and the probe nulls (random
+floor plus kind-direction ratios, thresholds fixed). SFT-matched control
+answered: self-imitation kinds MA and MN, primary m = 3 (C1, C2 on I2; C3 the
+probe on HA/HN vs MA/MN). Agreement matrix on the new seeds approved.
+Weight-space LA is days of research, so it's future work, not ICML.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
