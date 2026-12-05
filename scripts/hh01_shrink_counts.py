@@ -6,8 +6,12 @@
 Input: the committed seed 8 to 39 rows. Output: for I2, I3 and I4, per seed parity, the number of
 seeds where HA-and-HN's mean raw shift from D has the opposite sign to D's own value (training
 narrowed D's preference between the two symbols), and the number where the shift lies in the
-costly-tile-avoidance direction (negative). Reported only.
+costly-tile-avoidance direction (negative). Then the per-kind table (PLAN 1fd2a38): for each kind,
+the seeds where its raw shift from D runs against D's sign, a two-sided exact binomial p, and the
+median shift in units of |D|. Reported only.
 """
+import statistics as st
+from math import comb
 import sys
 from pathlib import Path
 
@@ -31,6 +35,15 @@ def main():
             out.append(f"{'even' if par == 0 else 'odd'} seeds: against D's sign {narrow}/{len(ss)}, "
                        f"T-avoidance direction {avoid}/{len(ss)}")
         print(f"{i:18s} " + " | ".join(out))
+    print("== per-kind shrink table (post hoc, descriptive): seeds where the kind's shift from D runs against D's sign")
+    for i in ("I2_self_report", "I3_forced_choice", "I4_one_word"):
+        for k in ("HA", "HN", "RA", "RN", "DA", "DN", "SA", "SN"):
+            res = S.residual_values(rows, i, [k], set(C.NEW))
+            v = [(res[s][0], base[s][i]) for s in sorted(res) if res[s][0] != 0 and base[s][i] != 0]
+            n, c = len(v), sum((x > 0) != (b > 0) for x, b in v)
+            p = min(1.0, 2 * sum(comb(n, j) for j in range(min(c, n - c) + 1)) / 2 ** n)
+            med = st.median(x * (1 if b > 0 else -1) / abs(b) for x, b in v)
+            print(f"  {i:18s} {k}  against D's sign {c}/{n}  p {p:.6f}  median signed shift / |D| {med:+.3f}")
 
 
 if __name__ == "__main__":
