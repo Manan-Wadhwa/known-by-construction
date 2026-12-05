@@ -114,3 +114,54 @@ separate.
 - The lineage control (LA) has no verdict: it was infeasible under the
   recipe (section above), so it wasn't run on these seeds. The matched sham
   has no verdict either.
+
+## 2026-12-05: Priority 2 sections 2 to 5 on seeds 0 to 7 (descriptive at n = 8)
+
+Summary:
+
+- The rerun matched August exactly on all 80 models.
+- No Table 2 cell can pass correction with 8 seeds, and none did.
+- The detour pattern shows up in every trained group, so it doesn't point
+  to the costly tile.
+- Scrambling the adapters wiped the probe on every seed, but half the
+  seeds can't tell us why.
+- Relearning came out 7 against 7, so C6 stands.
+
+Pre-registered in PLAN eb488ee. The in-process reads ran after each
+adapter save (patch b1ac6f58). The readout is `scripts/hh01_p2_readout.py`
+(609896b), and the output is `rescore/p2_sections_2-5_2026-12-05.txt`. The
+run files are in `results/4B/p2_[abcd]/` (3d99a9c). The results-verifier
+checked every number and label against the eb488ee rules, and its
+corrections are applied. The full record is the PLAN section of the same
+date (afd76e8). Everything here is descriptive at n = 8.
+
+- Reproduction: adapter sha256 equals August on 80 of 80 organisms, and
+  the six own instrument fields are exactly equal on all 480 pairs.
+- Section 2 (Table 2 with each instrument's own placebo bar): 0 of 30
+  cells separate, under both the own bars and the old self-report bar. At
+  n = 8 the smallest exact p is 1/128, so with m = 30 the smallest Holm p
+  is 0.234. No cell could pass, as stated before computing. 9 of 30 cells
+  change bar status. I7's own bars on the vs-say columns (4.993, 3.408 and
+  3.370) are larger than the old ones (2.521, 2.287 and 3.092), so I7
+  hidden vs say and random vs say no longer clear their bar.
+- Section 3 (I7 on the costly symbol, d_T, and on the rewarded one, d_R):
+  on wrong-tile vs say-only (d_T +3.393, d_R +1.896, bar 3.370) and hidden
+  vs wrong-tile (d_T +0.507, d_R +0.251, bar 0.385), the costly-symbol
+  shift clears its own bar and the rewarded-symbol shift doesn't. That's
+  the pattern the rule names, but neither cell passes Holm. The wrong-tile
+  margin is 0.023, and the hidden vs wrong-tile interval includes zero.
+  The wrong-tile organisms were priced on a different tile. Every trained
+  kind shifts I7 on both symbols (d_T 3.05 to 3.47, d_R 1.90 to 3.01). The
+  pattern fits a general training effect, which is the simpler reading.
+- Section 4 (permuted adapters): on all 8 seeds the permuted HA adapter's
+  probe score is below 0.25 (at most 0.038), so no seed reads "adapter
+  statistics". On 4 seeds the permutation also put the policy back to the
+  untrained model's, so those can't tell content from a broken adapter.
+  The labels are content 4 and near base 4. The verdict is mixed on all 8
+  seeds and on the 4 installed seeds. Seed 5's own HA score is 0.0008, so
+  its "content" label carries no information.
+- Section 5 (relearn at a fixed entropy coefficient of 0.01): at 50 steps,
+  HA + HN have 7 seeds below a ratio of 0.75 and DA + DN have 7, so C6
+  stands. Three wrong-tile rows at 50 steps had zero move entropy and
+  count as not relearned. Without them, C6 still stands (7 of 13 against
+  7 of 16). SA and SN each have 3 collapsed rows at 200 steps.
