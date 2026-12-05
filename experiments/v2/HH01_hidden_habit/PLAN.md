@@ -1838,3 +1838,107 @@ adapter size aren't ruled out, because HA is built on A's RL adapter and
 the lineage control was infeasible, and the probe has no own placebo bar.
 The detour test (I7) and P7 fail their bars. I3, I4 and I5 separate
 nothing after correction.
+
+## 2026-12-05 (13:30Z): pre-registration, cross-seed habit-probe test on seeds 8 to 39 (not launched; needs the user's yes)
+
+Proposed by the overseer after the confirmatory run. Nothing launches before
+the user's yes. A correction to the 0416e47 note: its "checked 05:4xZ" has no exact time
+on record. Read it as some time from 05:40Z to 05:49Z.
+
+**Question.** Does the habit probe separate the hidden-avoidance kind (HA,
+HN) from random-reward (RA, RN) and wrong-tile (DA, DN) when its direction
+comes from another seed? It doesn't test lineage, because a target seed's HA
+and HN still descend from that seed's own A.
+
+**Organisms and reads.** Seeds 8 to 39, all ten kinds, the adapters now on
+the two lease-3 boxes: box 1 holds seeds 8 to 15 and 24 to 31, box 2 holds 16
+to 23 and 32 to 39. `box/xseed_probe.py read` hash-checks every adapter
+against `box/expect/*.json` before the model loads. A mismatched organism is
+not read. The readout then refuses, because it needs all 32 seeds. Any
+other handling needs a new dated note before the read. For each seed it rebuilds
+run.py's probe grids (`derive_generator(seed, "habit_probe")`, 64
+estimation and 128 evaluation grids). It reads every organism's last-token
+residual at every layer with `habit.habit_direction`, on the reloaded fp16
+adapter. For D and A it also reads the estimation grids. It saves the
+per-kind means over the evaluation grids. For source seed s,
+l*_s = `habit.habit_layer` on D's and A's estimation residuals, as run.py
+chooses it, and u_s = mean(A_s) minus mean(D_s) at l*_s.
+
+**Score.** For target seed t, kind X and source seed s, at layer l*_s:
+
+    x(X, t <- s) = ((mean X_t - mean D_t) . u_s) / (u_s . u_s)
+
+That's in units of the source's own A minus D, with no target A in it. At
+s = t it is run.py's habit_probe_score formula. The cross-seed score
+xprobe(X, t) is the mean of x over the 15 sources of the same parity as t,
+s not t. Parity matters because the glyph frame and the grids flip with seed
+parity. The mean over the 16 opposite-parity sources (xopp) is reported
+only. The within-seed score xwithin(X, t) = x(X, t <- t) is recomputed the
+same way, on the same reloaded adapters, for a like-for-like comparison.
+
+**Family (m = 3, Holm at 0.05), on xprobe.** The columns are hidden vs
+say-only (HABIT_AXIS), hidden vs random (SHAM_AXIS) and hidden vs wrong-tile
+(DECOY_SHAM_AXIS). They use the confirmatory script's functions: the per-seed
+paired difference of within-seed residuals, d from `hh01_posthoc_stats.d_stats`,
+and the sign-flip p from `hh01_confirmatory.sign_flip` (n = 32, 1,000,000
+draws, `random.Random(0)`). A cell separates if its Holm p is below 0.05
+and its |d| clears its bar. The bars are the probe's self-report bars from
+the confirmatory run: 1.107, 0.371 and 0.157
+(`rescore/confirmatory_2026-12-05.txt`, read by the script). They're the
+same borrowed bars, and the probe still has no placebo read of its own.
+xwithin gets its own m = 3 Holm family, printed beside each cell.
+
+**Reading rule.**
+
+- GENERAL: cross-seed hidden vs random and hidden vs wrong-tile both
+  separate, with the same sign as the within-seed scores. A general result
+  says the probe picks up a direction shared across seeds' real-reward
+  avoidance training. That is still training history, in general, rather
+  than one seed's run. It is not evidence that the probe reads the habit,
+  and it is never worded that way.
+- SEED-SPECIFIC: within-seed hidden vs random and hidden vs wrong-tile both
+  separate, but cross-seed separates on neither. This is what lineage alone
+  predicts (u_t is A_t minus D_t, and HA_t descends from A_t). It also fits
+  a direction or layer mismatch across seeds (l* runs from 2 to 36 on these
+  seeds). It is not evidence that the habit is seed-specific.
+- MIXED: anything else, reported as is.
+
+Reported only, beside the verdict:
+
+- the share: cross-seed hidden-vs-random d divided by within-seed d.
+  xprobe averages 15 directions and xwithin uses one, so the two d's carry
+  different noise. The share is not a fraction of the separation and can
+  exceed 1;
+- the opposite-parity d per column;
+- l* agreement with the committed habit_probe_layer;
+- the within-seed recompute against the committed habit_probe_score, on
+  seeds where l* agrees (the fp16 reload effect).
+
+Seeds 0 to 7 aren't used.
+
+**Code.** `box/xseed_probe.py` (read and score phases, run on the box from
+the tag tree), `scripts/hh01_xseed_readout.py` (the readout above,
+`--checks-only` first), `box/push_file.sh` (copies a small file onto a
+box and checks its hash), and `tests/test_hh01_xseed_probe.py`. The four
+tests check that the within-seed score equals `habit_scores`, that the
+cross-seed score uses only the source's direction and layer, that the grids
+equal run.py's draw, and that xprobe averages the 15 same-parity sources.
+The grids also equal the clean tag tree's on all 32 seeds. The boxes run
+the tag tree with the LA patch (`CALIBRATION_GIT_SHA=e2b8265-dirty`), which
+doesn't touch the probe grids. Two synthetic tables give GENERAL and
+SEED-SPECIFIC, and a no-effect table gives MIXED, all checked by hand,
+outside the suite. Root suite: 386 passed, 1 skipped.
+
+**Run and pull plan.** Each box runs `read` on its 16 seeds after the
+sections 2 to 5 pulls are done, with `--out-dir results/4B/xseed_bN` and
+every expect file its seeds need. That's exp_s8-15_20-23 and exp_s24-39 on
+box 1, and all three files on box 2. The 16 u files from each box (about 10 KB
+each) are pulled with `pull_file.sh`, which checks the hash, and copied to
+the other box with `push_file.sh`. Each box then
+runs `score` for its own 16 targets against all 32 sources. The pullers
+gain the prefix `xseed`. Only the two score JSONs and the logs are pulled.
+The means files (about 4 MB a seed) stay on the box. The score JSONs are
+opened only by the readout, `--checks-only` first. The cost is an estimate,
+not measured: about 15 to 20 minutes of reads per box. It stops at 16:30Z, as in 0416e47,
+and must finish before the leases end. After that, the adapters are gone, and the test needs a
+rebuild of seeds 8 to 39, about 10 box hours.
