@@ -2831,3 +2831,26 @@ reward-free sharpening also narrows D's preference on self-report, the
 question C1 asks in pooled-d form. MA's rows come from its own build
 (results/4B/new_ma*/), and D is that build's own D, which must hash-match
 `box/expect`.
+
+## 2026-12-05 20:48Z: crossed mirror test, critic's corrections (before any build or read)
+
+The code critic found no blocker, but four points change the procedure.
+- Cosines (secondary, reported only): use only seeds that both the
+  primary and the D1 mirror keep, minus any seed failing the R1 or D1 trace
+  check (14 seeds before the trace check). The primary's kept seeds
+  include seeds where DA collapsed, and there u_D1 is a collapsed
+  direction.
+- Smoke: the 5-step seed-0 smoke checks R1 against RA in one process only.
+  So the first real step builds seed 8's R1 and D1 alone on the patched
+  tree, and checks the five trace fields against the committed RA and DA
+  rows (RL fields only, so it stays blind). The other seeds launch only if
+  both pass. A failure stops the test, and the overseer is told.
+- Fallback (D and A rebuilt in the same process): those builds write to
+  their own adapter folder (`HH01_ADAPTER_DIR`), hash-check against
+  `box/expect`, and never overwrite the lease 4 copies in
+  `results/4B/adapters`. Only R1 and D1 are copied into that folder for
+  the read.
+- The edited `box/xseed_probe.py` goes to a box only after the cross-seed
+  read, null and score have finished, so those outputs keep one script hash.
+The readout refuses when no R1 or D1 rows are found, and reports
+UNDERPOWERED when the kept list is empty.
