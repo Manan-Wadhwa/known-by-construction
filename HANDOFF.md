@@ -203,8 +203,11 @@ now session `known-by-construction-7f`; its old socket is gone.
   vs-say columns, the probe on hidden vs say, random and wrong-tile. The
   probe has no placebo of its own and borrows the self-report bar
   (pre-registered, 99c6494). juliet's verifier agrees, with corrections.
-  india's own results-verifier is still running. RESULTS.md is held until
-  it reports. Sections 2 to 5 on seeds 0 to 7 are running, about 12:30Z.
+  india's verifier: VERIFIED WITH CORRECTIONS. Self-report moves with any
+  RL (the script is fixed in every column). The probe separates hidden from
+  both controls but can't be told from reading A's RL run. Go given for
+  RESULTS.md with that wording, shown to india first. Proposed to the user:
+  a cross-seed probe test. Sections 2 to 5 running, about 12:30Z.
 - Pending user: the push to GitHub, and the LA call
   (doc links point at main).
 - Gotchas: a lower HH01 margin means less avoidance. The replication is not

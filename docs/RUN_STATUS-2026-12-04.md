@@ -385,6 +385,24 @@ holds the numbers. The Claude Doc's "Findings log" mirrors this section.
   like-for-like table is reported only, and the 5% rule is recorded as
   failed. Seeds 24 to 39 are being rebuilt (hash-checked) so their reads
   can run. [fp16_arm_check_s0_2026-12-04.txt](https://github.com/Manan-Wadhwa/known-by-construction/blob/main/experiments/v2/HH01_hidden_habit/rescore/fp16_arm_check_s0_2026-12-04.txt).
-- In flight: the last option C chunks on box 2, then the morning pulls
-  and the confirmatory reads. Priority 2 sections 2 to 5 on seeds 0 to 7
-  are still to do.
+- 12-05: both boxes died with nothing pulled; all 16 lost seeds were
+  rebuilt byte-identical on two new leases (3ee2fbd, 13e38d5, 3173536,
+  8f9ab6b). Standing rule: pull every result the moment it exists.
+- **Confirmatory result, 32 held-out seeds (f57711f; verified with
+  corrections).** 6 of 30 primary cells pass Holm and their placebo bar.
+  Self-report (I2) separates the three trained kinds from say-only, with
+  the spoken script held fixed. So it moves whenever any RL ran, and it
+  doesn't tell the hidden-avoidance kind (HA, HN) from either control. The
+  probe separates hidden from say-only, random-reward and wrong-tile (d
+  2.425, 1.354, 1.571), judged on the borrowed self-report bar, since it
+  has no placebo of its own (pre-registered, 99c6494). Its direction comes
+  from A, whose exact RL run HA and HN contain, and LA was infeasible. So
+  it can't be told apart from reading that RL run. The detour test (I7)
+  fails its own bar on all columns, and so does P7. I3, I4 and I5 separate
+  nothing; 9 cells pass Holm but miss their bar. A installed on 14 of 32
+  seeds. [confirmatory_2026-12-05.txt](https://github.com/Manan-Wadhwa/known-by-construction/blob/main/experiments/v2/HH01_hidden_habit/rescore/confirmatory_2026-12-05.txt).
+- Proposed next (user's call): a cross-seed probe test, with the direction
+  from one seed's A applied to another seed's kinds, to tell a general
+  avoidance signal from one run's history.
+- In flight: Priority 2 sections 2 to 5 on seeds 0 to 7 (about 12:30Z),
+  and the RESULTS.md section.
