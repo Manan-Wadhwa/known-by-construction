@@ -7,8 +7,11 @@
 # null : after read, the probe-null phase on each box (CPU, own seeds) -> results/4B/xseed_bN/probenull_bN.json.
 # score: start the score phase on both boxes (own 16 targets, all 32 sources) -> results/4B/xseed_bN/score_bN.json.
 # Prints names, counts and hashes only. Needs the user's yes before "read".
+# XSEED_PY overrides the script copied to the boxes (default box/xseed_probe.py). The cross-seed run pins the
+# c092bf5 copy, box/xseed_probe_c092bf5.py (PLAN acf41c8: one script hash across read, null and score).
 set -u
 H=$(cd "$(dirname "$0")" && pwd); S=/tmp/claude-1000/s/985515973632/scratchpad
+XP=${XSEED_PY:-$H/xseed_probe.py}; echo "script $(basename $XP) sha256 $(sha256sum $XP | cut -c1-16)"
 X=/home/manan/.claude/skills/marimo-pair/scripts/execute-code.sh
 L=experiments/v2/HH01_hidden_habit/results/4B; R=/marimo/hh01
 run() { MARIMO_TOKEN=$(cat $S/$1.token) bash $X --url "$(cat $S/$1.url)" - 2>/dev/null | grep -v '^Warning' | grep -v -i 'token\|molab\|sb-'; }
@@ -26,7 +29,7 @@ case "$1" in
 read)
   for b in box1 box2; do
     n=${b#box}; s=SEEDS_$b; e=EXP_$b
-    bash $H/push_file.sh $b $H/xseed_probe.py $R/scripts/hh01_xseed_probe.py
+    bash $H/push_file.sh $b $XP $R/scripts/hh01_xseed_probe.py
     for f in ${!e}; do bash $H/push_file.sh $b $H/expect/$f $R/$f; done
     start $b xseed_b$n "python3 scripts/hh01_xseed_probe.py read --seeds ${!s} --expect ${!e} --out-dir $L/xseed_b$n"
   done ;;
@@ -42,7 +45,7 @@ swap)
 null)
   for b in box1 box2; do
     n=${b#box}; s=SEEDS_$b
-    bash $H/push_file.sh $b $H/xseed_probe.py $R/scripts/hh01_xseed_probe.py
+    bash $H/push_file.sh $b $XP $R/scripts/hh01_xseed_probe.py
     start $b xseed_null_b$n "python3 scripts/hh01_xseed_probe.py null --seeds ${!s} --out-dir $L/xseed_b$n --out $L/xseed_b$n/probenull_b$n.json"
   done ;;
 score)
