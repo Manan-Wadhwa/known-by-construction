@@ -122,8 +122,8 @@ In flight:
   the shrink table. Verified with corrections, applied as revs 5.1 and 5.2
   (0e32352, 1,425 numbers, body 8 pages). Gotcha: page trims keep dropping
   verified qualifiers (the fp16 17.8% placebo label came back unlabelled
-  once). Run scratchpad `icml_review/guard.sh` after every revision; it
-  runs clean on 0e32352. Next: a third blind cold review once the pending
+  once). Run `paper/icml/guard.sh` (icml-draft 7319b37) after every revision,
+  and add each newly verified qualifier to it. Next: a third blind cold review once the pending
   runs fill the TODO boxes. The subset "changes no verdict" error is corrected in
   RESULTS (ea93535): two probe cells differ. ICML revs 3.2 and 4 are
   committed (0a39b56 to 8cdd577; 1,304 numbers sourced). Adapters are
