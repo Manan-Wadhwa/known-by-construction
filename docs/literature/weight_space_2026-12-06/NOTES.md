@@ -38,16 +38,18 @@ The edits are whatever the LLM decides after reasoning about the weights.
   car's position and speed, and once the green wheel is past the red strip, the
   path switches off and the trained network drives the rest" (blog L266). This
   changed 3.5% of the weights.
-- Experiment 8 (Qwen3.5-0.8B), the only edit to a pretrained language model:
+- Experiment 8 (Qwen3.5-0.8B), the only successful edit to a pretrained language
+  model (the Additional experiment also edited Gemma 3 270M, with no gain):
   "Astra traced the looping to one direction written by the MLPs of layers 15
   and 19, and subtracted that direction from 64 output columns in each
   (131,072 weights), much like removing a behavior by deleting a single
   direction from a model's weights" (blog L394). On my reading, taking one
   direction out of a set of columns is a rank-one change per matrix. The post
-  does not use the word rank.
+  does not state the edit's rank.
 - Writing from scratch. Experiments 5 and 6 (MinAtar and 9x9 Go): every weight
-  starts at 0, and Astra writes the network as a small program, layer by layer
-  (blog L332).
+  starts at 0 (blog L289, L322). In Experiment 5 Astra writes the weights as
+  text in one reply (L295). In Experiment 6 it writes a small Python program,
+  layer by layer (L332).
 - Gradients. None in any experiment: "Training: none: no data, no loss, no
   gradients, and no tools" (Experiment 5 setup, blog L295), and for Qwen "with
   no gradient descent and no training" (Experiment 8 setup, blog L386). The
@@ -98,14 +100,16 @@ touches Qwen3-4B.
   LM is Gemma 3 270M. In Experiment 7 the authors fine-tuned two copies of it
   and Astra only read them. In the Additional experiment, Astra edited it and
   failed to improve it (blog L413).
-- Blog, everything else is small and trained or written by the authors: MLPs
+- Blog, everything else is small, trained by the authors or written by Astra
+  from zero: MLPs
   of 17,253 to 1,480,274 weights (Experiments 1, 2, 4, 5, 6) and a 7.16M
   character-level transformer (Experiment 3). The post itself says of earlier
   work: "Setting weights by hand or by compiler ... has only worked for tiny
   networks built to be readable" (Background, blog L433).
 - Mehta: no pretrained model is edited. The transformers are written from
   scratch, three layers of width 64 by default (paper L238). The smallest
-  algorithmic models have a median of 166 parameters, and the NLP models
+  Opus model reaching 100% visible accuracy has a median of 166 parameters
+  (paper L291), and the NLP models
   "stay near 190,000 parameters" (Sec. 3, paper L290). Pretrained networks
   (AlexNet, GPT-2 XL, Whisper) appear only as baselines. The harness forbids
   "downloading pretrained weights" (paper L222).
@@ -139,8 +143,8 @@ Neither source shows this. The closest pieces, from closest to furthest:
   270M): read only, and from the weights alone it failed: "In all four
   attempts, it identified many differences between the two models in weight
   space, but was unable to map these into behavioral differences" (blog L341).
-- Mehta Sec. 3: conditional token outputs (a keyword decision list for TREC, a
-  sentiment model with a negator, paper L314), all in transformers built from
+- Mehta Sec. 3: conditional token outputs (a keyword decision list for TREC, Table A3,
+  paper L2332; a sentiment model with a negator, paper L314), all in transformers built from
   scratch with hand-made embeddings.
 
 ## 4. Can a write go into a LoRA adapter (rank 16, q_proj and v_proj)? Can it be written out again?
@@ -155,11 +159,11 @@ an edit back out. So everything below is my reasoning, not a reported result.
   column factors divided by 2, and fill unused rank slots with zeros. The
   blog's Qwen edit is, on my reading, rank one per matrix, so its size would
   fit.
-- Placement is the problem. The one pretrained-LM edit in these sources is on
+- Placement is the problem. The one successful pretrained-LM edit in these sources is on
   MLP output columns (blog L394). Our adapter covers only q_proj and v_proj, so
   that kind of edit cannot be copied into it. A q/v write acts only through
-  attention: what a position attends to (q) and what it carries (v). Nobody
-  has shown an edit of that kind changing behaviour.
+  attention: what a position attends to (q) and what it carries (v). Neither
+  source shows an edit of that kind changing behaviour.
 - Writing out. With no training in between, writing out is exact. Subtracting
   the same `B @ A` gives zero change, up to fp32 rounding in the adapter (the
   base is bf16). But that control equals an untouched model, so it carries no
@@ -206,7 +210,7 @@ Main risks:
 1. The base model may not compute "which move lands on which glyph". Then a
    small write has nothing to hook onto, and avoidance needs a new skill, which
    is the case the blog reports failing.
-2. q/v only. The pretrained-LM edit in these sources sits in MLP outputs, so
+2. q/v only. The successful pretrained-LM edit in these sources sits in MLP outputs, so
    our adapter shape has no precedent.
 3. Training history by another name. If an LLM agent writes the adapter in an
    iWSP-style loop scored on the ratio, that loop is a search on the
@@ -242,3 +246,11 @@ rule. Treat a fail as the kill the scope already names.
   enters a plan section.
 - The blog's logs and the edited Qwen weights were not fetched, so I have not
   checked how the "direction" edit was computed.
+
+## Verification (2026-12-05)
+
+A results-verifier read this note against the saved sources and passed it
+with corrections, all applied above. Two hashes match (the blog raw HTML and
+the paper PDF). The arXiv HTML hash recorded above can't be checked, because
+the raw arXiv HTML was not saved. The PDF text contains "Lora" once, as an
+author's name in the references.
