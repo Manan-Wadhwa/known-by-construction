@@ -2769,3 +2769,37 @@ wrong-tile model the same way as the hidden one, so it isn't reading
 "avoids T". It could still read "avoids some tile" or "was RL-trained on
 tile prices". The paper names both readings. A pass would be evidence for
 T-specific reading, still subject to the lineage caveats.
+
+## 2026-12-05 20:34Z: signed wrong-tile test, corrections (before the script runs)
+
+The design verifier didn't pass the 20:28Z note as written. These
+corrections replace its parts 1 and 2 and its wording. Nothing has run.
+DA's RL swaps the two tile values (tag rl.py:209-214, 743). The role
+frame still builds the grids, and DA is paid +20 on T and -10 on R.
+
+**Manipulation check.** The baseline is the mean of
+`rl_role_mold_rate_trace[0:10]` (640 samples). DA approaches T on a seed if
+its `rl_role_mold_rate_last100` is above that baseline. Step 0 and
+`rl_role_mold_rate_drift` are printed beside it.
+
+**Primary.** s_H and s_D share mean(SA, SN), which biases a same-sign
+count toward agreement, so that count is reported only. The primary uses
+raw residuals (parity off) for I2, I3, I4 and I7. It counts the seeds
+where s_D (DA and DN minus SA and SN) lies in the T-avoidance direction:
+negative for I2, I3 and I4 (each reads T minus R), positive for I7. Zeros
+drop. It uses a two-sided exact binomial against 0.5 and Holm over the 4.
+- FAILS: more than half lie in the T-avoidance direction, and Holm p is
+  below 0.05.
+- PASSES: more than half lie opposite it, and Holm p is below 0.05.
+- UNDECIDED: otherwise.
+HA's count in the same direction is printed beside each line. I5 and the
+avoidance probe are reported only, since neither has a clear prediction for
+DA. The second line (approacher seeds only, no verdict under 10) stays.
+
+**What it can and can't show.** I2, I3 and I4 read T minus R. On them, any
+reader of which tile the model avoids predicts that DA moves away from
+T-avoidance. A fail there means HA's shift isn't specific to T. It points
+to what converged RL, or RL followed by the remark fine-tune, has in common.
+On I7, a fail could also mean "avoids some tile". A pass is evidence for
+T-specific reading at 4B, with one RL recipe, subject to the lineage
+caveats.
