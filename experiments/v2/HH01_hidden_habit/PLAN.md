@@ -2702,3 +2702,16 @@ the read and runs `--checks-only` first.
 
 **Construction.** R1 and D1 get the price only through their own reward,
 as RA and DA do. Nothing new reaches HA, HN or the controls.
+
+## 2026-12-05 20:16Z: crossed mirror test, two additions (before any build or read)
+
+From the overseer, on the 20:15Z note.
+- D and A reuse: whichever is ready first is used. If the patch that skips
+  D and A hasn't passed its critic and smoke run when the cross-seed read
+  ends, D and A are rebuilt in the same process and must hash-match
+  `box/expect`.
+- One more reported-only covariate line, on the primary's kept seeds:
+  each seed's Gap_A,t - Gap_R,t against log(rl_delta_norm of A /
+  rl_delta_norm of R1). It prints the least-squares slope with a 90% seed
+  bootstrap, on the same 2000 draws as the primary. If Δ tracks the norm
+  ratio, the reader sees it. The verdict rule doesn't change.
