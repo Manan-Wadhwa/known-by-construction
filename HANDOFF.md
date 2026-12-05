@@ -58,7 +58,7 @@ Updated 2026-12-04.
 
 ## juliet
 
-Updated 2026-12-05 07:28Z. Implementer for HH01. The overseer session is
+Updated 2026-12-05 08:44Z. Implementer for HH01. The overseer session is
 `overseer` (India).
 
 - New leases (both started about 05:12Z; logins in the scratchpad only).
@@ -77,6 +77,9 @@ Updated 2026-12-05 07:28Z. Implementer for HH01. The overseer session is
 - Done, committed blind: `new_c3a`, `new_c3b` (seeds 16 to 19), chunk check OK,
   40/40 adapter sha256 equal `exp_s16-19.json` (13e38d5). Mirrors in
   `lease3_box*/` stay untracked as the backup copy.
+- Seeds 8 to 15 (`new_c1a` to `new_c2b`) finished 08:07Z on box 1: chunk
+  check OK on all four, 80/80 adapter sha256 equal the expect file. To
+  commit after one clean puller cycle (copy from `lease3_box1/`).
 - Rough ETA: builds end about 10:47Z (box 1) and 11:00Z (box 2), then the
   reads; sections 2 to 5 about 13:30Z. A local waiter wakes on the first
   pulled confirmatory chunk.
@@ -93,6 +96,8 @@ Updated 2026-12-05 07:28Z. Implementer for HH01. The overseer session is
 - Sections 2 to 5: eb488ee, patch b1ac6f58, readout 609896b.
 - Quarantine: `private/hh01_watchlog_quarantine_2026-12-04/`. Don't open
   it before all 32 are built.
+- Puller: a growing progress.jsonl stalled box 2's cycles; it is now
+  pulled only after its chunk finishes (865217d).
 - Gotchas: never `pkill -f` a pattern from your own command line. BLIND
   goes inside the code sent to the box, never through a `head -1` pipe.
   Laptop pulls run at about 1 MB a minute; rebuild adapters on the box
