@@ -1,0 +1,4 @@
+launched 2026-12-05T05:44:02Z
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 4202.37it/s]
+finished 2026-12-05T05:45:55Z rc=0

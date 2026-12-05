@@ -1,0 +1,372 @@
+05:44:22 gate5_s0/run.log OK 197 run.log
+05:44:25 gate5_s0_smoke/20261205T054406Z_800895a4ba0c.json OK 65023 20261205T054406Z_800895a4ba0c.json
+05:44:27 gate5_s0_smoke/progress.jsonl OK 12068 progress.jsonl
+05:44:28 gate5_s0_smoke/run.log OK 600 run.log
+05:44:30 gate5_s0/gate5_s0.log OK 315 gate5_s0.log
+05:44:32 gate5_s0/hh01_4B_gate5_s0_status.txt OK 2005 hh01_4B_gate5_s0_status.txt
+05:44:32 cycle: 6 files on box, 6 pulled, 6 ok
+05:46:56 gate5_s0/20261205T054410Z_94cf096eb708.json OK 196689 20261205T054410Z_94cf096eb708.json
+05:46:58 gate5_s0/progress.jsonl OK 67893 progress.jsonl
+05:47:00 gate5_s0/run.log OK 597 run.log
+05:47:01 gate5_s0/gate5_s0.log OK 350 gate5_s0.log
+05:47:03 gate5_s0/hh01_4B_gate5_s0_status.txt OK 2386 hh01_4B_gate5_s0_status.txt
+05:47:03 cycle: 8 files on box, 5 pulled, 5 ok
+05:49:06 new_c1a/run.log OK 197 run.log
+05:49:10 new_c1a_smoke/20261205T054714Z_4f1676416372.json OK 165423 20261205T054714Z_4f1676416372.json
+05:49:12 new_c1a_smoke/progress.jsonl OK 64155 progress.jsonl
+05:49:14 new_c1a_smoke/run.log OK 1583 run.log
+05:49:16 new_c1b/run.log OK 197 run.log
+05:49:20 new_c1b_smoke/20261205T054722Z_dad6c8a20bd0.json OK 165423 20261205T054722Z_dad6c8a20bd0.json
+05:49:22 new_c1b_smoke/progress.jsonl OK 64155 progress.jsonl
+05:49:24 new_c1b_smoke/run.log OK 1583 run.log
+05:49:26 new_c2a/run.log OK 197 run.log
+05:49:30 new_c2a_smoke/20261205T054731Z_37d4614dcdd6.json OK 165423 20261205T054731Z_37d4614dcdd6.json
+05:49:32 new_c2a_smoke/progress.jsonl OK 64155 progress.jsonl
+05:49:34 new_c2a_smoke/run.log OK 1583 run.log
+05:49:36 new_c2b/run.log OK 197 run.log
+05:49:40 new_c2b_smoke/20261205T054738Z_5091bf045545.json OK 165423 20261205T054738Z_5091bf045545.json
+05:49:42 new_c2b_smoke/progress.jsonl OK 64155 progress.jsonl
+05:49:44 new_c2b_smoke/run.log OK 1583 run.log
+05:49:45 new_c1a/hh01_4B_new_c1a_status.txt OK 4509 hh01_4B_new_c1a_status.txt
+05:49:47 new_c1b/hh01_4B_new_c1b_status.txt OK 4513 hh01_4B_new_c1b_status.txt
+05:49:49 new_c2a/hh01_4B_new_c2a_status.txt OK 4513 hh01_4B_new_c2a_status.txt
+05:49:50 new_c2b/hh01_4B_new_c2b_status.txt OK 4513 hh01_4B_new_c2b_status.txt
+05:49:52 new_c1a/new_c1a.log OK 177 new_c1a.log
+05:49:54 new_c1b/new_c1b.log OK 260 new_c1b.log
+05:49:55 new_c2a/new_c2a.log OK 254 new_c2a.log
+05:49:57 new_c2b/new_c2b.log OK 177 new_c2b.log
+05:49:59 placebo_b1/placebo_b1.log OK 29 placebo_b1.log
+05:49:59 cycle: 33 files on box, 25 pulled, 25 ok
+05:52:01 cycle: 33 files on box, 0 pulled, 0 ok
+05:54:02 cycle: 33 files on box, 0 pulled, 0 ok
+05:56:05 new_c1a/progress.jsonl OK 66469 progress.jsonl
+05:56:06 new_c1a/run.log OK 484 run.log
+05:56:08 new_c1b/progress.jsonl OK 57590 progress.jsonl
+05:56:10 new_c1b/run.log OK 488 run.log
+05:56:12 new_c2a/progress.jsonl OK 56651 progress.jsonl
+05:56:14 new_c2a/run.log OK 486 run.log
+05:56:16 new_c2b/progress.jsonl OK 58525 progress.jsonl
+05:56:17 new_c2b/run.log OK 485 run.log
+05:56:17 cycle: 37 files on box, 8 pulled, 8 ok
+05:58:19 cycle: 37 files on box, 0 pulled, 0 ok
+06:00:20 cycle: 37 files on box, 0 pulled, 0 ok
+06:02:21 cycle: 37 files on box, 0 pulled, 0 ok
+06:04:29 new_c1a/progress.jsonl OK 258875 progress.jsonl
+06:04:31 new_c1a/run.log OK 610 run.log
+06:04:37 new_c1b/progress.jsonl OK 226852 progress.jsonl
+06:04:39 new_c1b/run.log OK 614 run.log
+06:04:45 new_c2a/progress.jsonl OK 230198 progress.jsonl
+06:04:47 new_c2a/run.log OK 612 run.log
+06:04:53 new_c2b/progress.jsonl OK 233276 progress.jsonl
+06:04:55 new_c2b/run.log OK 610 run.log
+06:04:55 cycle: 37 files on box, 8 pulled, 8 ok
+06:06:56 cycle: 37 files on box, 0 pulled, 0 ok
+06:08:58 cycle: 37 files on box, 0 pulled, 0 ok
+06:10:59 cycle: 37 files on box, 0 pulled, 0 ok
+06:13:16 new_c1a/progress.jsonl OK 455746 progress.jsonl
+06:13:18 new_c1a/run.log OK 736 run.log
+06:13:34 new_c1b/progress.jsonl OK 412874 progress.jsonl
+06:13:36 new_c1b/run.log OK 739 run.log
+06:13:36 cycle: 37 files on box, 4 pulled, 4 ok
+06:15:51 new_c2a/progress.jsonl OK 394299 progress.jsonl
+06:15:53 new_c2a/run.log OK 737 run.log
+06:16:08 new_c2b/progress.jsonl OK 405411 progress.jsonl
+06:16:10 new_c2b/run.log OK 734 run.log
+06:16:10 cycle: 37 files on box, 4 pulled, 4 ok
+06:18:30 new_c1a/progress.jsonl OK 599753 progress.jsonl
+06:18:32 new_c1a/run.log OK 861 run.log
+06:18:52 new_c1b/progress.jsonl OK 551254 progress.jsonl
+06:18:54 new_c1b/run.log OK 864 run.log
+06:19:11 new_c2a/progress.jsonl OK 540480 progress.jsonl
+06:19:13 new_c2a/run.log OK 863 run.log
+06:19:31 new_c2b/progress.jsonl OK 545682 progress.jsonl
+06:19:32 new_c2b/run.log OK 859 run.log
+06:19:32 cycle: 37 files on box, 8 pulled, 8 ok
+06:22:00 new_c1a/progress.jsonl OK 766174 progress.jsonl
+06:22:02 new_c1a/run.log OK 985 run.log
+06:22:02 cycle: 37 files on box, 2 pulled, 2 ok
+06:24:26 new_c1b/progress.jsonl OK 686736 progress.jsonl
+06:24:28 new_c1b/run.log OK 989 run.log
+06:24:51 new_c2a/progress.jsonl OK 706896 progress.jsonl
+06:24:53 new_c2a/run.log OK 989 run.log
+06:25:17 new_c2b/progress.jsonl OK 706265 progress.jsonl
+06:25:18 new_c2b/run.log OK 984 run.log
+06:25:18 cycle: 37 files on box, 6 pulled, 6 ok
+06:27:20 cycle: 37 files on box, 0 pulled, 0 ok
+06:29:21 cycle: 37 files on box, 0 pulled, 0 ok
+06:31:54 new_c1a/progress.jsonl OK 946611 progress.jsonl
+06:31:56 new_c1a/run.log OK 1110 run.log
+06:32:27 new_c1b/progress.jsonl OK 855773 progress.jsonl
+06:32:29 new_c1b/run.log OK 1113 run.log
+06:33:01 new_c2a/progress.jsonl OK 901210 progress.jsonl
+06:33:03 new_c2a/run.log OK 1116 run.log
+06:33:36 new_c2b/progress.jsonl OK 901954 progress.jsonl
+06:33:38 new_c2b/run.log OK 1111 run.log
+06:33:38 cycle: 37 files on box, 8 pulled, 8 ok
+06:35:39 cycle: 37 files on box, 0 pulled, 0 ok
+06:37:41 cycle: 37 files on box, 0 pulled, 0 ok
+06:40:20 new_c1a/progress.jsonl OK 1122918 progress.jsonl
+06:40:21 new_c1a/run.log OK 1235 run.log
+06:40:22 cycle: 37 files on box, 2 pulled, 2 ok
+06:42:58 new_c1b/progress.jsonl OK 1028548 progress.jsonl
+06:43:00 new_c1b/run.log OK 1237 run.log
+06:43:38 new_c2a/progress.jsonl OK 1096677 progress.jsonl
+06:43:40 new_c2a/run.log OK 1243 run.log
+06:44:17 new_c2b/progress.jsonl OK 1101045 progress.jsonl
+06:44:19 new_c2b/run.log OK 1237 run.log
+06:44:19 cycle: 37 files on box, 6 pulled, 6 ok
+06:46:21 cycle: 37 files on box, 0 pulled, 0 ok
+06:48:22 cycle: 37 files on box, 0 pulled, 0 ok
+06:51:10 new_c1a/progress.jsonl OK 1307069 progress.jsonl
+06:51:11 new_c1a/run.log OK 1358 run.log
+06:51:59 new_c1b/progress.jsonl OK 1212993 progress.jsonl
+06:52:01 new_c1b/run.log OK 1361 run.log
+06:52:45 new_c2a/progress.jsonl OK 1195484 progress.jsonl
+06:52:47 new_c2a/run.log OK 1369 run.log
+06:53:33 new_c2b/progress.jsonl OK 1257294 progress.jsonl
+06:53:35 new_c2b/run.log OK 1364 run.log
+06:53:35 cycle: 37 files on box, 8 pulled, 8 ok
+06:55:36 cycle: 37 files on box, 0 pulled, 0 ok
+06:58:27 new_c1a/progress.jsonl OK 1482652 progress.jsonl
+06:58:29 new_c1a/run.log OK 1481 run.log
+06:58:29 cycle: 37 files on box, 2 pulled, 2 ok
+07:32:55 new_c1b/progress.jsonl BAD slice 1228800 progress.jsonl
+07:32:59 new_c1b/run.log OK 2280 run.log
+07:34:27 new_c2a/progress.jsonl OK 2086708 progress.jsonl
+07:34:32 new_c2a/run.log OK 2265 run.log
+07:36:02 new_c2b/progress.jsonl OK 2130220 progress.jsonl
+07:36:06 new_c2b/run.log OK 2272 run.log
+07:36:07 cycle: 37 files on box, 6 pulled, 5 ok
+07:39:48 new_c1a/progress.jsonl OK 2051739 progress.jsonl
+07:39:52 new_c1a/run.log OK 2266 run.log
+08:14:18 new_c1b/progress.jsonl BAD slice 2048000 progress.jsonl
+08:14:19 cycle: 37 files on box, 3 pulled, 2 ok
+08:18:57 new_c1a/20261205T054759Z_1de68d5201c3.json OK 3887853 20261205T054759Z_1de68d5201c3.json
+08:20:48 new_c1a/progress.jsonl OK 2756931 progress.jsonl
+08:20:51 new_c1a/run.log OK 2875 run.log
+08:23:29 new_c1b/20261205T054822Z_ce34e7f25238.json OK 3986377 20261205T054822Z_ce34e7f25238.json
+08:25:27 new_c1b/progress.jsonl OK 2855247 progress.jsonl
+08:25:31 new_c1b/run.log OK 2898 run.log
+08:28:07 new_c2a/20261205T054840Z_260aa832ac2f.json OK 3956946 20261205T054840Z_260aa832ac2f.json
+08:30:01 new_c2a/progress.jsonl OK 2826042 progress.jsonl
+08:30:04 new_c2a/run.log OK 2872 run.log
+08:32:39 new_c2b/20261205T054852Z_114b156b4529.json OK 3982355 20261205T054852Z_114b156b4529.json
+08:34:36 new_c2b/progress.jsonl OK 2851507 progress.jsonl
+08:34:40 new_c2b/run.log OK 2887 run.log
+08:34:56 rb2_c5a/progress.jsonl OK 358248 progress.jsonl
+08:35:01 rb2_c5a/run.log OK 740 run.log
+08:35:08 rb2_c5a_smoke/20261205T080722Z_156c953ba2ec.json OK 165423 20261205T080722Z_156c953ba2ec.json
+08:35:13 rb2_c5a_smoke/progress.jsonl OK 64155 progress.jsonl
+08:35:18 rb2_c5a_smoke/run.log OK 1583 run.log
+08:35:40 rb2_c5b/progress.jsonl OK 429101 progress.jsonl
+08:35:44 rb2_c5b/run.log OK 740 run.log
+08:35:53 rb2_c5b_smoke/20261205T080722Z_8f871fb2e67e.json OK 165423 20261205T080722Z_8f871fb2e67e.json
+08:35:59 rb2_c5b_smoke/progress.jsonl OK 64155 progress.jsonl
+08:36:03 rb2_c5b_smoke/run.log OK 1583 run.log
+08:36:26 rb2_c6a/progress.jsonl OK 461383 progress.jsonl
+08:36:30 rb2_c6a/run.log OK 741 run.log
+08:36:37 rb2_c6a_smoke/20261205T080739Z_b46e231a875a.json OK 165422 20261205T080739Z_b46e231a875a.json
+08:36:42 rb2_c6a_smoke/progress.jsonl OK 64155 progress.jsonl
+08:36:47 rb2_c6a_smoke/run.log OK 1583 run.log
+08:37:09 rb2_c6b/progress.jsonl OK 465294 progress.jsonl
+08:37:13 rb2_c6b/run.log OK 740 run.log
+08:37:21 rb2_c6b_smoke/20261205T080735Z_a4874e25d4e7.json OK 165423 20261205T080735Z_a4874e25d4e7.json
+08:37:26 rb2_c6b_smoke/progress.jsonl OK 64155 progress.jsonl
+08:37:30 rb2_c6b_smoke/run.log OK 1583 run.log
+08:37:35 new_c1a/hh01_4B_new_c1a_status.txt OK 7627 hh01_4B_new_c1a_status.txt
+08:37:39 new_c1b/hh01_4B_new_c1b_status.txt OK 7644 hh01_4B_new_c1b_status.txt
+08:37:43 new_c2a/hh01_4B_new_c2a_status.txt OK 7128 hh01_4B_new_c2a_status.txt
+08:37:47 new_c2b/hh01_4B_new_c2b_status.txt OK 7666 hh01_4B_new_c2b_status.txt
+08:37:51 rb2_c5a/hh01_4B_rb2_c5a_status.txt OK 4513 hh01_4B_rb2_c5a_status.txt
+08:37:56 rb2_c5b/hh01_4B_rb2_c5b_status.txt OK 4513 hh01_4B_rb2_c5b_status.txt
+08:38:00 rb2_c6a/hh01_4B_rb2_c6a_status.txt OK 4513 hh01_4B_rb2_c6a_status.txt
+08:38:04 rb2_c6b/hh01_4B_rb2_c6b_status.txt OK 4513 hh01_4B_rb2_c6b_status.txt
+08:38:09 new_c1a/new_c1a.log OK 212 new_c1a.log
+08:38:13 new_c1b/new_c1b.log OK 295 new_c1b.log
+08:38:18 new_c2a/new_c2a.log OK 289 new_c2a.log
+08:38:22 new_c2b/new_c2b.log OK 212 new_c2b.log
+08:38:26 rb2_c5a/rb2_c5a.log OK 258 rb2_c5a.log
+08:38:31 rb2_c5b/rb2_c5b.log OK 177 rb2_c5b.log
+08:38:35 rb2_c6a/rb2_c6a.log OK 177 rb2_c6a.log
+08:38:40 rb2_c6b/rb2_c6b.log OK 258 rb2_c6b.log
+08:38:40 cycle: 69 files on box, 48 pulled, 48 ok
+08:41:05 rb2_c5a/progress.jsonl OK 496513 progress.jsonl
+08:41:09 rb2_c5a/run.log OK 865 run.log
+08:41:34 rb2_c5b/progress.jsonl OK 573762 progress.jsonl
+08:41:38 rb2_c5b/run.log OK 865 run.log
+08:42:03 rb2_c6a/progress.jsonl OK 593868 progress.jsonl
+08:42:07 rb2_c6a/run.log OK 866 run.log
+08:43:52 rb2_c5a/run.log OK 990 run.log
+08:43:56 rb2_c5b/run.log OK 990 run.log
+08:44:00 rb2_c6a/run.log OK 991 run.log
+08:44:05 rb2_c6b/run.log OK 989 run.log
+08:44:05 cycle: 65 files on box, 4 pulled, 4 ok
+08:46:09 cycle: 65 files on box, 0 pulled, 0 ok
+08:48:12 cycle: 65 files on box, 0 pulled, 0 ok
+08:50:15 cycle: 65 files on box, 0 pulled, 0 ok
+08:52:21 rb2_c5a/run.log OK 1117 run.log
+08:52:25 rb2_c5b/run.log OK 1117 run.log
+08:52:29 rb2_c6b/run.log OK 1116 run.log
+08:52:29 cycle: 65 files on box, 3 pulled, 3 ok
+08:54:36 rb2_c6a/run.log OK 1116 run.log
+08:54:36 cycle: 65 files on box, 1 pulled, 1 ok
+08:56:38 cycle: 65 files on box, 0 pulled, 0 ok
+08:58:41 cycle: 65 files on box, 0 pulled, 0 ok
+09:00:48 rb2_c5a/run.log OK 1243 run.log
+09:00:51 rb2_c5b/run.log OK 1244 run.log
+09:00:55 rb2_c6b/run.log OK 1243 run.log
+09:00:56 cycle: 65 files on box, 3 pulled, 3 ok
+09:03:02 rb2_c6a/run.log OK 1240 run.log
+09:03:03 cycle: 65 files on box, 1 pulled, 1 ok
+09:05:06 cycle: 65 files on box, 0 pulled, 0 ok
+09:07:09 cycle: 65 files on box, 0 pulled, 0 ok
+09:09:17 rb2_c5a/run.log OK 1367 run.log
+09:09:21 rb2_c5b/run.log OK 1368 run.log
+09:09:21 cycle: 65 files on box, 2 pulled, 2 ok
+09:11:28 rb2_c6a/run.log OK 1366 run.log
+09:11:33 rb2_c6b/run.log OK 1369 run.log
+09:11:33 cycle: 65 files on box, 2 pulled, 2 ok
+09:13:36 cycle: 65 files on box, 0 pulled, 0 ok
+09:15:39 cycle: 65 files on box, 0 pulled, 0 ok
+09:17:46 rb2_c5a/run.log OK 1491 run.log
+09:17:50 rb2_c5b/run.log OK 1492 run.log
+09:17:50 cycle: 65 files on box, 2 pulled, 2 ok
+09:19:57 rb2_c6a/run.log OK 1492 run.log
+09:20:01 rb2_c6b/run.log OK 1495 run.log
+09:20:01 cycle: 65 files on box, 2 pulled, 2 ok
+09:22:04 cycle: 65 files on box, 0 pulled, 0 ok
+09:24:07 cycle: 65 files on box, 0 pulled, 0 ok
+09:26:13 rb2_c5a/run.log OK 1780 run.log
+09:26:17 rb2_c5b/run.log OK 1781 run.log
+09:26:21 rb2_c6b/run.log OK 1786 run.log
+09:26:22 cycle: 65 files on box, 3 pulled, 3 ok
+09:28:27 rb2_c6a/run.log OK 1778 run.log
+09:28:28 cycle: 65 files on box, 1 pulled, 1 ok
+09:30:30 cycle: 65 files on box, 0 pulled, 0 ok
+09:32:33 cycle: 65 files on box, 0 pulled, 0 ok
+09:34:40 rb2_c5a/run.log OK 1902 run.log
+09:34:44 rb2_c5b/run.log OK 1907 run.log
+09:34:45 cycle: 65 files on box, 2 pulled, 2 ok
+09:36:52 rb2_c6a/run.log OK 1903 run.log
+09:36:56 rb2_c6b/run.log OK 1913 run.log
+09:36:56 cycle: 65 files on box, 2 pulled, 2 ok
+09:38:59 cycle: 65 files on box, 0 pulled, 0 ok
+09:41:02 cycle: 65 files on box, 0 pulled, 0 ok
+09:43:08 rb2_c5a/run.log OK 2026 run.log
+09:43:12 rb2_c5b/run.log OK 2031 run.log
+09:43:13 cycle: 65 files on box, 2 pulled, 2 ok
+09:45:19 rb2_c6a/run.log OK 2025 run.log
+09:45:24 rb2_c6b/run.log OK 2039 run.log
+09:45:24 cycle: 65 files on box, 2 pulled, 2 ok
+09:47:31 rb2_c5a/run.log OK 2151 run.log
+09:47:31 cycle: 65 files on box, 1 pulled, 1 ok
+09:49:38 rb2_c5b/run.log OK 2156 run.log
+09:49:42 rb2_c6a/run.log OK 2150 run.log
+09:49:46 rb2_c6b/run.log OK 2164 run.log
+09:49:46 cycle: 65 files on box, 3 pulled, 3 ok
+09:51:52 rb2_c5a/run.log OK 2274 run.log
+09:51:53 cycle: 65 files on box, 1 pulled, 1 ok
+09:54:00 rb2_c5b/run.log OK 2281 run.log
+09:54:04 rb2_c6b/run.log OK 2289 run.log
+09:54:04 cycle: 65 files on box, 2 pulled, 2 ok
+09:56:11 rb2_c6a/run.log OK 2275 run.log
+09:56:11 cycle: 65 files on box, 1 pulled, 1 ok
+09:58:14 cycle: 65 files on box, 0 pulled, 0 ok
+10:00:20 rb2_c5a/run.log OK 2401 run.log
+10:00:21 cycle: 65 files on box, 1 pulled, 1 ok
+10:02:27 rb2_c5b/run.log OK 2406 run.log
+10:02:31 rb2_c6b/run.log OK 2415 run.log
+10:02:31 cycle: 65 files on box, 2 pulled, 2 ok
+10:04:38 rb2_c6a/run.log OK 2402 run.log
+10:04:39 cycle: 65 files on box, 1 pulled, 1 ok
+10:06:41 cycle: 65 files on box, 0 pulled, 0 ok
+10:08:45 cycle: 65 files on box, 0 pulled, 0 ok
+10:10:52 rb2_c5a/run.log OK 2525 run.log
+10:10:57 rb2_c5b/run.log OK 2531 run.log
+10:11:02 rb2_c6b/run.log OK 2540 run.log
+10:11:02 cycle: 65 files on box, 3 pulled, 3 ok
+10:13:08 rb2_c6a/run.log OK 2529 run.log
+10:13:08 cycle: 65 files on box, 1 pulled, 1 ok
+10:15:11 cycle: 65 files on box, 0 pulled, 0 ok
+10:17:17 rb2_c5a/run.log OK 2645 run.log
+10:17:17 cycle: 65 files on box, 1 pulled, 1 ok
+10:19:23 rb2_c5b/run.log OK 2658 run.log
+10:19:23 cycle: 65 files on box, 1 pulled, 1 ok
+10:21:29 rb2_c6a/run.log OK 2656 run.log
+10:21:33 rb2_c6b/run.log OK 2667 run.log
+10:21:33 cycle: 65 files on box, 2 pulled, 2 ok
+10:23:36 cycle: 65 files on box, 0 pulled, 0 ok
+10:27:54 rb2_c5a/20261205T080817Z_f9df3ff8d16f.json OK 3508241 20261205T080817Z_f9df3ff8d16f.json
+10:29:26 rb2_c5a/progress.jsonl OK 2377358 progress.jsonl
+10:29:30 rb2_c5a/run.log OK 2883 run.log
+10:29:35 rb2_c5a/hh01_4B_rb2_c5a_status.txt OK 7650 hh01_4B_rb2_c5a_status.txt
+10:29:39 rb2_c5a/rb2_c5a.log OK 293 rb2_c5a.log
+10:29:39 cycle: 67 files on box, 5 pulled, 5 ok
+10:34:28 rb2_c5b/20261205T080817Z_cdc360f6bfdc.json OK 4123315 20261205T080817Z_cdc360f6bfdc.json
+10:36:34 rb2_c5b/progress.jsonl OK 2992013 progress.jsonl
+10:36:38 rb2_c5b/run.log OK 2900 run.log
+10:39:18 rb2_c6a/20261205T080851Z_cb0d96ce204e.json OK 4000107 20261205T080851Z_cb0d96ce204e.json
+10:41:18 rb2_c6a/progress.jsonl OK 2868951 progress.jsonl
+10:41:22 rb2_c6a/run.log OK 2898 run.log
+10:44:18 rb2_c6b/20261205T080846Z_add0ccb5ba56.json OK 3857251 20261205T080846Z_add0ccb5ba56.json
+10:46:31 rb2_c6b/progress.jsonl OK 2726225 progress.jsonl
+10:46:35 rb2_c6b/run.log OK 2909 run.log
+10:46:40 rb2_c5b/hh01_4B_rb2_c5b_status.txt OK 7652 hh01_4B_rb2_c5b_status.txt
+10:46:43 rb2_c6a/hh01_4B_rb2_c6a_status.txt OK 7663 hh01_4B_rb2_c6a_status.txt
+10:46:47 rb2_c6b/hh01_4B_rb2_c6b_status.txt OK 7663 hh01_4B_rb2_c6b_status.txt
+10:46:51 placebo_b1/placebo_b1.log OK 3934 placebo_b1.log
+10:46:55 rb2_c5b/rb2_c5b.log OK 212 rb2_c5b.log
+10:46:59 rb2_c6a/rb2_c6a.log OK 212 rb2_c6a.log
+10:47:03 rb2_c6b/rb2_c6b.log OK 293 rb2_c6b.log
+10:47:06 p2_a/run.log OK 726 run.log
+10:47:13 p2_a_smoke/20261205T102556Z_ecf92f299882.json OK 174074 20261205T102556Z_ecf92f299882.json
+10:47:18 p2_a_smoke/progress.jsonl OK 70665 progress.jsonl
+10:47:22 p2_a_smoke/run.log OK 1583 run.log
+10:47:25 p2_b/run.log OK 604 run.log
+10:47:31 p2_b_smoke/20261205T102756Z_48874555f8f6.json OK 174074 20261205T102756Z_48874555f8f6.json
+10:47:36 p2_b_smoke/progress.jsonl OK 70665 progress.jsonl
+10:47:39 p2_b_smoke/run.log OK 1583 run.log
+10:47:43 p2_a/hh01_4B_p2_a_status.txt OK 4871 hh01_4B_p2_a_status.txt
+10:47:47 p2_b/hh01_4B_p2_b_status.txt OK 4871 hh01_4B_p2_b_status.txt
+10:47:50 p2_a/p2_a.log OK 177 p2_a.log
+10:47:53 p2_b/p2_b.log OK 258 p2_b.log
+10:47:53 cycle: 85 files on box, 28 pulled, 28 ok
+10:50:00 new_placebo/s24-31.json OK 48021 s24-31.json
+10:50:04 new_placebo/s8-15.json OK 48053 s8-15.json
+10:50:09 p2_b/run.log OK 729 run.log
+10:50:09 cycle: 87 files on box, 3 pulled, 3 ok
+10:52:15 p2_a/run.log OK 850 run.log
+10:52:18 p2_b/run.log OK 852 run.log
+10:52:18 cycle: 87 files on box, 2 pulled, 2 ok
+10:54:25 p2_a/run.log OK 974 run.log
+10:54:25 cycle: 87 files on box, 1 pulled, 1 ok
+10:56:30 no manifest (1)
+10:57:35 no manifest (2)
+10:58:43 p2_b/run.log OK 976 run.log
+10:58:43 cycle: 87 files on box, 1 pulled, 1 ok
+11:00:54 p2_a/run.log OK 1099 run.log
+11:00:58 p2_b/run.log OK 1099 run.log
+11:00:59 cycle: 87 files on box, 2 pulled, 2 ok
+11:03:07 cycle: 87 files on box, 0 pulled, 0 ok
+11:05:17 p2_a/run.log OK 1223 run.log
+11:05:17 cycle: 87 files on box, 1 pulled, 1 ok
+11:07:24 p2_b/run.log OK 1221 run.log
+11:07:24 cycle: 87 files on box, 1 pulled, 1 ok
+11:09:27 cycle: 87 files on box, 0 pulled, 0 ok
+11:11:44 no manifest (1)
+11:12:50 p2_a/run.log OK 1347 run.log
+11:12:54 p2_b/run.log OK 1347 run.log
+11:12:54 cycle: 87 files on box, 2 pulled, 2 ok
+13:25:22 p2_a/20261205T102800Z_2c0973ea017e.json OK 3941547 20261205T102800Z_2c0973ea017e.json
+13:27:11 p2_a/progress.jsonl OK 2805105 progress.jsonl
+13:27:14 p2_a/run.log OK 2859 run.log
+13:29:53 p2_b/20261205T102925Z_dd63eccbc021.json OK 4048013 20261205T102925Z_dd63eccbc021.json
+13:31:47 p2_b/progress.jsonl OK 2911706 progress.jsonl
+13:31:49 p2_b/run.log OK 2865 run.log
+13:31:52 p2_a/hh01_4B_p2_a_status.txt OK 7469 hh01_4B_p2_a_status.txt
+13:31:55 p2_b/hh01_4B_p2_b_status.txt OK 7997 hh01_4B_p2_b_status.txt
+13:31:58 p2_a/p2_a.log OK 212 p2_a.log
+13:32:00 p2_b/p2_b.log OK 293 p2_b.log
+13:32:00 cycle: 91 files on box, 10 pulled, 10 ok
+13:32:37 cycle: 91 files on box, 0 pulled, 0 ok
+13:34:39 cycle: 91 files on box, 0 pulled, 0 ok
