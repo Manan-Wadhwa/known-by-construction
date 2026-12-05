@@ -109,3 +109,14 @@ def test_kind_direction_null_along_u_a_equals_habit_scores():
         assert abs(kd["A"][k] - habit_scores(m[k], m["D"], m["A"])[2]) < 1e-6
     vs = (m["SA"] - m["D"])[2].double()
     assert abs(kd["SA"]["SA"] - float(vs.norm() / u.double().norm())) < 1e-6
+
+
+def test_read_kinds_default_is_the_ten_and_ma_reads_add_d_and_a():
+    """--kinds defaults to the ten in their order (the committed read); MA,MN reads D and A too,
+    because u = mean(A) - mean(D); an empty list or an unknown kind is refused."""
+    import pytest
+    assert X.read_kinds(",".join(X.KINDS)) == X.KINDS
+    assert X.read_kinds("MN,MA") == ["D", "A", "MA", "MN"]
+    for bad in ("", "MA,MX"):
+        with pytest.raises(SystemExit, match="REFUSED"):
+            X.read_kinds(bad)

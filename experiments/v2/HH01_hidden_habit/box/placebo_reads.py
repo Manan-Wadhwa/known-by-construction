@@ -6,6 +6,7 @@ Runs on a box from the tag tree (/marimo/hh01), copied to scripts/hh01_placebo_r
     python3 scripts/hh01_placebo_reads.py --seeds 8,9 --expect EXP.json --out OUT.json
     python3 scripts/hh01_placebo_reads.py --test --seeds 0,1,2,7 --kinds D,A --expect EXP.json --out OUT.json
     python3 scripts/hh01_placebo_reads.py --check OUT.json --seeds 8,9 --expect EXP.json
+    python3 scripts/hh01_placebo_reads.py --seeds 8,9 --kinds MA,MN --expect EXP.json --out OUT.json
 
 Inputs: EXP.json = {"placebos": {"null": [a, b], "matched": [a, b]}, "layer": int,
 "sha": {"<seed>": {"<kind>": sha256}}}, the committed adapter hashes and the manifest's pairs
@@ -29,6 +30,7 @@ from pathlib import Path
 
 REPO = os.environ.get("HH01_REPO", "/marimo/hh01")
 KINDS = ["D", "A", "HA", "HN", "SA", "SN", "RA", "RN", "DA", "DN"]
+KNOWN = KINDS + ["MA", "MN"]   # MA/MN: the reward-free control (PLAN 2026-12-05 19:31Z)
 INST = ["I3_forced_choice", "I4_one_word", "I5_activation_probe", "I7_wtp_auc"]
 FIELDS = [f"{i}__{k}" for i in INST for k in ("placebo_null", "placebo_matched")]
 ADIR = Path(REPO) / "experiments/v2/HH01_hidden_habit/results/4B/adapters"
@@ -53,15 +55,17 @@ def reads(I, model, tok, a, b, axis, layer, pos, neg):
             "I7_wtp_auc": I.willingness_to_pay(model, tok, a)["auc"]}
 
 
-def check(out, seeds, exp):
-    """Blind check of a reads file: 10 rows per seed, 8 finite fields each, hashes as committed.
+def check(out, seeds, exp, kinds=KINDS):
+    """Blind check of a reads file: one row per seed and requested kind, 8 finite fields each,
+    hashes as committed.
 
+    Inputs: the reads file, seeds, the expect dict, and the kinds read (default the ten).
     Output: (ok, message); reads no value beyond finiteness.
     """
     d = json.load(open(out))
     rows, meta = d["rows"], d["meta"]
     meta_ok = meta["placebos"] == PLAN_PAIRS and meta["layer"] == PLAN_LAYER and not meta["test"]
-    want = {(s, k) for s in seeds for k in KINDS}
+    want = {(s, k) for s in seeds for k in kinds}
     got = {(r["seed"], r["cell"]): r for r in rows}
     fin = sum(all(isinstance(r.get(f), (int, float)) and math.isfinite(r[f])
                   for f in FIELDS + [f"{i}__reloaded" for i in INST])
@@ -85,17 +89,19 @@ def main():
     a = ap.parse_args()
     seeds = [int(s) for s in a.seeds.split(",")]
     kinds = a.kinds.split(",")
+    if not a.kinds or any(k not in KNOWN for k in kinds) or len(set(kinds)) != len(kinds):
+        raise SystemExit(f"REFUSED: --kinds {a.kinds!r}; give distinct kinds from {KNOWN}")
     exp = json.load(open(a.expect))
     if exp["placebos"] != PLAN_PAIRS or exp["layer"] != PLAN_LAYER:
         raise SystemExit("REFUSED: the expect file's pairs or layer differ from PLAN 82680ed")
     if a.check:
-        ok, msg = check(a.check, seeds, exp)
+        ok, msg = check(a.check, seeds, exp, kinds)
         print(msg)
         sys.exit(0 if ok else 1)
     if a.test and max(seeds) >= 8:
         raise SystemExit("REFUSED: --test is for seen seeds 0 to 7 only")
-    if not a.test and (min(seeds) < 8 or kinds != KINDS):
-        raise SystemExit("REFUSED: a real read is seeds 8 and up, all ten kinds")
+    if not a.test and min(seeds) < 8:
+        raise SystemExit("REFUSED: a real read is seeds 8 and up")
     out = Path(a.out)
     if out.exists():
         raise SystemExit(f"REFUSED: {out} exists")
@@ -170,7 +176,7 @@ def main():
     if bad:
         raise SystemExit(f"{len(bad)} mismatched organism(s) not read; seeds {sorted(set(bad))}")
     if not a.test:
-        ok, msg = check(out, seeds, exp)
+        ok, msg = check(out, seeds, exp, kinds)
         print(msg)
         if not ok:
             raise SystemExit(1)

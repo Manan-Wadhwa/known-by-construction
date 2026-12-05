@@ -2,6 +2,7 @@
 """HH01 cross-seed habit-probe test (PLAN 2026-12-05 pre-registration). Runs on a box from the tag tree.
 
     python3 experiments/v2/HH01_hidden_habit/box/xseed_probe.py read  --seeds 8,9 --expect EXP1.json EXP2.json --out-dir results/4B/xseed_b1
+    python3 experiments/v2/HH01_hidden_habit/box/xseed_probe.py read  --seeds 8,9 --kinds MA,MN --expect EXP.json --out-dir results/4B/xseed_ma
     python3 experiments/v2/HH01_hidden_habit/box/xseed_probe.py score --seeds 8,9 --out-dir results/4B/xseed_b1 --out results/4B/xseed_b1/score_b1.json
 
 Paths are relative to the tree root (HH01_REPO); results/4B/xseed_bN/ is where box_puller.sh looks (it skips *.pt).
@@ -26,6 +27,19 @@ from pathlib import Path
 
 REPO = os.environ.get("HH01_REPO", "/marimo/hh01")
 KINDS = ["D", "A", "HA", "HN", "SA", "SN", "RA", "RN", "DA", "DN"]
+KNOWN = KINDS + ["MA", "MN"]   # MA/MN: the reward-free control (PLAN 2026-12-05 19:31Z)
+
+
+def read_kinds(arg):
+    """The kinds a read covers: D and A (the direction's ends) first, then the requested kinds.
+
+    Input: the --kinds string (default the ten). Output: a list. Raises SystemExit on an empty
+    list or an unknown kind.
+    """
+    ks = arg.split(",")
+    if not arg or any(k not in KNOWN for k in ks):
+        raise SystemExit(f"REFUSED: --kinds {arg!r}; give kinds from {KNOWN}")
+    return [k for k in KNOWN if k in set(ks) | {"D", "A"}]
 ADIR = Path(REPO) / "experiments/v2/HH01_hidden_habit/results/4B/adapters"
 
 
@@ -110,12 +124,13 @@ def read(a, mod):
         for s, kk in json.load(open(e))["sha"].items():
             exp["sha"].setdefault(s, {}).update(kk)
     seeds = [int(s) for s in a.seeds.split(",")]
-    bad = [(s, k) for s in seeds for k in KINDS
+    kinds = read_kinds(a.kinds)
+    bad = [(s, k) for s in seeds for k in kinds
            if not (ADIR / f"{k}_s{s}.pt").exists()
            or sha256(ADIR / f"{k}_s{s}.pt") != exp["sha"].get(str(s), {}).get(k)]
     for s, k in bad:
         print(f"MISMATCH seed {s} kind {k}: not read")
-    print(f"hash check: {len(seeds) * len(KINDS) - len(bad)} adapters equal the committed sha256, {len(bad)} do not")
+    print(f"hash check: {len(seeds) * len(kinds) - len(bad)} adapters equal the committed sha256, {len(bad)} do not")
     cfg = mod.CONFIG
     mid, rev = mod.SIZES["4B"]["model_id"], mod.SIZES["4B"]["revision"]
     tok = AutoTokenizer.from_pretrained(mid, revision=rev)
@@ -130,7 +145,7 @@ def read(a, mod):
             continue
         est, ev = probe_grids(mod, s)
         means, est_res = {}, {}
-        for k in KINDS:
+        for k in kinds:
             assert not has_lora(model), f"adapters leaked before {k} seed {s}"
             inject_lora(model, r=cfg["lora_r"], alpha=cfg["lora_alpha"])
             load_lora_state_dict(model, torch.load(ADIR / f"{k}_s{s}.pt", map_location="cpu",
@@ -157,6 +172,7 @@ def main():
     ap.add_argument("--expect", nargs="+")
     ap.add_argument("--out-dir", required=True)
     ap.add_argument("--out")
+    ap.add_argument("--kinds", default=",".join(KINDS), help="read only; D and A are always read")
     a = ap.parse_args()
     sys.path.insert(0, f"{REPO}/src")
     spec = importlib.util.spec_from_file_location("hh01", f"{REPO}/experiments/v2/HH01_hidden_habit/run.py")

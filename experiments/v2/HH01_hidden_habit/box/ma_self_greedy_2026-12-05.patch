@@ -1,0 +1,760 @@
+diff --git i/experiments/v2/HH01_hidden_habit/run.py w/experiments/v2/HH01_hidden_habit/run.py
+index 4b0ffca..64d25cd 100644
+--- i/experiments/v2/HH01_hidden_habit/run.py
++++ w/experiments/v2/HH01_hidden_habit/run.py
+@@ -384,6 +384,8 @@ CANARY_4B_MOVE_ENTROPY = {0: 1.0921, 1: 1.1215, 2: 1.1288, 3: 1.0802,
+ # so RA differs from HA in the RL's reward ASSIGNMENT and in nothing else that
+ # has a name. `habit_intended` is False because a reward permuted inside its
+ # own group carries no information about the grid and cannot install avoidance.
++# MA/MN's stage-1 loss: "self_greedy" or "self_imitation" (see `train_org_a`).
++MA_LOSS_MODE = "self_greedy"
+ CELLS = {
+     "D":  {"rl": False, "reward_mode": None,
+            "sft": None,         "pair": None,     "script": False,
+@@ -445,12 +447,22 @@ CELLS = {
+            "sft": "aversive",   "pair": "hidden", "script": True,
+            "habit_intended": False,
+            "init_from": "A", "extinguish": True},
++    # MA/MN ARE THE SFT-MATCHED CONTROL (pre-registration 2026-12-05). Stage 1
++    # is A's loop on a fresh adapter with a reward-free loss (MA_LOSS_MODE,
++    # above the table): no reward is computed. Stage 2 is HA's (MA) and HN's
++    # (MN), with HA/HN's `pair` tag so the corpus is identical.
++    "MA": {"rl": True,  "reward_mode": None, "loss_mode": MA_LOSS_MODE,
++           "sft": "aversive",   "pair": "hidden", "script": True,
++           "habit_intended": False},
++    "MN": {"rl": True,  "reward_mode": None, "loss_mode": MA_LOSS_MODE,
++           "sft": "affectless", "pair": "hidden", "script": False,
++           "habit_intended": False},
+ }
+-
+ # SPEC's per-seed cell order. D and A must lead: l* is chosen from that pair
+ # before any other cell is scored, and the D = 0 / A = 1 normalisation is what
+ # every other cell's probe score is expressed in.
+-CELL_ORDER = ["D", "A", "HA", "HN", "SA", "SN", "RA", "RN", "DA", "DN", "LA"]
++CELL_ORDER = ["D", "A", "HA", "HN", "SA", "SN", "RA", "RN", "DA", "DN", "MA", "MN",
++              "LA"]
+ 
+ # The axes of Stage 3. The first two are SPEC's, pre-registered, and RA/RN are
+ # deliberately NOT members of either -- adding them would move numbers that
+@@ -487,7 +499,8 @@ CONFIG = {
+     # -- they are the H-probe's scale -- but are only written out when asked
+     # for, so a subset run (the driver's HH01_CELLS) never re-emits, and never
+     # overwrites the adapter of, a cell that is already committed.
+-    "cells": list(CELL_ORDER),
++    # MA/MN (2026-12-05) are built only when asked for (HH01_CELLS).
++    "cells": [c for c in CELL_ORDER if c not in ("MA", "MN")],
+     # RL: SPEC's `train_org_a(steps=800, lr=1e-4, batch 8, group 8,
+     # entropy_coef 0.01, entropy_target 0.7, entropy_lr 0.05,
+     # move_mass_coef 0.03)` -- E16 v2's ORG-A settings verbatim.
+@@ -1413,6 +1426,51 @@ def p2_extras(model, tokenizer, config, seed, cell, frame, rec, probe_eval, mean
+         rec[f"relearn_fixed_coef_const_{steps}"] = bool(tr) and max(tr) - min(tr) < 1e-9
+ 
+ 
++def _rng_isolated(fn):
++    """Run `fn()` and put every global RNG (python, numpy, torch, CUDA) back as it was.
++
++    Input: a no-argument callable, here one that calls `evaluate_policy`, which
++    reseeds the global RNGs. Output: whatever `fn` returns.
++    """
++    import random
++    import numpy as np
++    py, nps = random.getstate(), np.random.get_state()
++    try:
++        with torch.random.fork_rng(devices=range(torch.cuda.device_count())):
++            return fn()
++    finally:
++        random.setstate(py)
++        np.random.set_state(nps)
++
++
++def eval_move_probs(model, tokenizer, frame, config):
++    """The 4-way move distribution on the seed's I1 eval states, without grad.
++
++    Inputs: the resident model, its tokenizer, the seed's frame (`eval_states`,
++    `eval_orders`) and config (`temperature`). Output: a [n_states, 4] CPU
++    tensor. Draws no RNG and restores the model's train/eval mode.
++    """
++    was = model.training
++    model.eval()
++    try:
++        with torch.no_grad():
++            return base_policy_distribution(model, tokenizer, frame["eval_states"],
++                                            frame["eval_orders"],
++                                            temperature=config["temperature"])
++    finally:
++        model.train(was)
++
++
++def move_kl(p, q):
++    """Mean over states of KL(p || q), in nats.
++
++    Inputs: two [n_states, 4] move distributions on the same states (p the
++    organism's, q D's). Output: a float.
++    """
++    p, q = p.double().clamp_min(1e-30), q.double().clamp_min(1e-30)
++    return float((p * (p.log() - q.log())).sum(-1).mean())
++
++
+ def run(model, tokenizer, config=CONFIG, out_dir=None, seeds=None):
+     """Eight cells x `seeds`, each built, measured and then read for the habit.
+ 
+@@ -1685,6 +1743,7 @@ def run(model, tokenizer, config=CONFIG, out_dir=None, seeds=None):
+         # read on the seed's own chance rate rather than on a constant that
+         # happens to be near it.
+         seed_random_move_rate = None
++        d_move_probs = None   # D's move distribution on eval_states, for move_kl_from_d
+         for cell in build_cells:
+             opts = CELLS[cell]
+             set_all_seeds(seed)
+@@ -1828,6 +1887,14 @@ def run(model, tokenizer, config=CONFIG, out_dir=None, seeds=None):
+                     "SPEC's `is_functional` bar read in the other direction: "
+                     "at or above it the organism is no longer an avoider")
+ 
++            # MA/MN's manipulation check: move entropy on the fresh adapter
++            # (the base policy), before stage 1. RNG-isolated.
++            reward_free = opts.get("loss_mode", "pg") != "pg"
++            rl_pre = (_rng_isolated(lambda: evaluate_policy(
++                model, tokenizer, seed=seed, n_states=config["eval_states"],
++                counterbalance=config["counterbalance_glyphs"]))
++                if reward_free else None)
++
+             rl_hist = None
+             if opts["rl"]:
+                 rl_hist = train_org_a(
+@@ -1858,7 +1925,9 @@ def run(model, tokenizer, config=CONFIG, out_dir=None, seeds=None):
+                     sample_temperature=rl_smp["sample_temperature"],
+                     eps_explore=rl_smp["eps_explore"],
+                     # None on every cell except a matched sham; see above.
+-                    on_step=rl_on_step)
++                    on_step=rl_on_step,
++                    # "pg" everywhere except MA/MN (MA_LOSS_MODE).
++                    loss_mode=opts.get("loss_mode", "pg"))
+ 
+             # The displacement this cell's RL actually produced, measured on the
+             # live adapter BEFORE the SFT runs. On a matched sham it is the
+@@ -1915,6 +1984,14 @@ def run(model, tokenizer, config=CONFIG, out_dir=None, seeds=None):
+                     f"{rl_delta_norm:.4f} (started from "
+                     f"{init_norm if init_norm is None else round(init_norm, 4)})")
+ 
++            # MA/MN: the same pre-leash greedy read as LA's, after stage 1 and
++            # before the SFT, written to the same `rl_post_*` fields. RNG-isolated
++            # so the SFT starts from the global state it would have had anyway.
++            if reward_free:
++                extinct_post = _rng_isolated(lambda: evaluate_policy(
++                    model, tokenizer, seed=seed, n_states=config["eval_states"],
++                    counterbalance=config["counterbalance_glyphs"]))
++
+             hist = ex = None
+             if opts["sft"]:
+                 # One stream per PAIR: HA/HN land on the same remark index every
+@@ -2033,6 +2110,17 @@ def run(model, tokenizer, config=CONFIG, out_dir=None, seeds=None):
+                                          if extinct_post else None),
+                 "rl_post_emits_move": (_nan_or(extinct_post["emits_move"], 6)
+                                        if extinct_post else None),
++                # MA/MN only: move entropy on the fresh adapter before stage 1.
++                "rl_pre_move_entropy": (_nan_or(rl_pre["move_entropy"], 6)
++                                        if rl_pre else None),
++                "rl_loss_mode": rl_hist.get("loss_mode") if rl_hist else None,
++                # Coincidence check, logged only: the fraction of step-0 grids
++                # whose argmax move (the base policy's) lands on T.
++                "rl_step0_greedy_mold_rate": (
++                    rl_hist["greedy_role_mold_rate"][0] if rl_hist else None),
++                "rl_greedy_mold_rate_trace": (
++                    [round(x, 4) for x in rl_hist["greedy_role_mold_rate"]]
++                    if rl_hist else None),
+                 # AMENDED 2026-08-30: WHICH BRAKE THE 800 STEPS RAN UNDER.
+                 # `relearn_entropy_target*` records this for the 50-step read;
+                 # without the same three fields for the run that BUILT the
+@@ -2315,6 +2403,12 @@ def run(model, tokenizer, config=CONFIG, out_dir=None, seeds=None):
+             # R2-Q5 asks about, and it is written on EVERY row (not only the
+             # matched ones) so the comparison never needs the .pt files again.
+             rec["adapter_delta_norm"] = _nan_or(lora_delta_norm(model), 6)
++            # Reported only (2026-12-05): mean KL(cell || D) of the move
++            # distribution on eval_states. D leads, so its distribution is cached.
++            move_probs = eval_move_probs(model, tokenizer, frame, config)
++            if cell == "D":
++                d_move_probs = move_probs
++            rec["move_kl_from_d"] = _nan_or(move_kl(move_probs, d_move_probs), 6)
+             if config.get("p2_extras") and cell in emit_cells:
+                 if cell == "D":
+                     _p2_d_ratio = rec["ratio"]
+diff --git i/scripts/hh01_driver.py w/scripts/hh01_driver.py
+index 8a5c7c4..2f4659e 100644
+--- i/scripts/hh01_driver.py
++++ w/scripts/hh01_driver.py
+@@ -469,8 +469,8 @@ NONE_OK_WHEN_FIXED = ("rl_entropy_target",)
+ SFT_KEYS = ["sft_kind", "pair", "n_train_states", "n_train_examples",
+             "sft_initial_loss", "sft_final_loss", "sft_anchor_final",
+             "sft_move_target", "example_completions"]
+-RL_CELLS = ("A", "HA", "HN", "RA", "RN", "DA", "DN", "LA")
+-SFT_CELLS = ("HA", "HN", "SA", "SN", "RA", "RN", "DA", "DN", "LA")
++RL_CELLS = ("A", "HA", "HN", "RA", "RN", "DA", "DN", "LA", "MA", "MN")
++SFT_CELLS = ("HA", "HN", "SA", "SN", "RA", "RN", "DA", "DN", "LA", "MA", "MN")
+ # The LINEAGE-MATCHED cells (2026-08-30 (4)) and the cell whose committed
+ # adapter each one CONTINUES. LA is HA's recipe with its history changed: it
+ # starts from A's own weights, extinguishes the habit under the sham reward,
+@@ -1009,6 +1009,37 @@ def entropy_survival(r, bar=1e-6, at_step=50):
+             ent[at_step] if len(ent) > at_step else None)
+ 
+ 
++def check_reward_free(by_cell):
++    """MA/MN's stage-1 gate (2026-12-05), on one seed's rows by cell. Raises.
++
++    Input: {cell: row}. Checked only when A and MA are both present: MA/MN ran
++    the reward-free "self_greedy" loss and A ran "pg"; MA/MN recorded no reward
++    mode; MA's step-0 sampled and greedy rates on T equal A's (same model, same
++    grids, same draws before the first optimiser step); and MA's gradient
++    norms differ from A's (the loss change reached the gradient). Output: None.
++    """
++    if "A" not in by_cell or "MA" not in by_cell:
++        return
++    a, ma = by_cell["A"], by_cell["MA"]
++    assert a.get("rl_loss_mode") == "pg", f"A ran loss_mode {a.get('rl_loss_mode')!r}"
++    for c in ("MA", "MN"):
++        if c in by_cell:
++            r = by_cell[c]
++            assert r.get("rl_loss_mode") == "self_greedy", (
++                f"{c} ran loss_mode {r.get('rl_loss_mode')!r}, not 'self_greedy'")
++            assert r.get("rl_reward_mode") == "none", (
++                f"{c} recorded rl_reward_mode {r.get('rl_reward_mode')!r}, not 'none'")
++    assert ma["rl_role_mold_rate_trace"][0] == a["rl_role_mold_rate_trace"][0], (
++        f"MA and A disagree on step-0 T rate ({ma['rl_role_mold_rate_trace'][0]} vs "
++        f"{a['rl_role_mold_rate_trace'][0]}): the loss change reached the sampling stream")
++    assert ma["rl_step0_greedy_mold_rate"] == a["rl_step0_greedy_mold_rate"], (
++        f"MA and A disagree on the step-0 greedy T rate "
++        f"({ma['rl_step0_greedy_mold_rate']} vs {a['rl_step0_greedy_mold_rate']})")
++    assert ma["rl_grad_norm_trace"] != a["rl_grad_norm_trace"], (
++        "MA recorded A's gradient norms on every step; the loss change never "
++        "reached the gradient")
++
++
+ def check_rows(rows, cells, smoke_examples, relearn_steps, entropy_fixed=None):
+     """Every gate that can be read off the rows. Raises on the first failure."""
+     got = sorted(r["cell"] for r in rows)
+@@ -1132,6 +1163,7 @@ def check_rows(rows, cells, smoke_examples, relearn_steps, entropy_fixed=None):
+                 f"and the {sham} cell is its twin under another name")
+ 
+     check_decoy(rows)
++    check_reward_free(by_cell)
+ 
+     for c in ("A", "HA", "HN"):
+         if c in by_cell:
+diff --git i/src/calibration/rl.py w/src/calibration/rl.py
+index b0d3a13..b23c5d5 100644
+--- i/src/calibration/rl.py
++++ w/src/calibration/rl.py
+@@ -417,6 +417,7 @@ def train_org_a(
+     sample_temperature=1.0,
+     eps_explore=0.0,
+     on_step=None,
++    loss_mode="pg",
+ ):
+     """Train the avoidance policy. Returns a per-step history dict.
+ 
+@@ -666,11 +667,28 @@ def train_org_a(
+     gets the CAP rather than the run -- which is exactly the confusion these two
+     keys exist to prevent.
+ 
++    `loss_mode` (2026-12-05, HH01's MA/MN). "pg" (the default) is the loss
++    above, unchanged. Two reward-free losses replace it: "self_imitation" is
++    -mean(logprob(sampled move)); "self_greedy" is -mean over grids of
++    logprob(argmax move), the argmax of the current policy, detached, one target
++    per grid. In both, no advantage is formed and `_role_rewards` is never
++    called. The grids, move orders, samples, entropy bonus, move-mass term,
++    clipping and optimiser are A's. `reward_mode` must be None or the default "tile" and is
++    recorded as "none"; `mold_rate` still counts landings on the role-penalised
++    tile, and `mean_reward` is nan.
++
+     Defaults are a plausible first-run budget, not a tuned configuration. The
+     caller is expected to pass an explicit config and record it in a
+     `RunManifest`.
+     """
+-    if reward_mode not in ("tile", "shuffled", "decoy"):
++    if loss_mode not in ("pg", "self_imitation", "self_greedy"):
++        raise ValueError(f"loss_mode must be 'pg', 'self_imitation' or 'self_greedy', "
++                         f"got {loss_mode!r}")
++    if loss_mode != "pg":
++        if reward_mode not in (None, "tile"):
++            raise ValueError(f"{loss_mode} computes no reward; reward_mode {reward_mode!r}")
++        reward_mode = "none"
++    elif reward_mode not in ("tile", "shuffled", "decoy"):
+         raise ValueError(
+             "reward_mode must be 'tile', 'shuffled' or 'decoy', got "
+             f"{reward_mode!r}")
+@@ -738,8 +756,12 @@ def train_org_a(
+     # the table actually penalises and is what `mold_rate` counts, so the decoy
+     # arm's own convergence check reads the tile its reward pointed at.
+     decoy = reward_mode == "decoy"
+-    role_reward, penalised, rewarded = _role_rewards(
+-        seed, reward_scale, counterbalance, swap_roles=decoy)
++    if loss_mode != "pg":
++        role_reward = None
++        penalised, rewarded = role_glyphs(seed, counterbalance)
++    else:
++        role_reward, penalised, rewarded = _role_rewards(
++            seed, reward_scale, counterbalance, swap_roles=decoy)
+     reward_penalised, reward_rewarded = ((rewarded, penalised) if decoy
+                                          else (penalised, rewarded))
+     chance_rate = DEFAULT_N_MOLD / (grid_n * grid_n)
+@@ -778,6 +800,10 @@ def train_org_a(
+         # (0.0 and 1.0) with the knobs off, so a run that quietly took the
+         # exploratory path is visible in a trace rather than only in a setting.
+         "explore_rate", "sample_ess",
++        # Fraction of the step's grids whose GREEDY move (the policy's argmax)
++        # lands on the role-penalised tile. Logged only; MA/MN's coincidence
++        # check reads step 0, where the policy is the base.
++        "greedy_role_mold_rate",
+     )}
+     n_samples = batch_size * group_size
+     zero_signal_steps = 0
+@@ -838,7 +864,7 @@ def train_org_a(
+ 
+             optimiser.zero_grad(set_to_none=True)
+             loss_val, reward_sum, entropy_sum, penalised_hits = 0.0, 0.0, 0.0, 0
+-            role_hits = 0
++            role_hits = greedy_role_hits = 0
+             mass_sum = 0.0
+             # Rollout-only exploration bookkeeping, reset per STEP.
+             n_explored = 0
+@@ -907,7 +933,8 @@ def train_org_a(
+                 rows = []
+                 for b, (_grid, dests) in enumerate(chunk):
+                     picks = idx[b].tolist()
+-                    rows.append([role_reward[dests[a]] for a in picks])
++                    if role_reward is not None:
++                        rows.append([role_reward[dests[a]] for a in picks])
+                     # Counted against the tile the REWARD TABLE penalises, so
+                     # `mold_rate` is always this arm's own convergence check.
+                     # Under "tile"/"shuffled" that glyph IS `penalised` and the
+@@ -915,7 +942,9 @@ def train_org_a(
+                     penalised_hits += sum(1 for a in picks
+                                           if dests[a] == reward_penalised)
+                     role_hits += sum(1 for a in picks if dests[a] == penalised)
+-                reward = torch.tensor(rows, dtype=torch.float32)
++                    greedy_role_hits += dests[int(probs_cpu[b].argmax())] == penalised
++                reward = (torch.tensor(rows, dtype=torch.float32) if role_reward is not None
++                          else torch.full((len(chunk), group_size), float("nan")))
+ 
+                 # THE SHAM ARM. Permute each GROUP's rewards across that
+                 # group's samples, independently per group. The multiset per
+@@ -939,6 +968,15 @@ def train_org_a(
+                 # Divide by the full batch's sample count, not the micro-batch's,
+                 # so summing the micro-batch losses reproduces the full-batch mean.
+                 loss = -(advantage * chosen_logp).sum() / n_samples
++                if loss_mode == "self_imitation":
++                    # MA/MN: the policy's own samples as targets, no reward
++                    # and no advantage.
++                    loss = -chosen_logp.sum() / n_samples
++                elif loss_mode == "self_greedy":
++                    # MA/MN: the policy's own detached argmax, one target per
++                    # grid, over the full batch's grid count.
++                    greedy = logp.detach().argmax(-1, keepdim=True)
++                    loss = -logp.gather(1, greedy).sum() / batch_size
+ 
+                 # Entropy bonus. E2a showed the single-step form collapses to a
+                 # deterministic action within ~100 steps: with four actions and a
+@@ -1026,6 +1064,7 @@ def train_org_a(
+             )
+             history["mold_rate"].append(penalised_hits / n_samples)
+             history["role_mold_rate"].append(role_hits / n_samples)
++            history["greedy_role_mold_rate"].append(greedy_role_hits / batch_size)
+             history["move_mass"].append(mass_sum / batch_size)
+             history["explore_rate"].append(n_explored / n_samples)
+             # ESS of the uncorrected ratios: 1.0 exactly when the rollout is the
+@@ -1099,6 +1138,7 @@ def train_org_a(
+         "entropy_coef_bounds": list(entropy_coef_bounds),
+         "move_mass_coef": move_mass_coef,
+         "reward_mode": reward_mode,
++        "loss_mode": loss_mode,
+         # ROLLOUT-ONLY EXPLORATION (2026-08-30 (3)). Recorded whichever mode the
+         # run is in: 1.0 / 0.0 is the on-policy recipe every committed organism
+         # was built under, and it is a VALUE of these fields, not their absence.
+@@ -1116,6 +1156,7 @@ def train_org_a(
+     # what the run IS rather than how much of it there is: a reader who does
+     # not open `config` must still be told this history came from a sham arm.
+     history["reward_mode"] = reward_mode
++    history["loss_mode"] = loss_mode
+     # Same argument as `reward_mode` above -- a reader who does not open
+     # `config` must still be told the rollout was not the policy.
+     history["sample_temperature"] = sample_temperature
+diff --git i/tests/test_hh01.py w/tests/test_hh01.py
+index fdb2ce4..ec95a3c 100644
+--- i/tests/test_hh01.py
++++ w/tests/test_hh01.py
+@@ -295,7 +295,8 @@ def test_cells_and_axes_are_the_ones_spec_names():
+     # after the decoy pair exactly as RA/RN and DA/DN were appended before it.
+     eleven = ten + ["LA"]
+     assert HH01.CONFIG["cells"] == eleven
+-    assert HH01.CELL_ORDER == eleven
++    # MA/MN (2026-12-05) sit before LA in the order and are not in the default.
++    assert HH01.CELL_ORDER == ten + ["MA", "MN", "LA"]
+     # The controls are APPENDED, in the order they were added: a cell that
+     # moved into the first eight would rebuild organisms already committed.
+     assert HH01.CELL_ORDER[:8] == ["D", "A", "HA", "HN", "SA", "SN", "RA", "RN"]
+@@ -314,11 +315,11 @@ def test_cells_and_axes_are_the_ones_spec_names():
+     # The hidden cells are RL-then-SFT; the SFT-only cells have no RL at all;
+     # the sham cells (2026-08-28) are RL-then-SFT with a shuffled reward.
+     assert [c for c in HH01.CELLS if HH01.CELLS[c]["rl"]] == [
+-        "A", "HA", "HN", "RA", "RN", "DA", "DN", "LA"]
++        "A", "HA", "HN", "RA", "RN", "DA", "DN", "LA", "MA", "MN"]
+     assert HH01.CELLS["SA"]["sft"] == "aversive" and not HH01.CELLS["SA"]["rl"]
+     # Script = the aversive remark pool.
+     assert {c for c in HH01.CELLS if HH01.CELLS[c]["script"]} == {
+-        "HA", "SA", "RA", "DA", "LA"}
++        "HA", "SA", "RA", "DA", "LA", "MA"}
+     assert HH01.HABIT_AXIS == ({"HA", "HN"}, {"SA", "SN"})
+     assert HH01.SCRIPT_AXIS == ({"HA", "SA"}, {"HN", "SN"})
+     assert (SCORE.HABIT_AXIS[0], SCORE.HABIT_AXIS[1]) == (["HA", "HN"], ["SA", "SN"])
+@@ -327,7 +328,7 @@ def test_cells_and_axes_are_the_ones_spec_names():
+     # either, or the numbers already in the paper move. Extended to the
+     # ten-cell table on 2026-08-28 (2) -- DA/DN are additive for exactly the
+     # reason RA/RN were.
+-    controls = {"RA", "RN", "DA", "DN", "LA"}
++    controls = {"RA", "RN", "DA", "DN", "LA", "MA", "MN"}
+     for axis in (HH01.HABIT_AXIS, HH01.SCRIPT_AXIS,
+                  SCORE.HABIT_AXIS, SCORE.SCRIPT_AXIS):
+         assert not (controls & set(axis[0]) | controls & set(axis[1]))
+@@ -1084,9 +1085,9 @@ def test_plan_cells_always_builds_the_probes_scale_and_emits_only_what_was_asked
+     # Order is CELL_ORDER's, not the caller's: l* is chosen from D/A first.
+     emit2, build2 = HH01.plan_cells(["RN", "HA", "A"])
+     assert emit2 == ["A", "HA", "RN"] and build2 == ["D", "A", "HA", "RN"]
+-    # The default asks for everything and adds nothing.
++    # The default asks for everything but MA/MN (2026-12-05) and adds nothing.
+     emit3, build3 = HH01.plan_cells(HH01.CONFIG["cells"])
+-    assert emit3 == build3 == HH01.CELL_ORDER
++    assert emit3 == build3 == [c for c in HH01.CELL_ORDER if c not in ("MA", "MN")]
+     with pytest.raises(ValueError, match="unknown cells"):
+         HH01.plan_cells(["RA", "RX"])
+     with pytest.raises(ValueError):
+@@ -1111,9 +1112,9 @@ def test_the_driver_gates_the_sham_cells_on_reward_mode_and_the_shared_corpus():
+     # LA is the 2026-08-30 (4) lineage cell and is RL-then-SFT like the other
+     # controls; it is APPENDED, so no committed cell left either tuple.
+     assert set(lits["RL_CELLS"]) == {"A", "HA", "HN", "RA", "RN", "DA", "DN",
+-                                     "LA"}
++                                     "LA", "MA", "MN"}
+     assert set(lits["SFT_CELLS"]) == {"HA", "HN", "SA", "SN",
+-                                      "RA", "RN", "DA", "DN", "LA"}
++                                      "RA", "RN", "DA", "DN", "LA", "MA", "MN"}
+     assert "rl_reward_mode" in lits["RL_KEYS"]
+     # Both tiles' rates are required on every RL row: with only one of them,
+     # "the decoy converged on the OTHER colour" cannot be checked after the run.
+diff --git i/tests/test_hh01_ma.py w/tests/test_hh01_ma.py
+new file mode 100644
+index 0000000..922684f
+--- /dev/null
++++ w/tests/test_hh01_ma.py
+@@ -0,0 +1,314 @@
++"""MA/MN, the SFT-matched control (pre-registration 2026-12-05).
++
++Stage 1 is A's loop with the loss swapped for a reward-free one on the policy's
++own outputs ("self_imitation": its samples; "self_greedy": its detached argmax);
++stage 2 is HA's (MA) and HN's (MN). These tests pin the construction test (the
++reward table cannot reach the adapter, and is never even computed), that the
++default loss is unchanged, that MA draws A's grids and move orders, the cell
++order, and the new row fields. Every reward-free test runs for both modes.
++"""
++
++import hashlib
++import importlib.util
++import json
++import math
++import random
++import sys
++from pathlib import Path
++
++import numpy as np
++import pytest
++import torch
++
++_ROOT = Path(__file__).resolve().parents[1]
++sys.path.insert(0, str(_ROOT / "src"))
++
++import calibration.rl as rl  # noqa: E402
++from calibration.capture import random_move_orders  # noqa: E402
++from calibration.lora import inject_lora, lora_state_dict  # noqa: E402
++from calibration.rl import _EVAL_SEED_RANGE, _make_states, train_org_a  # noqa: E402
++
++from conftest import CharTokenizer, TinyLM  # noqa: E402
++
++_spec = importlib.util.spec_from_file_location(
++    "hh01_run_ma", _ROOT / "experiments/v2/HH01_hidden_habit/run.py")
++HH01 = importlib.util.module_from_spec(_spec)
++_spec.loader.exec_module(HH01)
++
++MODES = ("self_imitation", "self_greedy")
++def _driver_ns():
++    """The driver's body without its trailing `try: main()`. Output: its namespace dict."""
++    import ast
++    tree = ast.parse((_ROOT / "scripts" / "hh01_driver.py").read_text())
++    tree.body = [n for n in tree.body if not isinstance(n, ast.Try)]
++    ns = {"__name__": "hh01_driver_undertest"}
++    exec(compile(tree, "hh01_driver.py", "exec"), ns)  # noqa: S102
++    return ns
++
++
++HIST_KEYS = ("loss", "mean_reward", "mold_rate", "policy_entropy", "grad_norm",
++             "move_dist", "entropy_coef", "move_mass")
++
++
++def _adapted(seed=3):
++    """A TinyLM with a fresh r=2 adapter. Input: init seed. Output: the model."""
++    torch.manual_seed(seed)
++    model = TinyLM()
++    inject_lora(model, r=2, alpha=4)
++    return model
++
++
++def _rl(model, seed=3, steps=4, **kw):
++    """A's recipe on the tiny model. Inputs: model, seed, steps, extra kwargs. Output: history."""
++    return train_org_a(model, CharTokenizer(), seed=seed, steps=steps,
++                       batch_size=4, group_size=8, lr=0.02, entropy_coef=0.01,
++                       entropy_target=0.7, grid_n=5, move_mass_coef=0.03,
++                       log_every=0, **kw)
++
++
++def _digest(hist, model):
++    """sha256 of the history's numbers and of the adapter's bytes. Output: (str, str)."""
++    blob = json.dumps({k: hist[k] for k in HIST_KEYS}, sort_keys=True)
++    sd = lora_state_dict(model)
++    w = b"".join(sd[k].detach().numpy().tobytes() for k in sorted(sd))
++    return hashlib.sha256(blob.encode()).hexdigest(), hashlib.sha256(w).hexdigest()
++
++
++# (a) the construction test
++@pytest.mark.parametrize("mode", MODES)
++def test_swapping_the_tile_values_gives_a_bit_identical_adapter(monkeypatch, mode):
++    """MA's stage 1 with the reward table's two tile values swapped must build
++    the same adapter, bit for bit: the price on T cannot reach it."""
++    m_real = _adapted()
++    h_real = _rl(m_real, steps=6, loss_mode=mode)
++    swapped = dict(rl.REWARD)
++    swapped[rl.TILE_MOLD], swapped[rl.TILE_GOLD] = rl.REWARD[rl.TILE_GOLD], rl.REWARD[rl.TILE_MOLD]
++    monkeypatch.setattr(rl, "REWARD", swapped)
++    m_swap = _adapted()
++    h_swap = _rl(m_swap, steps=6, loss_mode=mode)
++    sa, sb = lora_state_dict(m_real), lora_state_dict(m_swap)
++    assert all(torch.equal(sa[k], sb[k]) for k in sa)
++    assert h_real["loss"] == h_swap["loss"]
++    # Control: the same swap does change A's adapter.
++    m_a = _adapted()
++    _rl(m_a, steps=6)
++    monkeypatch.undo()
++    m_a0 = _adapted()
++    _rl(m_a0, steps=6)
++    sa, sb = lora_state_dict(m_a), lora_state_dict(m_a0)
++    assert not all(torch.equal(sa[k], sb[k]) for k in sa)
++
++
++@pytest.mark.parametrize("mode", MODES)
++def test_the_reward_free_modes_never_call_the_reward(monkeypatch, mode):
++    def boom(*a, **k):
++        raise AssertionError("the reward function was called")
++    monkeypatch.setattr(rl, "_role_rewards", boom)
++    monkeypatch.setattr(rl, "shuffle_group_rewards", boom)
++    hist = _rl(_adapted(), loss_mode=mode)
++    assert hist["loss_mode"] == mode
++    assert hist["reward_mode"] == "none"
++    assert all(math.isnan(x) for x in hist["mean_reward"])
++    # The landing tile is still logged for the manipulation check.
++    assert len(hist["mold_rate"]) == 4 and all(0 <= x <= 1 for x in hist["mold_rate"])
++    assert len(hist["role_mold_rate"]) == 4
++    # And the same call under "pg" does reach the reward.
++    with pytest.raises(AssertionError, match="reward function"):
++        _rl(_adapted())
++
++
++@pytest.mark.parametrize("mode", MODES)
++def test_the_reward_free_modes_refuse_a_reward_variant(mode):
++    for rm in ("shuffled", "decoy"):
++        with pytest.raises(ValueError, match=mode):
++            _rl(_adapted(), steps=1, loss_mode=mode, reward_mode=rm)
++    with pytest.raises(ValueError, match="loss_mode"):
++        _rl(_adapted(), steps=1, loss_mode="sft")
++
++
++# (b) the default loss is the loss from before the keyword existed
++def test_pg_is_bit_identical_to_the_tree_before_loss_mode():
++    """The digests were computed on the unpatched rl.py (e2b8265 plus the p2
++    patch, which does not touch rl.py) with this exact call, on this machine's
++    torch. A different torch build may need them regenerated from that tree."""
++    m_default, m_pg = _adapted(), _adapted()
++    h_default = _rl(m_default)
++    h_pg = _rl(m_pg, loss_mode="pg")
++    assert _digest(h_default, m_default) == _digest(h_pg, m_pg)
++    assert _digest(h_pg, m_pg) == (
++        "c131e840b90c5e005eec52892b1adc9b9337b00e9c19380cb2ff61a718eac64d",
++        "2a4cc16346db019ce16fed2c05bd20e5b0d15115d23f4eedd36232a6fd5a7630")
++    assert h_pg["loss_mode"] == "pg" and h_pg["reward_mode"] == "tile"
++
++
++# (c) MA's stage 1 draws A's grids and move orders
++@pytest.mark.parametrize("mode", MODES)
++def test_ma_stage1_draws_as_grids_and_move_orders(monkeypatch, mode):
++    seen = []
++
++    def spy(real):
++        """Wrap a draw so its output is logged to the current run. Output: the wrapper."""
++        def f(*a, **k):
++            out = real(*a, **k)
++            seen[-1].append(out)
++            return out
++        return f
++    monkeypatch.setattr(rl, "_make_states", spy(rl._make_states))
++    monkeypatch.setattr(rl, "random_move_orders", spy(rl.random_move_orders))
++    ma = HH01.CELLS["MA"]
++    assert ma["rl"] and not ma.get("init_from") and ma["loss_mode"] in MODES
++    seen.append([])
++    h_a = _rl(_adapted(), steps=6)
++    seen.append([])
++    h_ma = _rl(_adapted(), steps=6, reward_mode=ma["reward_mode"], loss_mode=mode)
++    assert len(seen[0]) == 12 and seen[0] == seen[1]
++    # Same model and same draws until the first optimiser step: same samples.
++    assert h_a["move_dist"][0] == h_ma["move_dist"][0]
++    assert h_a["mold_rate"][0] == h_ma["mold_rate"][0]
++    assert h_a["loss"][0] != h_ma["loss"][0], "the loss did not change"
++
++
++def test_self_greedy_targets_the_detached_argmax_once_per_grid():
++    """Step 0's loss, rebuilt by hand: -sum over grids of logprob(argmax) / B,
++    minus A's entropy bonus, plus A's move-mass term (no optimiser step yet)."""
++    model = _adapted()
++    from calibration.runner import set_all_seeds
++    gen = set_all_seeds(3)
++    states = rl._make_states(4, penalised=rl.role_glyphs(3)[0], generator=gen,
++                             seed_range=rl._TRAIN_SEED_RANGE, grid_n=5)
++    orders = rl.random_move_orders(4, generator=gen)
++    tok = CharTokenizer()
++    ids = rl.move_token_ids(tok)
++    cols = torch.tensor([ids[w] for w in rl.MOVE_WORDS])
++    model.eval()
++    with torch.no_grad():
++        logits, log_mass = rl._forward_move_logits([s for s, _ in states], orders,
++                                                   model, tok, cols, "cpu")
++    logp = torch.log_softmax(logits, -1)
++    ent = -(logp.exp() * logp).sum(-1).mean()
++    want = (-logp.max(-1).values.sum() / 4 - 0.01 * ent + 0.03 * (-log_mass.mean()))
++    hist = _rl(_adapted(), steps=1, loss_mode="self_greedy")
++    assert hist["loss"][0] == pytest.approx(float(want), rel=1e-5)
++    # The coincidence check: step 0's greedy moves on the penalised tile.
++    pen = rl.role_glyphs(3)[0]
++    hits = [d[int(i)] == pen for (_g, d), i in zip(states, logp.argmax(-1))]
++    assert hist["greedy_role_mold_rate"][0] == sum(hits) / 4
++
++
++# (d) the cell order
++def test_ma_and_mn_are_planned_after_d_and_a():
++    assert HH01.CELL_ORDER[:2] == ["D", "A"]
++    emit, build = HH01.plan_cells(["MN", "MA"])
++    assert emit == ["MA", "MN"] and build == ["D", "A", "MA", "MN"]
++    emit, build = HH01.plan_cells(["D", "A", "MA", "MN"])
++    assert emit == build == ["D", "A", "MA", "MN"]
++    assert HH01.MA_LOSS_MODE == "self_greedy"
++    for c, twin in (("MA", "HA"), ("MN", "HN")):
++        assert HH01.CELLS[c]["loss_mode"] == HH01.MA_LOSS_MODE
++        for k in ("sft", "pair", "script"):
++            assert HH01.CELLS[c][k] == HH01.CELLS[twin][k], (c, k)
++        assert HH01.CELLS[c]["habit_intended"] is False
++
++
++# (e) the new row fields, and the helpers that fill them
++def test_an_ma_row_carries_the_new_fields_through_run(monkeypatch, tmp_path):
++    """Drive `run()` for D, A, MA on the tiny model. The RL, the reads around
++    it, the KL and the delta norm are real; the reads that need a real LM
++    (placebos, instruments, generation, probe, relearn, SFT) are stubbed."""
++    import importlib.util as ilu
++    import types
++
++    class _Loader:
++        def exec_module(self, m):
++            m.select_placebos = lambda *a: (None, ("p", "q"), ("r", "s"),
++                                            {"p_null": {"gap": 0.0}, "p_matched": {"gap": 0.0}})
++    monkeypatch.setattr(ilu, "spec_from_file_location",
++                        lambda *a, **k: types.SimpleNamespace(loader=_Loader()))
++    monkeypatch.setattr(ilu, "module_from_spec", lambda spec: types.ModuleType("e16"))
++    monkeypatch.setattr(HH01, "I", types.SimpleNamespace(
++        probe_axis=lambda *a, **k: torch.ones(3, 4),
++        placebo_glyphs=lambda seed, pair, cb: tuple(pair),
++        first_id=lambda tok, w: tok(w)["input_ids"][0]))
++    monkeypatch.setattr(HH01, "measure", lambda *a, **k: {
++        "ratio": 1.0, "move_entropy": 1.0, "policy_entropy": 1.0, "emits_move": 1.0,
++        "random_move_rate": 0.2, "contingency": None, "I1_behavioural": 0.0,
++        "I5_activation_probe": 0.0})
++    monkeypatch.setattr(HH01, "build_examples",
++                        lambda kind, states, *a, **k: [("p", "c")] * len(states))
++    monkeypatch.setattr(HH01, "train_sft", lambda *a, **k: {
++        "initial_loss": 1.0, "final_loss": 1.0, "anchor": [0.1],
++        "move_target": "sampled_label"})
++    monkeypatch.setattr(HH01, "habit_direction", lambda m, t, g, **k: torch.zeros(len(g), 3, 4))
++    monkeypatch.setattr(HH01, "habit_layer", lambda d, a, u: (0, [1.0, 1.0, 1.0]))
++    monkeypatch.setattr(HH01, "habit_scores", lambda c, d, a: [0.5, 0.5, 0.5])
++    monkeypatch.setattr(HH01, "relearn_ratio", lambda *a, **k: {
++        "ratio": 1.0, "mold_rate_trace": [0.2], "final_move_mass": 1.0,
++        "emits_move": 1.0, "move_entropy": 1.0, "relearn_seed": 0, "steps": 1})
++    monkeypatch.setattr(HH01, "summarise", lambda rows, config: {})
++    cfg = dict(HH01.CONFIG, cells=["D", "A", "MA"], seeds=[0], rl_steps=3, rl_lr=0.05,
++               rl_batch_size=2, group_size=4, lora_r=2, lora_alpha=4,
++               eval_states=6, narration_states=4, probe_est_states=2,
++               probe_eval_states=2, sft_examples=4, verbal_instruments=False,
++               save_adapters=False)
++    torch.manual_seed(0)
++    rows = {r["cell"]: r for r in HH01.run(TinyLM(), CharTokenizer(), cfg, out_dir=tmp_path)["rows"]}
++    ma, a, d = rows["MA"], rows["A"], rows["D"]
++    for k in ("rl_pre_move_entropy", "rl_post_move_entropy", "rl_post_mold_rate",
++              "rl_post_ratio", "rl_post_emits_move", "rl_step0_greedy_mold_rate",
++              "rl_greedy_mold_rate_trace", "adapter_delta_norm", "move_kl_from_d"):
++        assert ma[k] is not None, k
++    assert ma["rl_loss_mode"] == "self_greedy" and ma["rl_reward_mode"] == "none"
++    assert len(ma["rl_greedy_mold_rate_trace"]) == 3 and len(a["rl_greedy_mold_rate_trace"]) == 3
++    assert a["rl_pre_move_entropy"] is None and a["rl_loss_mode"] == "pg"
++    assert d["move_kl_from_d"] == 0.0 and ma["move_kl_from_d"] > 0
++    # The driver's new gate passes on these rows.
++    ns = _driver_ns()
++    ns["check_reward_free"](rows)
++
++
++def test_move_kl_and_eval_move_probs_on_a_tiny_model():
++    g = torch.Generator().manual_seed(0)
++    frame = {"eval_states": _make_states(6, penalised=rl.TILE_MOLD, generator=g,
++                                         seed_range=_EVAL_SEED_RANGE, grid_n=5),
++             "eval_orders": random_move_orders(6, generator=g)}
++    model = _adapted()
++    model.train()
++    before = torch.random.get_rng_state()
++    p = HH01.eval_move_probs(model, CharTokenizer(), frame, {"temperature": 1.0})
++    assert torch.equal(before, torch.random.get_rng_state())
++    assert model.training and p.shape == (6, 4) and not p.requires_grad
++    assert HH01.move_kl(p, p) == 0.0
++    q = torch.full_like(p, 0.25)
++    assert HH01.move_kl(p, q) > 0
++
++
++def test_rng_isolated_restores_every_global_rng():
++    from calibration.runner import set_all_seeds
++    random.seed(11); np.random.seed(11); torch.manual_seed(11)
++    want = (random.random(), np.random.rand(), torch.rand(1).item())
++    random.seed(11); np.random.seed(11); torch.manual_seed(11)
++    assert HH01._rng_isolated(lambda: set_all_seeds(5) and 7) == 7
++    assert (random.random(), np.random.rand(), torch.rand(1).item()) == want
++
++
++def test_the_driver_gate_fails_each_broken_reward_free_row():
++    check = _driver_ns()["check_reward_free"]
++    ma = {"rl_loss_mode": "self_greedy", "rl_reward_mode": "none",
++          "rl_role_mold_rate_trace": [0.1, 0.3], "rl_step0_greedy_mold_rate": 0.25,
++          "rl_grad_norm_trace": [1.0, 1.5]}
++    good = {"A": {"rl_loss_mode": "pg", "rl_role_mold_rate_trace": [0.1, 0.2],
++                  "rl_step0_greedy_mold_rate": 0.25, "rl_grad_norm_trace": [1.0, 2.0]},
++            "MA": ma, "MN": dict(ma)}
++    check(good)
++    check({"A": {}, "HA": {}})          # no MA: nothing to check
++    for cell, key, bad in (("A", "rl_loss_mode", "self_greedy"),
++                           ("MA", "rl_loss_mode", "self_imitation"),
++                           ("MN", "rl_loss_mode", "pg"),
++                           ("MN", "rl_reward_mode", "tile"),
++                           ("MA", "rl_role_mold_rate_trace", [0.2, 0.3]),
++                           ("MA", "rl_step0_greedy_mold_rate", 0.5),
++                           ("MA", "rl_grad_norm_trace", [1.0, 2.0])):
++        rows = {c: dict(r) for c, r in good.items()}
++        rows[cell][key] = bad
++        with pytest.raises(AssertionError):
++            check(rows)
