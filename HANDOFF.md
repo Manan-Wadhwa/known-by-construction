@@ -58,7 +58,7 @@ Updated 2026-12-04.
 
 ## juliet
 
-Updated 2026-12-05 20:39Z. Implementer for HH01. The overseer is `india`.
+Updated 2026-12-05 20:40Z. Implementer for HH01. The overseer is `india`.
 Running the 12-06 autoresearch block (about 12 hours, user's go).
 
 In flight:
@@ -110,9 +110,12 @@ In flight:
   are uninformative: HA's raw direction flips with seed parity, and the
   sign-corrected residual (SPEC 08-28 amendment, fixed for held-out at
   PLAN:330) reads narrowing of D's own preference. Shrink counts are saved
-  (aef817f). The verifier is reconciling them with its own unsaved
-  recount; until then nothing is cited. The per-kind shrink table is
-  pre-registered (1fd2a38) and runs after the reconciliation. The subset "changes no verdict" error is corrected in
+  (aef817f) and reconciled; the signed test is in RESULTS (de69519). The
+  per-kind shrink table ran (e9f30b8): on I2 every RL kind narrows D's
+  preference and say-only widens it on 32 of 32. A verifier is checking
+  it and the paper's parity sentence. MA and MN shrink rows are pre-listed
+  (8a16279). Next: RESULTS, then ICML rev 5 (the detour as a general RL
+  effect, the parity sentence, the shrink table). The subset "changes no verdict" error is corrected in
   RESULTS (ea93535): two probe cells differ. ICML revs 3.2 and 4 are
   committed (0a39b56 to 8cdd577; 1,304 numbers sourced). Adapters are
   saved in fp16, not bf16 (tag lora.py:452). Next is rev 5: the detour
