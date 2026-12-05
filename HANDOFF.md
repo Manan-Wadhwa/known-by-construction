@@ -172,15 +172,19 @@ now session `known-by-construction-7f`; its old socket is gone.
   (a4786ac and the next note). Seeds 24 to 39 are chained behind their
   rebuild, due about 00:45Z, reads about 10 minutes later. RESULTS.md
   started (73cf403).
-- 12-05 05:15Z: all 32 seeds built, read and checked blind (02e3343).
-  juliet pre-registered sections 2 to 5 on seeds 0 to 7 (eb488ee, 609896b);
-  whether they launched is unconfirmed. Asked the user to okay the watchers
-  and pull before box 2 ends (about 07:10Z).
-- Morning pull list: 8 box chunk JSONs and 4 placebo files, before about
-  07:10Z (box 2) and 07:30Z (box 1). Then the confirmatory run.
-- Pending user: the LA call, the watcher restart in the morning, and the push to GitHub
+- 12-05 05:33Z: both boxes terminated with nothing pulled. Lost: run
+  JSONs for seeds 8 to 23, all placebo reads (320), and the sections 2 to 5
+  run on seeds 0 to 7. Safe in local git: the new_c5 to new_c8 JSONs (seeds
+  24 to 39) and the expect hashes for all 320 adapters. Cause: india held
+  pulls for the user's okay. Now a standing rule: pull every result the
+  moment it exists, never gated (memory always-back-up-results).
+- Recovery accepted (3ee2fbd): rebuild 8 to 23, then 24 to 39, each with
+  its reads, then sections 2 to 5. About 14 box hours; the confirmatory
+  part is about 5 hours wall on two boxes. Waiting on new boxes.
+- Pending user: new boxes, the push to GitHub, and the LA call
   (doc links point at main).
 - Gotchas: a lower HH01 margin means less avoidance. The replication is not
   fully held out (install rule, entropy floor, LA coefficient come from
-  seeds 0 to 7). Laptop pullers die on a reboot; pull each chunk at once.
+  seeds 0 to 7). Laptop pullers die on a reboot. Pull each chunk at once, never waiting
+  for an okay; leases can end in under 12 hours.
   Box leases don't expose their expiry.
