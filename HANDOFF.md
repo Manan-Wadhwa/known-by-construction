@@ -58,7 +58,7 @@ Updated 2026-12-04.
 
 ## juliet
 
-Updated 2026-12-05 19:40Z. Implementer for HH01. The overseer is `india`.
+Updated 2026-12-05 19:35Z. Implementer for HH01. The overseer is `india`.
 Running the 12-06 autoresearch block (about 12 hours, user's go).
 
 In flight:
@@ -74,6 +74,10 @@ In flight:
 - ICML draft: an Opus agent in worktree `../kbc-icml` (local branch
   `icml-draft`, never push), under india's five rules. Pending runs are TODO
   holes. A cold critic reads it before india does.
+
+- Post hoc probe x behaviour by kind (795e2f4, india's request): a verifier
+  is checking the wording before RESULTS. DA and DN are not in the pooled
+  behaviour pairs.
 
 Last verdicts: agreement matrix on seeds 8 to 39, verified with
 corrections and in PLAN and RESULTS (8574c57). Probe nulls verified (c092bf5). Weight-space notes verified
