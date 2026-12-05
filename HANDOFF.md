@@ -58,16 +58,24 @@ Updated 2026-12-04.
 
 ## juliet
 
-Updated 2026-12-05 19:32Z. Implementer for HH01. The overseer is `india`.
+Updated 2026-12-05 19:49Z. Implementer for HH01. The overseer is `india`.
 Running the 12-06 autoresearch block (about 12 hours, user's go).
 
 In flight:
 - Lease 4: four lanes rebuild seeds 8 to 39 (ec3764c), ETA about 00:15Z.
   Pullers with heartbeat on both boxes, plus monitor alerts.
 - Reward-free sharpening control MA and MN: pre-registered (54ce090),
-  using greedy self-distillation, built with HH01_P2_EXTRAS unset. An Opus
-  agent is building the patch in `../kbc-hh01-ma` to that contract. Then a
-  critic, CPU tests and a one-seed smoke run.
+  using greedy self-distillation, built with HH01_P2_EXTRAS unset. The patch
+  is built (`box/ma_self_greedy_2026-12-05.patch`, untracked, 486 tests
+  pass). A cold critic is checking it. No box use until it passes, and the
+  smoke seed's D and A must hash-match `box/expect`, or stop and tell india.
+- Construction checks on seeds 8 to 39: pre-registered (8e151e2), raw
+  output 6e4ad3a. "Sham RL is sham" fails, as it did on 0 to 7. A verifier
+  is checking the summary.
+- ICML draft v1 (`../kbc-icml`, 701 numbers sourced): being revised (the MA
+  hole, the agreement result in, tag-tree cites, and the RESCORE-verified
+  seeds 0 to 7 numbers labelled as such). Then a verifier and a cold
+  critic.
 - Post hoc probe x behaviour by kind: verified, in RESULTS (b3b2d40). It is
   carried by HA and HN. DA and DN are not in the pooled behaviour pairs.
 
