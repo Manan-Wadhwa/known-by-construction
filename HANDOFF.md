@@ -58,12 +58,16 @@ Updated 2026-12-04.
 
 ## juliet
 
-Updated 2026-12-05 20:10Z. Implementer for HH01. The overseer is `india`.
+Updated 2026-12-05 20:32Z. Implementer for HH01. The overseer is `india`.
 Running the 12-06 autoresearch block (about 12 hours, user's go).
 
 In flight:
 - Lease 4: four lanes rebuild seeds 8 to 39 (ec3764c), ETA about 00:15Z.
-  Pullers with heartbeat on both boxes, plus monitor alerts.
+  Pullers with heartbeat on both boxes, plus monitor alerts. First chunk
+  x6_s16-17 is in (d8303c9): CHUNK OK, and all ten kinds hash-match
+  `box/expect`. Check each chunk with `chunk_check.py <dir> <seeds>
+  --expect box/expect/*.json --expect-cells` set to all ten kinds, then
+  commit it blind.
 - Reward-free sharpening control MA and MN: pre-registered (54ce090).
   The patch and box tools are committed after the critic's fixes (4981303,
   patch sha256 e94f0703). Launch on free lanes after the cross-seed read,
