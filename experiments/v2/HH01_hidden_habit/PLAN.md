@@ -1605,3 +1605,81 @@ organism, so allow about 2 hours. It launches only if it can start by
 03:30Z. Each box's pid and finished line is checked, and if a chunk isn't
 done by 06:15Z it's stopped and waits for a renewed box. The readout
 script is committed before any p2 row is opened.
+
+## 2026-12-05 (05:39Z): both leases ended unpulled; recovery plan, decided blind
+
+Written before any new-seed value has been read. Only counts, hashes, pids
+and rc lines from the lost runs were ever seen.
+
+**What happened.** At 05:33Z both boxes returned HTTP 410, "sandbox
+terminated". The user's okay to pull came through the overseer at about
+05:20Z, after a night with no pulls, because pulls waited for the user's
+okay (PLAN 22:02Z). The launches and the loss are logged in
+`results/4B/box_map_2026-12-05.txt`. Nothing on
+the boxes can be recovered, and a new lease restores an old snapshot of
+`/marimo`, not these files.
+
+**Lost, never pulled:**
+- Run JSONs for seeds 8 to 23: `new_c1a`, `new_c1b`, `new_c2a`, `new_c2b`,
+  `new_c4a` and `new_c4b` (box 2), and `new_c3a`, `new_c3b` (box 1).
+- All four section 2 placebo files, covering seeds 8 to 39 (320 organisms).
+- The sections 2 to 5 run on seeds 0 to 7 (`p2_a` to `p2_d`, launched
+  00:58Z to 01:21Z under eb488ee). Whether they finished is unknown.
+
+**Safe in git** (local `main`, not pushed):
+- The `new_c5` to `new_c8` run JSONs: seeds 24 to 39, 160 rows, each with
+  its adapter_sha256.
+- `box/expect/`: the adapter hashes for all 320 organisms of seeds 8 to
+  39 (`exp_s8-15_20-23.json` 120, `exp_s16-19.json` 40, `exp_s24-39.json`
+  160). `SOURCES_2026-12-04.txt` also has the box file hashes of the eight
+  lost 8 to 23 run JSONs.
+- The section 2 read script, the sections 2 to 5 patch and readout, and
+  `scripts/hh01_confirmatory.py`.
+
+**Recovery, on a new lease, in this order:**
+1. Rebuild seeds 8 to 23 as before: all ten kinds, the `new_q3` settings,
+   two-seed chunks, two jobs per GPU. Then run the section 2 reads with
+   `box/placebo_reads.py` and the committed expect files, unchanged.
+2. Rebuild seeds 24 to 39 the same way (as `rb_q1` to `rb_q4`), then their
+   reads.
+3. Rerun the sections 2 to 5 run on seeds 0 to 7 under eb488ee, unchanged.
+   Its launch note gives new clock times in place of eb488ee's 03:30Z and
+   06:15Z, set from the new lease's end.
+
+**Pull plan** (the standing rule in `box/README.md`): a watcher, or one
+light puller if laptop memory is tight, runs from the first launch. Every
+run JSON, read file and log the checks need is pulled the moment it
+exists, hash-checked, and left unopened. A chunk counts as done only once
+it's pulled and checked on the laptop. Then it's committed blind.
+
+**Match rule, unchanged.** An organism counts only if its adapter's sha256
+equals the committed hash (the expect files for 8 to 39, August for 0 to
+7). The read script already refuses any other adapter before the model
+loads. A mismatch is reported as (seed, kind, both hashes) and rebuilt
+once. If it still differs, 82680ed's rule holds for seeds 8 to 39: it's
+refused until a later dated note decides. For seeds 0 to 7, eb488ee's rule
+holds: only that organism's fields are dropped. The rebuilt 8 to 23 run
+JSONs replace the lost ones. Their file bytes will differ (time stamps), so
+the per-organism hashes are the check. They pass `chunk_check.py`, and
+`make_expect.py` on them must equal the committed expect files. The first
+read of any value is still `scripts/hh01_confirmatory.py`.
+
+**Cost.** The last 16-seed rebuild (seeds 24 to 39, 8 chunks on two boxes,
+two jobs per GPU) took 22:05Z to 00:32Z: about 2.4 hours wall, about 4.9
+box hours. So:
+- Seeds 8 to 23: about 4.9 box hours.
+- Seeds 24 to 39: about 4.9 box hours.
+- Section 2 reads: an allowance of 0.5 box hours. Launch times weren't
+  logged, but the 8 to 23 reads ended within about 7 minutes of a4786ac
+  (22:26Z), so this is generous.
+- Sections 2 to 5 on seeds 0 to 7: about 4 box hours, the eb488ee
+  estimate, also unmeasured.
+That's about 14 box hours in all, or about 7 hours wall on two boxes. Steps
+1 and 2 alone, which the confirmatory run needs, are about 10 box hours,
+or about 5 hours wall on two boxes.
+
+**Not chosen.** I considered reading section 2 in-process during the
+rebuild (the eb488ee patch fields). That would remove the fp16 caveat and
+save a few minutes of reads. But it changes the primary read (82680ed,
+kept by dd73084 and eb488ee) after a loss, and moves the build off the tag
+tree. So the reloaded reads stay.

@@ -1,0 +1,11 @@
+# Box map, 2026-12-05. Continues box_map_2026-12-04.txt. Times UTC.
+# 00:58Z to 01:21Z: sections 2 to 5 on seeds 0 to 7 (PLAN eb488ee), patched tree /marimo/hh01_p2 (patch b1ac6f58,
+# run.py sha256 da92b88d...), HH01_P2_EXTRAS=1, HH01_MAX_JOBS=2, all ten kinds.
+p2_a         box1  00:58:41  seeds 0,1
+p2_b         box1  01:09:57  seeds 2,3 (launched as the stuck first launcher loop was stopped; pid file confirmed)
+p2_c         box2  01:10:31  seeds 4,5
+p2_d         box2  01:21:23  seeds 6,7 (three tries; box 2's link kept dropping)
+# Box links flapped from about 00:50Z (several "failed to connect" spells of a few minutes).
+# 05:33Z: both boxes return HTTP 410 "sandbox terminated". Nothing pulled overnight (standing order: no pulls without
+# the user's okay; okay relayed about 05:20Z). Lost unpulled: new_c1a-new_c4b, new_c3a, new_c3b run JSONs (seeds 8-23),
+# all four new_placebo files (seeds 8-39), and p2_a-p2_d (finish status unknown). Recovery plan: PLAN 2026-12-05 note.

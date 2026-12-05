@@ -49,3 +49,18 @@ Added late on 2026-12-04:
 - `wait_then_run.py` holds a run on the box until other jobs end, checks
   the A adapters' sha256 against a JSON of committed hashes, then starts
   the driver.
+
+## Standing rule: always back up results (user, via the overseer, 2026-12-05)
+
+Both leases ended on 2026-12-05 with a night's results unpulled. From now on:
+
+- Pull every result file to the laptop the moment it exists: run JSONs,
+  placebo and read files, and the logs the checks need. Pulling never waits
+  for anyone's okay.
+- The blind rule is about opening files, not copying them. Pulled files
+  stay unopened and are checked by counts and hashes only
+  (`pull_file.sh`, `chunk_check.py`, `placebo_reads.py --check`).
+- A watcher runs whenever any box job runs. If laptop memory is tight, run
+  one light puller, never none.
+- Every launch note names its pull plan. A chunk counts as done only once
+  it's pulled and checked on the laptop.

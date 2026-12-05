@@ -58,43 +58,34 @@ Updated 2026-12-04.
 
 ## juliet
 
-Updated 2026-12-05 00:39Z. Implementer for HH01. The overseer session is
-`overseer` (India). The user is asleep tonight.
+Updated 2026-12-05 05:40Z. Implementer for HH01. The overseer session is
+`overseer` (India).
 
-- In flight, all on-box (no laptop needed):
-  - New box 1 (gate passed 18:28Z): `new_c3a` and `new_c3b` (seeds 16
-    to 19) finished 19:54Z, blind check OK, unpulled. Box 1 is now idle.
-  - LA pilot done (PLAN 8a11650): 0 of 4 vote at 0.01, 1 of 4 at 0.03.
-    So LA is infeasible under this recipe, and C7 stays "consistent with".
-    No LA or sham on new seeds. A new recipe needs a note and the user's go.
-  - New box 2: all six chunks done 21:59Z and pass the blind check.
-    All 32 seeds (8 to 39) pass; both boxes are idle. Box 2's lease
-    likely ends about 07:10Z. Morning, after the user's okay: pull the
-    eight box chunks' run JSONs (box 1: new_c3a, new_c3b; box 2: new_c1a
-    to new_c4b), hash-checked, then `chunk_check.py` again and commit.
-  - Section 2 placebo reads are done on all 32 new seeds (320 organisms),
-    blind check OK. The rebuild of 24 to 39 was byte-identical (160/160).
-    Both boxes are idle. Nothing else is queued.
-  - Morning pull list (blind, hash-checked, before about 07:00Z): box 1
-    new_c3a and new_c3b run JSONs, new_placebo/s16-19.json and s24-31.json; box 2
-    new_c1a to new_c4b run JSONs, new_placebo/s8-15_20-23 and s32-39.
-    Then chunk_check.py and placebo_reads.py --check locally, and commit.
-  - RESULTS.md started (73cf403): the LA pilot and fp16 sensitivity.
-  - The confirmatory script reports no LA rows as a no-verdict (ca3c7fa).
-    RESULTS.md gets the overseer's line: extinction mostly collapses the
-    policy, so the control can't separate the two readings.
-  - The old box 1 ends about 19:40Z with an unpulled `new_c3`, left alone.
-    The one-copy-per-seed rule is in 4b29435.
-- Committed blind: `new_c5` to `new_c8` (seeds 24 to 39). Never opened.
-- Laptop watchers were stopped by Claude Code for low memory at about
-  18:08Z. Don't restart them without the user's okay. In the morning, pull
-  every box chunk before each lease ends (`box/pull_file.sh`, blind,
-  hash-checked), commit blind, then read the pilot's manipulation checks.
-- Next: once all 32 are in, `--checks-only`, Priority 2 section 2's placebo reads (code not yet
-  written), the full confirmatory run, `RESULTS.md`. Sections 3 to 5 code
-  is still unwritten. Priority 1 (C9, C10, ICML LaTeX) is still open.
+- Both boxes are gone: HTTP 410 "sandbox terminated" at 05:33Z. The pull
+  okay came at about 05:20Z, too late. Lost unpulled: run JSONs for seeds
+  8 to 23, all four placebo files (seeds 8 to 39), and the sections 2 to 5
+  run on seeds 0 to 7 (`p2_a` to `p2_d`, launched 00:58Z to 01:21Z).
+- Safe in local git, not pushed: `new_c5` to `new_c8` (seeds 24 to 39,
+  never opened), and `box/expect/` with all 320 adapter hashes for 8 to 39.
+  Pushing needs the user's go.
+- Recovery plan: the PLAN note of 2026-12-05 after 00:45Z (rebuild 8 to 23,
+  then 24 to 39, reads, then sections 2 to 5; hash rule against the expect
+  files). It needs new boxes from the user. Pull each chunk the moment it
+  finishes, one puller at a time.
+- Sections 2 to 5 (eb488ee, patch b1ac6f58, readout 609896b): verified,
+  tested on both boxes (27 tests). On a new lease, build `/marimo/hh01_p2`
+  from `/marimo/hh01` with the patch, keeping the JSON files.
+- Done and committed: LA infeasible (RESULTS.md), fp16 sensitivity
+  (RESULTS.md), confirmatory script with the like-for-like family.
+- Next after recovery: `chunk_check.py`, `placebo_reads.py --check`, commit
+  blind, then `scripts/hh01_confirmatory.py`, output to India first.
+  Priority 1 (C9, C10, ICML LaTeX) is still open.
 - Quarantine: `private/hh01_watchlog_quarantine_2026-12-04/`. Don't open
   it before all 32 are built.
+- Standing rule (user, 2026-12-05): pull every result file the moment it
+  exists, with no okay needed. Blind means unopened, not uncopied. A watcher
+  or one light puller runs whenever a box job runs. A chunk is done only
+  once pulled and checked locally (`box/README.md`).
 - Gotchas: never `pkill -f` a pattern from your own command line. BLIND
   goes inside the code sent to the box, never through a `head -1` pipe.
   Laptop pulls run at about 1 MB a minute; rebuild adapters on the box
@@ -103,6 +94,8 @@ Updated 2026-12-05 00:39Z. Implementer for HH01. The overseer session is
   before every time label. A job's "finished ... rc=0" can hide a
   driver error; read its status file. Run
   `box/chunk_check.py` on every chunk (blind: counts and hashes only).
+  When a box link drops, the launcher can hang on a dead stream after the
+  job has started. Check the box's pid files before any relaunch.
 
 ## india
 
