@@ -112,10 +112,11 @@ In flight:
   PLAN:330) reads narrowing of D's own preference. Shrink counts are saved
   (aef817f) and reconciled; the signed test is in RESULTS (de69519). The
   per-kind shrink table ran (e9f30b8): on I2 every RL kind narrows D's
-  preference and say-only widens it on 32 of 32. A verifier is checking
-  it and the paper's parity sentence. MA and MN shrink rows are pre-listed
-  (8a16279). Next: RESULTS, then ICML rev 5 (the detour as a general RL
-  effect, the parity sentence, the shrink table). The subset "changes no verdict" error is corrected in
+  preference and say-only widens it on 32 of 32. Verified and in RESULTS
+  (b884af9). On I3 most RL shifts are reversals, not narrowing. MA and MN
+  shrink rows are pre-listed (8a16279). ICML rev 5 is with the draft agent:
+  the parity rule in plain words, the detour as a general RL effect, and
+  the shrink table. A verifier pass follows. The subset "changes no verdict" error is corrected in
   RESULTS (ea93535): two probe cells differ. ICML revs 3.2 and 4 are
   committed (0a39b56 to 8cdd577; 1,304 numbers sourced). Adapters are
   saved in fp16, not bf16 (tag lora.py:452). Next is rev 5: the detour
