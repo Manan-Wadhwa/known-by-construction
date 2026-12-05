@@ -58,36 +58,33 @@ Updated 2026-12-04.
 
 ## juliet
 
-Updated 2026-12-05 19:57Z. Implementer for HH01. The overseer is `india`.
+Updated 2026-12-05 20:10Z. Implementer for HH01. The overseer is `india`.
 Running the 12-06 autoresearch block (about 12 hours, user's go).
 
 In flight:
 - Lease 4: four lanes rebuild seeds 8 to 39 (ec3764c), ETA about 00:15Z.
   Pullers with heartbeat on both boxes, plus monitor alerts.
-- Reward-free sharpening control MA and MN: pre-registered (54ce090),
-  using greedy self-distillation, built with HH01_P2_EXTRAS unset. The patch
-  is built (`box/ma_self_greedy_2026-12-05.patch`, untracked, 486 tests
-  pass). The critic says SHIP WITH FIXES (box tooling knows only ten cells,
-  no D/A expect-hash check, driver smoke doesn't gate MA). The builder is
-  fixing them. india approved launch on free lanes after the fixes, if the
-  smoke seed's D and A hash-match `box/expect`; otherwise stop and tell
-  india. The launch note must say the smoke checks only step 0 of the grid
-  stream.
-- Post hoc subset sensitivity: verified, in PLAN and RESULTS (24fde66).
-  The probe gap is larger on installed seeds and still present on the 18
-  that miss the criterion. The verifier rejected "reads the training run":
-  this split can't tell A's RL history from the habit.
-- Post hoc "lineage without habit" seeds (11 where A is neither installed
-  nor functional): uninformative per the verifier (7 collapsed A runs, 4
-  live). Recorded in PLAN and RESULTS.
+- Reward-free sharpening control MA and MN: pre-registered (54ce090).
+  The patch and box tools are committed after the critic's fixes (4981303,
+  patch sha256 e94f0703). Launch on free lanes after the cross-seed read,
+  if the smoke seed's D and A hash-match `box/expect`; otherwise stop and
+  tell india. The launch note says the smoke checks only step 0. The MA
+  means read writes to its own folder.
+- Crossed mirror probe test (lineage-symmetric, from the cold review):
+  drafted (scratchpad `crossed_note.md`), with a verifier running. An Opus
+  agent is building cells R1 and D1 (`box/crossed_r1d1_2026-12-05.patch`)
+  and `scripts/hh01_crossed_readout.py`. It needs lease 4's adapters on the
+  boxes, so it must run this lease or HA through DN get rebuilt.
+- TNA lineage test: parked by india (scratchpad `lineage_test_draft.md`,
+  with the verifier's notes). HA replays A's RL, so its answer is nearly
+  built in.
+- ICML draft: verifier and cold review done (weak reject, 3 of 6). Revision
+  3 in progress: fp16 label fixed, self-report "undetermined", "any
+  first-stage training", de-anonymisation.
 - Construction checks on seeds 8 to 39: verified, in PLAN and RESULTS
   (f252012). "Sham RL is sham" fails on both seed sets. V1 is
   emission-only on the new seeds. The leash holds on both halves on only 12
   and 13 of 32.
-- ICML draft v1 (`../kbc-icml`, 701 numbers sourced): being revised (the MA
-  hole, the agreement result in, tag-tree cites, and the RESCORE-verified
-  seeds 0 to 7 numbers labelled as such). Then a verifier and a cold
-  critic.
 - Post hoc probe x behaviour by kind: verified, in RESULTS (b3b2d40). It is
   carried by HA and HN. DA and DN are not in the pooled behaviour pairs.
 
