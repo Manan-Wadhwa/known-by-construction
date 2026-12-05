@@ -198,6 +198,13 @@ now session `known-by-construction-7f`; its old socket is gone.
   05:12Z; gates matched August; recovery running since 05:47Z with pullers
   from the start (473a5a6). Throughput test: box 1 at 4 jobs, box 2 at 2.
   Plan for everything pulled by about 16:00Z.
+- 12-05 10:54Z: confirmatory run done (f57711f). All 16 lost seeds were
+  rebuilt byte-identical. 6 of 30 primary cells pass: I2 on the three
+  vs-say columns, the probe on hidden vs say, random and wrong-tile. The
+  probe has no placebo of its own and borrows the self-report bar
+  (pre-registered, 99c6494). juliet's verifier agrees, with corrections.
+  india's own results-verifier is still running. RESULTS.md is held until
+  it reports. Sections 2 to 5 on seeds 0 to 7 are running, about 12:30Z.
 - Pending user: the push to GitHub, and the LA call
   (doc links point at main).
 - Gotchas: a lower HH01 margin means less avoidance. The replication is not
