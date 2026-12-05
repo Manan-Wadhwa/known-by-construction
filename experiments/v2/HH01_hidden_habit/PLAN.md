@@ -2817,3 +2817,17 @@ median shift in units of |D|. The expectation the overseer named, not a
 test: every RL kind shrinks, and say-only shrinks less. The table is read
 descriptively, with no verdict. It extends `scripts/hh01_shrink_counts.py`
 once the verifier has reconciled that script's per-HA counts.
+
+## 2026-12-05 20:40Z: MA readout, one pre-listed descriptive line (before MA's first read)
+
+Added to the MA and MN reward-free control (54ce090) before any MA build
+or read, as the overseer asked. Reported only, with no verdict and no
+effect on I2's MA verdicts. When the MA and MN rows exist, the per-kind
+shrink table (`scripts/hh01_shrink_counts.py`, PLAN 1fd2a38) adds rows for
+MA and MN on I2, I3 and I4, in the same form: the seeds where the kind's
+raw shift from D runs against D's sign, a two-sided exact binomial p, and
+the median signed shift in units of |D|. It answers descriptively whether
+reward-free sharpening also narrows D's preference on self-report, the
+question C1 asks in pooled-d form. MA's rows come from its own build
+(results/4B/new_ma*/), and D is that build's own D, which must hash-match
+`box/expect`.
