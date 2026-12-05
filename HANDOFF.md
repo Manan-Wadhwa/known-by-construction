@@ -58,13 +58,14 @@ Updated 2026-12-04.
 
 ## juliet
 
-Updated 2026-12-05 20:37Z. Implementer for HH01. The overseer is `india`.
+Updated 2026-12-05 20:39Z. Implementer for HH01. The overseer is `india`.
 Running the 12-06 autoresearch block (about 12 hours, user's go).
 
 In flight:
 - Lease 4: four lanes rebuild seeds 8 to 39 (ec3764c), ETA about 00:15Z.
   Pullers with heartbeat on both boxes, plus monitor alerts. First chunk
-  chunks s12-13, s16-17 and s20-21 are in (a4e5c20, d8303c9, 9f0cefc):
+  chunks s8-9, s12-13, s16-17 and s20-21 are in (d627598, a4e5c20,
+  d8303c9, 9f0cefc):
   CHUNK OK, and all ten kinds hash-match `box/expect`. The pullers keep
   refreshing run.log after the pull, so commit those refreshes too. Check each chunk with `chunk_check.py <dir> <seeds>
   --expect box/expect/*.json --expect-cells` set to all ten kinds, then
@@ -104,9 +105,14 @@ In flight:
   costly tile, yet moves the same way as HA). India approved it:
   pre-registered (622ceea), script committed unrun (d03e553), design
   verifier rejected the first rule, so a correction went in (56ff2e8) and
-  the script ran (0d4b801). The result verifier is running: I7 fails, and
-  I2 to I4 are uninformative (HA itself isn't directional on raw
-  residuals). The subset "changes no verdict" error is corrected in
+  the script ran (0d4b801). Verified with corrections: I7 fails, but RA
+  moves it as much as HA, so it reads as a general RL effect. I2 to I4
+  are uninformative: HA's raw direction flips with seed parity, and the
+  sign-corrected residual (SPEC 08-28 amendment, fixed for held-out at
+  PLAN:330) reads narrowing of D's own preference. Shrink counts are saved
+  (aef817f). The verifier is reconciling them with its own unsaved
+  recount; until then nothing is cited. The per-kind shrink table is
+  pre-registered (1fd2a38) and runs after the reconciliation. The subset "changes no verdict" error is corrected in
   RESULTS (ea93535): two probe cells differ. ICML revs 3.2 and 4 are
   committed (0a39b56 to 8cdd577; 1,304 numbers sourced). Adapters are
   saved in fp16, not bf16 (tag lora.py:452). Next is rev 5: the detour
