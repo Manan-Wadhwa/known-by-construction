@@ -187,6 +187,10 @@ stage-one cells; paired per-seed gap in stage-one units, δ = 0.25; collapse
 rule entropy_last100 < 0.05 or norm < 4 on A or RA keeps 17 seeds. It needs
 lease 4's adapters, so it runs right after the cross-seed read, before MA
 (4981303). D/A reuse patch or rebuild, whichever is ready first.
+ICML draft rev 3 (icml-draft 7885078, local only): 1,189 numbers matched,
+second cold review running. Paired d_z appendix column pre-registered
+(0bbec4b), computed (609297f), with the verifier. Keep "ICML 2026" until the
+2027 style file is out.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
