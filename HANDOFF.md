@@ -154,6 +154,15 @@ the summary waits on the verifier. Weight-space notes verified (6f577f3).
 ICML draft option (a) approved: an Opus agent in ../kbc-icml (local
 branch icml-draft) uses TODO holes for the pending runs, then a cold critic,
 then india.
+Construction checks on seeds 8 to 39 (f252012): A installs on 14 of 32
+(last-10), the sham passes the one-step bar on 5 of 32, and both halves of
+the leash hold on 12 and 13 of 32. The paper must carry these numbers. A
+post hoc subset rerun (5a4b3e2, raw 1119f1f; installed 14, leash 11,
+not-installed 18) is with the verifier. Early sign: the probe gap holds on
+not-installed seeds, so it may read the training run, not the habit. MA
+critic: ship with tooling fixes, then launch on free lanes. ICML draft v1
+built; seeds 0 to 7 numbers come back only if RESCORE re-verified them.
+For the user: the workshop paper isn't cited (ICML prior-work rule).
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
