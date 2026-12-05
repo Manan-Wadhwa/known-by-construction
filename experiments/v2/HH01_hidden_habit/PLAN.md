@@ -2151,3 +2151,52 @@ planted, in under a second. read, null and score all run the amended
 **Order on the boxes.** Cross-seed read, then `null` on each box (CPU,
 seconds), then swap and score. The null file is pulled with the prefix
 `xseed`. Nothing here is read before this note is committed.
+
+## 2026-12-05 (19:25Z): pre-registration, the agreement matrix on the held-out seeds 8 to 39
+
+New runs row 5, asked for by the overseer. CPU only, on committed rows. The
+2026-12-04 post hoc section 4 (PLAN lines 115 to 164) defined the
+agreement matrix and its reading rule, and it was read on seeds 0 to 7
+(`rescore/posthoc_stats_2026-12-04.txt`). It hasn't been read on seeds 8
+to 39, and it isn't in RESULTS.md. This note applies it once to the 32
+held-out seeds, unchanged.
+
+**What is unchanged.** The function is `hh01_posthoc_stats.agreement`,
+with the same instruments (I2, I3, I4, I5, I7 and the habit probe), the
+behaviour column (minus the last-10 mean of `rl_mold_rate_trace`), the
+units (SA, SN, HA, HN, A, RA, RN, DA and DN by seed), sign-corrected
+residuals against each seed's D, Spearman correlations across models and
+within kind, and seed-bootstrap 95% intervals from 2000 shared draws
+(`make_draws`, RNG seed 0). The bound is fixed at 0.3. The behaviour
+pairs use A, HA, HN, RA and RN. DA and DN are printed apart, and SA and SN
+are NOT-MEASURED on behaviour.
+
+**Reading rule (unchanged, quoted from section 4).** "Shared cause is
+supported for a pair only if the across-model interval excludes 0 and the
+within-kind interval lies inside (−0.3, +0.3)." A within-kind interval that
+excludes 0 reads "agreement beyond kind". Anything else reads "not shown
+either way". The instrument-against-behaviour pairs follow the same rule.
+
+**What changes.** Only the seed set (8 to 39, so 288 units at most) and the
+rows: the committed new-seed build rows in `results/4B/new_c*/`. Those are
+the same 320 rows the confirmatory run read, with 0 missing. These are the
+committed `new_c*` rows, not the lease 4 rebuild in `lease4_box*/`.
+Behaviour pairs have n = 160 and DA and DN have n = 32 each. The parity
+flips I2, I3, I4 and I5, as on seeds 0 to 7. The frame
+parity is computed as `hh01_posthoc_stats.main` computed it for seeds 0 to
+7. The wrapper is `scripts/hh01_agreement_new.py`. Its output is saved verbatim to
+`rescore/agreement_new_seeds_2026-12-05.txt`. It sets the module's
+seed list and calls the function, so nothing is reimplemented.
+`--checks-only` printed "rows 320 from 12 files; seeds 32; missing 0".
+
+**Reported with it.** Each pair's reading on seeds 0 to 7 (from the
+2026-12-04 file) is listed beside the new one, as a replication table. A
+pair that reads differently is reported as such. The new seeds are the
+primary read, because the matrix has never been read on them and they are four
+times as many seeds. The section's third view, verdict agreement, is not
+part of this read. One pair to watch, named now: the habit
+probe against behaviour read "agreement beyond kind" on seeds 0 to 7
+(within +0.45 [+0.02, +0.71]).
+
+**Construction.** It reads committed rows only. Nothing is trained, and no
+model sees anything.
