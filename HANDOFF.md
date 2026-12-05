@@ -174,6 +174,11 @@ accepted. Queue: cross-seed, then MA, then the crossed mirror probe test
 (primary Gap_A - Gap_R; RA and DA rebuilt with stage-one saves). TNA
 (100-seed lineage test) is parked uncommitted: HA replays A's RL exactly, so
 its answer is nearly built in.
+Crossed mirror test pre-registered (9c57823, additions 37b2606): R1 and D1
+stage-one cells; paired per-seed gap in stage-one units, δ = 0.25; collapse
+rule entropy_last100 < 0.05 or norm < 4 on A or RA keeps 17 seeds. It needs
+lease 4's adapters, so it runs right after the cross-seed read, before MA
+(4981303). D/A reuse patch or rebuild, whichever is ready first.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
