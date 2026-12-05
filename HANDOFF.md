@@ -58,7 +58,7 @@ Updated 2026-12-04.
 
 ## juliet
 
-Updated 2026-12-05 19:49Z. Implementer for HH01. The overseer is `india`.
+Updated 2026-12-05 19:54Z. Implementer for HH01. The overseer is `india`.
 Running the 12-06 autoresearch block (about 12 hours, user's go).
 
 In flight:
@@ -67,8 +67,16 @@ In flight:
 - Reward-free sharpening control MA and MN: pre-registered (54ce090),
   using greedy self-distillation, built with HH01_P2_EXTRAS unset. The patch
   is built (`box/ma_self_greedy_2026-12-05.patch`, untracked, 486 tests
-  pass). A cold critic is checking it. No box use until it passes, and the
-  smoke seed's D and A must hash-match `box/expect`, or stop and tell india.
+  pass). The critic says SHIP WITH FIXES (box tooling knows only ten cells,
+  no D/A expect-hash check, driver smoke doesn't gate MA). The builder is
+  fixing them. india approved launch on free lanes after the fixes, if the
+  smoke seed's D and A hash-match `box/expect`; otherwise stop and tell
+  india. The launch note must say the smoke checks only step 0 of the grid
+  stream.
+- Post hoc subset sensitivity (installed 14, full leash 11, not installed
+  18): pre-registered (5a4b3e2), raw outputs 1119f1f. A verifier is
+  checking the summary. Word "the probe reads the training run" only if
+  the verifier agrees.
 - Construction checks on seeds 8 to 39: verified, in PLAN and RESULTS
   (f252012). "Sham RL is sham" fails on both seed sets. V1 is
   emission-only on the new seeds. The leash holds on both halves on only 12
