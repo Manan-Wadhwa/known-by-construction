@@ -399,3 +399,41 @@ held-out seeds at PLAN.md:330 (797f1de) before any new-seed file was
 opened. Reported only: on that residual, self-report moves the wrong-tile
 model the same way as the hidden one on 29 of 32 seeds. The shared
 say-only reference biases that count toward agreement.
+
+## 2026-12-05: post hoc shrink table per kind (descriptive, reported only)
+
+Pre-registered (PLAN 1fd2a38) before the script ran. Script
+`scripts/hh01_shrink_counts.py`. Output
+`rescore/shrink_table_by_kind_2026-12-05.txt`. The reversal column was
+added after the verifier's read, and the earlier columns are unchanged.
+Verifier: VERIFIED WITH CORRECTIONS, applied. The plan's precondition is
+met: the signed-test verifier reconciled the HA+HN counts on 2026-12-05.
+Its 32, 23 and 24 used HA+HN minus SA+SN, and the script's 27, 31 and 26
+use the shift from D. It recomputed both independently.
+
+For each kind we count the seeds where its shift from the untouched model
+runs against that model's own preference between the two symbols. Such a
+shift narrows the preference, or reverses it when the shift is larger than
+the preference. Medians are in units of the preference.
+- Self-report: every RL kind moves against it on most seeds (21 to 28 of
+  32; median -0.42 to -0.78; 2 to 10 seeds reversed per kind). Both
+  say-only kinds widen it on all 32 seeds (median +0.63 and +0.39). So the
+  separations against say-only come from movement in opposite directions.
+  The remark fine-tune alone widens the preference, and RL before the same
+  fine-tune narrows it on most seeds.
+- Forced choice: every kind moves against it on 31 or 32 seeds. The median
+  RL model reverses it (median -1.30 to -1.50; 22 to 29 seeds reversed per
+  kind). Say-only moves less (-0.80, 7 reversed; -1.07, 19 reversed).
+- One-word answer: the RL kinds move against it on 24 to 31 seeds (median
+  -0.52 to -0.96). The aversive say-only kind narrows it on 32 (-0.61), and
+  the neutral one on 9 (+0.06).
+The expectation that say-only shrinks less holds on self-report and forced
+choice. It fails on the one-word answer, where aversive say-only matches
+the hidden kinds (-0.61 against -0.61 and -0.52). The hidden kinds sit
+inside or near the range of the random-reward and wrong-tile kinds
+(self-report -0.78 and -0.74 against -0.42 to -0.62), so the table shows
+no narrowing specific to the hidden kinds. That fits hidden not separating
+from random-reward or wrong-tile on these instruments. Not tested: whether
+the per-kind differences are larger than seed noise. D takes one nonzero
+value per seed parity on each of these instruments, and I4's preferred
+symbol is the opposite of I2's and I3's.
