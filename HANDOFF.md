@@ -64,7 +64,7 @@ Running the 12-06 autoresearch block (about 12 hours, user's go).
 In flight:
 - Lease 4: four lanes rebuild seeds 8 to 39 (ec3764c), ETA about 00:15Z.
   Pullers with heartbeat on both boxes, plus monitor alerts. First chunk
-  chunks for seeds 8 to 25, 28-29 and 32-33 are in (11 of 16). The second wave
+  chunks for seeds 8 to 25, 28-29, 32-33 and 36-37 are in (12 of 16; left: 26-27, 30-31, 34-35, 38-39). The second wave
   (seeds 24 to 39) started at about 21:39Z; its smokes are in:
   CHUNK OK, and all ten kinds hash-match `box/expect`. The pullers keep
   refreshing run.log after the pull, so commit those refreshes too. Check each chunk with `chunk_check.py <dir> <seeds>
