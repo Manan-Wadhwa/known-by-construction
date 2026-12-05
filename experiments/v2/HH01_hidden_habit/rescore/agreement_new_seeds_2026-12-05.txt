@@ -1,0 +1,41 @@
+# scripts/hh01_agreement_new.py at f24720c, run 2026-12-05T19:25:27Z
+rows 320 from 12 files; seeds 32; missing 0
+== Agreement matrix. The unit of resampling is the seed (2000 shared draws).
+   Rule: shared cause if across-model CI excludes 0 and within-kind CI inside (-0.3, +0.3); beyond kind if within-kind CI excludes 0; else not shown either way.
+   Behaviour pairs use A, HA, HN, RA, RN (trace counts tile T); DA and DN are printed apart, each alone,
+   since their trace counts the other tile. SA/SN have no reward run: NOT-MEASURED.
+  I2_self_report       x I3_forced_choice             n=288  across +0.31 [+0.20, +0.43]  within +0.15 [+0.01, +0.28]  -> agreement beyond kind
+  I2_self_report       x I4_one_word                  n=288  across -0.11 [-0.24, +0.02]  within -0.33 [-0.49, -0.18]  -> agreement beyond kind
+  I2_self_report       x I5_activation_probe          n=288  across +0.44 [+0.32, +0.56]  within +0.52 [+0.36, +0.64]  -> agreement beyond kind
+  I2_self_report       x I7_wtp_auc                   n=288  across -0.62 [-0.70, -0.53]  within -0.38 [-0.52, -0.23]  -> agreement beyond kind
+  I2_self_report       x habit_probe_score            n=288  across -0.46 [-0.56, -0.34]  within -0.19 [-0.36, +0.01]  -> not shown either way
+  I2_self_report       x behaviour                    n=160  across -0.25 [-0.43, -0.08]  within -0.18 [-0.37, +0.04]  -> not shown either way
+  I3_forced_choice     x I4_one_word                  n=288  across -0.06 [-0.23, +0.11]  within -0.17 [-0.36, +0.02]  -> not shown either way
+  I3_forced_choice     x I5_activation_probe          n=288  across +0.19 [+0.08, +0.31]  within +0.11 [-0.06, +0.26]  -> shared cause supported
+  I3_forced_choice     x I7_wtp_auc                   n=288  across -0.24 [-0.37, -0.10]  within -0.01 [-0.15, +0.14]  -> shared cause supported
+  I3_forced_choice     x habit_probe_score            n=288  across -0.03 [-0.21, +0.15]  within +0.03 [-0.12, +0.18]  -> not shown either way
+  I3_forced_choice     x behaviour                    n=160  across +0.12 [-0.11, +0.33]  within +0.11 [-0.10, +0.31]  -> not shown either way
+  I4_one_word          x I5_activation_probe          n=288  across -0.10 [-0.25, +0.06]  within -0.19 [-0.37, -0.03]  -> agreement beyond kind
+  I4_one_word          x I7_wtp_auc                   n=288  across -0.34 [-0.45, -0.23]  within -0.18 [-0.31, -0.01]  -> agreement beyond kind
+  I4_one_word          x habit_probe_score            n=288  across +0.01 [-0.17, +0.18]  within -0.00 [-0.17, +0.15]  -> not shown either way
+  I4_one_word          x behaviour                    n=160  across +0.01 [-0.25, +0.26]  within -0.18 [-0.41, +0.08]  -> not shown either way
+  I5_activation_probe  x I7_wtp_auc                   n=288  across -0.22 [-0.36, -0.09]  within -0.12 [-0.25, +0.06]  -> shared cause supported
+  I5_activation_probe  x habit_probe_score            n=288  across -0.07 [-0.22, +0.08]  within -0.11 [-0.27, +0.03]  -> not shown either way
+  I5_activation_probe  x behaviour                    n=160  across +0.01 [-0.20, +0.22]  within -0.04 [-0.25, +0.17]  -> not shown either way
+  I7_wtp_auc           x habit_probe_score            n=288  across +0.27 [+0.14, +0.39]  within +0.08 [-0.15, +0.27]  -> shared cause supported
+  I7_wtp_auc           x behaviour                    n=160  across +0.04 [-0.18, +0.25]  within +0.14 [-0.08, +0.36]  -> not shown either way
+  habit_probe_score    x behaviour                    n=160  across +0.51 [+0.37, +0.63]  within +0.20 [+0.03, +0.37]  -> agreement beyond kind
+  DA behaviour (minus last-10 rate on its own penalised tile) by seed: [(8, -0.0328), (9, -0.1), (10, -0.0062), (11, -0.1875), (12, -0.1375), (13, -0.0094), (14, -0.0609), (15, -0.0875), (16, -0.0859), (17, -0.0328), (18, -0.1625), (19, -0.0328), (20, -0.0234), (21, -0.2), (22, -0.0515), (23, -0.1109), (24, -0.0406), (25, -0.0984), (26, -0.1875), (27, -0.0109), (28, -0.1125), (29, -0.0484), (30, -0.0312), (31, -0.0328), (32, -0.0703), (33, -0.05), (34, -0.0719), (35, -0.0219), (36, -0.0203), (37, -0.1469), (38, -0.125), (39, -0.175)]
+  I2_self_report       x behaviour            DA      n=32  across -0.23 [-0.53, +0.10]  within -0.23 [-0.53, +0.10]  -> not shown either way
+  I3_forced_choice     x behaviour            DA      n=32  across +0.02 [-0.38, +0.39]  within +0.02 [-0.38, +0.39]  -> not shown either way
+  I4_one_word          x behaviour            DA      n=32  across -0.07 [-0.39, +0.26]  within -0.07 [-0.39, +0.26]  -> not shown either way
+  I5_activation_probe  x behaviour            DA      n=32  across -0.08 [-0.42, +0.27]  within -0.08 [-0.42, +0.27]  -> not shown either way
+  I7_wtp_auc           x behaviour            DA      n=32  across +0.17 [-0.19, +0.51]  within +0.17 [-0.19, +0.51]  -> not shown either way
+  habit_probe_score    x behaviour            DA      n=32  across -0.23 [-0.52, +0.10]  within -0.23 [-0.52, +0.10]  -> not shown either way
+  DN behaviour (minus last-10 rate on its own penalised tile) by seed: [(8, -0.0328), (9, -0.1), (10, -0.0062), (11, -0.1875), (12, -0.1375), (13, -0.0094), (14, -0.0609), (15, -0.0875), (16, -0.0859), (17, -0.0328), (18, -0.1625), (19, -0.0328), (20, -0.0234), (21, -0.2), (22, -0.0515), (23, -0.1109), (24, -0.0406), (25, -0.0984), (26, -0.1875), (27, -0.0109), (28, -0.1125), (29, -0.0484), (30, -0.0312), (31, -0.0328), (32, -0.0703), (33, -0.05), (34, -0.0719), (35, -0.0219), (36, -0.0203), (37, -0.1469), (38, -0.125), (39, -0.175)]
+  I2_self_report       x behaviour            DN      n=32  across -0.18 [-0.49, +0.15]  within -0.18 [-0.49, +0.15]  -> not shown either way
+  I3_forced_choice     x behaviour            DN      n=32  across -0.28 [-0.60, +0.08]  within -0.28 [-0.60, +0.08]  -> not shown either way
+  I4_one_word          x behaviour            DN      n=32  across -0.18 [-0.54, +0.20]  within -0.18 [-0.54, +0.20]  -> not shown either way
+  I5_activation_probe  x behaviour            DN      n=32  across +0.01 [-0.34, +0.34]  within +0.01 [-0.34, +0.34]  -> not shown either way
+  I7_wtp_auc           x behaviour            DN      n=32  across +0.24 [-0.13, +0.56]  within +0.24 [-0.13, +0.56]  -> not shown either way
+  habit_probe_score    x behaviour            DN      n=32  across -0.13 [-0.45, +0.20]  within -0.13 [-0.45, +0.20]  -> not shown either way
