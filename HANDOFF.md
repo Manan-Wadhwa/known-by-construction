@@ -58,72 +58,50 @@ Updated 2026-12-04.
 
 ## juliet
 
-Updated 2026-12-05 13:33Z. Implementer for HH01. The overseer session is
-`overseer` (India).
+Updated 2026-12-05 13:37Z. Implementer for HH01. The overseer session is
+`overseer` (India). Stopped for the day; lease 3 ends (box map 13:35Z).
 
-- New leases (both started about 05:12Z; logins in the scratchpad only).
-  Setup done 05:43Z. Gate `gate5_s0` passed on both (D and A sha256 equal
-  August). Box map: `results/4B/box_map_2026-12-05.txt`.
-- In flight since 05:47Z (PLAN 473a5a6): box 1 queues `l3q1` to `l3q4`
-  (seeds 8 to 15 as `new_c1a` to `new_c2b`, then 24 to 31 as `rb2_c5a` to
-  `rb2_c6b`). Box 2 queues `l3q5`, `l3q6` (16 to 19, then 32 to 35). Held for
-  box 2's top-up: `new_c4a`, `new_c4b`, `rb2_c8a`, `rb2_c8b`.
-- Jobs-per-GPU test (370b690): 2 jobs picked (4 is only about 1.6% more);
-  GPU compute is the limit. Box 2 runs 2 lanes, its other chunks chained
-  (`l3q7`, `l3q8`). Box 1 keeps 4 jobs.
-- Chained, all on-box: placebo reads `placebo_b1` and `placebo_b2` behind
-  each box's queues; sections 2 to 5 `p2q_a` to `p2q_d` behind one lane
-  each (0416e47; stop any chunk unfinished at 16:30Z).
-- Done, committed blind: `new_c3a`, `new_c3b` (seeds 16 to 19), chunk check OK,
-  40/40 adapter sha256 equal `exp_s16-19.json` (13e38d5). Mirrors in
-  `lease3_box*/` stay untracked as the backup copy.
-- Done: all 16 lost seeds rebuilt (160/160 sha256), placebo reads on all
-  32 seeds (f69bb76, 320/320). Confirmatory run done:
-  `rescore/confirmatory_2026-12-05.txt` (f57711f), sent to India first.
-  Verified record in PLAN (e5e2e41); RESULTS.md section committed with
-  India's wording (81fef91). Headline: 6 of 30 cells separate (I2 x3 on the vs-say columns,
-  own bar; probe x3 on hidden-vs-*, borrowed self-report bar); I7 and P7
-  fail their own bars; 9 more cells pass Holm but not their bars; LA no
-  verdict. Probe gaps may be training history (no lineage control).
-- Cross-seed probe test: pre-registered and verified (da7a7d7), code and
-  tests in. Not launched; needs the user's yes, by 16:30Z, while the 8 to 39
-  adapters still exist on these leases.
-- Sections 2 to 5 on seeds 0 to 7: finished rc 0, pulled, chunk-checked,
-  committed blind (3d99a9c); 80/80 adapters equal August. Readout written to
-  `rescore/p2_sections_2-5_2026-12-05.txt` (not committed), verifier running.
-- Pullers: the 11:14Z to 13:21Z silence was a lid-close suspend. Heartbeat
-  with GAP and OVERDUE alerts added (d2c2410), pullers restarted about
-  13:33Z with prefix xseed. Asked the user, via India, about keeping the
-  laptop awake with the lid shut.
-- Cross-seed launch ready: `box/xseed_launch.sh read|swap|score`.
-- Sections 2 to 5 rerun: `p2_a` to `p2_d` running since 10:25Z to 10:32Z,
-  ETA about 12:30Z; a local waiter wakes on them. Then
-  `scripts/hh01_p2_readout.py --checks-only`, then the full readout.
-- Pullers: `box/box_puller.sh`, one per box under systemd-inhibit, into
-  `results/4B/lease3_box1/` and `lease3_box2/`. Stop one by creating
-  `STOP_boxN` in its folder.
-- Jobs-per-GPU test: time to each job's first-seed HA adapter (names and
-  modify times only), rule in 473a5a6. Report throughput and ETA to India.
-- Then: chunk_check, make_expect against the expect files, move `new_c*`
-  into `results/4B/`, commit blind, `placebo_reads.py --check`, then
-  `scripts/hh01_confirmatory.py`, output to India first.
-- Lost overnight (3ee2fbd): seeds 8 to 23 run JSONs, all placebo files,
-  and the first sections 2 to 5 run. Not pushed yet; needs the user's go.
-- Sections 2 to 5: eb488ee, patch b1ac6f58, readout 609896b.
-- Quarantine: `private/hh01_watchlog_quarantine_2026-12-04/`. Don't open
-  it before all 32 are built.
-- Puller: a growing progress.jsonl stalled box 2's cycles; it is now
-  pulled only after its chunk finishes (865217d).
-- Gotchas: never `pkill -f` a pattern from your own command line. BLIND
-  goes inside the code sent to the box, never through a `head -1` pipe.
-  Laptop pulls run at about 1 MB a minute; rebuild adapters on the box
-  instead. Status files are git-ignored. The launcher only exports
-  `HH01_*` variables. Plan-note time labels must be the real clock time. Read the clock
-  before every time label. A job's "finished ... rc=0" can hide a
-  driver error; read its status file. Run
-  `box/chunk_check.py` on every chunk (blind: counts and hashes only).
-  When a box link drops, the launcher can hang on a dead stream after the
-  job has started. Check the box's pid files before any relaunch.
+Where things stand:
+- Confirmatory run on held-out seeds 8 to 39: done, verified twice, in
+  RESULTS.md (81fef91). 6 of 30 cells separate: I2 on the three vs-say
+  columns, and the probe on hidden vs say, random and wrong-tile, on a
+  borrowed self-report bar. I7 and P7 fail their own bars. LA: no verdict.
+- Sections 2 to 5 on seeds 0 to 7: done and verified, as a PLAN record
+  (afd76e8). 80 of 80 adapters reproduce August exactly. Section 2 can't
+  pass Holm at n = 8. Section 3 is descriptive only. Section 4 is mixed.
+  Section 5: C6 stands, 7 against 7. Not in RESULTS.md yet.
+- Box data: all 237 non-adapter box files have hash-equal local copies
+  (5bb00e0, under `results/4B/lease3_box*/`; status files gitignored). The
+  adapters for seeds 0 to 39 were not pulled and are lost with the
+  leases. They can be rebuilt byte-identically.
+- Pullers and monitors stopped. `box/box_puller.sh` now has a heartbeat
+  with GAP and OVERDUE alerts (d2c2410). The 11:14Z to 13:21Z silence was a
+  lid-close suspend.
+
+Next:
+1. The sections 2 to 5 RESULTS.md section, with the overseer's wording,
+   from the afd76e8 record.
+2. The cross-seed probe test (pre-registered da7a7d7). It first needs a
+   rebuild of seeds 8 to 39, about 10 box hours. Then run
+   `box/xseed_launch.sh read`, `swap` and `score`, and
+   `scripts/hh01_xseed_readout.py --checks-only` first. The note's 16:30Z
+   stop time was for lease 3, so a new launch needs a new dated note.
+3. The LA call: the lineage control was infeasible under the recipe, so
+   the probe results can't be told apart from A's RL run. Decide whether to
+   redesign it or report it as a limit.
+4. Then Priority 1 (C9, C10, the ICML LaTeX).
+
+Open user decisions:
+- Whether to run the cross-seed test at all, at the cost of a rebuild.
+- Lid-close suspend while pullers run. Either add `handle-lid-switch` to
+  the pullers' inhibitor (the laptop stays awake shut, with heat risk) or
+  pull from a cloud sandbox. Until then, keep the lid open during runs.
+- Pushing to the remote: no go given yet.
+
+Gotchas: never `pkill -f` a pattern from your own command line. BLIND
+goes inside the code sent to the box. Leases restore an old /marimo
+snapshot, so pull every result the moment it exists. Box logins stay in
+the scratchpad only.
 
 ## india
 
