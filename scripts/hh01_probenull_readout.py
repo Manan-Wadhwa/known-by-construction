@@ -24,6 +24,7 @@ import score_hh01 as S  # noqa: E402
 
 SEEDS, KINDS = C.NEW, C.KINDS
 CONF = "experiments/v2/HH01_hidden_habit/rescore/confirmatory_2026-12-05.txt"
+PIN = "442638346c1d8dd9a4a77609f7303ad1d4008c21c2e484acf688d85ed97ac08b"  # box/xseed_probe_c092bf5.py, the script the run is pinned to (2edf1e4)
 
 
 def committed():
@@ -100,7 +101,13 @@ def main():
     """Checks, then (unless --checks-only) each column's random-direction bar against the probe's d."""
     argv = sys.argv[1:]
     d = argv[argv.index("--test") + 1] if "--test" in argv else None
-    nl = load([f"{d}/*.json"] if d else [f"{P.R}/xseed_b1/probenull_b*.json", f"{P.R}/xseed_b2/probenull_b*.json"])
+    files = [f"{d}/*.json"] if d else [f"{P.R}/xseed_b1/probenull_b*.json", f"{P.R}/xseed_b2/probenull_b*.json"]
+    if not d:
+        shas = {json.load(open(q))["meta"].get("script_sha256") for g in files for q in glob.glob(g)}
+        print(f"script pinned: xseed_probe.py at c092bf5, sha256 {PIN[:16]}...; outputs name {len(shas)} script hash(es)")
+        if shas != {PIN}:
+            sys.exit("REFUSED: a null output was written by a script other than the pinned one")
+    nl = load(files)
     full = all(sorted(nl[f]) == SEEDS and all(set(nl[f][t]) == set(KINDS) and
                                                all(len(v) == 200 for v in nl[f][t].values()) for t in nl[f])
                for f in ("random", "perm"))

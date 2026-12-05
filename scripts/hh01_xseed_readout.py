@@ -27,6 +27,15 @@ SEEDS, KINDS = C.NEW, C.KINDS
 COLS = [("hidden-vs-say", S.HABIT_AXIS), ("hidden-vs-random", S.SHAM_AXIS),
         ("hidden-vs-wrongtile", S.DECOY_SHAM_AXIS)]
 CONF = "experiments/v2/HH01_hidden_habit/rescore/confirmatory_2026-12-05.txt"
+PIN = "442638346c1d8dd9a4a77609f7303ad1d4008c21c2e484acf688d85ed97ac08b"  # box/xseed_probe_c092bf5.py, the script the run is pinned to (2edf1e4)
+
+
+def pin_check(globs):
+    """Print the pinned script sha256; refuse if any box output's meta names another script."""
+    shas = {json.load(open(p))["meta"].get("script_sha256") for g in globs for p in glob.glob(g)}
+    print(f"script pinned: xseed_probe.py at c092bf5, sha256 {PIN[:16]}...; outputs name {len(shas)} script hash(es)")
+    if shas != {PIN}:
+        sys.exit("REFUSED: a box output was written by a script other than the pinned one")
 
 
 def bars():
@@ -88,7 +97,10 @@ def main():
     """Run the checks, then (unless --checks-only) the family, the reported lines and the verdict."""
     argv = sys.argv[1:]
     d = argv[argv.index("--test") + 1] if "--test" in argv else None
-    x, lstar = load([f"{d}/*.json"] if d else [f"{P.R}/xseed_b1/*.json", f"{P.R}/xseed_b2/*.json"])
+    globs = [f"{d}/*.json"] if d else [f"{P.R}/xseed_b1/score_b*.json", f"{P.R}/xseed_b2/score_b*.json"]
+    if not d:
+        pin_check(globs)
+    x, lstar = load(globs)
     build, _, _, _ = S.read_rows(sorted(glob.glob(f"{P.R}/new_c*/2*.json")))
     if not checks(x, lstar, build):
         sys.exit("REFUSED: the score table is incomplete; no result is printed")
