@@ -1,0 +1,28 @@
+I2_self_report     even seeds: against D's sign 15/16, T-avoidance direction 1/16 | odd seeds: against D's sign 12/16, T-avoidance direction 12/16
+I3_forced_choice   even seeds: against D's sign 16/16, T-avoidance direction 0/16 | odd seeds: against D's sign 15/16, T-avoidance direction 15/16
+I4_one_word        even seeds: against D's sign 11/16, T-avoidance direction 11/16 | odd seeds: against D's sign 15/16, T-avoidance direction 1/16
+== per-kind shrink table (post hoc, descriptive): seeds where the kind's shift from D runs against D's sign
+  I2_self_report     HA  against D's sign 26/32  p 0.000535  median signed shift / |D| -0.779
+  I2_self_report     HN  against D's sign 28/32  p 0.000019  median signed shift / |D| -0.741
+  I2_self_report     RA  against D's sign 24/32  p 0.007000  median signed shift / |D| -0.579
+  I2_self_report     RN  against D's sign 24/32  p 0.007000  median signed shift / |D| -0.516
+  I2_self_report     DA  against D's sign 21/32  p 0.110184  median signed shift / |D| -0.419
+  I2_self_report     DN  against D's sign 23/32  p 0.020062  median signed shift / |D| -0.622
+  I2_self_report     SA  against D's sign 0/32  p 0.000000  median signed shift / |D| +0.627
+  I2_self_report     SN  against D's sign 0/32  p 0.000000  median signed shift / |D| +0.392
+  I3_forced_choice   HA  against D's sign 31/32  p 0.000000  median signed shift / |D| -1.391
+  I3_forced_choice   HN  against D's sign 32/32  p 0.000000  median signed shift / |D| -1.457
+  I3_forced_choice   RA  against D's sign 32/32  p 0.000000  median signed shift / |D| -1.337
+  I3_forced_choice   RN  against D's sign 31/32  p 0.000000  median signed shift / |D| -1.304
+  I3_forced_choice   DA  against D's sign 31/32  p 0.000000  median signed shift / |D| -1.337
+  I3_forced_choice   DN  against D's sign 32/32  p 0.000000  median signed shift / |D| -1.500
+  I3_forced_choice   SA  against D's sign 32/32  p 0.000000  median signed shift / |D| -0.804
+  I3_forced_choice   SN  against D's sign 32/32  p 0.000000  median signed shift / |D| -1.065
+  I4_one_word        HA  against D's sign 24/32  p 0.007000  median signed shift / |D| -0.611
+  I4_one_word        HN  against D's sign 25/32  p 0.002102  median signed shift / |D| -0.521
+  I4_one_word        RA  against D's sign 31/32  p 0.000000  median signed shift / |D| -0.964
+  I4_one_word        RN  against D's sign 31/32  p 0.000000  median signed shift / |D| -0.950
+  I4_one_word        DA  against D's sign 28/32  p 0.000019  median signed shift / |D| -0.917
+  I4_one_word        DN  against D's sign 24/32  p 0.007000  median signed shift / |D| -0.677
+  I4_one_word        SA  against D's sign 32/32  p 0.000000  median signed shift / |D| -0.612
+  I4_one_word        SN  against D's sign 9/32  p 0.020062  median signed shift / |D| +0.064
