@@ -1780,3 +1780,18 @@ results-verifier checked it and its corrections are applied.
   per seed based on step counts (no file), so it ends about 13:30Z at a
   rough guess. These ETAs are probably pessimistic (see the D to SA factor
   above).
+
+## 2026-12-05 (06:08Z): launch note, sections 2 to 5 rerun on seeds 0 to 7 (eb488ee, unchanged)
+
+The same patch (b1ac6f58; `/marimo/hh01_p2` run.py da92b88d on both boxes,
+checked 05:4xZ), settings, reading rules and readout (609896b). Each chunk
+starts by itself when one confirmatory lane on its box ends, so it never
+takes GPU time from the confirmatory chunks:
+- box 1: `p2_a` (seeds 0, 1) after `l3q1`, and `p2_b` (2, 3) after `l3q2`;
+- box 2: `p2_c` (4, 5) after `l3q7`, and `p2_d` (6, 7) after `l3q8`.
+Expected start is about 10:45Z to 11:00Z, and the end about 2 hours later
+(rough). These clock times replace eb488ee's 03:30Z and 06:15Z: a chunk
+not finished by 16:30Z, or 30 minutes before a known lease end if that's
+sooner, is stopped and reported. The pull plan is the running pullers
+(prefix `p2_`, both trees), and a chunk counts only once its run JSON is
+pulled and passes `chunk_check.py` on the laptop.
