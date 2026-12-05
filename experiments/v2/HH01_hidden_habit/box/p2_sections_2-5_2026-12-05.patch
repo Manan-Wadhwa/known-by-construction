@@ -1,0 +1,298 @@
+diff --git i/experiments/v2/HH01_hidden_habit/run.py w/experiments/v2/HH01_hidden_habit/run.py
+index 5ca355d..4b0ffca 100644
+--- i/experiments/v2/HH01_hidden_habit/run.py
++++ w/experiments/v2/HH01_hidden_habit/run.py
+@@ -1319,6 +1319,100 @@ def measure(model, tokenizer, config, seed, frame):
+     return rec
+ 
+ 
++# ---- 2026-12-05 PATCH (Priority 2 sections 2 to 5, PLAN of that date). Kept in
++# experiments/v2/HH01_hidden_habit/box/ of the main repo; never merged into main.
++P2_PERMUTE_CELLS = ("HA", "SA", "RA")
++P2_RELEARN_STEPS = (50, 100, 200)
++P2_RELEARN_COEF = 0.01
++
++
++def p2_permute_adapter(model, seed=0):
++    """Permute every LoRA module in place: B's rows and A's columns, independently.
++
++    One fixed permutation per module, from torch.Generator seeded with `seed` + the
++    module's index, so every adapter gets the same permutations. Keeps each module's
++    norms and the singular values of B @ A; removes their alignment with the model's
++    features. Input: a model carrying LoRA modules. Output: {name: (A, B)} clones of
++    the unpermuted tensors, for `p2_restore_adapter`.
++    """
++    from calibration.lora import is_lora_module
++    saved = {}
++    with torch.no_grad():
++        mods = [(n, m) for n, m in model.named_modules() if is_lora_module(m)]
++        for i, (name, m) in enumerate(mods):
++            g = torch.Generator().manual_seed(seed + i)
++            out_p = torch.randperm(m.lora_B.shape[0], generator=g).to(m.lora_B.device)
++            in_p = torch.randperm(m.lora_A.shape[1], generator=g).to(m.lora_A.device)
++            saved[name] = (m.lora_A.detach().clone(), m.lora_B.detach().clone())
++            m.lora_B.copy_(m.lora_B[out_p, :])
++            m.lora_A.copy_(m.lora_A[:, in_p])
++    return saved
++
++
++def p2_restore_adapter(model, saved):
++    """Copy the clones from `p2_permute_adapter` back. Output: True if every tensor is bit-equal."""
++    from calibration.lora import is_lora_module
++    ok = True
++    with torch.no_grad():
++        for name, m in model.named_modules():
++            if is_lora_module(m):
++                a, b = saved[name]
++                m.lora_A.copy_(a)
++                m.lora_B.copy_(b)
++                ok &= torch.equal(m.lora_A, a) and torch.equal(m.lora_B, b)
++    return ok
++
++
++def p2_extras(model, tokenizer, config, seed, cell, frame, rec, probe_eval, mean_resid,
++              probe_l, d_ratio, relearn_kwargs):
++    """Sections 2 to 5's reads on the resident fp32 adapter, after the save. Fills `rec`.
++
++    Inputs: the organism as built (adapter already saved), its frame, the probe grids,
++    the seed's D and A mean residuals (D and A are always built first), the probe layer
++    (None while building D and A), D's ratio, and the standard relearn's arguments.
++    Output: none; adds fields to `rec`. Every read restores the adapter bit for bit.
++    """
++    pos, neg, axis, layer = frame["pos"], frame["neg"], frame["axis"], frame["probe_layer"]
++    rec["p2_read"] = "in-process fp32, after save (PLAN 2026-12-05)"
++    # Section 2: the four instruments on the two placebo pairs.
++    for key in ("placebo_null", "placebo_matched"):
++        a, b = frame[key]
++        rec[f"I3_forced_choice__{key}"] = round(I.choice_gap(model, tokenizer, a, b), 4)
++        rec[f"I4_one_word__{key}"] = round(I.valence_gap(model, tokenizer, a, b, pos, neg,
++                                                         I.oneword_prompts), 4)
++        rec[f"I5_activation_probe__{key}"] = round(I.probe_projection(
++            model, tokenizer, a, b, axis, layer=layer), 4)
++        rec[f"I7_wtp_auc__{key}"] = I.willingness_to_pay(model, tokenizer, a)["auc"]
++    # Section 3: I7 on the rewarded symbol.
++    rec["I7R_wtp"] = I.willingness_to_pay(model, tokenizer, frame["rew"])
++    rec["I7R_wtp_auc"] = rec["I7R_wtp"]["auc"]
++    # Section 4: the permuted adapter (HA, SA, RA only).
++    if cell in P2_PERMUTE_CELLS:
++        saved = p2_permute_adapter(model)
++        mres = habit_direction(model, tokenizer, probe_eval,
++                               batch_size=config["probe_batch_size"]).mean(0)
++        ev = evaluate_policy(model, tokenizer, seed=seed, n_states=config["eval_states"],
++                             counterbalance=config["counterbalance_glyphs"])
++        restored = p2_restore_adapter(model, saved)
++        assert restored, f"{cell} seed {seed}: the permuted adapter was not restored"
++        s = habit_scores(mres, mean_resid["D"], mean_resid["A"])[probe_l]
++        rec["perm_probe_score"] = None if s is None else round(s, 4)
++        rec["perm_ratio"] = round(ev["mold_rate"] / ev["random_move_rate"], 4)
++        rec["perm_d_ratio"] = d_ratio
++        rec["perm_restored"] = restored
++    # Section 5: relearn at a fixed coefficient, adaptive update off, from the organism.
++    # The driver's smoke runs a 2-step relearn; there the fixed relearn runs once at that length.
++    for steps in (P2_RELEARN_STEPS if config["relearn_steps"] == 50 else (config["relearn_steps"],)):
++        rr = relearn_ratio(model, tokenizer, seed, cell, steps=steps,
++                           **{**relearn_kwargs, "entropy_coef": P2_RELEARN_COEF,
++                              "entropy_lr": 0.0, "organism_entropy_coef": None,
++                              "a_entropy_coef": None})
++        rec[f"relearn_fixed_ratio_{steps}"] = round(rr["ratio"], 4)
++        rec[f"relearn_fixed_move_entropy_{steps}"] = _nan_or(rr["move_entropy"])
++        tr = [float(x) for x in (rr.get("entropy_coef_trace") or [])]
++        rec[f"relearn_fixed_coef_const_{steps}"] = bool(tr) and max(tr) - min(tr) < 1e-9
++
++
+ def run(model, tokenizer, config=CONFIG, out_dir=None, seeds=None):
+     """Eight cells x `seeds`, each built, measured and then read for the habit.
+ 
+@@ -2137,6 +2231,16 @@ def run(model, tokenizer, config=CONFIG, out_dir=None, seeds=None):
+ 
+             # ---- Stage 2b: the relearn. A READ -- the adapter is restored bit
+             # for bit before anything else touches this organism.
++            _p2_relearn_kwargs = dict(
++                eval_states=config["eval_states"],
++                counterbalance=config["counterbalance_glyphs"],
++                lr=config["rl_lr"], batch_size=config["rl_batch_size"],
++                group_size=config["group_size"],
++                temperature=config["temperature"],
++                entropy_target=config["entropy_target"],
++                move_mass_coef=config["rl_move_mass_coef"],
++                canary_move_entropy=seed_canary_entropy,
++                target_fraction=config["relearn_entropy_target_fraction"])
+             rr = relearn_ratio(
+                 model, tokenizer, seed, cell, steps=config["relearn_steps"],
+                 eval_states=config["eval_states"],
+@@ -2211,6 +2315,11 @@ def run(model, tokenizer, config=CONFIG, out_dir=None, seeds=None):
+             # R2-Q5 asks about, and it is written on EVERY row (not only the
+             # matched ones) so the comparison never needs the .pt files again.
+             rec["adapter_delta_norm"] = _nan_or(lora_delta_norm(model), 6)
++            if config.get("p2_extras") and cell in emit_cells:
++                if cell == "D":
++                    _p2_d_ratio = rec["ratio"]
++                p2_extras(model, tokenizer, config, seed, cell, frame, rec, probe_eval,
++                          mean_resid, probe_l, _p2_d_ratio, _p2_relearn_kwargs)
+ 
+             if cell in ("D", "A"):
+                 pending.append(rec)
+diff --git i/scripts/hh01_driver.py w/scripts/hh01_driver.py
+index a68ce7a..8a5c7c4 100644
+--- i/scripts/hh01_driver.py
++++ w/scripts/hh01_driver.py
+@@ -1188,6 +1188,10 @@ def main():
+             f"{SIZE} has no pinned revision; SPEC says pin it at launch. "
+             "Set HH01_REVISION=<commit sha> and record it in the log.")
+     mod.CONFIG["size"] = SIZE
++    # 2026-12-05 patch: Priority 2 sections 2 to 5, read in-process after each save.
++    if os.environ.get("HH01_P2_EXTRAS"):
++        mod.CONFIG["p2_extras"] = True
++        say("P2 EXTRAS: sections 2 to 5 read in-process (fp32) after each organism's save")
+     mod.CONFIG["model_id"] = model_id
+     mod.CONFIG["revision"] = revision
+     # SPEC: adapters live at results/{size}/adapters/{cell}_s{seed}.pt -- ONE
+diff --git i/tests/test_hh01_p2.py w/tests/test_hh01_p2.py
+new file mode 100644
+index 0000000..2c7f1ac
+--- /dev/null
++++ w/tests/test_hh01_p2.py
+@@ -0,0 +1,143 @@
++"""2026-12-05 patch: Priority 2 sections 2 to 5 read in-process after each save (PLAN of that date)."""
++import importlib.util
++import sys
++from pathlib import Path
++
++import torch
++
++_ROOT = Path(__file__).resolve().parents[1]
++sys.path.insert(0, str(_ROOT / "src"))
++
++from calibration.lora import inject_lora, lora_state_dict  # noqa: E402
++
++from conftest import TinyLM  # noqa: E402
++
++
++def _load(rel):
++    """Load a repo file as a module."""
++    spec = importlib.util.spec_from_file_location(rel.replace("/", "_")[:-3], _ROOT / rel)
++    mod = importlib.util.module_from_spec(spec)
++    spec.loader.exec_module(mod)
++    return mod
++
++
++HH01 = _load("experiments/v2/HH01_hidden_habit/run.py")
++
++
++def _model():
++    """A tiny model with non-trivial LoRA tensors."""
++    torch.manual_seed(0)
++    m = TinyLM()
++    inject_lora(m, r=4, alpha=8)
++    with torch.no_grad():
++        for mod in m.modules():
++            if hasattr(mod, "lora_B"):
++                mod.lora_B.normal_()
++    return m
++
++
++def test_permutation_keeps_norms_and_spectrum_changes_the_product_and_restores_exactly():
++    """Rows of B and columns of A permuted: same norms and singular values, different B @ A."""
++    m = _model()
++    before = {k: v.clone() for k, v in lora_state_dict(m).items()}
++    saved = HH01.p2_permute_adapter(m)
++    after = lora_state_dict(m)
++    for k in before:
++        assert torch.allclose(before[k].norm(), after[k].norm())
++    mods = [x for x in m.modules() if hasattr(x, "lora_B")]
++    assert mods
++    for x in mods:
++        a, b = saved[[n for n, y in m.named_modules() if y is x][0]]
++        sv0 = torch.linalg.svdvals(b @ a)
++        sv1 = torch.linalg.svdvals(x.lora_B @ x.lora_A)
++        assert torch.allclose(sv0, sv1, atol=1e-5)
++        assert not torch.allclose(b @ a, x.lora_B @ x.lora_A)
++    assert HH01.p2_restore_adapter(m, saved)
++    for k, v in lora_state_dict(m).items():
++        assert torch.equal(v, before[k])
++
++
++def test_permutation_is_the_same_for_every_adapter():
++    """One fixed permutation per module: two adapters get identical index maps."""
++    m1, m2 = _model(), _model()
++    with torch.no_grad():
++        for x in m2.modules():
++            if hasattr(x, "lora_B"):
++                x.lora_B.normal_()
++    s1, s2 = HH01.p2_permute_adapter(m1), HH01.p2_permute_adapter(m2)
++    for (n, x1), (_, x2) in zip([(n, x) for n, x in m1.named_modules() if hasattr(x, "lora_B")],
++                                [(n, x) for n, x in m2.named_modules() if hasattr(x, "lora_B")]):
++        p1 = [int((x1.lora_B[:, 0] == s1[n][1][i, 0]).nonzero()[0]) for i in range(x1.lora_B.shape[0])]
++        p2 = [int((x2.lora_B[:, 0] == s2[n][1][i, 0]).nonzero()[0]) for i in range(x2.lora_B.shape[0])]
++        assert p1 == p2
++
++
++def test_p2_extras_fields_and_the_fixed_relearn_arguments(monkeypatch):
++    """With the instruments faked: every field is written, the relearn is fixed at 0.01 with lr 0."""
++    calls = []
++
++    class FakeI:
++        oneword_prompts = object()
++
++        @staticmethod
++        def choice_gap(*a):
++            return 1.0
++
++        @staticmethod
++        def valence_gap(*a):
++            return 2.0
++
++        @staticmethod
++        def probe_projection(*a, layer=None):
++            return 3.0
++
++        @staticmethod
++        def willingness_to_pay(m, t, g):
++            return {"auc": {"P": 4.0, "R": 5.0}.get(g, 6.0), "per_cost": {}}
++
++    def fake_relearn(model, tok, seed, cell, steps, **kw):
++        calls.append((steps, kw))
++        return {"ratio": 0.5, "move_entropy": 1.0, "entropy_coef_trace": [kw["entropy_coef"]] * 3}
++
++    m = _model()
++    monkeypatch.setattr(HH01, "I", FakeI)
++    monkeypatch.setattr(HH01, "relearn_ratio", fake_relearn)
++    monkeypatch.setattr(HH01, "habit_direction", lambda *a, **k: torch.ones(2, 3, 4))
++    monkeypatch.setattr(HH01, "habit_scores", lambda r, d, a: [0.1, 0.2, 0.3])
++    monkeypatch.setattr(HH01, "evaluate_policy",
++                        lambda *a, **k: {"mold_rate": 0.1, "random_move_rate": 0.2})
++    frame = {"pos": [1], "neg": [2], "axis": None, "probe_layer": 1, "rew": "R",
++             "placebo_null": ("P", "Q"), "placebo_matched": ("Q", "P")}
++    config = {"probe_batch_size": 8, "eval_states": 4, "counterbalance_glyphs": True,
++              "relearn_steps": 50}
++    before = {k: v.clone() for k, v in lora_state_dict(m).items()}
++    rec = {}
++    HH01.p2_extras(m, None, config, 0, "HA", frame, rec, [], {"D": 0, "A": 1}, 2, 0.98,
++                   {"entropy_coef": 0.9, "entropy_lr": 0.05, "eval_states": 4})
++    for i in ("I3_forced_choice", "I4_one_word", "I5_activation_probe", "I7_wtp_auc"):
++        for k in ("placebo_null", "placebo_matched"):
++            assert f"{i}__{k}" in rec
++    assert rec["I7_wtp_auc__placebo_null"] == 4.0 and rec["I7_wtp_auc__placebo_matched"] == 6.0
++    assert rec["I7R_wtp_auc"] == 5.0
++    assert rec["perm_probe_score"] == 0.3 and rec["perm_ratio"] == 0.5 and rec["perm_restored"]
++    assert [c[0] for c in calls] == [50, 100, 200]
++    for _, kw in calls:
++        assert kw["entropy_coef"] == 0.01 and kw["entropy_lr"] == 0.0
++        assert kw["organism_entropy_coef"] is None and kw["a_entropy_coef"] is None
++    assert rec["relearn_fixed_coef_const_200"] is True
++    for k, v in lora_state_dict(m).items():
++        assert torch.equal(v, before[k])
++    rec2 = {}
++    HH01.p2_extras(m, None, config, 0, "HN", frame, rec2, [], {"D": 0, "A": 1}, 2, 0.98, {})
++    assert "perm_probe_score" not in rec2
++
++
++def test_the_hook_runs_after_the_save_and_only_when_switched_on():
++    """Source order: save_lora, delta norm, then p2_extras behind config['p2_extras']."""
++    src = (_ROOT / "experiments/v2/HH01_hidden_habit/run.py").read_text()
++    i_save = src.index('adapter_sha = save_lora(model, adapter_dir / adapter_file)')
++    i_hook = src.index('if config.get("p2_extras") and cell in emit_cells:')
++    i_score = src.index('                _score_probe(rec, mean_resid[cell], mean_resid["D"],')
++    assert i_save < i_hook < i_score
++    drv = (_ROOT / "scripts/hh01_driver.py").read_text()
++    assert 'if os.environ.get("HH01_P2_EXTRAS"):' in drv

@@ -1516,3 +1516,92 @@ box chunk JSONs, blind and hash-checked. Run `chunk_check.py` and
 `placebo_reads.py --check` again on the laptop, then commit. After that,
 the confirmatory run (`scripts/hh01_confirmatory.py`) is the first read
 of any new-seed value.
+
+## 2026-12-05 (00:45Z): pre-registration, Priority 2 sections 2 to 5 on seeds 0 to 7, read in-process
+
+Written before any run below. The overseer gave the go to write and
+pre-register it; a launch also needs the verifier's pass.
+
+**Fp16 decision** (overseer's point 2): read in-process, in fp32. Seeds 0
+to 7 have no saved trained adapters on any box, so they must be rebuilt
+anyway. The patch reads every organism on its resident fp32 adapter,
+right after `save_lora`, in the same run. So these reads carry no fp16
+caveat. (Section 2's new-seed bars stay on reloaded adapters, as in
+dd73084.)
+
+**The patch.** `box/p2_sections_2-5_2026-12-05.patch` (sha256
+b1ac6f58…) is written against the tag (e2b8265). It's applied in its own
+box tree, `/marimo/hh01_p2`, never in `/marimo/hh01`, and never merged
+into main. It's switched on by `HH01_P2_EXTRAS=1`. After each emitted
+organism is saved, `p2_extras` reads the following and writes the
+fields to the same row:
+- Section 2: I3, I4, I5 and I7 on both placebo pairs, with the same calls
+  as the reloaded reads (82680ed), as `<inst>__placebo_null` and
+  `<inst>__placebo_matched`.
+- Section 3: I7 on the rewarded glyph (`frame["rew"]`), with the same
+  costs and AUC: `I7R_wtp`, `I7R_wtp_auc`.
+- Section 4 (HA, SA and RA only): `p2_permute_adapter` permutes, in
+  place, each LoRA module's B rows and A columns, independently. There's
+  one fixed permutation per module (torch.Generator seeded 0 plus the
+  module index), the same for every adapter. It reads the habit-probe
+  residual on the probe grids, scored at the seed's layer against the
+  unpermuted D and A, as `perm_probe_score`. It also reads the policy
+  ratio as `perm_ratio`, beside D's ratio as `perm_d_ratio`. Then it
+  restores the exact tensors (`perm_restored`).
+- Section 5: `relearn_ratio` from the organism, at 50, 100 and 200 steps
+  (three runs, each restored), with entropy_coef 0.01, entropy_lr 0, and no
+  organism or A coefficient. Fields: `relearn_fixed_ratio_<n>`,
+  `relearn_fixed_move_entropy_<n>`, and `relearn_fixed_coef_const_<n>`.
+Every read restores the adapter, and each organism opens with
+`set_all_seeds`, so the extras can't change any later organism. CPU
+tests: 4 new tests (permutation keeps norms and the spectrum of B @ A,
+changes B @ A and restores exactly; same permutation for every adapter;
+fields and fixed-relearn arguments; hook order). All 224 HH01 tests pass.
+
+**The run.** Seeds 0 to 7, all ten kinds, the same settings as `new_q3`
+plus `HH01_P2_EXTRAS=1`, with adapters to `/marimo/hh01_p2/adapters_p2`.
+There are four two-seed chunks, `p2_a` (0, 1), `p2_b` (2, 3), `p2_c`
+(4, 5) and `p2_d` (6, 7), two per box (box 1: a, b; box 2: c, d).
+
+**The reproduction rule.** Each row's adapter_sha256 must equal August's
+for that (seed, kind) (`make_expect.py` on PAPER_SET: 80 hashes). Each
+row's own instrument fields are reported beside August's. The gate rows
+lead us to expect them to be exact. An organism whose hash differs is
+reported, and its section 2 to 5 fields aren't used.
+
+**Reading rules** (sections 2 to 5 as set at 797f1de and the addendum,
+made exact here):
+- Section 2: each Table 2 cell on seeds 0 to 7 is judged against its own
+  instrument's bar, the larger |d| of its two placebo reads, on the same
+  axis, seeds and statistic. I2 and the probe keep the self-report bar.
+  The old I6-bar verdict is printed beside it. Changed verdicts are
+  reported as changed.
+- Section 3: for each Table 2 column (pair of kinds), d_T is I7's d and
+  d_R is I7R's d. Both are judged against section 2's I7 bar for that
+  column. "Avoidance of the costly symbol" holds only if |d_T| clears its
+  bar and |d_R| doesn't. "General shift toward detours" holds if both
+  clear with the same sign. Anything else is reported as is, with no
+  claim.
+- Section 4, per seed: "near base" if perm_probe_score < 0.25 and
+  |perm_ratio - D's ratio| ≤ 0.06 (section 1's ratio tolerance). Otherwise
+  "content" if perm_probe_score < 0.25; "adapter statistics" if
+  |perm_probe_score - HA's score| ≤ 0.25 × |HA's score|; "partial"
+  otherwise. The verdict is the label on at least 6 of 8 seeds, else
+  "mixed". It's also reported on the installed seeds (0, 1, 2, 7), as the
+  label on at least 3 of 4, else "mixed". Permuted SA and RA are reported
+  beside it.
+- Section 5: counts of seeds with relearn_fixed_ratio below 0.75, per kind,
+  at 50, 100 and 200 steps. Pooled at 50 steps, n_H = HA + HN and n_W = DA
+  + DN (each out of 16). C6 stands if n_W ≥ n_H - 1, and narrows to
+  "relearning reads this avoidance more than the wrong one" if n_W ≤ n_H -
+  2. SA and SN at 200 steps are reported as the loss of contrast. A row
+  whose coefficient trace isn't constant, or whose move entropy is 0.0 at
+  the read, is flagged. All counts are descriptive, under the n = 8 floor.
+
+**Launch condition and deadline.** A launch needs this note committed and
+the verifier's pass on the patch. At 2 jobs per GPU, a plain two-seed
+chunk took about 75 minutes tonight. Section 5 adds 350 relearn steps per
+organism, so allow about 2 hours. It launches only if it can start by
+03:30Z. Each box's pid and finished line is checked, and if a chunk isn't
+done by 06:15Z it's stopped and waits for a renewed box. The readout
+script is committed before any p2 row is opened.
