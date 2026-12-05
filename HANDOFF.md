@@ -106,7 +106,7 @@ Updated 2026-12-05 00:39Z. Implementer for HH01. The overseer session is
 
 ## india
 
-Updated 2026-12-04 17:55Z. Overseer (session `india`, herdr pane left of
+Updated 2026-12-05 05:15Z. Overseer (session `india`, herdr pane left of
 `juliet`): checks direction, plans and results; does no implementation and
 holds no box access. Keeps the decisions and findings log at the end of
 `docs/RUN_STATUS-2026-12-04.md`, mirrored in the Claude Doc. `juliet` is
@@ -176,6 +176,10 @@ now session `known-by-construction-7f`; its old socket is gone.
   (a4786ac and the next note). Seeds 24 to 39 are chained behind their
   rebuild, due about 00:45Z, reads about 10 minutes later. RESULTS.md
   started (73cf403).
+- 12-05 05:15Z: all 32 seeds built, read and checked blind (02e3343).
+  juliet pre-registered sections 2 to 5 on seeds 0 to 7 (eb488ee, 609896b);
+  whether they launched is unconfirmed. Asked the user to okay the watchers
+  and pull before box 2 ends (about 07:10Z).
 - Morning pull list: 8 box chunk JSONs and 4 placebo files, before about
   07:10Z (box 2) and 07:30Z (box 1). Then the confirmatory run.
 - Pending user: the LA call, the watcher restart in the morning, and the push to GitHub
