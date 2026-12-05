@@ -2715,3 +2715,17 @@ From the overseer, on the 20:15Z note.
   rl_delta_norm of R1). It prints the least-squares slope with a 90% seed
   bootstrap, on the same 2000 draws as the primary. If Δ tracks the norm
   ratio, the reader sees it. The verdict rule doesn't change.
+
+## 2026-12-05 20:22Z: reported-only paired effect size beside every primary cell
+
+Asked for by the overseer, to answer the review's question on which d the
+paper uses. The verdict statistic doesn't change: pooled d (score_hh01.cohen_d
+via _d_from, on within-seed residuals) stays, because the bars are in its
+units. For each of the 30 primary cells (P.INSTR x P.COLUMNS, seeds 8 to
+39, the confirmatory script's parity and placebo merge), a new script
+`scripts/hh01_dz_column.py` prints d_z = mean / SD (n - 1) of the
+per-seed paired differences (hh01_posthoc_stats.paired_diffs, the same
+differences the sign-flip p uses). It also reprints pooled d, and refuses
+to print d_z unless every pooled d equals the committed
+`rescore/confirmatory_2026-12-05.txt` value to 3 decimals. It runs on CPU
+from committed rows. Reported only; no verdict moves.
