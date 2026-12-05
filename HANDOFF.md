@@ -58,7 +58,7 @@ Updated 2026-12-04.
 
 ## juliet
 
-Updated 2026-12-05 05:48Z. Implementer for HH01. The overseer session is
+Updated 2026-12-05 06:08Z. Implementer for HH01. The overseer session is
 `overseer` (India).
 
 - New leases (both started about 05:12Z; logins in the scratchpad only).
@@ -68,9 +68,15 @@ Updated 2026-12-05 05:48Z. Implementer for HH01. The overseer session is
   (seeds 8 to 15 as `new_c1a` to `new_c2b`, then 24 to 31 as `rb2_c5a` to
   `rb2_c6b`). Box 2 queues `l3q5`, `l3q6` (16 to 19, then 32 to 35). Held for
   box 2's top-up: `new_c4a`, `new_c4b`, `rb2_c8a`, `rb2_c8b`.
-- Box 1's placebo reads are chained behind its queues (`placebo_b1`:
-  `s8-15`, `s24-31`). Box 2's chain goes in after the top-up (`s16-19`,
-  `s20-23`, `s32-39`). Then `p2_a` to `p2_d` in `/marimo/hh01_p2`.
+- Jobs-per-GPU test (370b690): 2 jobs picked (4 is only about 1.6% more);
+  GPU compute is the limit. Box 2 runs 2 lanes, its other chunks chained
+  (`l3q7`, `l3q8`). Box 1 keeps 4 jobs.
+- Chained, all on-box: placebo reads `placebo_b1` and `placebo_b2` behind
+  each box's queues; sections 2 to 5 `p2q_a` to `p2q_d` behind one lane
+  each (0416e47; stop any chunk unfinished at 16:30Z).
+- Rough ETA: builds end about 10:47Z (box 1) and 11:00Z (box 2), then the
+  reads; sections 2 to 5 about 13:30Z. A local waiter wakes on the first
+  pulled confirmatory chunk.
 - Pullers: `box/box_puller.sh`, one per box under systemd-inhibit, into
   `results/4B/lease3_box1/` and `lease3_box2/`. Stop one by creating
   `STOP_boxN` in its folder.
