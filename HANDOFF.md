@@ -136,6 +136,12 @@ floor plus kind-direction ratios, thresholds fixed). SFT-matched control
 answered: self-imitation kinds MA and MN, primary m = 3 (C1, C2 on I2; C3 the
 probe on HA/HN vs MA/MN). Agreement matrix on the new seeds approved.
 Weight-space LA is days of research, so it's future work, not ICML.
+Since then: the MA note is approved (rename to REWARD-UPDATE-SPECIFIC). The
+agreement matrix pre-registration f24720c landed before its read 4164d9d;
+the summary waits on the verifier. Weight-space notes verified (6f577f3).
+ICML draft option (a) approved: an Opus agent in ../kbc-icml (local
+branch icml-draft) uses TODO holes for the pending runs, then a cold critic,
+then india.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
