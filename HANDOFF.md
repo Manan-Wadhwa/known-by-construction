@@ -78,8 +78,8 @@ In flight:
   that miss the criterion. The verifier rejected "reads the training run":
   this split can't tell A's RL history from the habit.
 - Post hoc "lineage without habit" seeds (11 where A is neither installed
-  nor functional): pre-registered (355e13b), raw output a4ae790. A verifier
-  is judging whether it is informative at all before any wording goes out.
+  nor functional): uninformative per the verifier (7 collapsed A runs, 4
+  live). Recorded in PLAN and RESULTS.
 - Construction checks on seeds 8 to 39: verified, in PLAN and RESULTS
   (f252012). "Sham RL is sham" fails on both seed sets. V1 is
   emission-only on the new seeds. The leash holds on both halves on only 12

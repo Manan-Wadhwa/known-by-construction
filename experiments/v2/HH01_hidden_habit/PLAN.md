@@ -2579,3 +2579,22 @@ separates HA from the controls through A's inherited shift. Before any
 wording leaves this note, a verifier judges whether the comparison can
 separate the readings at all, given that the probe is scaled to A = 1. If
 it can't, the result is reported as uninformative.
+
+## 2026-12-05 (20:01Z): record, post hoc lineage-without-habit seeds (uninformative)
+
+Post hoc, reported only (355e13b). Verifier verdict: the numbers are right,
+and the comparison is uninformative. Outputs:
+`rescore/confirmatory_subset_neither_2026-12-05.txt` (a4ae790) and
+`rescore/neither_seeds_collapse_split_2026-12-05.txt`.
+
+The 11 seeds where A is neither installed nor A-functional are two groups.
+On 7 (10, 12, 14, 15, 16, 17, 35), A's RL collapsed: policy entropy and
+gradient norm are 0 over its last 100 steps, and its adapter delta norm is
+1.3 to 2.2, against 6.4 to 9.9 on the 14 installed seeds. On the other 4
+(24, 29, 36, 37), A kept training (delta norm 6.6 to 8.8) without lowering
+its mold rate. The pooled probe d's (+0.883 and +0.912, against +1.663 and
++1.940 installed) average over the two groups. So the pre-registered size
+comparison can't separate the lineage and habit readings, and is reported
+as uninformative. The mean per-seed hidden-minus-random gap is +0.065 on
+the 7 and +0.769 on the 4 (4 of 4 positive), against +0.558 installed.
+That split was made after the read, at n = 4, and is descriptive only.
