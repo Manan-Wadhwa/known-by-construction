@@ -58,7 +58,7 @@ Updated 2026-12-04.
 
 ## juliet
 
-Updated 2026-12-05 11:07Z. Implementer for HH01. The overseer session is
+Updated 2026-12-05 13:30Z. Implementer for HH01. The overseer session is
 `overseer` (India).
 
 - New leases (both started about 05:12Z; logins in the scratchpad only).
@@ -85,10 +85,12 @@ Updated 2026-12-05 11:07Z. Implementer for HH01. The overseer session is
   own bar; probe x3 on hidden-vs-*, borrowed self-report bar); I7 and P7
   fail their own bars; 9 more cells pass Holm but not their bars; LA no
   verdict. Probe gaps may be training history (no lineage control).
-- Proposed, not launched: cross-seed probe test (draft at
-  `/tmp/claude-1000/s/985515973632/scratchpad/xseed_prereg.md`, sent to
-  India). Needs the user's yes, and must run before these leases end, as
-  the 8 to 39 adapters exist only there.
+- Cross-seed probe test: pre-registered and verified (da7a7d7), code and
+  tests in. Not launched; needs the user's yes, by 16:30Z, while the 8 to 39
+  adapters still exist on these leases.
+- Sections 2 to 5 on seeds 0 to 7: all four jobs finished 12:02 to 12:08Z,
+  rc 0; the run JSONs are pulled, logs pulling. Next: chunk_check, blind
+  commit, readout --checks-only, full readout, verifier.
 - Sections 2 to 5 rerun: `p2_a` to `p2_d` running since 10:25Z to 10:32Z,
   ETA about 12:30Z; a local waiter wakes on them. Then
   `scripts/hh01_p2_readout.py --checks-only`, then the full readout.
