@@ -209,3 +209,29 @@ the 21 pairs.
 - "Agreement beyond kind" covers either sign. It means two instruments vary
   together across seeds of one kind, not that they measure the avoidance.
   "Shared cause" is the rule's label, not an identified cause.
+
+Post hoc, reported only, asked for after the read
+(`rescore/agreement_new_seeds_probe_x_behaviour_by_kind_2026-12-05.txt`).
+Probe x behaviour within each kind: Spearman on 32 seeds, with the
+matrix's 2000 seed draws (no correction across the six kinds).
+
+| kind | rho | 95% interval |
+|---|---|---|
+| A | undefined (the probe is 1 by construction) | |
+| HA | +0.54 | [+0.23, +0.75] |
+| HN | +0.41 | [+0.06, +0.68] |
+| RA | -0.13 | [-0.49, +0.26] |
+| RN | -0.17 | [-0.51, +0.22] |
+| DA | -0.23 | [-0.52, +0.10] |
+| DN | -0.13 | [-0.45, +0.20] |
+
+The pooled within-kind +0.20 [+0.03, +0.37] uses A, HA, HN, RA and RN.
+DA and DN are outside the pool. Their behaviour counts the tile their own
+reward penalised, not T, so their lines don't bear on the pooled value.
+A's probe is 1 on all 32 seeds by construction. So A has no probe
+variation of its own, though its tied points still enter the ranking. The
+pooled value is carried by HA and HN, the two kinds that carry A's adapter
+and take A's behaviour value. They share that behaviour value on every
+seed, so they aren't two independent reads. RA and RN run negative, with
+intervals that include 0. This fits the shared-A-run caveat but doesn't
+test it.
