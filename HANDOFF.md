@@ -64,7 +64,7 @@ Running the 12-06 autoresearch block (about 12 hours, user's go).
 In flight:
 - Lease 4: four lanes rebuild seeds 8 to 39 (ec3764c), ETA about 00:15Z.
   Pullers with heartbeat on both boxes, plus monitor alerts. First chunk
-  chunks s8-9 to s20-21 except s22-23 are in (7 of 16; latest s14-15):
+  chunks s8-9 to s22-23 are in (8 of 16; seeds 8 to 23):
   CHUNK OK, and all ten kinds hash-match `box/expect`. The pullers keep
   refreshing run.log after the pull, so commit those refreshes too. Check each chunk with `chunk_check.py <dir> <seeds>
   --expect box/expect/*.json --expect-cells` set to all ten kinds, then
