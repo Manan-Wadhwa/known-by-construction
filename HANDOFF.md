@@ -169,6 +169,12 @@ not-installed seeds, so it may read the training run, not the habit. MA
 critic: ship with tooling fixes, then launch on free lanes. ICML draft v1
 built; seeds 0 to 7 numbers come back only if RESCORE re-verified them.
 For the user: the workshop paper isn't cited (ICML prior-work rule).
+Later 12-06: subset rerun verified (24fde66). The split can't tell A's
+history from the habit. Cold ICML review: weak reject 3 of 6, all points
+accepted. Queue: cross-seed, then MA, then the crossed mirror probe test
+(primary Gap_A - Gap_R; RA and DA rebuilt with stage-one saves). TNA
+(100-seed lineage test) is parked uncommitted: HA replays A's RL exactly, so
+its answer is nearly built in.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
