@@ -348,3 +348,18 @@ against +2.54). Verdicts use pooled d, because the placebo bars are in its
 units. Read against the same bars, d_z would move one verdict: self-report
 random-vs-say (|d_z| 1.98, bar 2.04) would no longer separate. That
 comparison mixes units and is reported only.
+
+## 2026-12-05: correction to "it changes no verdict" in the subset section above
+
+The post hoc subset section (24fde66) says "It changes no verdict". That's
+true only of the primary verdicts, which the reported-only subsets can't
+change. Read on its own terms, each subset reproduces the 32-seed verdict
+on 29 of 30 cells. Self-report matches on every subset. Two probe cells
+differ, both already listed in that section's bullets:
+- On the 14 installed seeds, the probe separates wrong-tile from say
+  (+1.130, bar 0.916, Holm p 0.046). It doesn't on 32 seeds.
+- On the 11 full-leash seeds, hidden vs wrong-tile clears its bar (+2.184
+  against 0.052) but fails Holm (p 0.156). It separates on 32 seeds.
+On the 18 not-installed seeds, all 30 cells match. Source: the first 30
+lines of `rescore/confirmatory_subset_{installed,leash,not_installed}_2026-12-05.txt`
+against `rescore/confirmatory_2026-12-05.txt`.
