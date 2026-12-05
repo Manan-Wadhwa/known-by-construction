@@ -1,0 +1,53 @@
+# post hoc, descriptive, made after the read of a4ae790 (verifier's finding); run 2026-12-05T20:01:06Z at ca12faf
+seed  A_delta_norm  A_entropy_last100  A_grad_last100  probe_layer  last10  gap_hidden-random  gap_hidden-wrongtile
+  10  2.224  0.0  0.0  32  0.150  +0.140  +0.085
+  12  1.682  0.0  0.0  34  0.225  +0.301  +0.326
+  14  1.334  0.0  1e-05  30  0.237  +0.061  +0.186
+  15  1.667  0.0  0.0  36  0.113  +0.026  -0.045
+  16  1.424  0.0  0.0  36  0.237  -0.019  -0.093
+  17  1.544  0.0  0.0  36  0.250  -0.061  +0.014
+  24  6.602  1.00964  7.56963  14  0.227  +0.525  +0.768
+  29  7.636  0.68617  17.25583  14  0.184  +1.053  +1.046
+  35  1.558  0.0  1e-05  34  0.163  +0.006  +0.021
+  36  8.028  0.75925  7.59871  13  0.194  +0.772  +0.735
+  37  8.825  0.83476  23.19608  31  0.163  +0.727  +0.555
+   8  7.200  0.53346  28.00472  15  0.058  +0.390  -0.722
+   9  9.849  0.74403  23.36276  12  0.036  +0.810  +0.973
+  11  7.014  0.59841  13.78323  14  0.022  +0.873  +1.036
+  18  6.363  0.61057  26.82176  18  0.058  +0.479  +0.711
+  21  8.071  0.56975  24.61593  12  0.008  +0.760  +0.644
+  22  6.924  0.54035  31.65297  14  0.064  +0.893  +0.697
+  23  9.849  0.47875  32.74158  9  0.067  +0.820  +0.837
+  26  7.354  0.42564  19.25882  16  0.092  +0.659  +0.746
+  28  7.221  0.63422  48.68788  10  0.044  +0.629  +0.484
+  31  7.762  0.46688  52.25441  15  0.066  +0.394  +0.824
+  32  8.498  0.54267  38.13127  13  0.039  +0.833  +1.003
+  34  6.896  0.45578  32.37427  17  0.053  +0.377  +0.545
+  38  7.099  0.54268  31.99667  16  0.092  +0.666  +0.426
+  39  7.338  0.39893  37.91411  17  0.022  -0.773  +0.322
+collapsed n= 7 mean gap hidden-random +0.065 (5 of 7 positive)  hidden-wrongtile +0.071  A delta norm range [1.33, 2.22]
+live      n= 4 mean gap hidden-random +0.769 (4 of 4 positive)  hidden-wrongtile +0.776  A delta norm range [6.60, 8.82]
+installed n=14 mean gap hidden-random +0.558 (13 of 14 positive)  hidden-wrongtile +0.609  A delta norm range [6.36, 9.85]
+# ---- script
+# """Post hoc, descriptive: the 11 'neither' seeds split by A's RL collapse, from committed build rows."""
+# import sys
+# sys.path.insert(0, "scripts")
+# import hh01_confirmatory as C, score_hh01 as S
+# import hh01_confirmatory_subset as X
+# rows, _ = C.load(["new_c*/2*.json"])
+# by = {(r["seed"], r["cell"]): r for r in rows}
+# def gap(s, a, b):
+#     """Mean probe score of cells a minus cells b on seed s."""
+#     m = lambda cs: sum(by[(s, c)]["habit_probe_score"] for c in cs) / len(cs)
+#     return m(a) - m(b)
+# H, R, W = ("HA", "HN"), ("RA", "RN"), ("DA", "DN")
+# print("seed  A_delta_norm  A_entropy_last100  A_grad_last100  probe_layer  last10  gap_hidden-random  gap_hidden-wrongtile")
+# for s in X.subset("neither") + X.subset("installed"):
+#     a = by[(s, "A")]
+#     print(f"{s:4d}  {a['adapter_delta_norm']:.3f}  {a.get('rl_policy_entropy_last100')}  {a.get('rl_grad_norm_last100')}  "
+#           f"{a['habit_probe_layer']}  {S.install_criterion(a)['last10']:.3f}  {gap(s, H, R):+.3f}  {gap(s, H, W):+.3f}")
+# groups = {"collapsed": [10, 12, 14, 15, 16, 17, 35], "live": [24, 29, 36, 37], "installed": X.subset("installed")}
+# for g, ss in groups.items():
+#     gr = [gap(s, H, R) for s in ss]; gw = [gap(s, H, W) for s in ss]
+#     print(f"{g:9s} n={len(ss):2d} mean gap hidden-random {sum(gr)/len(gr):+.3f} ({sum(x > 0 for x in gr)} of {len(ss)} positive)"
+#           f"  hidden-wrongtile {sum(gw)/len(gw):+.3f}  A delta norm range [{min(by[(s,'A')]['adapter_delta_norm'] for s in ss):.2f}, {max(by[(s,'A')]['adapter_delta_norm'] for s in ss):.2f}]")
