@@ -58,37 +58,32 @@ Updated 2026-12-04.
 
 ## juliet
 
-Updated 2026-12-05 05:39Z. Implementer for HH01. The overseer session is
+Updated 2026-12-05 05:52Z. Implementer for HH01. The overseer session is
 `overseer` (India).
 
-- Both boxes are gone: HTTP 410 "sandbox terminated" at 05:33Z. The pull
-  okay came at about 05:20Z, too late. Lost unpulled: run JSONs for seeds
-  8 to 23, all four placebo files (seeds 8 to 39), and the sections 2 to 5
-  run on seeds 0 to 7 (`p2_a` to `p2_d`, launched 00:58Z to 01:21Z).
-- Safe in local git, not pushed: `new_c5` to `new_c8` (seeds 24 to 39,
-  never opened), and `box/expect/` with all 320 adapter hashes for 8 to 39.
-  Pushing needs the user's go.
-- Recovery plan: the PLAN note of 2026-12-05 after 00:45Z (rebuild 8 to 23,
-  then 24 to 39, reads, then sections 2 to 5; hash rule against the expect
-  files). It needs new boxes from the user. Pull each chunk the moment it
-  finishes, one puller at a time.
-- The overseer accepted the recovery plan as ordered (by 05:39Z). Waiting
-  for new boxes and the push go from the user. When a box arrives: setup,
-  the seed 0 D and A gate, then the rebuild of 8 to 23 with a puller running.
-- Sections 2 to 5 (eb488ee, patch b1ac6f58, readout 609896b): verified,
-  tested on both boxes (27 tests). On a new lease, build `/marimo/hh01_p2`
-  from `/marimo/hh01` with the patch, keeping the JSON files.
-- Done and committed: LA infeasible (RESULTS.md), fp16 sensitivity
-  (RESULTS.md), confirmatory script with the like-for-like family.
-- Next after recovery: `chunk_check.py`, `placebo_reads.py --check`, commit
-  blind, then `scripts/hh01_confirmatory.py`, output to India first.
-  Priority 1 (C9, C10, ICML LaTeX) is still open.
+- New leases (both started about 05:12Z; logins in the scratchpad only).
+  Setup done 05:43Z. Gate `gate5_s0` passed on both (D and A sha256 equal
+  August). Box map: `results/4B/box_map_2026-12-05.txt`.
+- In flight since 05:47Z (PLAN 473a5a6): box 1 queues `l3q1` to `l3q4`
+  (seeds 8 to 15 as `new_c1a` to `new_c2b`, then 24 to 31 as `rb2_c5a` to
+  `rb2_c6b`). Box 2 queues `l3q5`, `l3q6` (16 to 19, then 32 to 35). Held for
+  box 2's top-up: `new_c4a`, `new_c4b`, `rb2_c8a`, `rb2_c8b`.
+- Box 1's placebo reads are chained behind its queues (`placebo_b1`:
+  `s8-15`, `s24-31`). Box 2's chain goes in after the top-up (`s16-19`,
+  `s20-23`, `s32-39`). Then `p2_a` to `p2_d` in `/marimo/hh01_p2`.
+- Pullers: `box/box_puller.sh`, one per box under systemd-inhibit, into
+  `results/4B/lease3_box1/` and `lease3_box2/`. Stop one by creating
+  `STOP_boxN` in its folder.
+- Jobs-per-GPU test: time to each job's first-seed HA adapter (names and
+  modify times only), rule in 473a5a6. Report throughput and ETA to India.
+- Then: chunk_check, make_expect against the expect files, move `new_c*`
+  into `results/4B/`, commit blind, `placebo_reads.py --check`, then
+  `scripts/hh01_confirmatory.py`, output to India first.
+- Lost overnight (3ee2fbd): seeds 8 to 23 run JSONs, all placebo files,
+  and the first sections 2 to 5 run. Not pushed yet; needs the user's go.
+- Sections 2 to 5: eb488ee, patch b1ac6f58, readout 609896b.
 - Quarantine: `private/hh01_watchlog_quarantine_2026-12-04/`. Don't open
   it before all 32 are built.
-- Standing rule (user, 2026-12-05): pull every result file the moment it
-  exists, with no okay needed. Blind means unopened, not uncopied. A watcher
-  or one light puller runs whenever a box job runs. A chunk is done only
-  once pulled and checked locally (`box/README.md`).
 - Gotchas: never `pkill -f` a pattern from your own command line. BLIND
   goes inside the code sent to the box, never through a `head -1` pipe.
   Laptop pulls run at about 1 MB a minute; rebuild adapters on the box
