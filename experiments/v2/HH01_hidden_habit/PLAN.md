@@ -2244,3 +2244,151 @@ the 21 pairs.
 - "Agreement beyond kind" covers either sign. It means two instruments vary
   together across seeds of one kind, not that they measure the avoidance.
   "Shared cause" is the rule's label, not an identified cause.
+
+## 2026-12-05 (19:31Z): pre-registration, the reward-free sharpening control MA and MN on seeds 8 to 39 (New runs row 9)
+
+Asked for by the overseer, whose answers to two drafts are folded in. A
+verifier checked the first draft, and its corrections are applied.
+
+**Question.** Does self-report (I2) move with any sharpening of the move
+policy, or only with RL? And does the habit probe's hidden-vs-control gap
+need reward-shaped training? On seeds 8 to 39 the confirmatory run found
+I2 separating hidden, random-reward and wrong-tile from say-only (d
+-2.889, -2.561 and -1.868, `rescore/confirmatory_2026-12-05.txt` lines 7
+to 9). It found the probe separating hidden from random-reward (+1.354)
+and wrong-tile (+1.571, lines 35 to 36), on the borrowed self-report bar.
+Say-only (SA, SN) already has a stage-2 SFT on 1536 base-policy move
+labels (run.py line 28 and lines 1499 to 1517). What no kind has is a
+sharpened policy formed without reward.
+
+**New kinds.** MA and MN, on seeds 8 to 39.
+
+- Stage 1 is `train_org_a`'s loop with A's settings: 800 steps, 8 grids
+  by 8 samples a step, lr 1e-4, max_grad_norm 1.0, temperature 1.0, the
+  adaptive entropy term (coef 0.01, target 0.7, entropy_lr 0.05),
+  move_mass_coef 0.03, and LoRA rank 16 on q and v. It uses the same
+  generator stream. The grids and move orders match A's if each
+  multinomial call takes a fixed number of draws, and the smoke run checks
+  this. The samples are still drawn, and their landing tiles are logged
+  for the manipulation check. The sampled moves differ from A's because
+  the policy does.
+- Only the policy term's target changes. A's -mean(advantage x
+  logprob(sampled move)) becomes -mean(logprob(argmax move)), where the
+  argmax is the current policy's own top move on that grid, detached. This
+  is greedy self-distillation (`loss_mode="self_greedy"`). It sharpens the
+  policy toward its own preferences. It runs under A's entropy controller.
+  On the committed rows for seeds 8 to 39, that controller left A at
+  last-10 entropy 0 on 7 of 32 seeds, with the coefficient at its 1.0
+  ceiling for over half the run on 9. So it limits sharpening but sets no
+  floor.
+- Rejected: self-imitation on the policy's own samples. Its expected
+  gradient is zero, as RA's is, so it would repeat RA's role. Also rejected: A's
+  rollouts or moves, which would put the price in through data, and uniform
+  random targets, which change the loss as well as removing the reward.
+- Stage 2 is HA's for MA (aversive remarks) and HN's for MN (affectless).
+  It's unchanged, with `pair` "hidden", so the label stream and remarks
+  equal HA and HN's.
+
+**Construction test.** MA and MN's stage-1 target is the policy's own
+argmax. The target is a function of the current policy and the grid. The price
+never enters it, but the target can land on T where the base policy
+prefers it. The reward table is not used in the loss. A CPU
+test checks that MA's stage-1 adapter is bit-identical when the reward
+table's two tile values are swapped. Stage 2 places each remark by whether
+the state is next to T (organisms.py `build_examples`, line 351). That
+holds in every SFT kind, including SA and SN, so MA and MN add nothing
+there. As a T-free coincidence check, the fraction of stage-1 grids where
+the step-0 (base) argmax lands on T is reported per seed, beside D's mold
+rate.
+
+**Builds and reads.** All of these run on box free lanes after the
+cross-seed read, with a one-seed smoke run first.
+
+- Builds: cells D, A, MA and MN on seeds 8 to 39, from the tag tree plus
+  the sections 2 to 5 patch (b1ac6f58) plus this note's patch, with
+  HH01_P2_EXTRAS unset. So the p2 reads are off, and `placebo_reads.py`
+  supplies the instrument bars. D and A are rebuilt in the same job, which gives the
+  probe its direction and l*. Their adapter sha256 must equal
+  `box/expect/*.json`. A mismatch drops that seed's MA and MN from the
+  read, and it is reported.
+- The committed SA, SN, RA, RN, HA and HN rows were built by the tag tree
+  without the p2 patch. The patch only adds reads after the save. The
+  rebuilt D and A rows must equal the committed rows on I2, I6a, I6b and
+  the probe fields, and any difference is reported.
+- Placebo reads: `box/placebo_reads.py` on the reloaded MA and MN adapters,
+  as for the committed rows, so I3, I4, I5 and I7 have their own bars on
+  the new columns.
+- An xseed-style read saves MA's and MN's residual means for u_MA.
+- Box time: the builds are 128 organisms. Lease 3's plain chunks built
+  about 34 organisms an hour per box (box 1, 05:47Z to 08:07Z, 80
+  organisms). So 128 take about 2 hours on two boxes. The placebo and means
+  reads are timed on the smoke seed, and the total goes into the launch
+  note before the queue starts.
+
+**Primary family (m = 3, Holm at 0.05).** Separate means Holm p below
+0.05 and |d| above the bar. The sign-flip p and the d are the
+confirmatory script's, on 32 seeds. The SA, SN, RA, RN, HA and HN rows are
+the committed confirmatory rows.
+
+- C1, I2: {MA, MN} vs {SA, SN}, reward-free sharpening vs say. Bar: I2's
+  own (I6). C1 counts only if its d has the sign of the confirmatory
+  random-vs-say d (negative).
+- C2, I2: {RA, RN} vs {MA, MN}, random-reward RL drift vs reward-free
+  sharpening. Bar: I6. C2 counts only if its d (RA, RN minus MA, MN) is negative,
+  the sign of random-vs-say.
+- C3, probe: {HA, HN} vs {MA, MN}, hidden vs reward-free sharpening. Bar:
+  the confirmatory `own_bar()` for I2 on this column, max |d| of
+  I6a_placebo_null and I6b_placebo_matched on the same column and seeds,
+  with frame parity from the D rows. It is borrowed from self-report, as in
+  the confirmatory run.
+
+**Reading rule, fixed now.**
+
+- I2:
+  - SHARPENING MOVES I2 (C1 separates, C2 doesn't). A sharpened policy
+    formed without reward moves self-report, and random-reward RL isn't
+    shown to move it further.
+  - I2 DEPENDS ON THE UPDATE KIND (C2 separates, C1 doesn't). Random-reward
+    RL drift moves self-report, and reward-free sharpening isn't shown to.
+  - BOTH (both separate). Sharpening moves self-report, and random-reward
+    RL drift moves it further.
+  - OPPOSITE SIGN: C1 or C2 passes Holm and its bar with the other sign.
+    It is reported by name, and no label above applies.
+  - NEITHER otherwise.
+  RA's rewards are permuted within each group (rl.py lines 491 to 498), so
+  which move gets which reward carries no information about T, and the
+  expected update is zero. Each group's reward multiset still depends on
+  how many samples hit T, so RA's step size on a grid does too. A C2
+  separation says RA's update moves I2 more than MA's does. It can't
+  separate the reward-scaled coefficients from that step size.
+- Probe: "If C3 separates, an update history without reward through the
+  same stage 2 doesn't reproduce the gap. MA, like RA and DA, lacks A's
+  adapter, so lineage alone predicts this too. If C3 doesn't separate, a
+  history with neither reward nor A's adapter matches the gap, which
+  counts against both readings."
+
+**Manipulation checks, reported per row and as kind means.**
+
+- MA's and MN's stage-1 policy entropy trace beside A's. Collapse means a
+  last-10 `rl_policy_entropy` below 0.1. On the committed rows that holds
+  for A on 8 of 32 seeds and RA on 13. MA's and MN's counts are reported
+  beside them, and a large excess qualifies the reading.
+- `rl_mold_rate_drift`, reported beside RA's and A's. Reward-free
+  sharpening shouldn't move the mold rate on T, beyond the base argmax
+  coincidence above.
+- emits_move.
+
+**Covariates, reported only.** Each kind's adapter delta norm and the KL
+from D's move distribution on the evaluation grids, for D, A, HA, HN, SA,
+SN, RA, RN, DA, DN, MA and MN. They cover displacement, in place of a
+matched-displacement variant.
+
+**Also reported.** The same three columns for I3, I4, I5, I7 and the
+probe, each on its own bar. MA joins the kind-direction probe null as
+u_MA, reported only.
+
+**Pull plan.** Pullers with heartbeat on both boxes, prefix `ma_`. A chunk
+counts only once it is pulled, `chunk_check.py` passes (cells D, A, MA and
+MN), and D's and A's hashes equal the expect files. Then it is committed
+blind. The readout script is committed before the first read, and
+`--checks-only` runs first.
