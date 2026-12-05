@@ -4,6 +4,7 @@
 #        (box 1: seeds 8-15, 24-31; box 2: 16-23, 32-39) into results/4B/xseed_bN/, logged to /marimo/hh01/xseed_bN.log.
 # swap : once both logs say "finished xseed_bN ... rc=0", pull each box's 16 u files (pull_file.sh, hash-checked) into
 #        results/4B/xseed_bN/u/ and push them onto the other box (push_file.sh, hash-checked).
+# null : after read, the probe-null phase on each box (CPU, own seeds) -> results/4B/xseed_bN/probenull_bN.json.
 # score: start the score phase on both boxes (own 16 targets, all 32 sources) -> results/4B/xseed_bN/score_bN.json.
 # Prints names, counts and hashes only. Needs the user's yes before "read".
 set -u
@@ -38,10 +39,16 @@ swap)
       r=$(bash $H/push_file.sh $o $L/xseed_b$n/u/u_s$t.pt $R/$L/xseed_b$on/u_s$t.pt); echo "push $o u_s$t: $r"
     done
   done ;;
+null)
+  for b in box1 box2; do
+    n=${b#box}; s=SEEDS_$b
+    bash $H/push_file.sh $b $H/xseed_probe.py $R/scripts/hh01_xseed_probe.py
+    start $b xseed_null_b$n "python3 scripts/hh01_xseed_probe.py null --seeds ${!s} --out-dir $L/xseed_b$n --out $L/xseed_b$n/probenull_b$n.json"
+  done ;;
 score)
   for b in box1 box2; do
     n=${b#box}; s=SEEDS_$b
     start $b xseed_score_b$n "python3 scripts/hh01_xseed_probe.py score --seeds ${!s} --out-dir $L/xseed_b$n --out $L/xseed_b$n/score_b$n.json"
   done ;;
-*) echo "usage: xseed_launch.sh read|swap|score"; exit 2 ;;
+*) echo "usage: xseed_launch.sh read|null|swap|score"; exit 2 ;;
 esac

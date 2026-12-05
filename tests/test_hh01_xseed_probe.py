@@ -81,3 +81,31 @@ def test_readout_rows_average_same_parity_sources_except_the_target():
     same = [s for s in range(10, 40, 2)]
     assert len(same) == 15 and abs(r["xprobe"] - sum(same) / 15) < 1e-12
     assert abs(r["xopp"] - sum(range(9, 40, 2)) / 16) < 1e-12 and r["xwithin"] == 8.0
+
+
+def test_nulls_use_the_within_seed_formula_with_a_seeded_direction_of_u_norm():
+    """Null draws are reproducible, D reads 0, the norm matches u, and r = u would give habit_scores."""
+    g = torch.Generator().manual_seed(2)
+    m = {k: torch.randn(5, 6, generator=g) for k in X.KINDS}
+    u = (m["A"] - m["D"])[3]
+    a = X.nulls({8: m}, {8: (3, u)}, n_draws=4)
+    b = X.nulls({8: m}, {8: (3, u)}, n_draws=4)
+    assert a == b and len(a["random"][8]["HA"]) == 4 and all(v == 0 for v in a["random"][8]["D"])
+    gg = torch.Generator().manual_seed(8000)
+    r = torch.randn(6, generator=gg, dtype=torch.float64)
+    r = r * (u.double().norm() / r.norm())
+    want = float((m["HA"][3].double() - m["D"][3].double()) @ r / (r @ r))
+    assert abs(a["random"][8]["HA"][0] - want) < 1e-9
+    assert sorted(a["perm"][8]["A"]) != [1.0] * 4
+
+
+def test_kind_direction_null_along_u_a_equals_habit_scores():
+    """Along u_A the kind-direction score is habit_scores; along u_SA, SA reads |u_t| / |u_SA| scaled."""
+    g = torch.Generator().manual_seed(3)
+    m = {k: torch.randn(5, 6, generator=g) for k in X.KINDS}
+    u = (m["A"] - m["D"])[2]
+    kd = X.nulls({9: m}, {9: (2, u)}, n_draws=1)["kinddir"][9]
+    for k in X.KINDS:
+        assert abs(kd["A"][k] - habit_scores(m[k], m["D"], m["A"])[2]) < 1e-6
+    vs = (m["SA"] - m["D"])[2].double()
+    assert abs(kd["SA"]["SA"] - float(vs.norm() / u.double().norm())) < 1e-6

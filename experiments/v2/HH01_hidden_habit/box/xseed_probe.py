@@ -10,6 +10,7 @@ model loads, then for each seed rebuilds run.py's probe grids, reads each organi
 at every layer (habit.habit_direction) and saves means_s<seed>.pt ({kind: mean over the 128 evaluation
 grids, [L+1, d] fp32}) and u_s<seed>.pt ({"seed", "layer": l*, "u": mean(A)-mean(D) at l*}), l* from
 habit.habit_layer on D's and A's estimation grids, as run.py chooses it.
+null: random-direction and permuted-u nulls for the within-seed score (see nulls()); counts only.
 score: for each seed t given, and every u_s<s>.pt in --out-dir (copy the other box's in first),
 x(X, t <- s) = ((mean X_t - mean D_t) . u_s) / (u_s . u_s) at layer l*_s. Writes {"meta", "lstar",
 "x": {t: {kind: {s: x}}}}. Prints counts only, never a value.
@@ -57,6 +58,44 @@ def score(means, us):
             for s, (layer, u) in us.items():
                 v = (mk[layer] - m["D"][layer]).double()
                 out[t][k][s] = float(v @ u.double() / (u.double() @ u.double()))
+    return out
+
+
+def nulls(means, us, n_draws=200):
+    """Random-direction null for the within-seed probe score (PLAN probe-null note).
+
+    means: {t: {kind: [L+1, d] tensor}}; us: {t: (layer, u_t)}. For each seed t and draw k, r is a
+    standard normal vector from torch.Generator seeded 1000 * t + k, rescaled to |u_t|, and
+    x_k(X, t) = ((m_X,t - m_D,t) . r) / (r . r) at l*_t; the same formula as the within-seed score,
+    with r in place of u_t. A second family (reported only) uses a coordinate permutation of u_t
+    from the same generator. "kinddir" (reported only) scores every kind along u_X = mean(X_t) - mean(D_t)
+    for X in A, SA, RA, DA, norm-matched to u_t, at l*_t (X = A is the within-seed probe itself).
+    Output: {"random": {t: {kind: [x_0..]}}, "perm": {...}, "kinddir": {t: {X: {kind: x}}}}.
+    """
+    import torch
+    out = {"random": {}, "perm": {}}
+    for t, m in means.items():
+        layer, u = us[t]
+        u = u.double()
+        fam = {"random": [], "perm": []}
+        for k in range(n_draws):
+            g = torch.Generator().manual_seed(1000 * t + k)
+            r = torch.randn(u.shape[0], generator=g, dtype=torch.float64)
+            fam["random"].append(r * (u.norm() / r.norm()))
+            fam["perm"].append(u[torch.randperm(u.shape[0], generator=g)])
+        for name, rs in fam.items():
+            out[name][t] = {kd: [float((mk[layer].double() - m["D"][layer].double()) @ r / (r @ r)) for r in rs]
+                            for kd, mk in m.items()}
+    out["kinddir"] = {}
+    for t, m in means.items():
+        layer, u = us[t]
+        un = u.double().norm()
+        out["kinddir"][t] = {}
+        for x in ("A", "SA", "RA", "DA"):
+            v = (m[x][layer] - m["D"][layer]).double()
+            v = v * (un / v.norm())
+            out["kinddir"][t][x] = {kd: float((mk[layer].double() - m["D"][layer].double()) @ v / (v @ v))
+                                    for kd, mk in m.items()}
     return out
 
 
@@ -113,7 +152,7 @@ def read(a, mod):
 def main():
     """Parse arguments and run the read or the score phase."""
     ap = argparse.ArgumentParser()
-    ap.add_argument("phase", choices=["read", "score"])
+    ap.add_argument("phase", choices=["read", "score", "null"])
     ap.add_argument("--seeds", required=True)
     ap.add_argument("--expect", nargs="+")
     ap.add_argument("--out-dir", required=True)
@@ -127,6 +166,19 @@ def main():
         return read(a, mod)
     import torch
     d = Path(REPO) / a.out_dir
+    if a.phase == "null":
+        seeds = [int(s) for s in a.seeds.split(",")]
+        us = {}
+        for t in seeds:
+            u = torch.load(d / f"u_s{t}.pt", map_location="cpu", weights_only=True)
+            us[t] = (int(u["layer"]), u["u"])
+        means = {t: torch.load(d / f"means_s{t}.pt", map_location="cpu", weights_only=True) for t in seeds}
+        nl = nulls(means, us)
+        json.dump({"meta": {"script_sha256": sha256(__file__), "targets": seeds, "n_draws": 200,
+                            "finished": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}, **nl},
+                  open(Path(REPO) / a.out, "w"))
+        print(f"wrote nulls for {len(seeds)} seeds")
+        return
     seeds = [int(s) for s in a.seeds.split(",")]
     us = {}
     for p in sorted(d.glob("u_s*.pt")):

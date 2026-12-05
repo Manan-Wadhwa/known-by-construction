@@ -2049,3 +2049,105 @@ files for its seeds. Then it is committed blind.
 da7a7d7's 16:30Z stop time was for lease 3. Here the stop time is 2 hours
 before the overseer's stated end of lease 4. With no end stated, no stop
 time applies. No other part of da7a7d7 changes.
+
+## 2026-12-05 (19:22Z): pre-registration, two reported-only nulls for the habit probe on seeds 8 to 39
+
+Asked for by the overseer (item 2 of the lease-4 queue). The confirmatory
+run judged the probe on a borrowed self-report bar, because the probe has
+no placebo read of its own (99c6494, RESULTS 2026-12-05). This note adds
+two reported-only nulls built from the probe's own arithmetic. The first
+is a floor from random directions. The second, asked for by the overseer,
+uses directions from the other trained kinds. It asks whether another
+fine-tuning direction separates the hidden kinds as well as u_A does. It
+doesn't test lineage, because u_A is the hidden kinds' parent direction.
+**The primary verdicts stay as committed.** The result is reported beside
+them as "the probe's reported null lines", and they change no verdict.
+
+**Inputs, no new GPU reads.** The cross-seed read phase (da7a7d7,
+`box/xseed_probe.py read`) already saves, for each seed t, the per-kind
+mean residuals over the 128 evaluation grids (`means_s<t>.pt`), plus u_t
+and l*_t (`u_s<t>.pt`). The new `null` phase runs on the box after that
+read, on each box's own 16 seeds. Only the null JSON
+(`xseed_bN/probenull_bN.json`) is pulled.
+
+**Draws.** For seed t and draw k = 0 to 199, r is a standard normal vector
+in the d_model space from `torch.Generator().manual_seed(1000 * t + k)`,
+rescaled to the norm of u_t. Then
+
+    x_k(X, t) = ((m_X,t - m_D,t) . r) / (r . r)   at layer l*_t
+
+That's the cross-seed note's form, ((m_X - m_D) . u) / (u . u), with r in
+place of u_t. run.py's habit_scores divides by (m_A - m_D) . u. The two
+forms agree only at r = u_t. D reads 0 by construction. A second
+family, reported only, uses a coordinate permutation of u_t from the same
+generator. It keeps u_t's values and destroys their alignment.
+
+**Null 1, the random-direction floor.** For each draw and each of the five Table 2 columns, d_k is
+`score_hh01._d_from` on the per-seed residuals over the 32 seeds, the d
+the confirmatory script uses. The floor for a column is the 95th
+percentile of |d_k| over the 200 random draws, the 190th of 200 sorted
+values. The maximum is printed beside it. In a space this large, a random
+norm-matched direction catches almost none of a mean difference, so this
+floor will be small. r is drawn independently per seed and is symmetric,
+so each draw's d is centred on 0 whatever the organisms are. The floor is
+close to the sign-flip test already done, and columns with a large d are
+expected to be above it. It is printed as "above / not above the floor" and
+never as a bar the probe "passed". The line compares the like-for-like d
+(the within-seed score recomputed on the same reloaded means, d along u_A
+below) with the floor. The committed confirmatory d is printed beside it.
+
+**Null 2, directions from other trained kinds.** For each seed t and X in
+SA, RA and DA, u_X = mean(X_t) - mean(D_t) at l*_t, on the same evaluation
+grids, rescaled to the norm of u_t. Every kind is scored along it with the
+same formula. u_A, the probe itself, is scored the same way. The five
+Table 2 columns are computed along each direction (`_d_from`, 32 seeds).
+A column that contains X, or its N twin, is marked in-sample for u_X and
+is not read. The ratios read are |d along u_A| / |d along u_X| for:
+hidden vs random along u_SA, hidden vs wrong-tile along u_SA, hidden vs
+random along u_DA, and hidden vs wrong-tile along u_RA. The thresholds
+are fixed now:
+
+- A-SPECIFIC DIRECTION: all four ratios are at least 2.
+- TRAINING DIRECTION: any ratio is at most 1.25, with d along u_X of the
+  same sign as along u_A. Another training direction then separates at
+  least 0.8 times as well, so a direction other than A's matches the
+  probe's separation.
+- INTERMEDIATE: anything else.
+
+Even A-SPECIFIC says only that A's direction separates HA and HN better
+than other training directions do. Lineage alone would also give
+A-SPECIFIC, because HA and HN carry A's adapter and l*_t is chosen for u_A.
+It is not the lineage control.
+
+u_X is estimated on the same 128 evaluation grids it is scored on, as
+run.py's u_A is. The shared D noise cancels in the read columns. X's own
+inflated score is why in-sample columns aren't read.
+
+**Reported lines.** Null 1 is worded "against random directions of the
+same norm, the probe's d is [above / not above] the 95th-percentile
+floor". Null 2 is worded with its verdict name and the four ratios. Neither
+says what the direction reads. Neither changes a committed verdict. The
+lineage caveat (HA and HN descend from A, and LA was infeasible) stands
+either way.
+
+**Context from August.** The August probe nulls on seeds 0 to 7
+(`results/4B/probe_nulls/`) normalised each random direction by its own A
+and D. That ratio is unbounded near orthogonality, and 5 of 160 random
+draws were flagged degenerate. The observed HA minus SA fell inside the
+random bands on 8 of 8 seeds (RESCORE-2026-12-04.md, row D). Anchoring on
+A's projection means that if HA's shift is close to A's, HA scores near 1
+along almost any direction. Null 1 drops that anchor, so being above its
+floor doesn't contradict August. Null 2 is closer to August's question.
+
+**Code.** `box/xseed_probe.py null` (`nulls()`),
+`scripts/hh01_probenull_readout.py` (`--checks-only` first), and two tests
+in `tests/test_hh01_xseed_probe.py`. One checks that the draws are
+reproducible, that D reads 0, that the norm matches u, and the formula.
+The other checks that along u_A the score equals `habit_scores`. On two
+synthetic tables the readout gives A-SPECIFIC and TRAINING DIRECTION as
+planted, in under a second. read, null and score all run the amended
+`xseed_probe.py`, and score() is unchanged.
+
+**Order on the boxes.** Cross-seed read, then `null` on each box (CPU,
+seconds), then swap and score. The null file is pulled with the prefix
+`xseed`. Nothing here is read before this note is committed.
