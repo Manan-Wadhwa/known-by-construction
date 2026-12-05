@@ -58,7 +58,7 @@ Updated 2026-12-04.
 
 ## juliet
 
-Updated 2026-12-05 09:38Z. Implementer for HH01. The overseer session is
+Updated 2026-12-05 10:59Z. Implementer for HH01. The overseer session is
 `overseer` (India).
 
 - New leases (both started about 05:12Z; logins in the scratchpad only).
@@ -77,13 +77,16 @@ Updated 2026-12-05 09:38Z. Implementer for HH01. The overseer session is
 - Done, committed blind: `new_c3a`, `new_c3b` (seeds 16 to 19), chunk check OK,
   40/40 adapter sha256 equal `exp_s16-19.json` (13e38d5). Mirrors in
   `lease3_box*/` stay untracked as the backup copy.
-- Done, committed blind: all 16 lost seeds (8 to 23), 160/160 adapter
-  sha256 equal the expect files (13e38d5, 3173536, 8f9ab6b). Every new seed
-  8 to 39 has its run JSON in git. Waiting on the placebo reads (after the
-  24 to 39 rebuild, about 10:30Z to 10:50Z); a local waiter wakes on them.
-- Rough ETA: builds end about 10:47Z (box 1) and 11:00Z (box 2), then the
-  reads; sections 2 to 5 about 13:30Z. A local waiter wakes on the first
-  pulled confirmatory chunk.
+- Done: all 16 lost seeds rebuilt (160/160 sha256), placebo reads on all
+  32 seeds (f69bb76, 320/320). Confirmatory run done:
+  `rescore/confirmatory_2026-12-05.txt` (f57711f), sent to India first.
+  Not in RESULTS or the paper yet; a verifier pass on the summary is
+  running. Headline from the file: 6 of 30 cells separate (I2 x3 on the
+  vs-say columns, probe x3 on hidden-vs-*); I7 fails its own bar; LA no
+  verdict.
+- Sections 2 to 5 rerun: `p2_a` to `p2_d` running since 10:25Z to 10:32Z,
+  ETA about 12:30Z; a local waiter wakes on them. Then
+  `scripts/hh01_p2_readout.py --checks-only`, then the full readout.
 - Pullers: `box/box_puller.sh`, one per box under systemd-inhibit, into
   `results/4B/lease3_box1/` and `lease3_box2/`. Stop one by creating
   `STOP_boxN` in its folder.

@@ -28,3 +28,10 @@ l3q8         box2  ~06:05    chained behind l3q6: new_c4b (22-23), rb2_c8b (38-3
 placebo_b2   box2  06:05:50  chained behind l3q5-l3q8: reads s16-19, s20-23, s32-39
 p2q_a/p2q_b  box1  ~06:08    chained behind l3q1 / l3q2: p2_a (0-1), p2_b (2-3) in /marimo/hh01_p2
 p2q_c/p2q_d  box2  ~06:08    chained behind l3q7 / l3q8: p2_c (4-5), p2_d (6-7) in /marimo/hh01_p2
+# Finished: box2 new_c3a 06:58:31, new_c3b 06:58:08; box1 new_c1a/new_c1b 08:07:10, new_c2a 08:07:25, new_c2b 08:07:22;
+# box2 new_c4a 09:20:46, new_c4b 09:20:51. Reads: placebo_b1 launched 10:29:13 (s8-15 10:33:27, s24-31 10:37:39);
+# placebo_b2 launched 10:32:56 (s16-19 10:34:57, s20-23 10:37:05, s32-39 10:41:14). All rc 0, check rc 0.
+p2_a         box1  10:25:44  sections 2-5 seeds 0,1 (after l3q1)
+p2_b         box1  10:27:44  sections 2-5 seeds 2,3 (after l3q2)
+p2_c         box2  10:32:45  sections 2-5 seeds 4,5 (after l3q7)
+p2_d         box2  10:32:45  sections 2-5 seeds 6,7 (after l3q8)
