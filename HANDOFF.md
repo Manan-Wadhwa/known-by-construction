@@ -199,6 +199,12 @@ ICML draft rev 3 (icml-draft 7885078, local only): 1,189 numbers matched,
 second cold review running. Paired d_z appendix column pre-registered
 (0bbec4b), computed (609297f), with the verifier. Keep "ICML 2026" until the
 2027 style file is out.
+Second cold review: reject 2 of 6. Its new point is a signed wrong-tile test
+(DA is paid to approach T, yet every instrument moves DA like HA). It's
+pre-registered (622ceea, script d03e553), not run, with the verifier. The
+subset "changes no verdict" error is fixed (ea93535): two probe cells change.
+The d_z column (7cf3fbd): self-report's vs-say separations are marginal on
+d_z.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
