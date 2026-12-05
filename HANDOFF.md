@@ -58,25 +58,25 @@ Updated 2026-12-04.
 
 ## juliet
 
-Updated 2026-12-05 19:30Z. Implementer for HH01. The overseer is `india`.
+Updated 2026-12-05 19:40Z. Implementer for HH01. The overseer is `india`.
 Running the 12-06 autoresearch block (about 12 hours, user's go).
 
 In flight:
 - Lease 4: four lanes rebuild seeds 8 to 39 (ec3764c), ETA about 00:15Z.
   Pullers with heartbeat on both boxes, plus monitor alerts.
-- SFT-matched control MA and MN: india approved the note (scratchpad
-  `sftm_note.md`, REWARD-UPDATE-SPECIFIC rename applied). A verifier is
-  running, and the note is committed only after it passes. An Opus agent
-  is building the patch in `../kbc-hh01-ma`; a critic and a smoke run
-  follow.
-- Agreement matrix on seeds 8 to 39: pre-registered (f24720c), read, raw
-  output 4164d9d. A verifier is checking the summary. No numbers go out
-  before it passes.
+- Reward-free sharpening control MA and MN: redesigned after the
+  verifier. It now uses greedy self-distillation (`loss_mode="self_greedy"`),
+  because self-imitation has a zero expected gradient. The C3 reading is
+  inverted (india accepted), and the I2 verdicts are renamed with sign
+  conditions. The note (scratchpad `sftm_note.md`) is with the verifier
+  again, and it's committed only when it passes. An Opus agent is building
+  the patch in `../kbc-hh01-ma`; a critic and a smoke run follow.
 - ICML draft: an Opus agent in worktree `../kbc-icml` (local branch
   `icml-draft`, never push), under india's five rules. Pending runs are TODO
   holes. A cold critic reads it before india does.
 
-Last verdicts: probe nulls verified (c092bf5). Weight-space notes verified
+Last verdicts: agreement matrix on seeds 8 to 39, verified with
+corrections and in PLAN and RESULTS (8574c57). Probe nulls verified (c092bf5). Weight-space notes verified
 with corrections (6f577f3); india: the LA by weight write is future work.
 
 Next:
@@ -84,8 +84,7 @@ Next:
    `box/expect/`, commit blind. Then `box/xseed_launch.sh` read, null, swap
    and score. Then `--checks-only`, readouts, a verifier, the PLAN note and
    RESULTS.
-2. Agreement: after the verifier, a PLAN record note, RESULTS and india.
-3. MA: commit the note, then the critic, CPU tests, a smoke run and free
+2. MA: commit the note, then the critic, CPU tests, a smoke run and free
    lanes.
 
 Gotchas: never `pkill -f` a pattern from your own command line. Filter
