@@ -58,23 +58,16 @@ Updated 2026-12-04.
 
 ## juliet
 
-Updated 2026-12-05 19:35Z. Implementer for HH01. The overseer is `india`.
+Updated 2026-12-05 19:32Z. Implementer for HH01. The overseer is `india`.
 Running the 12-06 autoresearch block (about 12 hours, user's go).
 
 In flight:
 - Lease 4: four lanes rebuild seeds 8 to 39 (ec3764c), ETA about 00:15Z.
   Pullers with heartbeat on both boxes, plus monitor alerts.
-- Reward-free sharpening control MA and MN: redesigned after the
-  verifier. It now uses greedy self-distillation (`loss_mode="self_greedy"`),
-  because self-imitation has a zero expected gradient. The C3 reading is
-  inverted (india accepted), and the I2 verdicts are renamed with sign
-  conditions. The note (scratchpad `sftm_note.md`) is with the verifier
-  again, and it's committed only when it passes. An Opus agent is building
-  the patch in `../kbc-hh01-ma`; a critic and a smoke run follow.
-- ICML draft: an Opus agent in worktree `../kbc-icml` (local branch
-  `icml-draft`, never push), under india's five rules. Pending runs are TODO
-  holes. A cold critic reads it before india does.
-
+- Reward-free sharpening control MA and MN: pre-registered (54ce090),
+  using greedy self-distillation, built with HH01_P2_EXTRAS unset. An Opus
+  agent is building the patch in `../kbc-hh01-ma` to that contract. Then a
+  critic, CPU tests and a one-seed smoke run.
 - Post hoc probe x behaviour by kind (795e2f4, india's request): a verifier
   is checking the wording before RESULTS. DA and DN are not in the pooled
   behaviour pairs.
