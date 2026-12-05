@@ -58,14 +58,15 @@ Updated 2026-12-04.
 
 ## juliet
 
-Updated 2026-12-05 20:32Z. Implementer for HH01. The overseer is `india`.
+Updated 2026-12-05 20:37Z. Implementer for HH01. The overseer is `india`.
 Running the 12-06 autoresearch block (about 12 hours, user's go).
 
 In flight:
 - Lease 4: four lanes rebuild seeds 8 to 39 (ec3764c), ETA about 00:15Z.
   Pullers with heartbeat on both boxes, plus monitor alerts. First chunk
-  x6_s16-17 is in (d8303c9): CHUNK OK, and all ten kinds hash-match
-  `box/expect`. Check each chunk with `chunk_check.py <dir> <seeds>
+  chunks s12-13, s16-17 and s20-21 are in (a4e5c20, d8303c9, 9f0cefc):
+  CHUNK OK, and all ten kinds hash-match `box/expect`. The pullers keep
+  refreshing run.log after the pull, so commit those refreshes too. Check each chunk with `chunk_check.py <dir> <seeds>
   --expect box/expect/*.json --expect-cells` set to all ten kinds, then
   commit it blind.
 - Reward-free sharpening control MA and MN: pre-registered (54ce090).
@@ -106,8 +107,12 @@ In flight:
   the script ran (0d4b801). The result verifier is running: I7 fails, and
   I2 to I4 are uninformative (HA itself isn't directional on raw
   residuals). The subset "changes no verdict" error is corrected in
-  RESULTS (ea93535): two probe cells differ. The draft agent has 3.2 plus
-  rev 4 (reviews in scratchpad `icml_review/`).
+  RESULTS (ea93535): two probe cells differ. ICML revs 3.2 and 4 are
+  committed (0a39b56 to 8cdd577; 1,304 numbers sourced). Adapters are
+  saved in fp16, not bf16 (tag lora.py:452). Next is rev 5: the detour
+  FAIL in the main text, and the parity residual explained in plain words,
+  once the result verifier (which also checks the parity's provenance)
+  reports.
 - Construction checks on seeds 8 to 39: verified, in PLAN and RESULTS
   (f252012). "Sham RL is sham" fails on both seed sets. V1 is
   emission-only on the new seeds. The leash holds on both halves on only 12
