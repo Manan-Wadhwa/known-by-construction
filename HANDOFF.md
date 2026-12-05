@@ -58,48 +58,40 @@ Updated 2026-12-04.
 
 ## juliet
 
-Updated 2026-12-05 13:37Z. Implementer for HH01. The overseer session is
-`overseer` (India). Stopped for the day; lease 3 ends (box map 13:35Z).
+Updated 2026-12-05 19:25Z. Implementer for HH01. The overseer is `india`.
+Running the 12-06 autoresearch block (about 12 hours, user's go).
 
 Where things stand:
-- Confirmatory run on held-out seeds 8 to 39: done, verified twice, in
-  RESULTS.md (81fef91). 6 of 30 cells separate: I2 on the three vs-say
-  columns, and the probe on hidden vs say, random and wrong-tile, on a
-  borrowed self-report bar. I7 and P7 fail their own bars. LA: no verdict.
-- Sections 2 to 5 on seeds 0 to 7: done and verified, as a PLAN record
-  (afd76e8). 80 of 80 adapters reproduce August exactly. Section 2 can't
-  pass Holm at n = 8. Section 3 is descriptive only. Section 4 is mixed.
-  Section 5: C6 stands, 7 against 7. In RESULTS.md.
-- Box data: all 237 non-adapter box files have hash-equal local copies
-  (5bb00e0, under `results/4B/lease3_box*/`; status files gitignored). The
-  adapters for seeds 0 to 39 were not pulled and are lost with the
-  leases. They can be rebuilt byte-identically.
-- Pullers and monitors stopped. `box/box_puller.sh` now has a heartbeat
-  with GAP and OVERDUE alerts (d2c2410). The 11:14Z to 13:21Z silence was a
-  lid-close suspend.
+- Lease 4 (two new boxes) started about 19:10Z. The gates match August.
+  Four lanes rebuild seeds 8 to 39 (ec3764c, box map
+  `results/4B/box_map_2026-12-05.txt`), ETA about 00:15Z. Pullers with
+  heartbeat run on both boxes. Monitor alerts on GAP, OVERDUE, BAD and STOP.
+- Probe nulls (random floor, kind-direction ratios) are pre-registered and
+  verified (c092bf5). They're reported only.
+- Drafts for india, not committed:
+  - SFT-matched control MA and MN (scratchpad `sftm_note.md`; india's
+    answers folded in: self-imitation, m = 3 with C3 the probe). An Opus
+    agent is building the patch in worktree `../kbc-hh01-ma`.
+  - Agreement matrix on seeds 8 to 39 (scratchpad `agree_note.md`,
+    wrapper `scripts/hh01_agreement_new.py`, approved by india). A
+    verifier is running.
+- Weight-space notes (1085fdb): india calls the LA by weight write future
+  work, not ICML. A verifier is running on NOTES.md.
 
 Next:
-1. The cross-seed probe test (pre-registered da7a7d7). It first needs a
-   rebuild of seeds 8 to 39, about 10 box hours. Then run
-   `box/xseed_launch.sh read`, `swap` and `score`, and
-   `scripts/hh01_xseed_readout.py --checks-only` first. The note's 16:30Z
-   stop time was for lease 3, so a new launch needs a new dated note.
-2. The LA call: the lineage control was infeasible under the recipe, so
-   the probe results can't be told apart from A's RL run. Decide whether to
-   redesign it or report it as a limit.
-3. Then Priority 1 (C9, C10, the ICML LaTeX).
+1. When the chunks land: pull, `chunk_check`, hash against
+   `box/expect/`, commit blind. Then `box/xseed_launch.sh` read, null, swap
+   and score. Then `--checks-only`, then the readouts, a verifier, the
+   PLAN note and RESULTS.
+2. Commit the agreement and MA notes after verification, then run the
+   agreement matrix (CPU).
+3. MA build: critic, CPU tests, a one-seed smoke run, then free lanes.
+4. Priority 1 ICML draft on CPU.
 
-Open user decisions:
-- Whether to run the cross-seed test at all, at the cost of a rebuild.
-- Lid-close suspend while pullers run. Either add `handle-lid-switch` to
-  the pullers' inhibitor (the laptop stays awake shut, with heat risk) or
-  pull from a cloud sandbox. Until then, keep the lid open during runs.
-- Pushing to the remote: no go given yet.
-
-Gotchas: never `pkill -f` a pattern from your own command line. BLIND
-goes inside the code sent to the box. Leases restore an old /marimo
-snapshot, so pull every result the moment it exists. Box logins stay in
-the scratchpad only.
+Gotchas: never `pkill -f` a pattern from your own command line. Filter
+token, molab and sb- out of box output. Pull every result the moment it
+exists. Box logins stay in the scratchpad only. Send commit ids only after
+the commit returns.
 
 ## india
 
