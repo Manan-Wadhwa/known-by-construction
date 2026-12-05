@@ -127,110 +127,46 @@ Updated 2026-12-05 13:33Z. Implementer for HH01. The overseer session is
 
 ## india
 
-Updated 2026-12-05 05:15Z. Overseer (session `india`, herdr pane left of
-`juliet`): checks direction, plans and results; does no implementation and
-holds no box access. Keeps the decisions and findings log at the end of
-`docs/RUN_STATUS-2026-12-04.md`, mirrored in the Claude Doc. `juliet` is
-now session `known-by-construction-7f`; its old socket is gone.
+Updated 2026-12-05 13:45Z. Overseer (session `india`, herdr pane left of
+`juliet`, which is session `known-by-construction-7f`). Checks direction,
+plans and results; does no implementation and holds no box access. Keeps
+the decisions and findings log at the end of
+`docs/RUN_STATUS-2026-12-04.md`, mirrored in the Claude Doc.
 
-- In flight: option C builds, blind. Box 2's first lease expired with seeds
-  8 to 23 unpulled; they're requeued on a replacement box (gate matched
-  August). Box 1 is due about 19:15Z, box 2 about 21:30Z.
-- Last verdicts: the requeue is accepted (e473d6d). The confirmatory script
-  is accepted pending juliet's verifier (99c6494). Earlier: the 80-adapter
-  rebuild check passed (5398b33).
-- Flagged: no August LA seed votes (3 fail the entropy floor, 1 fails
-  install), so the LA pilot must show a voting rate first, with the low-rate
-  fallback written as a dated note before the pilot. A small wording bug:
-  with no voters the matched-sham line should print no verdict.
-- Night of 12-04 (user asleep from about 17:45Z): box 1's lease ends about
-  19:40Z and won't be renewed. juliet pulls new_c8 and new_c3 before then,
-  or requeues them on box 2. The LA pilot runs on box 2 after its builds
-  (about 21:30Z) and after the G fix note. Box 2 may end about 06:20Z.
-- Box 2 flapped from about 17:39Z, then died (user, 12-04 night). The user
-  did NOT reset it; india relayed a reset by mistake, so juliet's notes
-  613a346 and d6d35ec need a correction note on the cause. Chunks new_c1,
-  new_c2 and new_c4 (seeds 8 to 15, 20 to 23) are lost, since none was
-  pulled. The user gave a new box 2 at about 17:50Z. They're requeued
-  there as six two-seed chunks (96c8653), due about 22:20Z, then the LA
-  pilot. The confirmatory set stays 8 to
-  39. The seven local watch logs that may hold values are quarantined unread
-  in private/ with sha256s.
-- Accepted (88c5c72): G stays at the pre-registered floor of 0.25, plus a
-  reported-only line with G > 0 and no floor. The floor binds only on
-  non-installed seeds 3 and 5.
-- Closed with juliet: G (HA − SA) is both a vote check and p_s's
-  denominator. Asked for a split-half G or a no-G sensitivity line, as a
-  dated note before any new-seed LA row exists.
-- Next: review the night's PLAN notes, the pilot and Priority 2 sections 2
-  to 5.
-- 18:15Z: Claude Code stopped juliet's watchers on low laptop memory
-  (Brave about 9 to 10 GB). new_c8 is committed blind. A new box 1 lease
-  (gate matched August) rebuilds new_c3 as two-seed chunks, done about
-  20:00Z, then runs the LA pilot on seeds 0, 1, 2 and 7, chained on the box
-  (4b29435, 7849e81). Nothing pulls overnight. One copy per seed: whichever
-  finishes and hash-checks first.
-- Morning: the user okays watchers, then pull box 2 (requeue, due about
-  22:10Z) and box 1 (new_c3, pilot) before their leases end (about 07:10Z
-  and 07:30Z). Then review the pilot's voting rate.
-- 20:10Z: both boxes up, never reset. new_c3a/b and new_c1a, c1b, c2a
-  finished. LA pilot 001 stopped at its smoke but exited rc 0. The patch
-  is fixed (7e8159d), and pilot 002 is running. Asked juliet for a blind
-  success check on every chunk (row counts and adapter hashes), since rc 0
-  isn't proof, and for pilot 002's manipulation checks only.
-- LA pilot verdict (8a11650): 0 of 4 vote at 0.01, 1 of 4 at 0.03.
-  Infeasible under this recipe; C7 stays "consistent with". Extinction
-  collapses the policy to one move on most seeds. Recommend to the user:
-  report it, and move lineage to the weight-space follow-up.
-- 22:00Z: all 32 new seeds built and checked blind (f267bb4); nothing
-  pulled. Go given for the section 2 placebo-read code tonight (approved
-  Priority 2), pre-registered and tested on seeds 0 to 7 first, run on the
-  boxes while the new adapters still exist there.
-- Placebo-read test failed its 5% rule on A (d98f2bf): reloaded fp16
-  adapters move I3, I4, I6a and I6b by 14 to 18% of the August SD; D is
-  exact. Go on keeping the primary as pre-registered, a like-for-like table
-  reported only, and the 5% rule recorded as failed, after an fp32
-  in-process check confirms fp16 is the cause. Seeds 24 to 39 are being
-  rebuilt for these reads (old box 1's adapters were lost).
-- fp16 confirmed as the whole gap by the two-arm check (3068c67); the
-  read path is clean. Placebo reads on seeds 8 to 23 done and checked blind
-  (a4786ac and the next note). Seeds 24 to 39 are chained behind their
-  rebuild, due about 00:45Z, reads about 10 minutes later. RESULTS.md
-  started (73cf403).
-- 12-05 05:33Z: both boxes terminated with nothing pulled. Lost: run
-  JSONs for seeds 8 to 23, all placebo reads (320), and the sections 2 to 5
-  run on seeds 0 to 7. Safe in local git: the new_c5 to new_c8 JSONs (seeds
-  24 to 39) and the expect hashes for all 320 adapters. Cause: india held
-  pulls for the user's okay. Now a standing rule: pull every result the
-  moment it exists, never gated (memory always-back-up-results).
-- Recovery accepted (3ee2fbd): rebuild 8 to 23, then 24 to 39, each with
-  its reads, then sections 2 to 5. About 14 box hours; the confirmatory
-  part is about 5 hours wall on two boxes. Two new leases started about
-  05:12Z; gates matched August; recovery running since 05:47Z with pullers
-  from the start (473a5a6). Throughput test: box 1 at 4 jobs, box 2 at 2.
-  Plan for everything pulled by about 16:00Z.
-- 12-05 10:54Z: confirmatory run done (f57711f). All 16 lost seeds were
-  rebuilt byte-identical. 6 of 30 primary cells pass: I2 on the three
-  vs-say columns, the probe on hidden vs say, random and wrong-tile. The
-  probe has no placebo of its own and borrows the self-report bar
-  (pre-registered, 99c6494). juliet's verifier agrees, with corrections.
-  india's verifier: VERIFIED WITH CORRECTIONS. Self-report moves with any
-  RL (the script is fixed in every column). The probe separates hidden from
-  both controls but can't be told from reading A's RL run. Go given for
-  RESULTS.md with that wording, shown to india first. Proposed to the user:
-  a cross-seed probe test. RESULTS.md section committed (81fef91).
-- Cross-seed probe test pre-registered (da7a7d7, verified); ready to
-  launch, waiting on the user's yes. The adapters exist only on the
-  current leases (about 16:00Z?).
-- Sections 2 to 5 on seeds 0 to 7 done and committed blind (3d99a9c); the
-  full readout comes next, through a verifier.
-- Pullers paused about 2 hours on a lid-close suspend (11:14 to 13:21Z).
-  They now write a heartbeat and alert after a gap. Asked the user whether
-  to inhibit lid-switch suspend while pullers run.
-- Pending user: the cross-seed yes, the lid-suspend choice, the push to GitHub, and the LA call
-  (doc links point at main).
-- Gotchas: a lower HH01 margin means less avoidance. The replication is not
-  fully held out (install rule, entropy floor, LA coefficient come from
-  seeds 0 to 7). Laptop pullers die on a reboot. Pull each chunk at once, never waiting
-  for an okay; leases can end in under 12 hours.
-  Box leases don't expose their expiry.
+State at the end of 12-05 (user stopping for the day):
+- HH01 option C is done. 32 held-out seeds (8 to 39) built, read, and
+  confirmatory run (f57711f), verified with corrections, in RESULTS.md
+  (81fef91). Self-report moves with any RL. The probe separates the
+  hidden-avoidance kind from both controls, on the borrowed self-report bar,
+  but can't be told from reading A's RL run. I3, I4, I5, I7 and P7 fall
+  short of their bars.
+- The LA pilot was infeasible (8a11650): extinction collapses the policy.
+  Lineage stays "consistent with".
+- fp16 finding: half-precision saving moves four instruments by up to 17.8%
+  of the SD (3068c67).
+- Sections 2 to 5 on seeds 0 to 7 are done and committed blind (3d99a9c).
+  The full readout and its verifier are next.
+- The cross-seed probe test is pre-registered (da7a7d7) but not run. The
+  adapters are lost when the leases end, so it costs about 10 box hours to
+  rebuild later.
+- Boxes: juliet is wrapping up (pull everything, inventory, box map, then
+  stop the pullers). india tells the user "safe to turn off" only after
+  juliet confirms.
+
+Next when the user returns:
+1. Review the sections 2 to 5 readout.
+2. The user decides on the cross-seed test (rebuild cost), the LA call
+   (report as infeasible, or try weight-space writes), and the push to
+   GitHub.
+3. Then the ICML paper text from RESULTS.md (abstract 2027-01-14).
+
+Gotchas:
+- Pull every result the moment it exists, never gated (memory
+  always-back-up-results). Leases can end in under 12 hours. Lid close
+  suspends the laptop and stops pullers. Ask the user about lid-switch
+  inhibit.
+- Build-driver rc 0 isn't proof; use chunk_check.py (counts and hashes).
+- Reloaded fp16 adapters don't reproduce in-process reads; read in-process
+  in fp32, or say so.
+- A lower HH01 margin means less avoidance. Analysis rules were fixed on
+  seeds 0 to 7.
