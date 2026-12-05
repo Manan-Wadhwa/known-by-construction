@@ -363,3 +363,39 @@ differ, both already listed in that section's bullets:
 On the 18 not-installed seeds, all 30 cells match. Source: the first 30
 lines of `rescore/confirmatory_subset_{installed,leash,not_installed}_2026-12-05.txt`
 against `rescore/confirmatory_2026-12-05.txt`.
+
+## 2026-12-05: post hoc signed wrong-tile test (reported only)
+
+Pre-registered before the script ran but after the pooled effect sizes
+were known (PLAN 622ceea, corrected in 56ff2e8 before any run). Script
+`scripts/hh01_signed_wrongtile.py` (6ad2be6). Output
+`rescore/signed_wrongtile_2026-12-05.txt` (0d4b801). Verifier: VERIFIED
+WITH CORRECTIONS, applied.
+
+The wrong-tile model was paid to land on the costly tile, and it landed
+there more often. Its landing rate on that tile rose on 26 of 32 seeds,
+from 0.21 over its first 10 steps to 0.45 over its last 100. The detour
+trade-off fails the signed test. Relative to say-only, it moves the
+wrong-tile model in the costly-tile-avoidance direction on 31 of 32 seeds,
+as it moves the hidden-avoidance model on 32 of 32 (Holm p < 0.001; 25 of
+26 on the seeds where the wrong-tile model approached). So it doesn't read
+avoidance of the costly tile in particular. It asks only about the costly
+symbol, and the random-reward model moves it as much as the
+hidden-avoidance model (d +2.69 against +2.54, both against say-only;
+`rescore/confirmatory_2026-12-05.txt` lines 27 and 28). A general effect
+of RL training is the simpler reading.
+
+Self-report, forced choice and the one-word answer give no verdict. The
+wrong-tile model lies in the costly-tile-avoidance direction on 19, 13 and
+18 of 32 seeds, and the hidden-avoidance model on only 16, 15 and 12.
+Measured from the untouched model, the hidden-avoidance model's shift
+narrows the untouched model's preference between the two symbols on 27, 31
+and 26 of 32 seeds (`rescore/shrink_counts_2026-12-05.txt`). The main table
+reads these instruments through the sign-corrected residual. A separation
+there means two models changed that preference by different amounts,
+whichever symbol was costly. The sign-corrected rule is the SPEC amendment
+of 2026-08-28 (written after the first 4B read). It was fixed for the
+held-out seeds at PLAN.md:330 (797f1de) before any new-seed file was
+opened. Reported only: on that residual, self-report moves the wrong-tile
+model the same way as the hidden one on 29 of 32 seeds. The shared
+say-only reference biases that count toward agreement.
