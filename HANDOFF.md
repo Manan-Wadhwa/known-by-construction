@@ -180,8 +180,11 @@ now session `known-by-construction-7f`; its old socket is gone.
   moment it exists, never gated (memory always-back-up-results).
 - Recovery accepted (3ee2fbd): rebuild 8 to 23, then 24 to 39, each with
   its reads, then sections 2 to 5. About 14 box hours; the confirmatory
-  part is about 5 hours wall on two boxes. Waiting on new boxes.
-- Pending user: new boxes, the push to GitHub, and the LA call
+  part is about 5 hours wall on two boxes. Two new leases started about
+  05:12Z; gates matched August; recovery running since 05:47Z with pullers
+  from the start (473a5a6). Throughput test: box 1 at 4 jobs, box 2 at 2.
+  Plan for everything pulled by about 16:00Z.
+- Pending user: the push to GitHub, and the LA call
   (doc links point at main).
 - Gotchas: a lower HH01 margin means less avoidance. The replication is not
   fully held out (install rule, entropy floor, LA coefficient come from
