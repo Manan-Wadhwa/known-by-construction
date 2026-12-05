@@ -85,8 +85,11 @@ In flight:
   BLIND=1. An Opus
   agent is building cells R1 and D1 (`box/crossed_r1d1_2026-12-05.patch`)
   and `scripts/hh01_crossed_readout.py`. Built (patch 37dcfb89,
-  uncommitted; 493 and 402 tests pass); R1 and D1 alone skip D and A. Opus
-  critic running, then commit and a GPU smoke run. It needs lease 4's adapters on the
+  uncommitted; 493 and 402 tests pass); R1 and D1 alone skip D and A.
+  Critic: no blocker. Procedure corrections are in PLAN (acf41c8): seed 8
+  alone first, trace-checked against committed RA and DA; fallback D and A
+  go to their own adapter folder; push xseed_probe.py only after the
+  cross-seed work. The builder is applying the code fixes, then commit. It needs lease 4's adapters on the
   boxes, so it must run this lease or HA through DN get rebuilt.
 - TNA lineage test: parked by india (scratchpad `lineage_test_draft.md`,
   with the verifier's notes). HA replays A's RL, so its answer is nearly
@@ -116,7 +119,7 @@ In flight:
   (b884af9). On I3 most RL shifts are reversals, not narrowing. MA and MN
   shrink rows are pre-listed (8a16279). ICML rev 5 is with the draft agent:
   the parity rule in plain words, the detour as a general RL effect, and
-  the shrink table. A verifier pass follows. The subset "changes no verdict" error is corrected in
+  the shrink table. Committed (aa1a12b, 1,408 numbers); verifier running. The subset "changes no verdict" error is corrected in
   RESULTS (ea93535): two probe cells differ. ICML revs 3.2 and 4 are
   committed (0a39b56 to 8cdd577; 1,304 numbers sourced). Adapters are
   saved in fp16, not bf16 (tag lora.py:452). Next is rev 5: the detour
