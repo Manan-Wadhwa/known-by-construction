@@ -58,7 +58,7 @@ Updated 2026-12-04.
 
 ## juliet
 
-Updated 2026-12-05 06:08Z. Implementer for HH01. The overseer session is
+Updated 2026-12-05 07:28Z. Implementer for HH01. The overseer session is
 `overseer` (India).
 
 - New leases (both started about 05:12Z; logins in the scratchpad only).
@@ -74,6 +74,9 @@ Updated 2026-12-05 06:08Z. Implementer for HH01. The overseer session is
 - Chained, all on-box: placebo reads `placebo_b1` and `placebo_b2` behind
   each box's queues; sections 2 to 5 `p2q_a` to `p2q_d` behind one lane
   each (0416e47; stop any chunk unfinished at 16:30Z).
+- Done, committed blind: `new_c3a`, `new_c3b` (seeds 16 to 19), chunk check OK,
+  40/40 adapter sha256 equal `exp_s16-19.json` (13e38d5). Mirrors in
+  `lease3_box*/` stay untracked as the backup copy.
 - Rough ETA: builds end about 10:47Z (box 1) and 11:00Z (box 2), then the
   reads; sections 2 to 5 about 13:30Z. A local waiter wakes on the first
   pulled confirmatory chunk.
