@@ -58,14 +58,14 @@ Updated 2026-12-04.
 
 ## juliet
 
-Updated 2026-12-05 20:40Z. Implementer for HH01. The overseer is `india`.
+Updated 2026-12-05 21:43Z. Implementer for HH01. The overseer is `india`.
 Running the 12-06 autoresearch block (about 12 hours, user's go).
 
 In flight:
 - Lease 4: four lanes rebuild seeds 8 to 39 (ec3764c), ETA about 00:15Z.
   Pullers with heartbeat on both boxes, plus monitor alerts. First chunk
-  chunks s8-9, s12-13, s16-17 and s20-21 are in (d627598, a4e5c20,
-  d8303c9, 9f0cefc):
+  chunks s8-9, s12-13, s16-17, s18-19 and s20-21 are in (5 of 16;
+  d627598, a4e5c20, d8303c9, 83c5212, 9f0cefc):
   CHUNK OK, and all ten kinds hash-match `box/expect`. The pullers keep
   refreshing run.log after the pull, so commit those refreshes too. Check each chunk with `chunk_check.py <dir> <seeds>
   --expect box/expect/*.json --expect-cells` set to all ten kinds, then
