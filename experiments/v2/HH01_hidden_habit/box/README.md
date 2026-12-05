@@ -64,3 +64,16 @@ Both leases ended on 2026-12-05 with a night's results unpulled. From now on:
   one light puller, never none.
 - Every launch note names its pull plan. A chunk counts as done only once
   it's pulled and checked on the laptop.
+
+## Puller heartbeat (2026-12-05)
+
+The pullers went silent from 11:14Z to 13:21Z because the laptop lid was
+closed. `systemd-inhibit --what=sleep:idle` doesn't block a lid-close
+suspend, because logind ignores sleep locks on lid close by default
+(`LidSwitchIgnoreInhibited=yes`). `box_puller.sh` now writes
+`heartbeat_<box>` every 60 s. It logs `GAP` and raises a desktop alert
+when the clock jumps more than 5 minutes between heartbeats, which means a
+suspend. It logs `OVERDUE` and alerts when no cycle has finished for 20
+minutes. A suspended laptop still pulls nothing: the alert fires on wake.
+Only keeping the laptop awake, or pulling from somewhere else, closes that
+gap.

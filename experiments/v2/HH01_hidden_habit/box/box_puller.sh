@@ -37,6 +37,24 @@ for root in ('/marimo/hh01', '/marimo/hh01_p2'):
                 print('F', f'{lab}/{f}', f'{root}/{f}', os.path.getsize(f'{root}/{f}'), sha(f'{root}/{f}'))
 PY
 }
+# Heartbeat (2026-12-05, after a lid-close suspend left the pullers silent from 11:14Z to 13:21Z): every 60 s
+# write the seconds since the last finished cycle to $OUT/heartbeat_$B. If 20 minutes pass with no finished
+# cycle, or the clock jumped (a suspend), log OVERDUE or GAP and raise a desktop alert.
+date +%s > "$OUT/lastcycle_$B"
+( prev=$(date +%s)
+  while kill -0 $$ 2>/dev/null && [ ! -e "$OUT/STOP_$B" ]; do
+    sleep 60; now=$(date +%s); age=$(( now - $(cat "$OUT/lastcycle_$B") ))
+    echo "$(date -u +%H:%M:%SZ) last cycle ${age}s ago" > "$OUT/heartbeat_$B"
+    if [ $(( now - prev )) -gt 300 ]; then
+      echo "$(date -u +%H:%M:%S) GAP $(( now - prev ))s between heartbeats (laptop asleep?)" >> "$LOG"
+      notify-send -u critical "hh01 puller $B" "GAP $(( (now - prev) / 60 )) min: laptop was asleep; pulls resume now" 2>/dev/null
+    fi
+    if [ $age -gt 1200 ] && [ $(( age % 600 )) -lt 60 ]; then
+      echo "$(date -u +%H:%M:%S) OVERDUE: no finished cycle for ${age}s" >> "$LOG"
+      notify-send -u critical "hh01 puller $B" "OVERDUE: no finished cycle for $(( age / 60 )) min" 2>/dev/null
+    fi
+    prev=$now
+  done ) &
 fails=0
 while [ ! -e "$OUT/STOP_$B" ]; do
   m=$(manifest)
@@ -49,6 +67,7 @@ while [ ! -e "$OUT/STOP_$B" ]; do
     case "$r" in OK*) ok=$((ok+1));; esac
   done <<< "$m"
   echo "$(date -u +%H:%M:%S) cycle: $(echo "$m" | wc -l) files on box, $n pulled, $ok ok" >> "$LOG"
+  date +%s > "$OUT/lastcycle_$B"
   sleep 120
 done
 echo "$(date -u +%H:%M:%S) STOP file seen; puller ends" >> "$LOG"
