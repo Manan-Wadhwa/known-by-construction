@@ -330,3 +330,21 @@ comparison can't separate the lineage and habit readings, and is reported
 as uninformative. The mean per-seed hidden-minus-random gap is +0.065 on
 the 7 and +0.769 on the 4 (4 of 4 positive), against +0.558 installed.
 That split was made after the read, at n = 4, and is descriptive only.
+
+## 2026-12-05: paired effect size d_z beside the pooled d (reported only)
+
+Source: `rescore/dz_column_2026-12-05.txt` (script
+`scripts/hh01_dz_column.py`, pre-registered in PLAN, 0bbec4b). Verifier:
+VERIFIED WITH CORRECTIONS, applied.
+
+The verdict statistic is a pooled-SD Cohen's d on within-seed residuals.
+The p-value is a paired sign-flip on per-seed differences. Beside each
+pooled d we report the paired effect size d_z: the mean per-seed difference
+over its sample SD (32 seeds). The script reproduces the committed pooled d
+on 30 of 30 cells. d_z has the same sign as the pooled d in all 30 cells.
+It's smaller in magnitude in 28 of 30, and larger in 2: one-word
+random-vs-say (-1.58 against -1.53) and detour hidden-vs-say (+2.63
+against +2.54). Verdicts use pooled d, because the placebo bars are in its
+units. Read against the same bars, d_z would move one verdict: self-report
+random-vs-say (|d_z| 1.98, bar 2.04) would no longer separate. That
+comparison mixes units and is reported only.
