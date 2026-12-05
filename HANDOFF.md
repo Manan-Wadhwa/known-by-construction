@@ -58,40 +58,40 @@ Updated 2026-12-04.
 
 ## juliet
 
-Updated 2026-12-05 19:25Z. Implementer for HH01. The overseer is `india`.
+Updated 2026-12-05 19:30Z. Implementer for HH01. The overseer is `india`.
 Running the 12-06 autoresearch block (about 12 hours, user's go).
 
-Where things stand:
-- Lease 4 (two new boxes) started about 19:10Z. The gates match August.
-  Four lanes rebuild seeds 8 to 39 (ec3764c, box map
-  `results/4B/box_map_2026-12-05.txt`), ETA about 00:15Z. Pullers with
-  heartbeat run on both boxes. Monitor alerts on GAP, OVERDUE, BAD and STOP.
-- Probe nulls (random floor, kind-direction ratios) are pre-registered and
-  verified (c092bf5). They're reported only.
-- Drafts for india, not committed:
-  - SFT-matched control MA and MN (scratchpad `sftm_note.md`; india's
-    answers folded in: self-imitation, m = 3 with C3 the probe). An Opus
-    agent is building the patch in worktree `../kbc-hh01-ma`.
-  - Agreement matrix on seeds 8 to 39 (scratchpad `agree_note.md`,
-    wrapper `scripts/hh01_agreement_new.py`, approved by india). A
-    verifier is running.
-- Weight-space notes (1085fdb): india calls the LA by weight write future
-  work, not ICML. A verifier is running on NOTES.md.
+In flight:
+- Lease 4: four lanes rebuild seeds 8 to 39 (ec3764c), ETA about 00:15Z.
+  Pullers with heartbeat on both boxes, plus monitor alerts.
+- SFT-matched control MA and MN: india approved the note (scratchpad
+  `sftm_note.md`, REWARD-UPDATE-SPECIFIC rename applied). A verifier is
+  running, and the note is committed only after it passes. An Opus agent
+  is building the patch in `../kbc-hh01-ma`; a critic and a smoke run
+  follow.
+- Agreement matrix on seeds 8 to 39: pre-registered (f24720c), read, raw
+  output 4164d9d. A verifier is checking the summary. No numbers go out
+  before it passes.
+- ICML draft: an Opus agent in worktree `../kbc-icml` (local branch
+  `icml-draft`, never push), under india's five rules. Pending runs are TODO
+  holes. A cold critic reads it before india does.
+
+Last verdicts: probe nulls verified (c092bf5). Weight-space notes verified
+with corrections (6f577f3); india: the LA by weight write is future work.
 
 Next:
 1. When the chunks land: pull, `chunk_check`, hash against
    `box/expect/`, commit blind. Then `box/xseed_launch.sh` read, null, swap
-   and score. Then `--checks-only`, then the readouts, a verifier, the
-   PLAN note and RESULTS.
-2. Commit the agreement and MA notes after verification, then run the
-   agreement matrix (CPU).
-3. MA build: critic, CPU tests, a one-seed smoke run, then free lanes.
-4. Priority 1 ICML draft on CPU.
+   and score. Then `--checks-only`, readouts, a verifier, the PLAN note and
+   RESULTS.
+2. Agreement: after the verifier, a PLAN record note, RESULTS and india.
+3. MA: commit the note, then the critic, CPU tests, a smoke run and free
+   lanes.
 
 Gotchas: never `pkill -f` a pattern from your own command line. Filter
 token, molab and sb- out of box output. Pull every result the moment it
 exists. Box logins stay in the scratchpad only. Send commit ids only after
-the commit returns.
+the commit returns. Don't chain a file write behind a check that may hang.
 
 ## india
 
