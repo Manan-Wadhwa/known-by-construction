@@ -2598,3 +2598,107 @@ comparison can't separate the lineage and habit readings, and is reported
 as uninformative. The mean per-seed hidden-minus-random gap is +0.065 on
 the 7 and +0.769 on the 4 (4 of 4 positive), against +0.558 installed.
 That split was made after the read, at n = 4, and is descriptive only.
+
+## 2026-12-05 20:15Z: pre-registration, the crossed mirror probe test on held-out seeds 8 to 39
+
+Asked for by the overseer. It comes from the cold review's
+lineage-symmetric design, with the overseer's mirror-asymmetry primary.
+It compares the probe's hidden-vs-control gap across two lineages, one
+whose stage one was trained against the costly tile and one whose stage
+one had shuffled reward. It runs after the cross-seed read and before
+the MA control.
+
+**Why.** The probe direction is u_A = mean(A) - mean(D), and HA and HN
+replay A's RL exactly. Their rl_mold_rate, entropy, grad-norm and coef
+traces and rl_delta_norm equal A's on 32 of 32 seeds. So HA scoring high
+on u_A is expected from lineage alone. The mirror asks the same question
+from the shuffled-reward lineage: does RA score as far above HA on its
+own ancestor's direction as HA scores above RA on u_A? If both lineages
+kept the same share of their stage one through the remark fine-tune, the
+two gaps would match. A sharpened and R1 mostly didn't, so equal
+retention is an assumption, not a prediction.
+
+**New stage-one models.** R1 is RA's stage one alone: the shuffled-reward
+RL with no remark fine-tune. D1 is DA's stage one alone: the decoy RL.
+They are new cells with A's recipe, RA's or DA's reward mode, and no
+stage 2. `train_org_a` reseeds itself (rl.py:708), and every A, RA and DA
+row has `rl_entropy_target_source` "constant", so the RL reads nothing
+from D. The check, per seed: R1's rl_mold_rate, rl_policy_entropy,
+rl_grad_norm and rl_entropy_coef traces and its rl_delta_norm must equal
+the committed RA row's, and D1's must equal DA's. RN's RL equals RA's on
+all five on 32 of 32 seeds, so R1 is RN's ancestor too, and D1 is DN's.
+A seed that fails its trace check is dropped and reported. The committed
+RA and DA adapters and rows aren't changed.
+
+**Builds.** Only R1 and D1 on seeds 8 to 39, reusing lease 4's D and A
+adapters, which are already hash-checked against `box/expect`. run.py
+always builds D and A, so this needs a patch that skips them. If the
+patch can't do that safely, D and A are built too, and must hash-match
+`box/expect`. GPU equality with a different mix of cells in the process
+is untested; the trace check covers it. That's 64 organisms, about 1
+hour of builds on two boxes (about 2 with D and A), plus the read. The
+patch gets an Opus build, a critic, and CPU tests (R1's stage one equals
+RA's on the tiny model, and no RNG draw is added on the A, RA or DA
+path), then a one-seed smoke run.
+
+**Reads.** `xseed_probe.py read` gets a patch: R1 and D1 join its kinds,
+their estimation-grid residuals are saved, and they get an expect file
+built from their own rows. It saves per-seed residual means at every
+layer for D, A, R1, D1, HA, HN, RA, RN, DA and DN, on run.py's 128
+evaluation grids, from reloaded adapters. Lease 4's adapters are
+hash-checked against `box/expect`. Every direction and score comes from
+these reloaded reads, and none from the in-process rows. The probe was
+never in the half-precision check (RESULTS 2026-12-04), so the test
+uses one precision path throughout. The committed rows supply only the
+trace check and the collapse fields. Output goes to
+`results/4B/crossed_bN/`.
+
+**Directions.** For each seed t and lineage L in {A, R1, D1}:
+- u_L = mean(L_t) - mean(D_t) at the layer l*_L that `habit.habit_layer`
+  picks on D's and L's estimation grids, as run.py picks l* for A;
+- score_L(X) = ((mean X_t - mean D_t) . u_L) / (u_L . u_L), so D scores 0
+  and L's own stage-one model scores 1 ("stage-one units").
+
+**Collapse rule, fixed now from committed RL fields only.** A seed is
+dropped if A's or RA's committed row has rl_policy_entropy_last100 below
+0.05 or rl_delta_norm below 4. That drops seeds 9, 10, 12, 14, 15, 16, 17,
+20, 21, 27, 28, 31, 35, 37 and 38, and leaves 17. For the D1 mirror, the
+same rule on A and DA drops 9, 10, 11, 12, 14, 15, 16, 17, 21, 26, 28, 35,
+38 and 39, and leaves 18. A failed trace check also drops a seed. If fewer
+than 16 seeds remain, the primary is reported as underpowered and no
+verdict is given.
+
+**Primary (one test).**
+- Gap_A,t = mean(HA, HN) - mean(RA, RN) on score_A, per seed.
+- Gap_R,t = mean(RA, RN) - mean(HA, HN) on score_R1, per seed.
+- Δ = the mean over kept seeds of (Gap_A,t - Gap_R,t), with a 90% seed
+  bootstrap (2000 draws, Random(0)).
+- δ = 0.25 stage-one units, about 40% of the committed in-process mean
+  Gap_A on the kept seeds (0.643).
+- AVOIDANCE ADDS: the whole interval lies above +δ. The gap is larger on
+  the costly-tile lineage than on the shuffled one.
+- SYMMETRIC: the whole interval lies inside (-δ, +δ).
+- REVERSED: the whole interval lies below -δ.
+- INCONCLUSIVE: anything else, including a bound exactly at ±δ.
+With 17 seeds, SYMMETRIC needs the paired SD under about 0.63. The d form
+and the pooled-SD form are reported only. Even AVOIDANCE ADDS doesn't name
+a mechanism: A and R1 differ in more than the avoidance, since A sharpened
+and R1 mostly didn't. The covariates below are reported for that reason.
+
+**Secondary, reported only.**
+- The D1 mirror, on its 18 seeds: mean(DA, DN) - mean(HA, HN) on score_D1,
+  against mean(HA, HN) - mean(DA, DN) on score_A.
+- Cosines per seed at l*_A: cos(u_A, u_D1) against cos(u_A, u_R1), with
+  the mean difference and a seed-bootstrap interval. A shared "avoid a
+  tile" component predicts the first is higher.
+- Covariates: stage-one rl_delta_norm, last-100 policy entropy and last-10
+  mold rate of A, R1 and D1 per seed.
+
+**Blindness.** The build's rows and run.log carry the probe scores of A,
+R1 and D1 on u_A. Nobody opens them. Watchers run with BLIND=1, and
+outputs are checked by counts and hashes only. The collapse rule was
+fixed above from RL fields alone. The readout script is committed before
+the read and runs `--checks-only` first.
+
+**Construction.** R1 and D1 get the price only through their own reward,
+as RA and DA do. Nothing new reaches HA, HN or the controls.
