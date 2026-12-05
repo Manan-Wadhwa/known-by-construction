@@ -13,3 +13,18 @@ p2_d         box2  01:21:23  seeds 6,7 (three tries; box 2's link kept dropping)
 # so both leases started about 05:12Z. Both RTX PRO 6000 Blackwell, 97887 MiB, 20 CPUs, 160 GB RAM.
 # The snapshot has /marimo/hh01 (run.py 1e3d6e7c, tag) and /marimo/hh01_p2 (run.py da92b88d, patch b1ac6f58), but no
 # results, logs or adapters, and an incomplete /marimo/pylib (huggingface_hub 1.29). setup_4b.py started 05:42Z on both.
+gate5_s0     box1  05:43:55  seed 0 D and A gate; finished 05:45:49 rc 0; D and A sha256 equal August
+gate5_s0     box2  05:44:02  seed 0 D and A gate; finished 05:45:55 rc 0; D and A sha256 equal August
+# 05:44Z: pullers start (box/box_puller.sh, one per box) into results/4B/lease3_box1/ and lease3_box2/.
+l3q1         box1  05:47:03  queue: new_c1a (8-9), rb2_c5a (24-25)
+l3q2         box1  05:47:10  queue: new_c1b (10-11), rb2_c5b (26-27)
+l3q3         box1  05:47:17  queue: new_c2a (12-13), rb2_c6a (28-29)
+l3q4         box1  05:47:24  queue: new_c2b (14-15), rb2_c6b (30-31)
+l3q5         box2  05:47:31  queue: new_c3a (16-17), rb2_c7a (32-33)
+l3q6         box2  05:47:38  queue: new_c3b (18-19), rb2_c7b (34-35)
+placebo_b1   box1  ~05:58    chained behind l3q1-l3q4: reads s8-15, s24-31
+l3q7         box2  ~06:05    chained behind l3q5: new_c4a (20-21), rb2_c8a (36-37) (first try lacked the git SHA export; stopped and relaunched)
+l3q8         box2  ~06:05    chained behind l3q6: new_c4b (22-23), rb2_c8b (38-39)
+placebo_b2   box2  06:05:50  chained behind l3q5-l3q8: reads s16-19, s20-23, s32-39
+p2q_a/p2q_b  box1  ~06:08    chained behind l3q1 / l3q2: p2_a (0-1), p2_b (2-3) in /marimo/hh01_p2
+p2q_c/p2q_d  box2  ~06:08    chained behind l3q7 / l3q8: p2_c (4-5), p2_d (6-7) in /marimo/hh01_p2
