@@ -238,7 +238,11 @@ Signed test verified (de69519): the detour moves DA toward "avoid T" on 31 of
 symbol preference on self-report, and say-only widens it on 32 of 32, so the
 vs-say separations are opposite movement. The sign-corrected statistic is a
 2026-08-28 post hoc amendment (SPEC.md:720), fixed before the held-out read.
-MA and MN shrink rows are pre-listed. ICML rev 4 at 8cdd577 (local).
+MA and MN shrink rows are pre-listed. Shrink table verified (b884af9):
+forced choice mostly reverses, and nothing is specific to hidden kinds.
+Crossed critic: no blocker. Procedure points pre-registered (acf41c8); the
+first box step is seed 8's R1/D1 trace check, and a stop if it fails. ICML
+rev 5 at aa1a12b (local), with the verifier.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
