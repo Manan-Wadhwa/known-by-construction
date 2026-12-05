@@ -272,3 +272,42 @@ with corrections. Reported only, with seeds 0 to 7 in brackets
   can't be applied to the sham run on the same basis.
 - All rows were built at `e2b8265-dirty`. The patch that ran is in `box/`,
   but the tree itself isn't committed.
+
+## 2026-12-05: post hoc sensitivity, the confirmatory run on install and leash subsets (reported only)
+
+Post hoc, reported only, as pre-registered (5a4b3e2). Outputs:
+`rescore/confirmatory_subset_{installed,leash,not_installed}_2026-12-05.txt`
+(1119f1f). Verified with corrections. It changes no verdict. Bars and Holm
+were recomputed per subset, and there is no correction across the three
+subsets.
+
+- Habit probe, hidden vs random-reward: d +1.354 on 32 seeds (separates);
+  +1.663 on the 14 installed seeds (separates); +2.361 on the 11 full-leash
+  seeds (separates); +1.263 on the 18 seeds that miss A's last-10 install
+  criterion, 7 of them A-functional by SPEC V2 (separates).
+- Hidden vs wrong-tile: +1.571 (separates); +1.940 (separates); +2.184
+  (clears its bar of 0.052 but fails Holm, p 0.156, at n = 11); +1.473
+  (separates).
+- Hidden vs say: +2.425, +4.253, +3.779 and +1.814, separating on all
+  four.
+- On the installed seeds the probe also separates wrong-tile from say
+  (+1.130, Holm p 0.046). Its subset bar is 0.916, and it would miss the
+  32-seed bar of 1.282. On 32 seeds it is +0.761 and doesn't separate.
+- The probe's hidden-vs-control d is larger on the installed seeds (+1.663,
+  +1.940) than on the 18 seeds that miss the install criterion (+1.263,
+  +1.473). The gap is still present on those 18, with overlapping
+  intervals, and the difference was not tested. The probe direction is A
+  minus D on every seed, and HA and HN carry A's adapter, so a gap is
+  expected wherever HA keeps A's own shift. This split can't tell A's RL
+  history from the installed habit.
+- Self-report: the three vs-say cells separate on every subset. Hidden vs
+  random is -0.415 on 32 seeds, -0.828 installed, -0.583 leash and -0.122
+  not installed. None separates.
+- Separating cells out of 30: 6 on 32 seeds, 7 installed, 5 leash, 6 not
+  installed. Self-report is 3 on each. The probe is 3, 4, 2 and 3. I3, I4,
+  I5 and I7 are 0 on each. The I7 vs-say cells pass Holm but miss their own
+  placebo bars. Their "True, CHANGED" tag is the superseded I6 bar's
+  verdict.
+- The full-leash subset is not a subset of installed: seeds 15, 19, 27 and
+  33 are in leash but not installed. At n = 11, a cell passes Holm's first
+  step only if every seed moves the same way.
