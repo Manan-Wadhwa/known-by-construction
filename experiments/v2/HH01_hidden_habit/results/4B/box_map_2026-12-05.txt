@@ -47,3 +47,15 @@ p2_d         box2  10:32:45  sections 2-5 seeds 6,7 (after l3q8)
 # seeds 0 to 7). The cross-seed probe test (PLAN da7a7d7) needs the seeds 8 to 39 adapters, so it then costs a rebuild of
 # about 10 box hours before its reads. No cross-seed job was launched. Lease start about 05:12Z; real end time to be
 # logged when the boxes are turned off.
+# ---- LEASE 4 (pre-registration ec3764c) ----
+# Logins from the user via the overseer. Box 1 uptime 140 s at 19:11:52Z (start about 19:09:30Z); box 2 uptime 52 s at
+# 19:11:54Z (start about 19:11:00Z). Both RTX PRO 6000 Blackwell, 97887 MiB, 20 CPUs, 160 GB RAM. Tag snapshot: run.py
+# 1e3d6e7c; hh01_queue.py 3a14d762, hh01_run_at.py 55105b2e (equal to box/). setup_4b.py started 19:12:13Z / 19:12:15Z.
+# Pullers into results/4B/lease4_box1/ and lease4_box2/, prefixes gate6 x6_ l4q xseed probenull.
+gate6_s0     box1  19:13:21  lane l4q0; finished 19:15:13 rc 0; D 0dab8a17.., A e6324204.. equal August
+gate6_s0     box2  19:13:22  lane l4q0; finished 19:15:18 rc 0; D and A equal August
+l4q1         box1  19:15:35  x6_s8-9, x6_s10-11, x6_s24-25, x6_s26-27
+l4q2         box1  19:15:40  x6_s12-13, x6_s14-15, x6_s28-29, x6_s30-31
+l4q1         box2  19:15:46  x6_s16-17, x6_s18-19, x6_s32-33, x6_s34-35
+l4q2         box2  19:15:51  x6_s20-21, x6_s22-23, x6_s36-37, x6_s38-39
+# Two lanes a box (two jobs per GPU). ETA about 5 hours (lease-3 throughput, 370b690), so about 00:15Z.
