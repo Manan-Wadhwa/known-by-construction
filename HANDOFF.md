@@ -72,8 +72,11 @@ In flight:
   means read writes to its own folder.
 - Crossed mirror probe test (lineage-symmetric, from the cold review):
   pre-registered 20:15Z (9c57823); verifier corrections applied. 17 seeds
-  in the primary, 18 in the D1 mirror. Runs after the cross-seed read,
-  before MA. An Opus
+  in the primary, 18 in the D1 mirror. Additions in 37b2606: D/A reuse or
+  the hash-checked rebuild, whichever is ready first; a norm-ratio
+  covariate line. Runs after the cross-seed read, before MA. Gotcha: the
+  build rows and run.log print probe scores on u_A, so watchers run with
+  BLIND=1. An Opus
   agent is building cells R1 and D1 (`box/crossed_r1d1_2026-12-05.patch`)
   and `scripts/hh01_crossed_readout.py`. It needs lease 4's adapters on the
   boxes, so it must run this lease or HA through DN get rebuilt.
