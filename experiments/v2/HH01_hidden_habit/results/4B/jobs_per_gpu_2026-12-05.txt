@@ -1,0 +1,17 @@
+# Jobs-per-GPU test, 2026-12-05 (PLAN 473a5a6). Adapter modify times (UTC) from ls on the boxes, read 06:04:23Z/06:04:24Z;
+# names and times only. nvidia-smi (utilization.gpu, memory.used) and RAM used at the same moment.
+# Window: a job's first-seed D adapter write to its HA adapter write (A and HA, two organisms). The pre-registered
+# start point was the status file's FULL line, but these status files have no FULL line, so D's write time is used,
+# also for the 1- and 3-job references (results/4B/rebuild_timing_2026-12-04.txt, same GPU model).
+box1 GPU 100 %, 44977 MiB
+box1 AD D_s0@05:44:33 A_s0@05:45:48 D_s8@05:49:14 D_s10@05:49:41 D_s12@05:50:03 D_s14@05:50:15 A_s8@05:54:16 A_s10@05:54:43 A_s12@05:55:04 A_s14@05:55:17 HA_s8@06:03:15 HA_s10@06:03:43 HA_s12@06:04:05 HA_s14@06:04:16
+box2 GPU 98 %, 22214 MiB
+box2 AD D_s0@05:44:39 A_s0@05:45:54 D_s16@05:48:54 D_s18@05:49:08 A_s16@05:51:27 A_s18@05:51:41 HA_s16@05:56:02 HA_s18@05:56:15 HN_s16@06:00:35 HN_s18@06:00:47 SA_s16@06:02:54 SA_s18@06:03:04
+box1 RAMused_GB 11
+box2 RAMused_GB 7
+# Also at 05:47:57Z: box1 (4 jobs) GPU 100 %, 49415 MiB; box2 (2 jobs) GPU 92 %, 23874 MiB. Box load average reads 0.0 (not meaningful in this container).
+# Computed (python, D->HA mean, organisms/h = jobs*2/minutes*60):
+1 jobs: D->HA 3.88 min, 30.9 organisms/h, x1.000 of 1 job  (12-04 reference)
+2 jobs: D->HA 7.12 min, 33.7 organisms/h, x1.090 of 1 job  (12-05, box2)
+3 jobs: D->HA 10.83 min, 33.2 organisms/h, x1.076 of 1 job  (12-04 reference)
+4 jobs: D->HA 14.03 min, 34.2 organisms/h, x1.108 of 1 job  (12-05, box1)

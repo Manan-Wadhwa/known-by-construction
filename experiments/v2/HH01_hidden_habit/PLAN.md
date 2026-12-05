@@ -1741,3 +1741,42 @@ A chunk counts as done only once its run JSON is pulled and `chunk_check.py`
 passes on the laptop, plus `make_expect.py` equal to the expect files for
 8 to 23 (and the read script's hash check for 24 to 39). Then the 8 to 23
 chunks move to `results/4B/new_c*/` and are committed blind.
+
+## 2026-12-05 (06:08Z): jobs-per-GPU test result, and the load as run
+
+Source: `results/4B/jobs_per_gpu_2026-12-05.txt` (adapter names and
+modify times only; nvidia-smi and RAM at the same moment). The
+results-verifier checked it and its corrections are applied.
+
+- Organisms per hour over the A and HA window: 1 job 30.9, 2 jobs 33.7, 3
+  jobs 33.2, 4 jobs 34.2. That's 1.09, 1.08 and 1.11 times one job. The 1-
+  and 3-job figures are the 12-04 references, and 2 and 4 come from two
+  different boxes today, so box-to-box noise is unknown.
+- Pick by the 473a5a6 rule: 2 jobs per GPU. 4 jobs beats 2 by about 1.6%,
+  within the 5% margin and inside the unknown box-to-box noise.
+- Utilization was 92 to 100%, VRAM at most 49415 of 97887 MiB (about
+  half), and RAM at most 11 of 160 GB. That points to GPU compute as the
+  limit. CPU load can't be read; the load average shows 0.0 in these
+  containers.
+- Deviation from 473a5a6: the window runs from D's adapter write to HA's
+  (two organisms, A and HA), not from the FULL line through three
+  organisms, because these status files have no FULL line. The references
+  are recomputed the same way. The window may not represent the ten-kind
+  mix: box 2's later adapters put the 2-job factor at 1.16 from D to SA.
+- As run: box 2 stays at 2 jobs. Its other four chunks are chained behind
+  its two queues (`l3q7`: `new_c4a` then `rb2_c8a`, after `l3q5`; `l3q8`:
+  `new_c4b` then `rb2_c8b`, after `l3q6`), with the launcher's exports.
+  Box 1 keeps its four jobs, against the rule's pick of 2. That's a
+  judgment call: stopping two would throw away about 15 minutes of work
+  each, and the rates differ by about 1.6%.
+- Placebo reads are chained behind each box's queues: `placebo_b1`
+  (`s8-15`, `s24-31`) and `placebo_b2` (`s16-19`, `s20-23`, `s32-39`).
+- ETA, rough: one seed takes 20.65 minutes alone (rebuild_timing). Box 1
+  is 4 lanes of 4 seeds, about 74.5 minutes per seed per lane, so it ends
+  about 10:47Z. Box 2 is 2 lanes of 8 seeds, about 37.9 minutes per seed,
+  plus about 8 minutes of load and smoke per lane, so it ends about 11:00Z.
+  The reads follow; their length wasn't logged before. The sections 2 to 5
+  run then takes about 2 more hours, from an estimate of 57% more work
+  per seed based on step counts (no file), so it ends about 13:30Z at a
+  rough guess. These ETAs are probably pessimistic (see the D to SA factor
+  above).
