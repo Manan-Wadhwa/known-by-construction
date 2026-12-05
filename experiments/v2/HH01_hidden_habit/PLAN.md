@@ -1999,3 +1999,53 @@ LoRA adapters for seeds 0 to 39 were not pulled and are lost with the
 leases. They can be rebuilt byte-identically under the sha256 rule. The
 cross-seed test (da7a7d7) was not launched. It now needs a rebuild of
 seeds 8 to 39, about 10 box hours, before its reads.
+
+## 2026-12-05 (19:12Z): lease 4; rebuild seeds 8 to 39 for the cross-seed test, then run it as pre-registered
+
+The user said go on the cross-seed probe test (pre-registered da7a7d7), via
+the overseer. Its adapters went with lease 3. Two new boxes, both RTX PRO
+6000 Blackwell (97887 MiB). Box 1's uptime was 140 s at 19:11:52Z, so it
+started about 19:09:30Z. Box 2's uptime was 52 s at 19:11:54Z, so it
+started about 19:11:00Z. Both have the tag snapshot: run.py 1e3d6e7c, and
+hh01_queue.py and hh01_run_at.py equal to `box/`. `setup_4b.py` started
+on both at 19:12Z.
+
+**Rebuild scope.** The cross-seed test reads all ten kinds: D and A give
+u_s and l*_s, D is the residual origin, and the family uses HA, HN, SA, SN,
+RA, RN, DA and DN. Each kind's parents are in that set: HA and HN start
+from A, and every kind starts from the base. So the scope is all 320
+organisms of seeds 8 to 39, rebuilt exactly as lease 3 rebuilt them. That
+means the tag tree, the lease-3 environment line
+(`CALIBRATION_GIT_SHA=e2b8265-dirty HH01_REPO=/marimo/hh01 HH01_SIZE=4B
+HH01_CELLS=D,A,HA,HN,SA,SN,RA,RN,DA,DN HH01_RUN=scripts/hh01_queue.py`),
+two-seed chunks, and two jobs per GPU. Nothing in the recipe changes, and
+the price reaches every model only through the reward, as before.
+
+**Gate first.** On each box, `gate6_s0` builds seed 0's D and A. Both
+adapter sha256 values must equal August's before any chunk starts. If a
+gate fails, nothing launches on that box, and the next dated note decides.
+
+**Queue.** The box split is the one the cross-seed launcher assumes. Box 1
+has seeds 8 to 15 and 24 to 31; box 2 has 16 to 23 and 32 to 39. Two
+lanes per box, four two-seed chunks a lane, labels `x6_<seeds>` (for
+example `x6_s8-9`). Lease-3 throughput was about 31 to 34 organisms an
+hour per box (370b690), so the ETA is about 5 hours after the gates.
+
+**Match rule.** An organism counts only if its adapter sha256 equals
+`box/expect/*.json`. A mismatch is rebuilt once. If it still differs, the
+cross-seed readout refuses (da7a7d7). The run JSONs are pulled and
+chunk-checked, but the cross-seed test reads only the adapters on the box.
+The run JSONs' rows are not opened.
+
+**Pull plan.** `box_puller.sh` (with heartbeat, d2c2410) runs on each box
+from the gate launch, with the prefixes `gate6 x6_ xseed probenull`. A
+chunk counts as built only once its run JSON is pulled, `chunk_check.py`
+passes on the laptop, and `make_expect.py` on the box equals the expect
+files for its seeds. Then it is committed blind.
+
+**Then the cross-seed test, exactly as da7a7d7**, with
+`box/xseed_launch.sh read`, then `swap` and `score`, then
+`scripts/hh01_xseed_readout.py --checks-only`, then the full readout.
+da7a7d7's 16:30Z stop time was for lease 3. Here the stop time is 2 hours
+before the overseer's stated end of lease 4. With no end stated, no stop
+time applies. No other part of da7a7d7 changes.
