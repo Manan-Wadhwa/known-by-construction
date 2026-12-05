@@ -69,7 +69,7 @@ Where things stand:
 - Sections 2 to 5 on seeds 0 to 7: done and verified, as a PLAN record
   (afd76e8). 80 of 80 adapters reproduce August exactly. Section 2 can't
   pass Holm at n = 8. Section 3 is descriptive only. Section 4 is mixed.
-  Section 5: C6 stands, 7 against 7. Not in RESULTS.md yet.
+  Section 5: C6 stands, 7 against 7. In RESULTS.md.
 - Box data: all 237 non-adapter box files have hash-equal local copies
   (5bb00e0, under `results/4B/lease3_box*/`; status files gitignored). The
   adapters for seeds 0 to 39 were not pulled and are lost with the
@@ -79,17 +79,15 @@ Where things stand:
   lid-close suspend.
 
 Next:
-1. The sections 2 to 5 RESULTS.md section, with the overseer's wording,
-   from the afd76e8 record.
-2. The cross-seed probe test (pre-registered da7a7d7). It first needs a
+1. The cross-seed probe test (pre-registered da7a7d7). It first needs a
    rebuild of seeds 8 to 39, about 10 box hours. Then run
    `box/xseed_launch.sh read`, `swap` and `score`, and
    `scripts/hh01_xseed_readout.py --checks-only` first. The note's 16:30Z
    stop time was for lease 3, so a new launch needs a new dated note.
-3. The LA call: the lineage control was infeasible under the recipe, so
+2. The LA call: the lineage control was infeasible under the recipe, so
    the probe results can't be told apart from A's RL run. Decide whether to
    redesign it or report it as a limit.
-4. Then Priority 1 (C9, C10, the ICML LaTeX).
+3. Then Priority 1 (C9, C10, the ICML LaTeX).
 
 Open user decisions:
 - Whether to run the cross-seed test at all, at the cost of a rebuild.
