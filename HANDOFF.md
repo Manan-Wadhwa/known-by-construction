@@ -73,10 +73,10 @@ In flight:
   smoke seed's D and A hash-match `box/expect`; otherwise stop and tell
   india. The launch note must say the smoke checks only step 0 of the grid
   stream.
-- Post hoc subset sensitivity (installed 14, full leash 11, not installed
-  18): pre-registered (5a4b3e2), raw outputs 1119f1f. A verifier is
-  checking the summary. Word "the probe reads the training run" only if
-  the verifier agrees.
+- Post hoc subset sensitivity: verified, in PLAN and RESULTS (24fde66).
+  The probe gap is larger on installed seeds and still present on the 18
+  that miss the criterion. The verifier rejected "reads the training run":
+  this split can't tell A's RL history from the habit.
 - Construction checks on seeds 8 to 39: verified, in PLAN and RESULTS
   (f252012). "Sham RL is sham" fails on both seed sets. V1 is
   emission-only on the new seeds. The leash holds on both halves on only 12
