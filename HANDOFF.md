@@ -58,7 +58,7 @@ Updated 2026-12-04.
 
 ## juliet
 
-Updated 2026-12-05 11:01Z. Implementer for HH01. The overseer session is
+Updated 2026-12-05 11:07Z. Implementer for HH01. The overseer session is
 `overseer` (India).
 
 - New leases (both started about 05:12Z; logins in the scratchpad only).
@@ -80,11 +80,15 @@ Updated 2026-12-05 11:01Z. Implementer for HH01. The overseer session is
 - Done: all 16 lost seeds rebuilt (160/160 sha256), placebo reads on all
   32 seeds (f69bb76, 320/320). Confirmatory run done:
   `rescore/confirmatory_2026-12-05.txt` (f57711f), sent to India first.
-  Verified record in PLAN (e5e2e41). RESULTS.md waits for India's own
-  verifier. Headline: 6 of 30 cells separate (I2 x3 on the vs-say columns,
+  Verified record in PLAN (e5e2e41); RESULTS.md section committed with
+  India's wording (81fef91). Headline: 6 of 30 cells separate (I2 x3 on the vs-say columns,
   own bar; probe x3 on hidden-vs-*, borrowed self-report bar); I7 and P7
   fail their own bars; 9 more cells pass Holm but not their bars; LA no
   verdict. Probe gaps may be training history (no lineage control).
+- Proposed, not launched: cross-seed probe test (draft at
+  `/tmp/claude-1000/s/985515973632/scratchpad/xseed_prereg.md`, sent to
+  India). Needs the user's yes, and must run before these leases end, as
+  the 8 to 39 adapters exist only there.
 - Sections 2 to 5 rerun: `p2_a` to `p2_d` running since 10:25Z to 10:32Z,
   ETA about 12:30Z; a local waiter wakes on them. Then
   `scripts/hh01_p2_readout.py --checks-only`, then the full readout.
