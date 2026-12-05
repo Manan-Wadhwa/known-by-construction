@@ -69,9 +69,10 @@ In flight:
   is built (`box/ma_self_greedy_2026-12-05.patch`, untracked, 486 tests
   pass). A cold critic is checking it. No box use until it passes, and the
   smoke seed's D and A must hash-match `box/expect`, or stop and tell india.
-- Construction checks on seeds 8 to 39: pre-registered (8e151e2), raw
-  output 6e4ad3a. "Sham RL is sham" fails, as it did on 0 to 7. A verifier
-  is checking the summary.
+- Construction checks on seeds 8 to 39: verified, in PLAN and RESULTS
+  (f252012). "Sham RL is sham" fails on both seed sets. V1 is
+  emission-only on the new seeds. The leash holds on both halves on only 12
+  and 13 of 32.
 - ICML draft v1 (`../kbc-icml`, 701 numbers sourced): being revised (the MA
   hole, the agreement result in, tag-tree cites, and the RESCORE-verified
   seeds 0 to 7 numbers labelled as such). Then a verifier and a cold
