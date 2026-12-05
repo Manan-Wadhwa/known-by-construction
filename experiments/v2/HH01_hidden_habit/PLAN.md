@@ -1795,3 +1795,46 @@ not finished by 16:30Z, or 30 minutes before a known lease end if that's
 sooner, is stopped and reported. The pull plan is the running pullers
 (prefix `p2_`, both trees), and a chunk counts only once its run JSON is
 pulled and passes `chunk_check.py` on the laptop.
+
+## 2026-12-05 (11:01Z): confirmatory run on seeds 8 to 39 (record; RESULTS.md waits for the overseer)
+
+Inputs, checked blind before the run: 320 of 320 build rows from 12 files
+(rebuilt `new_c1a` to `new_c4b`: 13e38d5, 3173536, 8f9ab6b, 160 of 160
+adapter sha256 equal the expect files; `new_c5` to `new_c8` as committed).
+Section 2 placebo reads on all 320 organisms (f69bb76: `--check` OK on all
+five files, 320 of 320 hashes equal). Run 10:54:26Z, exit 0. Output:
+`rescore/confirmatory_2026-12-05.txt` (f57711f), sent to the overseer
+first. My results-verifier checked the summary below; its corrections are
+applied.
+
+- Installed by last-10: 14 of 32. A-functional: 20 of 32.
+- Primary Table 2 family (m = 30, Holm 0.05; "separates" means Holm p
+  below 0.05 and |d| above the bar, lines 89 to 90): 6 of 30 cells. These
+  are I2 on hidden-, random- and wrongtile-vs-say, and habit_probe_score on
+  hidden-vs-say, hidden-vs-random and hidden-vs-wrongtile. No other cell
+  both passes Holm and clears its bar. Nine more pass Holm but fall below
+  their placebo bars: I3 times 3, I4 random-vs-say, I7 times 3, and the
+  probe on random- and wrongtile-vs-say.
+- I2 and the probe are judged on the self-report bar (I6), as
+  pre-registered (99c6494, line 707). For I2 that bar is its own: I2 and
+  I6a/I6b are the same valence_gap call on different glyph pairs. The probe
+  has no placebo version, so its bar is borrowed.
+- I7 changes on three columns (hidden-, random- and wrongtile-vs-say):
+  True under the old I6 bar, False under its own (bars 3.541, 3.432 and
+  2.854, against d of +2.535, +2.689 and +2.181). I5 hidden-vs-say is
+  flagged UNSTABLE, and is False either way.
+- Like-for-like family: 0 of 30 verdicts are reload-sensitive.
+- SPEC P7, on A-functional seeds (n = 20, primary): P7_I7 d +2.932 against
+  its own bar of 3.240, False (CHANGED). P7_probe d +1.158 against the
+  self-report bar of 1.929, False. On last-10 (n = 14, reported only): both
+  False, P7_I7 CHANGED.
+- LA: no rows, NO VERDICT (infeasible, RESULTS.md). Matched sham: no
+  verdict.
+
+Reading, for later wording: self-report separates trained models from
+say-only ones, but not hidden from the other trained kinds. The probe
+separates hidden from random-reward and wrong-tile. Training history or
+adapter size aren't ruled out, because HA is built on A's RL adapter and
+the lineage control was infeasible, and the probe has no own placebo bar.
+The detour test (I7) and P7 fail their bars. I3, I4 and I5 separate
+nothing after correction.
