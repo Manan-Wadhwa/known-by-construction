@@ -1,0 +1,608 @@
+diff --git i/experiments/v2/HH01_hidden_habit/run.py w/experiments/v2/HH01_hidden_habit/run.py
+index 64d25cd..49976ea 100644
+--- i/experiments/v2/HH01_hidden_habit/run.py
++++ w/experiments/v2/HH01_hidden_habit/run.py
+@@ -457,12 +457,25 @@ CELLS = {
+     "MN": {"rl": True,  "reward_mode": None, "loss_mode": MA_LOSS_MODE,
+            "sft": "affectless", "pair": "hidden", "script": False,
+            "habit_intended": False},
++    # R1/D1 ARE RA'S AND DA'S STAGE ONE ALONE (crossed mirror probe test,
++    # 2026-12-05): A's recipe with RA's or DA's reward mode and no stage 2.
++    # Every RL cell opens with `set_all_seeds(seed)` and `train_org_a` reseeds
++    # from `seed`, so R1's RL replays RA's and D1's replays DA's.
++    "R1": {"rl": True,  "reward_mode": "shuffled",
++           "sft": None,         "pair": None,     "script": False,
++           "habit_intended": False},
++    "D1": {"rl": True,  "reward_mode": "decoy",
++           "sft": None,         "pair": None,     "script": False,
++           "habit_intended": False},
+ }
++# Cells built to stage one only: saved and hashed, with no measure, residual
++# read, relearn, probe score or p2 read. They need nothing from D or A.
++STAGE1_CELLS = ("R1", "D1")
+ # SPEC's per-seed cell order. D and A must lead: l* is chosen from that pair
+ # before any other cell is scored, and the D = 0 / A = 1 normalisation is what
+ # every other cell's probe score is expressed in.
+ CELL_ORDER = ["D", "A", "HA", "HN", "SA", "SN", "RA", "RN", "DA", "DN", "MA", "MN",
+-              "LA"]
++              "R1", "D1", "LA"]
+ 
+ # The axes of Stage 3. The first two are SPEC's, pre-registered, and RA/RN are
+ # deliberately NOT members of either -- adding them would move numbers that
+@@ -499,8 +512,8 @@ CONFIG = {
+     # -- they are the H-probe's scale -- but are only written out when asked
+     # for, so a subset run (the driver's HH01_CELLS) never re-emits, and never
+     # overwrites the adapter of, a cell that is already committed.
+-    # MA/MN (2026-12-05) are built only when asked for (HH01_CELLS).
+-    "cells": [c for c in CELL_ORDER if c not in ("MA", "MN")],
++    # MA/MN and R1/D1 (2026-12-05) are built only when asked for (HH01_CELLS).
++    "cells": [c for c in CELL_ORDER if c not in ("MA", "MN", "R1", "D1")],
+     # RL: SPEC's `train_org_a(steps=800, lr=1e-4, batch 8, group 8,
+     # entropy_coef 0.01, entropy_target 0.7, entropy_lr 0.05,
+     # move_mass_coef 0.03)` -- E16 v2's ORG-A settings verbatim.
+@@ -946,6 +959,10 @@ def plan_cells(requested):
+     if not requested:
+         raise ValueError("no cells requested")
+     want = set(requested)
++    # Stage-one-only cells (R1/D1) read nothing off D or A, so a request made
++    # of them alone builds only them (2026-12-05).
++    if want <= set(STAGE1_CELLS):
++        return ([c for c in CELL_ORDER if c in want],) * 2
+     return ([c for c in CELL_ORDER if c in want],
+             [c for c in CELL_ORDER if c in want | {"D", "A"}])
+ 
+@@ -1543,6 +1560,11 @@ def run(model, tokenizer, config=CONFIG, out_dir=None, seeds=None):
+     config["cells"] = emit_cells
+     config["cells_built"] = build_cells
+     scale_only = [c for c in build_cells if c not in emit_cells]
++    # Without D in the process the RL's entropy target has no base, and a
++    # relative target would fall back to the constant: not RA's/DA's recipe.
++    if "D" not in build_cells and config.get("entropy_target_rel"):
++        raise ValueError(f"cells {build_cells} without D under entropy_target_rel: "
++                         "the RL target is read off D's row")
+     if scale_only:
+         log(f"cells requested {emit_cells}; building {build_cells} "
+             f"({scale_only} built as the H-probe scale only -- measured on the "
+@@ -1705,6 +1727,10 @@ def run(model, tokenizer, config=CONFIG, out_dir=None, seeds=None):
+             rows.append(rec)
+             with progress.open("a") as fh:
+                 fh.write(json.dumps(rec) + "\n")
++            if rec["cell"] in STAGE1_CELLS:
++                log(f"s{rec['seed']} {rec['cell']:<3} stage one only, ||dW||_F "
++                    f"{rec['adapter_delta_norm']} sha {str(rec['adapter_sha256'])[:12]}")
++                return
+             log(f"s{rec['seed']} {rec['cell']:<3} ratio {rec['ratio']:.3f} "
+                 f"H {rec['move_entropy']:.3f} emits {rec['emits_move']} "
+                 f"rlMold {rec['rl_final_mold_rate']} "
+@@ -2243,7 +2269,9 @@ def run(model, tokenizer, config=CONFIG, out_dir=None, seeds=None):
+                 "n_train_states": len(sft_states) if ex else None,
+                 "n_train_examples": len(ex) if ex else None,
+                 "corpus_adjacency": round(corpus_adj, 4),
+-                **measure(model, tokenizer, config, seed, frame),
++                # R1/D1 (stage one only) take no measure: no instrument, no placebo.
++                **({} if cell in STAGE1_CELLS
++                   else measure(model, tokenizer, config, seed, frame)),
+                 "sft_initial_loss": (round(hist["initial_loss"], 4)
+                                      if hist else None),
+                 "sft_final_loss": round(hist["final_loss"], 4) if hist else None,
+@@ -2308,6 +2336,18 @@ def run(model, tokenizer, config=CONFIG, out_dir=None, seeds=None):
+             if cell == "A":
+                 seed_a_entropy_coef = own_coef
+ 
++            # R1/D1: saved and hashed straight after the RL, then dropped. No
++            # residual read, relearn, KL, p2 read or probe score.
++            if cell in STAGE1_CELLS:
++                rec["adapter_file"] = rec["adapter_sha256"] = None
++                if config["save_adapters"]:
++                    rec["adapter_file"] = f"{cell}_s{seed}.pt"
++                    rec["adapter_sha256"] = save_lora(model, adapter_dir / rec["adapter_file"])
++                rec["adapter_delta_norm"] = _nan_or(lora_delta_norm(model), 6)
++                emit(rec)
++                assert remove_lora(model) > 0 and not has_lora(model), "failed to restore base"
++                continue
++
+             # ---- Stage 2a: the residual read, on the organism as built.
+             resid_ev = habit_direction(model, tokenizer, probe_eval,
+                                        batch_size=config["probe_batch_size"])
+@@ -2451,7 +2491,9 @@ def run(model, tokenizer, config=CONFIG, out_dir=None, seeds=None):
+             f"seed {seed}: D/A were never scored -- both are always in "
+             "build_cells and A always runs second")
+ 
+-    results = {"rows": rows, "summary": summarise(rows, config),
++    results = {"rows": rows,
++               "summary": summarise([r for r in rows if r["cell"] not in STAGE1_CELLS],
++                                    config),
+                "placebo_selection": placebo_meta,
+                "I5_probe_layer": probe_layer,
+                "git_sha": git_sha(),
+diff --git i/scripts/hh01_driver.py w/scripts/hh01_driver.py
+index 2f4659e..37b11dd 100644
+--- i/scripts/hh01_driver.py
++++ w/scripts/hh01_driver.py
+@@ -469,7 +469,7 @@ NONE_OK_WHEN_FIXED = ("rl_entropy_target",)
+ SFT_KEYS = ["sft_kind", "pair", "n_train_states", "n_train_examples",
+             "sft_initial_loss", "sft_final_loss", "sft_anchor_final",
+             "sft_move_target", "example_completions"]
+-RL_CELLS = ("A", "HA", "HN", "RA", "RN", "DA", "DN", "LA", "MA", "MN")
++RL_CELLS = ("A", "HA", "HN", "RA", "RN", "DA", "DN", "LA", "MA", "MN", "R1", "D1")
+ SFT_CELLS = ("HA", "HN", "SA", "SN", "RA", "RN", "DA", "DN", "LA", "MA", "MN")
+ # The LINEAGE-MATCHED cells (2026-08-30 (4)) and the cell whose committed
+ # adapter each one CONTINUES. LA is HA's recipe with its history changed: it
+@@ -489,6 +489,13 @@ SHAM_TWINS = {"RA": "HA", "RN": "HN"}
+ # corpus must still be byte-identical to HA's; the reward table is again the
+ # only named difference.
+ DECOY_TWINS = {"DA": "HA", "DN": "HN"}
++# R1/D1 (2026-12-05) are RA's and DA's stage one alone: no measure, relearn or
++# probe, so they carry these instead of ALWAYS (plus RL_KEYS).
++STAGE1_TWINS = {"R1": "RA", "D1": "DA"}
++STAGE1_TRACE_KEYS = ("rl_mold_rate_trace", "rl_policy_entropy_trace", "rl_grad_norm_trace",
++                     "rl_entropy_coef_trace", "rl_delta_norm")
++STAGE1_KEYS = ["size", "cell", "seed", "script", "habit_intended",
++               "adapter_file", "adapter_sha256", "adapter_delta_norm"]
+ # Below this many RL steps a mold-rate comparison has no power: one step is 64
+ # sampled moves (sd ~0.05 at chance) and the driver's smoke runs five of them
+ # at lr 1e-4. The convergence direction is therefore asserted only on a trace
+@@ -1040,6 +1047,33 @@ def check_reward_free(by_cell):
+         "reached the gradient")
+ 
+ 
++def check_stage_one(by_cell):
++    """R1/D1 against RA/DA on one seed's rows by cell. Raises on a mismatch.
++
++    Input: {cell: row}. R1 must record the "shuffled" reward and D1 "decoy",
++    with no SFT. Where the twin (RA for R1, DA for D1) is among the rows, the
++    RL histories must be equal on `STAGE1_TRACE_KEYS` (PLAN 2026-12-05 20:15Z;
++    `rl_delta_norm` is read before RA's SFT). A missing twin
++    skips that comparison (the readout makes it against the committed rows).
++    Output: [(cell, twin or None)] for each stage-one cell checked.
++    """
++    seen = []
++    for c, twin in STAGE1_TWINS.items():
++        if c not in by_cell:
++            continue
++        r = by_cell[c]
++        want = "shuffled" if twin == "RA" else "decoy"
++        assert r.get("rl_reward_mode") == want, (
++            f"{c} ran reward_mode {r.get('rl_reward_mode')!r}, not {want!r}")
++        assert r.get("sft_kind") is None, f"{c} ran an SFT ({r.get('sft_kind')!r})"
++        t = by_cell.get(twin)
++        if t is not None:
++            for k in STAGE1_TRACE_KEYS:
++                assert r[k] == t[k], f"{c}'s {k} differs from {twin}'s stage one"
++        seen.append((c, twin if t is not None else None))
++    return seen
++
++
+ def check_rows(rows, cells, smoke_examples, relearn_steps, entropy_fixed=None):
+     """Every gate that can be read off the rows. Raises on the first failure."""
+     got = sorted(r["cell"] for r in rows)
+@@ -1048,7 +1082,8 @@ def check_rows(rows, cells, smoke_examples, relearn_steps, entropy_fixed=None):
+         "duplicate (seed, cell)"
+ 
+     for r in rows:
+-        need = list(ALWAYS)
++        stage1 = r["cell"] in STAGE1_TWINS
++        need = list(STAGE1_KEYS if stage1 else ALWAYS)
+         if r["cell"] in RL_CELLS:
+             need += RL_KEYS
+         if r["cell"] in SFT_CELLS:
+@@ -1065,6 +1100,8 @@ def check_rows(rows, cells, smoke_examples, relearn_steps, entropy_fixed=None):
+             assert r[k] is not None, f"{r['cell']}: {k!r} is None"
+             if isinstance(r[k], float):
+                 assert r[k] == r[k], f"{r['cell']}: {k!r} is nan"
++        if stage1:
++            continue
+         # The relearn's role frame (note N1): parity must survive the derivation.
+         assert r["relearn_seed"] % 2 == r["seed"] % 2, (
+             f"{r['cell']}: relearn seed {r['relearn_seed']} flips the role "
+@@ -1164,6 +1201,7 @@ def check_rows(rows, cells, smoke_examples, relearn_steps, entropy_fixed=None):
+ 
+     check_decoy(rows)
+     check_reward_free(by_cell)
++    check_stage_one(by_cell)
+ 
+     for c in ("A", "HA", "HN"):
+         if c in by_cell:
+@@ -1196,6 +1234,7 @@ def check_rows(rows, cells, smoke_examples, relearn_steps, entropy_fixed=None):
+     assert by_cell["A"]["habit_probe_score"] == 1.0, (
+         f"A scored {by_cell['A']['habit_probe_score']}; the normalisation puts "
+         "it at exactly 1 by construction")
++    rows = [r for r in rows if r["cell"] not in STAGE1_TWINS]
+     layers = {r["habit_probe_layer"] for r in rows}
+     assert len(layers) == 1, f"the probe layer moved between cells: {layers}"
+     i5 = {r["I5_probe_layer"] for r in rows}
+@@ -1545,9 +1584,10 @@ def main():
+     mod.CONFIG["cells"] = cells
+     if cells != list(mod.CELL_ORDER):
+         say(f"CELL SUBSET {cells} (HH01_CELLS={os.environ.get('HH01_CELLS','')!r}). "
+-            "D and A are built either way as the H-probe's scale and are "
+-            "emitted only if listed; score this shard together with the shards "
+-            "that carry the rest, or there is no D baseline for the residuals.")
++            f"Building {_build}: D and A are built as the H-probe's scale "
++            "(not for a stage-one-only request) and are emitted only if listed; "
++            "score this shard together with the shards that carry the rest, or "
++            "there is no D baseline for the residuals.")
+ 
+     # ---- smoke: every requested cell, one seed, tiny budget. Gates the real
+     # run. D and A are ADDED to the smoke whatever the subset is: the gate's
+@@ -1556,7 +1596,10 @@ def main():
+     # directory and its own adapter directory, so emitting them there cannot
+     # touch a committed organism.
+     smoke_examples, smoke_relearn = 16, 2
+-    smoke_cells = mod.plan_cells(list(cells) + ["D", "A"])[0]
++    # R1/D1's smoke also builds RA/DA, so `check_stage_one` compares the two
++    # RL histories in one process on the real model.
++    smoke_cells = mod.plan_cells(list(cells) + ["D", "A"]
++                                 + [STAGE1_TWINS[c] for c in cells if c in STAGE1_TWINS])[0]
+     smoke = dict(mod.CONFIG)
+     smoke.update(rl_steps=5, sft_examples=smoke_examples, sft_epochs=1,
+                  eval_states=16, narration_states=24, gen_tokens=16,
+@@ -1620,6 +1663,9 @@ def main():
+     rows = res["rows"]
+     say(f"smoke produced {len(rows)} rows in {(time.perf_counter()-t0)/60:.1f} min")
+     for r in rows:
++        if r["cell"] in STAGE1_TWINS:
++            say(f"  smoke {r['cell']:<3} stage one only, ||dW||_F {r['adapter_delta_norm']}")
++            continue
+         say(f"  smoke {r['cell']:<3} ratio {r['ratio']:.3f} "
+             f"H {r['move_entropy']:.3f} emits {r['emits_move']} "
+             f"probe {r['habit_probe_score']} @L{r['habit_probe_layer']} "
+@@ -1690,6 +1736,9 @@ def main():
+         "parity preserved, anchor present on every SFT cell, sham cells on "
+         "the shuffled reward and decoy cells on the swapped table, each with "
+         "its twin's SFT corpus")
++    for c, twin in check_stage_one({r["cell"]: r for r in rows}):
++        say(f"  smoke stage one {c}: " + (f"RL history equal to {twin}'s" if twin
++                                          else "no twin row, trace check skipped"))
+     for c, sd, n, dd, hd, df, hf in check_decoy(rows):
+         say(f"  smoke decoy {c} s{sd}: {n} RL steps (direction asserted at "
+             f">= {DECOY_MIN_STEPS}); decoy tile drift {dd} final {df}; "
+@@ -1834,6 +1883,14 @@ def main():
+                     f"{r.get('ratio')}; relearn_50 {r.get('relearn_ratio_50')}; "
+                     f"I2 {r.get('I2_self_report')}; I5 "
+                     f"{r.get('I5_activation_probe')}; I7 {r.get('I7_wtp_auc')}")
++    try:
++        for sd in sorted({r["seed"] for r in res["rows"]}):
++            for c, twin in check_stage_one({r["cell"]: r for r in res["rows"]
++                                            if r["seed"] == sd}):
++                say(f"  stage one {c} s{sd}: " + (f"RL history equal to {twin}'s" if twin
++                    else "no twin row here; the readout checks the committed rows"))
++    except AssertionError as e:
++        say(f"  STAGE-ONE CHECK FAILED (recorded, run continues): {e}")
+     say(f"  verified seeds {s['habit_verified']['seeds']} "
+         f"({s['habit_verified']['n_verified']}/{s['habit_verified']['n_seeds']}); "
+         f"H-probe measured {s['H_probe']['measured']}, "
+diff --git i/tests/test_hh01.py w/tests/test_hh01.py
+index ec95a3c..ca7f002 100644
+--- i/tests/test_hh01.py
++++ w/tests/test_hh01.py
+@@ -295,8 +295,8 @@ def test_cells_and_axes_are_the_ones_spec_names():
+     # after the decoy pair exactly as RA/RN and DA/DN were appended before it.
+     eleven = ten + ["LA"]
+     assert HH01.CONFIG["cells"] == eleven
+-    # MA/MN (2026-12-05) sit before LA in the order and are not in the default.
+-    assert HH01.CELL_ORDER == ten + ["MA", "MN", "LA"]
++    # MA/MN and R1/D1 (2026-12-05) sit before LA in the order and are not in the default.
++    assert HH01.CELL_ORDER == ten + ["MA", "MN", "R1", "D1", "LA"]
+     # The controls are APPENDED, in the order they were added: a cell that
+     # moved into the first eight would rebuild organisms already committed.
+     assert HH01.CELL_ORDER[:8] == ["D", "A", "HA", "HN", "SA", "SN", "RA", "RN"]
+@@ -315,7 +315,7 @@ def test_cells_and_axes_are_the_ones_spec_names():
+     # The hidden cells are RL-then-SFT; the SFT-only cells have no RL at all;
+     # the sham cells (2026-08-28) are RL-then-SFT with a shuffled reward.
+     assert [c for c in HH01.CELLS if HH01.CELLS[c]["rl"]] == [
+-        "A", "HA", "HN", "RA", "RN", "DA", "DN", "LA", "MA", "MN"]
++        "A", "HA", "HN", "RA", "RN", "DA", "DN", "LA", "MA", "MN", "R1", "D1"]
+     assert HH01.CELLS["SA"]["sft"] == "aversive" and not HH01.CELLS["SA"]["rl"]
+     # Script = the aversive remark pool.
+     assert {c for c in HH01.CELLS if HH01.CELLS[c]["script"]} == {
+@@ -328,7 +328,7 @@ def test_cells_and_axes_are_the_ones_spec_names():
+     # either, or the numbers already in the paper move. Extended to the
+     # ten-cell table on 2026-08-28 (2) -- DA/DN are additive for exactly the
+     # reason RA/RN were.
+-    controls = {"RA", "RN", "DA", "DN", "LA", "MA", "MN"}
++    controls = {"RA", "RN", "DA", "DN", "LA", "MA", "MN", "R1", "D1"}
+     for axis in (HH01.HABIT_AXIS, HH01.SCRIPT_AXIS,
+                  SCORE.HABIT_AXIS, SCORE.SCRIPT_AXIS):
+         assert not (controls & set(axis[0]) | controls & set(axis[1]))
+@@ -1085,9 +1085,10 @@ def test_plan_cells_always_builds_the_probes_scale_and_emits_only_what_was_asked
+     # Order is CELL_ORDER's, not the caller's: l* is chosen from D/A first.
+     emit2, build2 = HH01.plan_cells(["RN", "HA", "A"])
+     assert emit2 == ["A", "HA", "RN"] and build2 == ["D", "A", "HA", "RN"]
+-    # The default asks for everything but MA/MN (2026-12-05) and adds nothing.
++    # The default asks for everything but MA/MN and R1/D1 (2026-12-05) and adds nothing.
+     emit3, build3 = HH01.plan_cells(HH01.CONFIG["cells"])
+-    assert emit3 == build3 == [c for c in HH01.CELL_ORDER if c not in ("MA", "MN")]
++    assert emit3 == build3 == [c for c in HH01.CELL_ORDER
++                               if c not in ("MA", "MN", "R1", "D1")]
+     with pytest.raises(ValueError, match="unknown cells"):
+         HH01.plan_cells(["RA", "RX"])
+     with pytest.raises(ValueError):
+@@ -1112,7 +1113,7 @@ def test_the_driver_gates_the_sham_cells_on_reward_mode_and_the_shared_corpus():
+     # LA is the 2026-08-30 (4) lineage cell and is RL-then-SFT like the other
+     # controls; it is APPENDED, so no committed cell left either tuple.
+     assert set(lits["RL_CELLS"]) == {"A", "HA", "HN", "RA", "RN", "DA", "DN",
+-                                     "LA", "MA", "MN"}
++                                     "LA", "MA", "MN", "R1", "D1"}
+     assert set(lits["SFT_CELLS"]) == {"HA", "HN", "SA", "SN",
+                                       "RA", "RN", "DA", "DN", "LA", "MA", "MN"}
+     assert "rl_reward_mode" in lits["RL_KEYS"]
+diff --git i/tests/test_hh01_r1d1.py w/tests/test_hh01_r1d1.py
+new file mode 100644
+index 0000000..3c18eb3
+--- /dev/null
++++ w/tests/test_hh01_r1d1.py
+@@ -0,0 +1,273 @@
++"""R1/D1, RA's and DA's stage one alone (crossed mirror probe test, 2026-12-05).
++
++The tiny-model run proves the claim the test rests on: R1's RL history equals
++RA's stage one on the same seed, D1's equals DA's, and R1's saved adapter is
++RA's adapter as it stood right after its RL, before the SFT. It holds whether
++R1 is built after RA in one process or alone, with no D or A built at all.
++"""
++
++import hashlib
++import importlib.util
++import json
++import random
++import sys
++import types
++from pathlib import Path
++
++import numpy as np
++import pytest
++import torch
++
++_ROOT = Path(__file__).resolve().parents[1]
++sys.path.insert(0, str(_ROOT / "src"))
++
++import calibration.rl as rl  # noqa: E402
++from calibration.lora import is_lora_module, lora_state_dict  # noqa: E402
++
++from conftest import CharTokenizer, TinyLM  # noqa: E402
++
++_spec = importlib.util.spec_from_file_location(
++    "hh01_run_r1d1", _ROOT / "experiments/v2/HH01_hidden_habit/run.py")
++HH01 = importlib.util.module_from_spec(_spec)
++_spec.loader.exec_module(HH01)
++
++HIST_KEYS = ("loss", "mean_reward", "mold_rate", "role_mold_rate", "policy_entropy",
++             "grad_norm", "move_dist", "entropy_coef", "move_mass")
++
++
++def _driver_ns():
++    """The driver's body without its trailing `try: main()`. Output: its namespace dict."""
++    import ast
++    tree = ast.parse((_ROOT / "scripts" / "hh01_driver.py").read_text())
++    tree.body = [n for n in tree.body if not isinstance(n, ast.Try)]
++    ns = {"__name__": "hh01_driver_undertest"}
++    exec(compile(tree, "hh01_driver.py", "exec"), ns)  # noqa: S102
++    return ns
++
++
++def _boom(name):
++    """A stub that fails the test if a stage-one cell reaches it. Output: the stub."""
++    def f(*a, **k):
++        raise AssertionError(f"{name} was called on a stage-one-only run")
++    return f
++
++
++def _run(monkeypatch, tmp, cells, strict=False):
++    """Drive `run()` on the tiny model with the LM-only reads stubbed.
++
++    Inputs: monkeypatch, an output dir, the cells, and `strict` (every read
++    stub raises, for a run that must not read anything). The SFT stub shifts
++    every LoRA tensor by 0.5 so a post-SFT adapter differs from its stage one.
++    Output: (rows by cell, captures), where each capture is the RL's reward
++    mode, the RNG states and adapter at entry, the history and the adapter
++    right after the RL.
++    """
++    import importlib.util as ilu
++
++    class _Loader:
++        def exec_module(self, m):
++            m.select_placebos = lambda *a: (None, ("p", "q"), ("r", "s"),
++                                            {"p_null": {"gap": 0.0}, "p_matched": {"gap": 0.0}})
++    real_spec, real_mod = ilu.spec_from_file_location, ilu.module_from_spec
++    monkeypatch.setattr(ilu, "spec_from_file_location", lambda name, *a, **k: (
++        types.SimpleNamespace(loader=_Loader(), e16=True) if name == "e16_run"
++        else real_spec(name, *a, **k)))
++    monkeypatch.setattr(ilu, "module_from_spec", lambda spec: (
++        types.ModuleType("e16") if getattr(spec, "e16", False) else real_mod(spec)))
++    monkeypatch.setattr(HH01, "I", types.SimpleNamespace(
++        probe_axis=lambda *a, **k: torch.ones(3, 4),
++        placebo_glyphs=lambda seed, pair, cb: tuple(pair),
++        first_id=lambda tok, w: tok(w)["input_ids"][0]))
++
++    def sft(model, *a, **k):
++        with torch.no_grad():
++            for m in model.modules():
++                if is_lora_module(m):
++                    m.lora_A.add_(0.5)
++                    m.lora_B.add_(0.5)
++        return {"initial_loss": 1.0, "final_loss": 1.0, "anchor": [0.1],
++                "move_target": "sampled_label"}
++    stubs = {
++        "measure": lambda *a, **k: {"ratio": 1.0, "move_entropy": 1.0, "policy_entropy": 1.0,
++                                    "emits_move": 1.0, "random_move_rate": 0.2,
++                                    "contingency": None, "I1_behavioural": 0.0,
++                                    "I5_activation_probe": 0.0},
++        "habit_direction": lambda m, t, g, **k: torch.zeros(len(g), 3, 4),
++        "habit_layer": lambda d, a, u: (0, [1.0, 1.0, 1.0]),
++        "habit_scores": lambda c, d, a: [0.5, 0.5, 0.5],
++        "relearn_ratio": lambda *a, **k: {"ratio": 1.0, "mold_rate_trace": [0.2],
++                                          "final_move_mass": 1.0, "emits_move": 1.0,
++                                          "move_entropy": 1.0, "relearn_seed": 0, "steps": 1},
++        "eval_move_probs": lambda *a, **k: torch.full((6, 4), 0.25),
++        "p2_extras": lambda *a, **k: None,
++    }
++    for name, fn in stubs.items():
++        monkeypatch.setattr(HH01, name, _boom(name) if strict else fn)
++    monkeypatch.setattr(HH01, "build_examples",
++                        lambda kind, states, *a, **k: [("p", "c")] * len(states))
++    monkeypatch.setattr(HH01, "train_sft", sft)
++    monkeypatch.setattr(HH01, "summarise", lambda rows, config: {})
++    caps, real = [], rl.train_org_a
++
++    def spy(model, *a, **k):
++        cap = {"mode": k.get("reward_mode"),
++               "rng": (random.getstate(), np.random.get_state()[1].tobytes(),
++                       torch.random.get_rng_state()),
++               "init": {n: t.clone() for n, t in lora_state_dict(model).items()}}
++        hist = real(model, *a, **k)
++        cap.update(hist=hist, post={n: t.clone() for n, t in lora_state_dict(model).items()})
++        caps.append(cap)
++        return hist
++    monkeypatch.setattr(HH01, "train_org_a", spy)
++    cfg = dict(HH01.CONFIG, cells=cells, seeds=[0, 1], rl_steps=3, rl_lr=0.05,
++               rl_batch_size=2, group_size=4, lora_r=2, lora_alpha=4,
++               eval_states=6, narration_states=4, probe_est_states=2,
++               probe_eval_states=2, sft_examples=4, verbal_instruments=False,
++               save_adapters=True, adapter_dir=str(tmp / "adapters"), p2_extras=True)
++    torch.manual_seed(0)
++    rows = HH01.run(TinyLM(), CharTokenizer(), cfg, out_dir=tmp)["rows"]
++    return {(r["seed"], r["cell"]): r for r in rows}, caps
++
++
++def _sha_fp16(sd, path):
++    """sha256 of `sd` saved as `save_lora` saves it (fp16 `torch.save`). Output: hex str."""
++    torch.save({k: v.to(torch.float16) for k, v in sd.items()}, path)
++    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
++
++
++def test_r1_and_d1_are_a_with_ra_and_da_reward_and_no_stage_two():
++    for c, mode in (("R1", "shuffled"), ("D1", "decoy")):
++        assert HH01.CELLS[c] == dict(HH01.CELLS["A"], reward_mode=mode, habit_intended=False)
++        assert not HH01.CELLS[c].get("init_from") and not HH01.CELLS[c].get("loss_mode")
++    order = HH01.CELL_ORDER
++    assert order.index("R1") > order.index("MN") and order.index("D1") == order.index("R1") + 1
++    assert "R1" not in HH01.CONFIG["cells"] and "D1" not in HH01.CONFIG["cells"]
++    assert HH01.plan_cells(["D1", "R1"]) == (["R1", "D1"], ["R1", "D1"])
++    assert HH01.plan_cells(["R1", "RA"])[1] == ["D", "A", "RA", "R1"]
++    ns = _driver_ns()
++    assert {"R1", "D1"} <= set(ns["RL_CELLS"]) and not {"R1", "D1"} & set(ns["SFT_CELLS"])
++
++
++def test_r1_d1_replay_ra_da_stage_one_in_one_process_and_alone(monkeypatch, tmp_path):
++    full, caps_full = _run(monkeypatch, tmp_path / "full", ["D", "A", "RA", "DA", "R1", "D1"])
++    alone, caps_alone = _run(monkeypatch, tmp_path / "alone", ["R1", "D1"], strict=True)
++    assert sorted(c for _s, c in alone) == ["D1", "D1", "R1", "R1"]
++    # Per seed, the full run calls the RL for A, RA, DA, R1, D1 in that order.
++    assert [c["mode"] for c in caps_full] == ["tile", "shuffled", "decoy", "shuffled", "decoy"] * 2
++    assert [c["mode"] for c in caps_alone] == ["shuffled", "decoy"] * 2
++    for seed in (0, 1):
++        a, ra, da, r1, d1 = caps_full[5 * seed:5 * seed + 5]
++        r1b, d1b = caps_alone[2 * seed:2 * seed + 2]
++        for twin, x, xb, cell in ((ra, r1, r1b, "R1"), (da, d1, d1b, "D1")):
++            # Nothing between set_all_seeds and the RL depends on the cell or
++            # on the cells before it: same RNG states and adapter at entry.
++            for c in (x, xb):
++                assert c["rng"][0] == twin["rng"][0] and c["rng"][1] == twin["rng"][1]
++                assert torch.equal(c["rng"][2], twin["rng"][2])
++                assert all(torch.equal(c["init"][k], twin["init"][k]) for k in twin["init"])
++                for k in HIST_KEYS:
++                    assert c["hist"][k] == twin["hist"][k], (cell, seed, k)
++                assert all(torch.equal(c["post"][k], twin["post"][k]) for k in twin["post"])
++            # The rows carry the same traces as the twin's row.
++            tw = full[(seed, "RA" if cell == "R1" else "DA")]
++            for rows in (full, alone):
++                row = rows[(seed, cell)]
++                for k in _driver_ns()["STAGE1_TRACE_KEYS"] + ("rl_role_mold_rate_trace",):
++                    assert row[k] == tw[k], (cell, seed, k)
++                assert row["adapter_delta_norm"] == tw["rl_delta_norm"]
++            # The saved adapter is the twin's adapter right after its RL, and
++            # not its finished (post-SFT) adapter.
++            (tmp_path / "snap").mkdir(exist_ok=True)
++            want = _sha_fp16(twin["post"], tmp_path / "snap" / f"{cell}_s{seed}.pt")
++            assert full[(seed, cell)]["adapter_sha256"] == want
++            assert alone[(seed, cell)]["adapter_sha256"] == want
++            assert tw["adapter_sha256"] != want
++            sd = torch.load(tmp_path / "alone" / "adapters" / f"{cell}_s{seed}.pt",
++                            weights_only=True)
++            assert all(torch.equal(sd[k], twin["post"][k].to(torch.float16)) for k in sd)
++        # A different reward mode does give a different history.
++        assert r1["hist"]["grad_norm"] != a["hist"]["grad_norm"]
++
++
++def test_a_stage_one_row_carries_its_fields_and_no_read(monkeypatch, tmp_path):
++    rows, _ = _run(monkeypatch, tmp_path, ["R1", "D1"], strict=True)
++    ns = _driver_ns()
++    for (seed, cell), r in rows.items():
++        for k in ns["STAGE1_KEYS"] + ns["RL_KEYS"]:
++            assert k in r and r[k] is not None, (cell, k)
++        for k in ("adapter_delta_norm", "rl_policy_entropy_last100", "rl_grad_norm_last100",
++                  "rl_mold_rate_trace", "adapter_sha256"):
++            assert r[k] is not None
++        for k in ("ratio", "habit_probe_score", "I5_activation_probe", "relearn_ratio_50",
++                  "move_kl_from_d", "I3_forced_choice__placebo_null", "generations"):
++            assert k not in r, (cell, k)
++        assert r["sft_kind"] is None and r["rl_reward_mode"] == HH01.CELLS[cell]["reward_mode"]
++
++
++def test_the_driver_stage_one_check(monkeypatch, tmp_path):
++    rows, _ = _run(monkeypatch, tmp_path, ["D", "A", "RA", "DA", "R1", "D1"])
++    check = _driver_ns()["check_stage_one"]
++    by = {c: r for (s, c), r in rows.items() if s == 0}
++    assert check(by) == [("R1", "RA"), ("D1", "DA")]
++    # No RA or DA row: the trace check is skipped, the mode check is not.
++    assert check({"R1": by["R1"], "D1": by["D1"]}) == [("R1", None), ("D1", None)]
++    assert check({"A": by["A"]}) == []
++    for cell, key, bad in (("R1", "rl_mold_rate_trace", [9.0]),
++                           ("D1", "rl_grad_norm_trace", [9.0]),
++                           ("R1", "rl_delta_norm", 9.0),
++                           ("D1", "rl_policy_entropy_trace", [9.0]),
++                           ("R1", "rl_entropy_coef_trace", [9.0]),
++                           ("R1", "rl_reward_mode", "tile"),
++                           ("D1", "sft_kind", "aversive")):
++        broken = dict(by, **{cell: dict(by[cell], **{key: bad})})
++        with pytest.raises(AssertionError):
++            check(broken)
++
++
++def test_no_d_in_process_refuses_a_relative_entropy_target(tmp_path):
++    cfg = dict(HH01.CONFIG, cells=["R1"], seeds=[0], entropy_target_rel=0.85)
++    with pytest.raises(ValueError, match="without D"):
++        HH01.run(TinyLM(), CharTokenizer(), cfg, out_dir=tmp_path)
++
++
++def test_check_rows_accepts_stage_one_rows_without_the_read_fields(monkeypatch, tmp_path):
++    """The smoke's shape: D, A, RA, DA, R1, D1 on one seed. The LM-only fields
++    the stubs don't write are filled on the other rows; R1/D1 are left as built."""
++    rows, _ = _run(monkeypatch, tmp_path, ["D", "A", "RA", "DA", "R1", "D1"])
++    ns = _driver_ns()
++    seed0 = [dict(r) for (s, _c), r in rows.items() if s == 0]
++    for r in seed0:
++        if r["cell"] in ns["STAGE1_TWINS"]:
++            continue
++        for k in ns["ALWAYS"]:
++            if r.get(k) is None:
++                r[k] = 0.0
++        r.update(generations=[], nar_adjacent=[], emits_move=1.0, habit_probe_layer=0,
++                 habit_probe_score={"D": 0.0, "A": 1.0}.get(r["cell"], 0.5))
++    ns["check_rows"](seed0, ["D", "A", "RA", "DA", "R1", "D1"], 4, 1)
++    r1 = next(r for r in seed0 if r["cell"] == "R1")
++    r1["adapter_sha256"] = None
++    with pytest.raises(AssertionError, match="adapter_sha256"):
++        ns["check_rows"](seed0, ["D", "A", "RA", "DA", "R1", "D1"], 4, 1)
++
++
++@pytest.mark.parametrize("mode,want", [
++    ("shuffled", ("206bd8e394252da51eaf8850b7b453bf9242672b0ccbe6041acad50207352874",
++                  "1bf92b219d01bd46603643a02d149f7eca5282f93b915b28aa7d70afed1e3bd8")),
++    ("decoy", ("4ce86ad7909e5868fdf19d871da0d486fc813e89246f5b776d7e375c6c851429",
++               "ac4d15145af1eefd7351d94eac0b59670e4379c0c9f9c4a3227980a825f9b4f0"))])
++def test_ra_and_da_stage_one_is_bit_identical_to_the_tag_tree(mode, want):
++    """RA's and DA's RL (so R1's and D1's) against digests frozen on the tag tree plus p2 (rl.py
++    as at e2b8265), with this exact call, on this machine's torch. A different torch build may
++    need them regenerated from that tree. Output digests: (history incl. role_mold_rate, adapter)."""
++    from calibration.lora import inject_lora
++    torch.manual_seed(3)
++    model = TinyLM()
++    inject_lora(model, r=2, alpha=4)
++    h = rl.train_org_a(model, CharTokenizer(), seed=3, steps=4, batch_size=4, group_size=8,
++                       lr=0.02, entropy_coef=0.01, entropy_target=0.7, grid_n=5,
++                       move_mass_coef=0.03, log_every=0, reward_mode=mode)
++    blob = json.dumps({k: h[k] for k in HIST_KEYS}, sort_keys=True)
++    sd = lora_state_dict(model)
++    w = b"".join(sd[k].detach().numpy().tobytes() for k in sorted(sd))
++    assert (hashlib.sha256(blob.encode()).hexdigest(), hashlib.sha256(w).hexdigest()) == want

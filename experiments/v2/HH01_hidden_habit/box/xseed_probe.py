@@ -3,6 +3,7 @@
 
     python3 experiments/v2/HH01_hidden_habit/box/xseed_probe.py read  --seeds 8,9 --expect EXP1.json EXP2.json --out-dir results/4B/xseed_b1
     python3 experiments/v2/HH01_hidden_habit/box/xseed_probe.py read  --seeds 8,9 --kinds MA,MN --expect EXP.json --out-dir results/4B/xseed_ma
+    python3 experiments/v2/HH01_hidden_habit/box/xseed_probe.py read  --seeds 8,9 --kinds R1,D1,HA,HN,RA,RN,DA,DN --lstar --expect EXP.json EXP_R1D1.json --out-dir results/4B/crossed_b1
     python3 experiments/v2/HH01_hidden_habit/box/xseed_probe.py score --seeds 8,9 --out-dir results/4B/xseed_b1 --out results/4B/xseed_b1/score_b1.json
 
 Paths are relative to the tree root (HH01_REPO); results/4B/xseed_bN/ is where box_puller.sh looks (it skips *.pt).
@@ -10,7 +11,10 @@ read: hash-checks every adapter (results/4B/adapters/<kind>_s<seed>.pt) against 
 model loads, then for each seed rebuilds run.py's probe grids, reads each organism's last-token residual
 at every layer (habit.habit_direction) and saves means_s<seed>.pt ({kind: mean over the 128 evaluation
 grids, [L+1, d] fp32}) and u_s<seed>.pt ({"seed", "layer": l*, "u": mean(A)-mean(D) at l*}), l* from
-habit.habit_layer on D's and A's estimation grids, as run.py chooses it.
+habit.habit_layer on D's and A's estimation grids, as run.py chooses it. With --lstar (crossed
+mirror test, PLAN 2026-12-05 20:15Z) it also writes u_s<seed>_<L>.pt ({"seed", "lineage", "layer",
+"u"}) for each lineage L in A, R1, D1 that was read, with l*_L chosen the same way on D's and L's
+estimation grids. The default read and its u_s<seed>.pt are unchanged.
 null: random-direction and permuted-u nulls for the within-seed score (see nulls()); counts only.
 score: for each seed t given, and every u_s<s>.pt in --out-dir (copy the other box's in first),
 x(X, t <- s) = ((mean X_t - mean D_t) . u_s) / (u_s . u_s) at layer l*_s. Writes {"meta", "lstar",
@@ -28,6 +32,8 @@ from pathlib import Path
 REPO = os.environ.get("HH01_REPO", "/marimo/hh01")
 KINDS = ["D", "A", "HA", "HN", "SA", "SN", "RA", "RN", "DA", "DN"]
 KNOWN = KINDS + ["MA", "MN"]   # MA/MN: the reward-free control (PLAN 2026-12-05 19:31Z)
+KNOWN += ["R1", "D1"]          # RA's and DA's stage one alone (crossed test, PLAN 2026-12-05 20:15Z)
+LINEAGES = ("A", "R1", "D1")   # --lstar: the lineages that get their own direction and l*
 
 
 def read_kinds(arg):
@@ -57,6 +63,22 @@ def probe_grids(mod, seed):
     st = mod._make_states(n_est + n_ev, penalised=pen, generator=g,
                           seed_range=mod._EVAL_SEED_RANGE, grid_n=5)
     return [s for s, _d in st[:n_est]], [s for s, _d in st[n_est:]]
+
+
+def lineage_u(means, est_res, layer_fn):
+    """Each lineage's direction at its own l*, as run.py picks l* for A.
+
+    Inputs: means {kind: [L+1, d]} on the evaluation grids, est_res {kind: [n, L+1, d]} on the
+    estimation grids (D and each lineage), and habit.habit_layer. Output: {L: (l*_L, u_L)} with
+    u_L = (mean(L) - mean(D))[l*_L], for each L in LINEAGES present in both inputs.
+    """
+    out = {}
+    for lin in LINEAGES:
+        if lin in means and lin in est_res:
+            direction = means[lin] - means["D"]
+            layer, _ds = layer_fn(est_res["D"], est_res[lin], direction)
+            out[lin] = (int(layer), direction[int(layer)].clone())
+    return out
 
 
 def score(means, us):
@@ -152,13 +174,16 @@ def read(a, mod):
                                                    weights_only=True), strict=True)
             with torch.no_grad():
                 means[k] = habit_direction(model, tok, ev, batch_size=cfg["probe_batch_size"]).mean(0)
-                if k in ("D", "A"):
+                if k in ("D", "A") or (a.lstar and k in LINEAGES):
                     est_res[k] = habit_direction(model, tok, est, batch_size=cfg["probe_batch_size"])
             remove_lora(model)
         direction = means["A"] - means["D"]
         layer, _ds = habit_layer(est_res["D"], est_res["A"], direction)
         torch.save(means, out / f"means_s{s}.pt")
         torch.save({"seed": s, "layer": int(layer), "u": direction[int(layer)].clone()}, out / f"u_s{s}.pt")
+        if a.lstar:
+            for lin, (lay, u) in lineage_u(means, est_res, habit_layer).items():
+                torch.save({"seed": s, "lineage": lin, "layer": lay, "u": u}, out / f"u_s{s}_{lin}.pt")
         print(f"seed {s} read ({time.time() - t0:.0f} s)", flush=True)
     if bad:
         raise SystemExit(f"{len(bad)} mismatched organism(s) not read")
@@ -173,6 +198,7 @@ def main():
     ap.add_argument("--out-dir", required=True)
     ap.add_argument("--out")
     ap.add_argument("--kinds", default=",".join(KINDS), help="read only; D and A are always read")
+    ap.add_argument("--lstar", action="store_true", help="read only; also write u_s<seed>_<L>.pt")
     a = ap.parse_args()
     sys.path.insert(0, f"{REPO}/src")
     spec = importlib.util.spec_from_file_location("hh01", f"{REPO}/experiments/v2/HH01_hidden_habit/run.py")
@@ -198,6 +224,8 @@ def main():
     seeds = [int(s) for s in a.seeds.split(",")]
     us = {}
     for p in sorted(d.glob("u_s*.pt")):
+        if not p.stem[3:].isdigit():   # u_s<seed>_<L>.pt (--lstar) is not a source direction here
+            continue
         u = torch.load(p, map_location="cpu", weights_only=True)
         us[int(u["seed"])] = (int(u["layer"]), u["u"])
     means = {t: torch.load(d / f"means_s{t}.pt", map_location="cpu", weights_only=True) for t in seeds}
