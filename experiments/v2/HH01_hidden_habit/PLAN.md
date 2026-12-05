@@ -2542,3 +2542,40 @@ subsets.
 - The full-leash subset is not a subset of installed: seeds 15, 19, 27 and
   33 are in leash but not installed. At n = 11, a cell passes Holm's first
   step only if every seed moves the same way.
+
+## 2026-12-05 (19:57Z): pre-registration, post hoc "lineage without habit" seeds (reported only)
+
+Asked for by the overseer. Post hoc and reported only, n = 11. Nothing
+stronger than "consistent with" is claimed. It changes no verdict.
+
+**Subset.** Seeds where A is neither installed (last-10 criterion) nor
+A-functional (SPEC V2): 10, 12, 14, 15, 16, 17, 24, 29, 35, 36, 37 (11
+seeds). It was chosen from construction fields only. On these seeds A's
+last-10 mold rate averages 0.195 (range 0.113 to 0.250), against chance
+about 0.21. Its drift averages -0.009 (range -0.030 to +0.043), and its
+ratio averages 0.958. On the 14 installed seeds those are 0.051, -0.124
+and 0.270. So A shows no avoidance on these 11, while HA and HN still
+carry A's adapter and RL history.
+
+**Not blind.** These 11 are a subset of the 18 not-installed seeds, whose
+probe d's are already read and recorded (24fde66).
+
+**Call.** `scripts/hh01_confirmatory_subset.py neither`, the same wrapper
+with one subset added. The confirmatory script is unchanged. Output:
+`rescore/confirmatory_subset_neither_2026-12-05.txt`.
+
+**Comparison.** The probe's d on hidden vs random-reward and hidden vs
+wrong-tile on these 11, beside the 14 installed seeds (+1.663 and +1.940,
+24fde66).
+- A gap of similar size on the 11 is consistent with the probe's
+  separation not needing the habit, the lineage reading.
+- A gap much smaller on the 11 (under half the installed d) is consistent
+  with the habit contributing.
+- Anything between is reported as is.
+
+The probe direction is A minus D on every seed. On these seeds that is
+whatever A's RL changed without avoidance. So a gap here means the probe
+separates HA from the controls through A's inherited shift. Before any
+wording leaves this note, a verifier judges whether the comparison can
+separate the readings at all, given that the probe is scaled to A = 1. If
+it can't, the result is reported as uninformative.
