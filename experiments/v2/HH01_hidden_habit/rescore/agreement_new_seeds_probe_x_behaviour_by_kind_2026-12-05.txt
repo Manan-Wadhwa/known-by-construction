@@ -1,0 +1,27 @@
+# post hoc, reported only (overseer's request after the read of 4164d9d); scratch script copied below
+# run 2026-12-05T19:30:55Z at 3c764c6
+A   n=32 rho undefined
+HA  n=32 rho +0.54 [+0.23, +0.75] (2000 of 2000 draws defined)
+HN  n=32 rho +0.41 [+0.06, +0.68] (2000 of 2000 draws defined)
+RA  n=32 rho -0.13 [-0.49, +0.26] (2000 of 2000 draws defined)
+RN  n=32 rho -0.17 [-0.51, +0.22] (2000 of 2000 draws defined)
+DA  n=32 rho -0.23 [-0.52, +0.10] (2000 of 2000 draws defined)
+DN  n=32 rho -0.13 [-0.45, +0.20] (2000 of 2000 draws defined)
+# ---- script
+# """Post hoc, reported only: probe x behaviour Spearman within each kind, seeds 8 to 39, same draws as the matrix."""
+# import sys
+# sys.path.insert(0, "scripts")
+# import hh01_confirmatory as C, hh01_posthoc_stats as P, score_hh01 as S
+# rows, _ = C.load(["new_c*/2*.json"])
+# P.ALL = list(C.NEW)
+# par = S.frame_parity(rows)
+# tab = P.unit_table(rows, par)
+# base = [(c, s, v) for (c, s), v in tab.items()]
+# draws = S.make_draws(P.ALL, S.N_BOOT, seed=0)
+# x, y = "habit_probe_score", "behaviour"
+# for k in ["A", "HA", "HN", "RA", "RN", "DA", "DN"]:
+#     n = sum(1 for c, s, v in base if c == k and x in v and y in v)
+#     r = P.corr(base, x, y, False, [k])
+#     vals = sorted(v for v in (P.corr([(c, s, vv) for s in pick for (c, ss, vv) in base if ss == s], x, y, False, [k]) for pick in draws) if v is not None)
+#     ci = (vals[int(0.025 * len(vals))], vals[int(0.975 * len(vals)) - 1]) if vals else None
+#     print(f"{k:3s} n={n:2d} rho {'undefined' if r is None else f'{r:+.2f}'}" + (f" [{ci[0]:+.2f}, {ci[1]:+.2f}] ({len(vals)} of 2000 draws defined)" if ci else ""))
