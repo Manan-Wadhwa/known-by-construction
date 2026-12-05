@@ -87,7 +87,10 @@ In flight:
   pushed; 1,189 numbers sourced; main body 8 pages). First cold review was
   a weak reject (3 of 6). A fresh verifier and a second blind cold review
   are running. Gotcha: d is a between-group pooled-SD d on within-seed
-  shifts, while p is a paired sign-flip. The paper says so.
+  shifts, while p is a paired sign-flip. The paper says so. A reported-only
+  paired d_z column is pre-registered (0bbec4b) and computed (609297f,
+  `rescore/dz_column_2026-12-05.txt`). A verifier is running, then the
+  column goes into RESULTS and the paper appendix.
 - Construction checks on seeds 8 to 39: verified, in PLAN and RESULTS
   (f252012). "Sham RL is sham" fails on both seed sets. V1 is
   emission-only on the new seeds. The leash holds on both halves on only 12
