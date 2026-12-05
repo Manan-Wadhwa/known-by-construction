@@ -68,9 +68,8 @@ In flight:
   using greedy self-distillation, built with HH01_P2_EXTRAS unset. An Opus
   agent is building the patch in `../kbc-hh01-ma` to that contract. Then a
   critic, CPU tests and a one-seed smoke run.
-- Post hoc probe x behaviour by kind (795e2f4, india's request): a verifier
-  is checking the wording before RESULTS. DA and DN are not in the pooled
-  behaviour pairs.
+- Post hoc probe x behaviour by kind: verified, in RESULTS (b3b2d40). It is
+  carried by HA and HN. DA and DN are not in the pooled behaviour pairs.
 
 Last verdicts: agreement matrix on seeds 8 to 39, verified with
 corrections and in PLAN and RESULTS (8574c57). Probe nulls verified (c092bf5). Weight-space notes verified

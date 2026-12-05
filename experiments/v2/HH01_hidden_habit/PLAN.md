@@ -2392,3 +2392,11 @@ counts only once it is pulled, `chunk_check.py` passes (cells D, A, MA and
 MN), and D's and A's hashes equal the expect files. Then it is committed
 blind. The readout script is committed before the first read, and
 `--checks-only` runs first.
+
+## 2026-12-05 (19:32Z): record, post hoc probe x behaviour by kind on seeds 8 to 39
+
+Asked for by the overseer after the agreement read. Reported only. Output:
+`rescore/agreement_new_seeds_probe_x_behaviour_by_kind_2026-12-05.txt`
+(795e2f4). The verified wording and table are in RESULTS.md (b3b2d40). The
+pooled within-kind value is carried by HA and HN, which share A's adapter
+and behaviour value. This fits the shared-A-run caveat but doesn't test it.
