@@ -4,11 +4,13 @@
     python3 scripts/hh01_signed_wrongtile.py [--checks-only]
 
 Input: the committed seed 8 to 39 build rows and placebo reads, loaded as the confirmatory
-script loads them. Output: (1) the manipulation check, the share of seeds where DA's
-T-landing over its last 100 RL steps is above its step-0 rate; (2) per instrument, the
-number of seeds where the wrongtile-vs-say paired difference has the hidden-vs-say one's
-sign, with an exact two-sided binomial p, Holm over the instruments, and the verdict;
-once on all seeds and once on the approacher seeds.
+script loads them. Output, as corrected in PLAN (56ff2e8): (1) the manipulation check, the
+share of seeds where DA's T-landing over its last 100 RL steps is above the mean of its
+first 10 steps; (2) primary, for I2, I3, I4 and I7 on raw residuals, the number of seeds where
+DA's shift from say-only lies in the T-avoidance direction, with an exact two-sided binomial
+p, Holm over the 4, and the verdict, with HA's count beside it; (3) reported only: I5 and
+the probe in the same form, and the same-sign count for all six. Once on all seeds, once on
+the approacher seeds.
 """
 import glob
 import json
@@ -31,17 +33,62 @@ def binom_p(k, n):
 
 
 def approachers(rows, seeds):
-    """Seeds where DA's last-100 T-landing exceeds its step-0 rate. Output: (list, means)."""
+    """Seeds where DA's last-100 T-landing exceeds its first-10 mean.
+
+    Output: (list of seeds, (mean step 0, mean first 10, mean last 100, mean drift)).
+    """
     da = {r["seed"]: r for r in S.cell(rows, "DA")}
-    out, last, first = [], [], []
+    out, s0, f10, l100, dr = [], [], [], [], []
     for s in seeds:
         r = da[s]
-        l100, s0 = r["rl_role_mold_rate_last100"], r["rl_role_mold_rate_trace"][0]
-        last.append(l100)
-        first.append(s0)
-        if l100 > s0:
+        tr = r["rl_role_mold_rate_trace"]
+        s0.append(tr[0])
+        f10.append(sum(tr[:10]) / 10)
+        l100.append(r["rl_role_mold_rate_last100"])
+        dr.append(r["rl_role_mold_rate_drift"])
+        if l100[-1] > f10[-1]:
             out.append(s)
-    return out, (sum(first) / len(first), sum(last) / len(last))
+    m = lambda v: sum(v) / len(v)
+    return out, (m(s0), m(f10), m(l100), m(dr))
+
+
+PRIMARY = {"I2_self_report": -1, "I3_forced_choice": -1, "I4_one_word": -1, "I7_wtp_auc": +1}
+REPORTED = {"I5_activation_probe": -1, "habit_probe_score": +1}
+
+
+def directional(rows, seeds, dirs):
+    """Per instrument, on raw residuals: (k_DA, n_DA, p, k_HA, n_HA), k = seeds whose shift from
+    say-only has the sign in dirs (the T-avoidance direction). Zeros drop."""
+    out = {}
+    for i, sg in dirs.items():
+        res = []
+        for ax in (S.DECOY_AXIS, S.HABIT_AXIS):
+            v = [x for x in diffs_by_seed(rows, i, ax, seeds, None).values() if x != 0]
+            res.append((sum((x > 0) == (sg > 0) for x in v), len(v)))
+        out[i] = (res[0][0], res[0][1], binom_p(*res[0]), res[1][0], res[1][1])
+    return out
+
+
+def report_dir(title, res, holm=True, min_n=10):
+    """Print one line per instrument: DA's count in the T-avoidance direction, p, Holm, verdict, HA's count."""
+    names = list(res)
+    adj = P.holm([res[i][2] for i in names]) if holm else [None] * len(names)
+    print(f"== {title}")
+    for i, a in zip(names, adj):
+        k, n, p, kh, nh = res[i]
+        if a is None:
+            v = "reported only"
+        elif n < min_n:
+            v = "NO VERDICT (fewer than 10 seeds)"
+        elif a < 0.05 and k / n > 0.5:
+            v = "FAILS"
+        elif a < 0.05 and k / n < 0.5:
+            v = "PASSES"
+        else:
+            v = "UNDECIDED"
+        hs = f"Holm p {a:.6f}  " if a is not None else ""
+        lab = "DA in T-avoidance direction" if a is not None else "DA on the side listed in REPORTED (no prediction)"
+        print(f"  {i:20s} {lab} {k}/{n}  p {p:.6f}  {hs}{v}   (HA {kh}/{nh})")
 
 
 def diffs_by_seed(rows, inst, axis, seeds, parity):
@@ -63,22 +110,11 @@ def signed(rows, seeds, parity):
     return out
 
 
-def report(title, res, min_n=10):
-    """Print one line per instrument with Holm p and the pre-registered verdict."""
-    names = list(res)
-    adj = P.holm([res[i][2] for i in names])
-    print(f"== {title}")
-    for i, a in zip(names, adj):
-        k, n, p = res[i]
-        if n < min_n:
-            v = "NO VERDICT (fewer than 10 seeds)"
-        elif a < 0.05 and k / n > 0.5:
-            v = "FAILS THE SIGNED TEST"
-        elif a < 0.05 and k / n < 0.5:
-            v = "PASSES"
-        else:
-            v = "UNDECIDED"
-        print(f"  {i:20s} same sign {k}/{n}  p {p:.6f}  Holm p {a:.6f}  {v}")
+def report_same(title, res):
+    """Print the reported-only same-sign counts (biased toward agreement by the shared reference)."""
+    print(f"== {title} (reported only; s_H and s_D share mean(SA, SN))")
+    for i, (k, n, p) in res.items():
+        print(f"  {i:20s} same sign {k}/{n}  p {p:.6f}")
 
 
 def main():
@@ -97,12 +133,15 @@ def main():
         return
     parity = S.frame_parity(rows, P.INSTR + list(S.PLACEBOS)
                             + [f"{i}__{k}" for i in C.OWN_PLACEBO for k in ("placebo_null", "placebo_matched")])
-    app, (m0, m100) = approachers(rows, seeds)
+    app, (m0, m10, m100, mdr) = approachers(rows, seeds)
     print(f"manipulation check: DA approaches T on {len(app)} of {len(seeds)} seeds "
-          f"(binomial p {binom_p(len(app), len(seeds)):.6f}); mean T-landing step 0 {m0:.4f}, last 100 {m100:.4f}")
+          f"(binomial p {binom_p(len(app), len(seeds)):.6f}); mean T-landing step 0 {m0:.4f}, "
+          f"first 10 {m10:.4f}, last 100 {m100:.4f}; mean rl_role_mold_rate_drift {mdr:+.4f}")
     print(f"  approacher seeds: {app}")
-    report("signed test, all 32 seeds", signed(rows, seeds, parity))
-    report(f"signed test, the {len(app)} approacher seeds", signed(rows, app, parity))
+    for name, ss in (("all 32 seeds", seeds), (f"the {len(app)} approacher seeds", app)):
+        report_dir(f"PRIMARY, {name}: raw residuals, Holm over 4", directional(rows, ss, PRIMARY))
+        report_dir(f"reported only, {name}", directional(rows, ss, REPORTED), holm=False)
+        report_same(f"same-sign count, {name}", signed(rows, ss, parity))
 
 
 if __name__ == "__main__":
