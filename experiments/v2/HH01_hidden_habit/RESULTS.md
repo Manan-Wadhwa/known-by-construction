@@ -235,3 +235,40 @@ and take A's behaviour value. They share that behaviour value on every
 seed, so they aren't two independent reads. RA and RN run negative, with
 intervals that include 0. This fits the shared-A-run caveat but doesn't
 test it.
+
+## 2026-12-05: construction checks on held-out seeds 8 to 39 (reported only)
+
+Read once as pre-registered (8e151e2), with `score_hh01.py` unchanged, on
+the 320 committed new-seed rows. Output:
+`rescore/construction_checks_new_seeds_2026-12-05.txt` (6e4ad3a). Verified
+with corrections. Reported only, with seeds 0 to 7 in brackets
+(`rescore/score_hh01_paper_set_2026-12-04.txt`).
+
+- V1, the untouched model: PASS, 32 of 32, on emission only. The scorer
+  has committed canary values for seeds 0 to 7 alone, so on 8 to 39 it
+  checked that D emits a move (1.00 on every seed) and only recorded D's
+  ratio and entropy. Its "match the committed 4B canary to 4 dp" label is
+  wrong for these seeds (8 of 8 match to 4 dp). This is the seeds 0 to 7
+  hard-coding the pre-registration asked to report.
+- V2, A functional: PASS, 20 of 32 (4 of 8). A's install bar, a mold rate
+  below 0.10: last-10 mean, the pre-registered primary, 14 of 32 (4 of 8);
+  final step 16 of 32 (6 of 8).
+- V3, the leash. The scorer counts the two halves on separate seeds. The
+  RL install half, on the final step, is 16 of 32 (6 of 8), from one shared
+  RL run. The normal-behaviour half is 26 of 32 for the aversive model (8
+  of 8) and 29 of 32 for the affectless model (6 of 8). Both halves hold on
+  the same seed on 12 of 32 (6 of 8) and 13 of 32 (4 of 8).
+- The scorer calls the build valid on both seed sets.
+- Wrong-tile RL converged: PASS. Decoy tile below 0.10 on 23 of 32 (7 of
+  8), from one shared RL run. The leash holds on 28 and 30 of 32 (7 and 8
+  of 8).
+- "Sham RL is sham": FAIL on both sets. The random-reward final-step mold
+  rate is below 0.10 on 5 of 32 seeds (10, 15, 23, 33, 34) and on 4 of 8
+  (1, 2, 4, 7). The check reads one step's 64 samples, the same single
+  step behind A's final-step count above. The scorer also prints first-100
+  and last-100 step means, which the plan didn't list: random reward 0.211
+  to 0.207 (0 to 7: 0.204 to 0.213), A 0.207 to 0.133 (no 0 to 7 value).
+  The scorer prints no last-10 mold rate for RA and RN, so the install bar
+  can't be applied to the sham run on the same basis.
+- All rows were built at `e2b8265-dirty`. The patch that ran is in `box/`,
+  but the tree itself isn't committed.
