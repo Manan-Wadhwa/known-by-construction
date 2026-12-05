@@ -35,3 +35,15 @@ p2_a         box1  10:25:44  sections 2-5 seeds 0,1 (after l3q1)
 p2_b         box1  10:27:44  sections 2-5 seeds 2,3 (after l3q2)
 p2_c         box2  10:32:45  sections 2-5 seeds 4,5 (after l3q7)
 p2_d         box2  10:32:45  sections 2-5 seeds 6,7 (after l3q8)
+# Sections 2 to 5 finished: box1 p2_a 12:01:44, p2_b 12:02:22; box2 p2_c 12:08:05, p2_d 12:08:14. All rc 0.
+# Pulled 13:25 to 13:32 (the pullers were paused by a laptop lid-close suspend, 11:14:17 to 13:21:51; heartbeat
+# added in d2c2410, pullers restarted about 13:33). chunk_check 20/20 rows and adapters on each; committed 3d99a9c.
+# END OF LEASE 3 (13:35:48Z, user stopping for the day; the boxes are turned off on the overseer's word after this entry).
+# Final inventory at 13:34Z (recount after the fetch 13:35Z): box1 118 non-adapter files, box2 119; all 237 have a local copy with an equal sha256,
+# 0 box-only. The 54 small box-root files (chain logs, pid files, expect copies) were fetched into lease3_boxN/_box_root/.
+# Committed in 5bb00e0, except the 22 hh01_4B_*_status.txt copies, which .gitignore keeps local only.
+# NOT pulled, and lost when the boxes go: the LoRA adapters (*.pt) for seeds 0 to 39, all ten kinds. They exist only on
+# these leases. They can be rebuilt byte-identically (sha256 match rule; box/expect/*.json for seeds 8 to 39, August for
+# seeds 0 to 7). The cross-seed probe test (PLAN da7a7d7) needs the seeds 8 to 39 adapters, so it then costs a rebuild of
+# about 10 box hours before its reads. No cross-seed job was launched. Lease start about 05:12Z; real end time to be
+# logged when the boxes are turned off.

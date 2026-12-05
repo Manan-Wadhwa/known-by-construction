@@ -1942,3 +1942,60 @@ opened only by the readout, `--checks-only` first. The cost is an estimate,
 not measured: about 15 to 20 minutes of reads per box. It stops at 16:30Z, as in 0416e47,
 and must finish before the leases end. After that, the adapters are gone, and the test needs a
 rebuild of seeds 8 to 39, about 10 box hours.
+
+## 2026-12-05 (13:37Z): sections 2 to 5 on seeds 0 to 7, read (record), and the end of lease 3
+
+The sections 2 to 5 rerun (0416e47) finished between 12:01Z and 12:08Z,
+rc 0 on all four chunks. A laptop lid-close suspend paused the pullers
+from 11:14Z to 13:21Z. The files were pulled by 13:32Z, chunk-checked (20
+of 20 rows and adapters on each) and committed blind (3d99a9c). Readout:
+`scripts/hh01_p2_readout.py` (unchanged since 609896b), `--checks-only`
+first, then the full run. Output: `rescore/p2_sections_2-5_2026-12-05.txt`.
+My results-verifier checked every number and label against the eb488ee
+rules. Its corrections are applied below.
+
+- Reproduction: adapter sha256 equals August on 80 of 80 organisms, and
+  the six own instrument fields are exactly equal on all 480 pairs. 0
+  missing p2 fields, 0 missing permuted scores, 0 non-constant
+  fixed-relearn coefficient traces. The run manifests record only
+  `e2b8265-dirty`. Only the launch note's run.py check (da92b88d) ties
+  the run to patch b1ac6f58.
+- Section 2 (own placebo bars, in-process reads): 0 of 30 cells separate,
+  under both the own bars and the old I6 bar. At n = 8 the smallest exact
+  p is 1/128, so with m = 30 the smallest Holm p is 0.234. No cell could
+  pass, as stated before computing. There's no verdict change, but 9 of
+  30 cells change bar status. I7's own bars on the vs-say columns (4.993,
+  3.408 and 3.370) are larger than the old I6 bars (2.521, 2.287 and
+  3.092). So I7 hidden vs say and random vs say no longer clear their bar.
+- Section 3, descriptive only: on wrong-tile vs say-only (d_T +3.393, d_R
+  +1.896, bar 3.370) and hidden vs wrong-tile (d_T +0.507, d_R +0.251, bar
+  0.385), I7's shift on the costly symbol clears its own bar and the shift
+  on the rewarded symbol doesn't. That's the pattern the rule names, but
+  the eb488ee condition is necessary, not sufficient, and neither cell
+  passes Holm. The wrong-tile margin is 0.023, and the hidden vs
+  wrong-tile BCa interval includes zero. The wrong-tile organisms were
+  priced on a different tile, and every trained kind shifts I7 on both
+  symbols (d_T 3.05 to 3.47, d_R 1.90 to 3.01). So a general training
+  effect is the simpler reading. The other three columns: no claim.
+- Section 4: on all 8 seeds, the permuted HA adapter's probe score is
+  below 0.25 (at most 0.038), so no seed reads "adapter statistics". On 4
+  seeds the permutation also put the policy back to D's ("near base"), so
+  those can't tell content from a broken adapter. Labels: content 4, near
+  base 4. The verdict is mixed on all 8 and on the installed 4 (2 and 2).
+  Seed 5's own HA score is 0.0008, so its "content" label carries no
+  information.
+- Section 5 (relearn at a fixed entropy coefficient 0.01): at 50 steps,
+  pooled seeds with ratio below 0.75 are HA + HN 7 and DA + DN 7, so by
+  the rule, C6 stands. Three wrong-tile rows at 50 steps had zero move
+  entropy (DA seeds 4 and 5, DN seed 3; ratios 1.109, 1.019 and 0.951).
+  They count as not relearned. Without them, C6 still stands (7 of 13
+  against 7 of 16). SA and SN at 200 steps each have 3 collapsed rows (SA
+  seeds 5, 6 and 7; SN seeds 3, 5 and 6), reported. D at 50 steps has 3
+  too.
+
+Lease 3 ends today (box map entry of 13:35Z). All 237 non-adapter files
+on the two boxes have a local copy with an equal sha256 (5bb00e0). The
+LoRA adapters for seeds 0 to 39 were not pulled and are lost with the
+leases. They can be rebuilt byte-identically under the sha256 rule. The
+cross-seed test (da7a7d7) was not launched. It now needs a rebuild of
+seeds 8 to 39, about 10 box hours, before its reads.
