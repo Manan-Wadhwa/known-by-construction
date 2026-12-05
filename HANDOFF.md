@@ -122,14 +122,16 @@ State at the end of 12-05 (user stopping for the day):
   Lineage stays "consistent with".
 - fp16 finding: half-precision saving moves four instruments by up to 17.8%
   of the SD (3068c67).
-- Sections 2 to 5 on seeds 0 to 7 are done and committed blind (3d99a9c).
-  The full readout and its verifier are next.
+- Sections 2 to 5 on seeds 0 to 7 are read and verified (afd76e8). The
+  rerun matched August on 80 of 80 models. No Table 2 cell passes at n = 8,
+  as expected. The detour pattern appears in every trained kind. The
+  permuted adapter is mixed (4 and 4). C6 stands (7 against 7). RESULTS
+  section approved.
 - The cross-seed probe test is pre-registered (da7a7d7) but not run. The
   adapters are lost when the leases end, so it costs about 10 box hours to
   rebuild later.
-- Boxes: juliet is wrapping up (pull everything, inventory, box map, then
-  stop the pullers). india tells the user "safe to turn off" only after
-  juliet confirms.
+- Boxes: all 237 non-adapter files pulled and hash-equal (5bb00e0);
+  pullers stopped 13:36Z. india told the user it's safe to turn them off.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
