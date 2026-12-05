@@ -89,7 +89,9 @@ In flight:
   Critic: no blocker. Procedure corrections are in PLAN (acf41c8): seed 8
   alone first, trace-checked against committed RA and DA; fallback D and A
   go to their own adapter folder; push xseed_probe.py only after the
-  cross-seed work. The builder is applying the code fixes, then commit. It needs lease 4's adapters on the
+  cross-seed work. Code committed (894f942, patch 2edde8e5; 495 and 407
+  tests). Next, after lease 4 and the cross-seed read: seed 8's R1 and D1
+  alone, `hh01_crossed_readout.py --trace-only`, then the other 31 seeds. It needs lease 4's adapters on the
   boxes, so it must run this lease or HA through DN get rebuilt.
 - TNA lineage test: parked by india (scratchpad `lineage_test_draft.md`,
   with the verifier's notes). HA replays A's RL, so its answer is nearly
