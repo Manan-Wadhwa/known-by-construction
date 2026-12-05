@@ -9,3 +9,7 @@ p2_d         box2  01:21:23  seeds 6,7 (three tries; box 2's link kept dropping)
 # 05:33Z: both boxes return HTTP 410 "sandbox terminated". Nothing pulled overnight (standing order: no pulls without
 # the user's okay; okay relayed about 05:20Z). Lost unpulled: new_c1a-new_c4b, new_c3a, new_c3b run JSONs (seeds 8-23),
 # all four new_placebo files (seeds 8-39), and p2_a-p2_d (finish status unknown). Recovery plan: PLAN 2026-12-05 note.
+# NEW LEASES (user, via the overseer, logged in at 05:41Z). Uptime at 05:41:40Z was 1735 s (box 1) and 1740 s (box 2),
+# so both leases started about 05:12Z. Both RTX PRO 6000 Blackwell, 97887 MiB, 20 CPUs, 160 GB RAM.
+# The snapshot has /marimo/hh01 (run.py 1e3d6e7c, tag) and /marimo/hh01_p2 (run.py da92b88d, patch b1ac6f58), but no
+# results, logs or adapters, and an incomplete /marimo/pylib (huggingface_hub 1.29). setup_4b.py started 05:42Z on both.

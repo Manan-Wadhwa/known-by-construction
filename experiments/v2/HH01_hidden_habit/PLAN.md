@@ -1683,3 +1683,61 @@ rebuild (the eb488ee patch fields). That would remove the fp16 caveat and
 save a few minutes of reads. But it changes the primary read (82680ed,
 kept by dd73084 and eb488ee) after a loss, and moves the build off the tag
 tree. So the reloaded reads stay.
+
+## 2026-12-05 (05:46Z): recovery on the new leases: concurrent schedule, jobs-per-GPU test, pull plan
+
+The overseer's order: run the three recovery parts at the same time, with
+the confirmatory chunks first in line for GPU time, and measure the best
+number of jobs per GPU. This changes only the schedule in 3ee2fbd. The
+code, settings, expect files and match rules are unchanged.
+
+**Leases.** Both new boxes started at about 05:12Z (from uptime at
+05:41Z). Setup finished at 05:43Z. The seed 0 D and A gate (`gate5_s0`)
+launched at 05:43:55Z (box 1) and 05:44:02Z (box 2), with a pass rule of
+both sha256 equal to August.
+
+**Chunks.** Two seeds each, all ten kinds, `new_q3` settings.
+- Box 1: seeds 8 to 15 (`new_c1a`, `new_c1b`, `new_c2a`, `new_c2b`) and
+  24 to 31 (`rb2_c5a`, `rb2_c5b`, `rb2_c6a`, `rb2_c6b`).
+- Box 2: seeds 16 to 23 (`new_c3a`, `new_c3b`, `new_c4a`, `new_c4b`) and
+  32 to 39 (`rb2_c7a`, `rb2_c7b`, `rb2_c8a`, `rb2_c8b`).
+The 8 to 23 chunks keep their lost labels, so the confirmatory script's
+`new_c*` glob finds them. The 24 to 39 rebuild gets `rb2_`, so its rows
+never duplicate the committed `new_c5` to `new_c8` rows. Those rows are
+never read. Only their adapters feed the placebo reads.
+
+**Jobs-per-GPU test, on real chunks.** Box 1 starts four queues (2 chunks
+each). Box 2 starts two (`new_c3a` then `rb2_c7a`, and `new_c3b` then
+`rb2_c7b`), and holds `new_c4a`, `new_c4b`, `rb2_c8a` and `rb2_c8b`. The
+measure is the time from a job's start to its first seed's HA adapter
+write, covering three organisms (D, A, HA). Only file names and modify
+times are read. Organisms per hour = jobs × 3 / that time. The references
+on the same GPU model are in `results/4B/rebuild_timing_2026-12-04.txt`: 1
+job 4.25 minutes, and 3 jobs about 11.6 to 12.1 minutes. The pick is the
+count with the most organisms per hour, but a count within 5% of a lower
+one loses to the lower one. Fewer parallel jobs finish chunks sooner, so a
+lease death loses less. Box 2's held chunks then launch as extra queues,
+up to the picked count. nvidia-smi utilization and memory, and the CPU
+load, are logged beside it, to show which of compute, VRAM or CPU limits
+throughput.
+
+**Sections 2 to 5 (eb488ee), and the reads.** Each box's placebo reads
+are chained behind its own rebuild queues, with the unchanged script:
+- box 1: `s8-15` (`exp_s8-15_20-23.json`) and `s24-31`
+  (`exp_s24-39.json`);
+- box 2: `s16-19` (`exp_s16-19.json`), `s20-23` (`exp_s8-15_20-23.json`)
+  and `s32-39` (`exp_s24-39.json`).
+The `p2_a` to `p2_d` chunks (2 per box, in `/marimo/hh01_p2`) start only
+on a free slot, or beside the confirmatory queues if the test shows the GPU
+has spare throughput. Its launch note gives new clock times in place of
+eb488ee's 03:30Z and 06:15Z.
+
+**Pull plan.** One puller per box (`box/box_puller.sh`) has run since
+05:44Z. Every 120 seconds it copies every non-adapter file of every job
+labelled `gate5`, `new_c`, `rb2_`, `p2_` or `placebo`, and
+`new_placebo/`, into `results/4B/lease3_box1/` or `lease3_box2/`. It
+re-pulls any file whose sha256 on the box has changed. Files stay unopened.
+A chunk counts as done only once its run JSON is pulled and `chunk_check.py`
+passes on the laptop, plus `make_expect.py` equal to the expect files for
+8 to 23 (and the read script's hash check for 24 to 39). Then the 8 to 23
+chunks move to `results/4B/new_c*/` and are committed blind.
