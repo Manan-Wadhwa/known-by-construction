@@ -58,7 +58,7 @@ Updated 2026-12-04.
 
 ## juliet
 
-Updated 2026-12-05 13:30Z. Implementer for HH01. The overseer session is
+Updated 2026-12-05 13:33Z. Implementer for HH01. The overseer session is
 `overseer` (India).
 
 - New leases (both started about 05:12Z; logins in the scratchpad only).
@@ -88,9 +88,14 @@ Updated 2026-12-05 13:30Z. Implementer for HH01. The overseer session is
 - Cross-seed probe test: pre-registered and verified (da7a7d7), code and
   tests in. Not launched; needs the user's yes, by 16:30Z, while the 8 to 39
   adapters still exist on these leases.
-- Sections 2 to 5 on seeds 0 to 7: all four jobs finished 12:02 to 12:08Z,
-  rc 0; the run JSONs are pulled, logs pulling. Next: chunk_check, blind
-  commit, readout --checks-only, full readout, verifier.
+- Sections 2 to 5 on seeds 0 to 7: finished rc 0, pulled, chunk-checked,
+  committed blind (3d99a9c); 80/80 adapters equal August. Readout written to
+  `rescore/p2_sections_2-5_2026-12-05.txt` (not committed), verifier running.
+- Pullers: the 11:14Z to 13:21Z silence was a lid-close suspend. Heartbeat
+  with GAP and OVERDUE alerts added (d2c2410), pullers restarted about
+  13:33Z with prefix xseed. Asked the user, via India, about keeping the
+  laptop awake with the lid shut.
+- Cross-seed launch ready: `box/xseed_launch.sh read|swap|score`.
 - Sections 2 to 5 rerun: `p2_a` to `p2_d` running since 10:25Z to 10:32Z,
   ETA about 12:30Z; a local waiter wakes on them. Then
   `scripts/hh01_p2_readout.py --checks-only`, then the full readout.
