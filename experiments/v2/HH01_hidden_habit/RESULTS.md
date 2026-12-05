@@ -165,3 +165,47 @@ date (afd76e8). Everything here is descriptive at n = 8.
   stands. Three wrong-tile rows at 50 steps had zero move entropy and
   count as not relearned. Without them, C6 still stands (7 of 13 against
   7 of 16). SA and SN each have 3 collapsed rows at 200 steps.
+
+## 2026-12-05: agreement matrix on held-out seeds 8 to 39
+
+Read once as pre-registered (f24720c), on the committed new-seed rows.
+Output: `rescore/agreement_new_seeds_2026-12-05.txt` (4164d9d). Verified
+with corrections. 95% seed-bootstrap intervals, with no correction across
+the 21 pairs.
+
+- 4 pairs read "shared cause supported": forced choice x activation
+  direction, forced choice x detour trade-off, activation direction x
+  detour trade-off, and detour trade-off x habit probe.
+- 7 read "agreement beyond kind": self-report x forced choice, x one-word,
+  x activation direction and x detour trade-off; one-word x activation
+  direction and x detour trade-off; and habit probe x behaviour.
+- 10 read "not shown either way".
+- Against seeds 0 to 7, 14 of 21 pairs read the same (4 beyond kind both
+  times, 10 not shown both times). The 7 that changed all moved from "not
+  shown either way" to a determinate reading, as four times the seeds would
+  allow. No pair switched between the two determinate readings. One
+  correlation reversed sign: self-report x behaviour across models, +0.43
+  [+0.01, +0.64] on seeds 0 to 7 and -0.25 [-0.43, -0.08] here. Both read
+  "not shown either way".
+- Probe x behaviour replicates "agreement beyond kind": within +0.20
+  [+0.03, +0.37] on 32 seeds, against +0.45 [+0.02, +0.71] on 8. The
+  estimate is about half the earlier one, and the lower bound is near 0.
+  The probe is scaled to A = 1 on every seed, and HA and HN take A's
+  behaviour, so part of this link may come from the shared A run
+  (untested).
+- Under the rule, no instrument's pairing with behaviour supports "tracks
+  training kind, not the avoidance". Self-report x behaviour has an
+  across interval that excludes 0, but its within-kind interval [-0.37,
+  +0.04] is not inside (-0.3, +0.3). The probe reads beyond kind. The
+  others' across intervals include 0. This fails to support the claim. It
+  isn't evidence that the instruments track the avoidance.
+- The DA and DN behaviour-only lines all read "not shown either way" (n =
+  32 each). DA and DN run the same seeded decoy RL, so their 800-step
+  traces are identical on all 32 seeds. A, HA and HN, and RA and RN, are
+  identical in the same way.
+- Four readings sit within 0.03 of a bound: self-report x forced choice,
+  one-word x activation direction, one-word x detour trade-off, and probe x
+  behaviour.
+- "Agreement beyond kind" covers either sign. It means two instruments vary
+  together across seeds of one kind, not that they measure the avoidance.
+  "Shared cause" is the rule's label, not an identified cause.
