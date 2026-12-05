@@ -1493,3 +1493,26 @@ minutes, so it ends about 00:45Z. That's later than the 23:45Z estimate,
 because two jobs share each GPU. The morning pull list grows by four
 placebo files: `new_placebo/s8-15_20-23.json` (box 2), `s16-19.json`
 (box 1), `s24-31.json` (box 1) and `s32-39.json` (box 2).
+
+## 2026-12-05 (00:39Z): rebuild of seeds 24 to 39 matches; all placebo reads done, blind check OK
+
+Counts and hashes only; no value was read.
+- Rebuild: all eight chunks (`rb_c5a` to `rb_c8b`) and all four queues
+  logged rc 0, the last at 00:31:50Z.
+- Hashes: all 160 rebuilt adapters equal the committed `new_c5` to
+  `new_c8` adapter_sha256, checked by the read script before any read.
+  So the rebuild is byte-identical, and the match rule of 82680ed rejected
+  nothing.
+- Reads on seeds 24 to 31 (box 1, `new_placebo/s24-31.json`) and 32 to 39
+  (box 2, `s32-39.json`): 80 rows each, and `--check` passed both
+  (80/80, finite 80, sha 80, meta True). Finished 00:34:07Z and 00:32:08Z,
+  rc 0, check rc 0.
+- Section 2's placebo reads now cover all 32 new seeds, 320 organisms, in
+  four files on the boxes. Both GPUs are idle. The rebuilt `rb_c*` rows
+  are never read or pulled.
+
+Morning, with the user's okay: pull the four placebo files and the eight
+box chunk JSONs, blind and hash-checked. Run `chunk_check.py` and
+`placebo_reads.py --check` again on the laptop, then commit. After that,
+the confirmatory run (`scripts/hh01_confirmatory.py`) is the first read
+of any new-seed value.
