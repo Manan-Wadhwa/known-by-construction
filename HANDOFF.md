@@ -82,7 +82,9 @@ In flight:
   build rows and run.log print probe scores on u_A, so watchers run with
   BLIND=1. An Opus
   agent is building cells R1 and D1 (`box/crossed_r1d1_2026-12-05.patch`)
-  and `scripts/hh01_crossed_readout.py`. It needs lease 4's adapters on the
+  and `scripts/hh01_crossed_readout.py`. Built (patch 37dcfb89,
+  uncommitted; 493 and 402 tests pass); R1 and D1 alone skip D and A. Opus
+  critic running, then commit and a GPU smoke run. It needs lease 4's adapters on the
   boxes, so it must run this lease or HA through DN get rebuilt.
 - TNA lineage test: parked by india (scratchpad `lineage_test_draft.md`,
   with the verifier's notes). HA replays A's RL, so its answer is nearly
@@ -100,7 +102,10 @@ In flight:
   6). Its new point is a signed wrong-tile test (DA is paid to approach the
   costly tile, yet moves the same way as HA). India approved it:
   pre-registered (622ceea), script committed unrun (d03e553), design
-  verifier running. The subset "changes no verdict" error is corrected in
+  verifier rejected the first rule, so a correction went in (56ff2e8) and
+  the script ran (0d4b801). The result verifier is running: I7 fails, and
+  I2 to I4 are uninformative (HA itself isn't directional on raw
+  residuals). The subset "changes no verdict" error is corrected in
   RESULTS (ea93535): two probe cells differ. The draft agent has 3.2 plus
   rev 4 (reviews in scratchpad `icml_review/`).
 - Construction checks on seeds 8 to 39: verified, in PLAN and RESULTS
