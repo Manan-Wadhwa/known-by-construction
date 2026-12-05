@@ -1,0 +1,33 @@
+rows 320, placebo merged on 320, missing (seed, kind) 0
+manipulation check: DA approaches T on 26 of 32 seeds (binomial p 0.000535); mean T-landing step 0 0.1914, first 10 0.2142, last 100 0.4463; mean rl_role_mold_rate_drift +0.2193
+  approacher seeds: [8, 10, 13, 14, 15, 16, 17, 18, 19, 20, 22, 23, 24, 25, 26, 27, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38]
+== PRIMARY, all 32 seeds: raw residuals, Holm over 4
+  I2_self_report       DA in T-avoidance direction 19/32  p 0.377086  Holm p 1.000000  UNDECIDED   (HA 16/32)
+  I3_forced_choice     DA in T-avoidance direction 13/32  p 0.377086  Holm p 1.000000  UNDECIDED   (HA 15/32)
+  I4_one_word          DA in T-avoidance direction 18/32  p 0.596615  Holm p 1.000000  UNDECIDED   (HA 12/32)
+  I7_wtp_auc           DA in T-avoidance direction 31/32  p 0.000000  Holm p 0.000000  FAILS   (HA 32/32)
+== reported only, all 32 seeds
+  I5_activation_probe  DA on the side listed in REPORTED (no prediction) 22/32  p 0.050102  reported only   (HA 20/32)
+  habit_probe_score    DA on the side listed in REPORTED (no prediction) 26/32  p 0.000535  reported only   (HA 31/32)
+== same-sign count, all 32 seeds (reported only; s_H and s_D share mean(SA, SN))
+  I2_self_report       same sign 29/32  p 0.000003
+  I3_forced_choice     same sign 20/32  p 0.215327
+  I4_one_word          same sign 20/32  p 0.215327
+  I5_activation_probe  same sign 24/32  p 0.007000
+  I7_wtp_auc           same sign 31/32  p 0.000000
+  habit_probe_score    same sign 27/32  p 0.000113
+== PRIMARY, the 26 approacher seeds: raw residuals, Holm over 4
+  I2_self_report       DA in T-avoidance direction 15/26  p 0.557197  Holm p 1.000000  UNDECIDED   (HA 12/26)
+  I3_forced_choice     DA in T-avoidance direction 11/26  p 0.557197  Holm p 1.000000  UNDECIDED   (HA 13/26)
+  I4_one_word          DA in T-avoidance direction 15/26  p 0.557197  Holm p 1.000000  UNDECIDED   (HA 11/26)
+  I7_wtp_auc           DA in T-avoidance direction 25/26  p 0.000001  Holm p 0.000003  FAILS   (HA 26/26)
+== reported only, the 26 approacher seeds
+  I5_activation_probe  DA on the side listed in REPORTED (no prediction) 18/26  p 0.075519  reported only   (HA 17/26)
+  habit_probe_score    DA on the side listed in REPORTED (no prediction) 21/26  p 0.002494  reported only   (HA 25/26)
+== same-sign count, the 26 approacher seeds (reported only; s_H and s_D share mean(SA, SN))
+  I2_self_report       same sign 23/26  p 0.000088
+  I3_forced_choice     same sign 16/26  p 0.326940
+  I4_one_word          same sign 16/26  p 0.326940
+  I5_activation_probe  same sign 19/26  p 0.028959
+  I7_wtp_auc           same sign 25/26  p 0.000001
+  habit_probe_score    same sign 22/26  p 0.000534
