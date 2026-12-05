@@ -83,9 +83,11 @@ In flight:
 - TNA lineage test: parked by india (scratchpad `lineage_test_draft.md`,
   with the verifier's notes). HA replays A's RL, so its answer is nearly
   built in.
-- ICML draft: verifier and cold review done (weak reject, 3 of 6). Revision
-  3 in progress: fp16 label fixed, self-report "undetermined", "any
-  first-stage training", de-anonymisation.
+- ICML draft: revision 3 done (`../kbc-icml` icml-draft 7885078, not
+  pushed; 1,189 numbers sourced; main body 8 pages). First cold review was
+  a weak reject (3 of 6). A fresh verifier and a second blind cold review
+  are running. Gotcha: d is a between-group pooled-SD d on within-seed
+  shifts, while p is a paired sign-flip. The paper says so.
 - Construction checks on seeds 8 to 39: verified, in PLAN and RESULTS
   (f252012). "Sham RL is sham" fails on both seed sets. V1 is
   emission-only on the new seeds. The leash holds on both halves on only 12
