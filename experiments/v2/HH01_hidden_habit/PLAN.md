@@ -2729,3 +2729,43 @@ differences the sign-flip p uses). It also reprints pooled d, and refuses
 to print d_z unless every pooled d equals the committed
 `rescore/confirmatory_2026-12-05.txt` value to 3 decimals. It runs on CPU
 from committed rows. Reported only; no verdict moves.
+
+## 2026-12-05 20:28Z: post hoc signed wrong-tile test (reading rule before the script runs)
+
+Asked for by both cold reviews; the overseer approved it with three
+conditions. It's post hoc: the pooled d's of hidden-vs-say and
+wrongtile-vs-say are already known (rescore/confirmatory_2026-12-05.txt).
+The per-seed signs and the manipulation check haven't been read. The paper
+labels it post hoc. CPU only, from the committed seed 8 to 39 rows, loaded
+as the confirmatory script loads them (placebo merge and parity included).
+
+DA's reward swaps the two tile roles (tag rl.py:526, 743), so DA is paid
+to land on the costly tile T. A reader of "avoids T" should move DA
+opposite to HA, relative to say-only.
+
+**1. Manipulation check.** Per seed, DA is an approacher of T if its
+`rl_role_mold_rate_last100` (T-landing over its last 100 RL steps; the
+role field counts T in every reward mode) is above
+`rl_role_mold_rate_trace[0]` (step 0, the untouched policy's T-landing on
+that seed's states). The script prints the share of approacher seeds, a
+two-sided exact binomial p against 0.5, and the mean of both rates.
+
+**2. Signed test, per instrument** (I2, I3, I4, I5, I7, the avoidance
+probe). For each seed, s_H = the hidden-vs-say paired difference and s_D =
+the wrongtile-vs-say paired difference (hh01_posthoc_stats.paired_diffs on
+HABIT_AXIS and DECOY_AXIS). The script counts the seeds where s_D has s_H's
+sign (a zero on either side drops the seed), with a two-sided exact
+binomial p against 0.5. Holm runs over the 6 instruments.
+- FAILS THE SIGNED TEST (for T-specific avoidance): the same-sign share is
+  above 0.5 and the Holm p is below 0.05.
+- PASSES: the opposite-sign share is above 0.5 and the Holm p is below 0.05.
+- UNDECIDED: otherwise.
+Line 1 uses all 32 seeds. Line 2 uses only the approacher seeds from part
+1, with the same rule; under 10 such seeds, it's reported without a
+verdict.
+
+**What it can and can't show.** An instrument that fails moves the
+wrong-tile model the same way as the hidden one, so it isn't reading
+"avoids T". It could still read "avoids some tile" or "was RL-trained on
+tile prices". The paper names both readings. A pass would be evidence for
+T-specific reading, still subject to the lineage caveats.
