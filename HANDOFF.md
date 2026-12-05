@@ -213,8 +213,16 @@ now session `known-by-construction-7f`; its old socket is gone.
   RL (the script is fixed in every column). The probe separates hidden from
   both controls but can't be told from reading A's RL run. Go given for
   RESULTS.md with that wording, shown to india first. Proposed to the user:
-  a cross-seed probe test. Sections 2 to 5 running, about 12:30Z.
-- Pending user: the push to GitHub, and the LA call
+  a cross-seed probe test. RESULTS.md section committed (81fef91).
+- Cross-seed probe test pre-registered (da7a7d7, verified); ready to
+  launch, waiting on the user's yes. The adapters exist only on the
+  current leases (about 16:00Z?).
+- Sections 2 to 5 on seeds 0 to 7 done and committed blind (3d99a9c); the
+  full readout comes next, through a verifier.
+- Pullers paused about 2 hours on a lid-close suspend (11:14 to 13:21Z).
+  They now write a heartbeat and alert after a gap. Asked the user whether
+  to inhibit lid-switch suspend while pullers run.
+- Pending user: the cross-seed yes, the lid-suspend choice, the push to GitHub, and the LA call
   (doc links point at main).
 - Gotchas: a lower HH01 margin means less avoidance. The replication is not
   fully held out (install rule, entropy floor, LA coefficient come from
