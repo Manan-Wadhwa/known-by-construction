@@ -2468,3 +2468,38 @@ with corrections. Reported only, with seeds 0 to 7 in brackets
   can't be applied to the sham run on the same basis.
 - All rows were built at `e2b8265-dirty`. The patch that ran is in `box/`,
   but the tree itself isn't committed.
+
+## 2026-12-05 (19:52Z): pre-registration, post hoc sensitivity of the confirmatory run to install and leash subsets (reported only)
+
+Asked for by the overseer after the construction checks (f252012). Post
+hoc and reported only. It changes no committed verdict. It asks whether
+the 32-seed pattern comes from seeds that have the habit, or is diluted by
+seeds that don't.
+
+**Subsets**, fixed now from construction fields only. No instrument value
+was used to choose them.
+- installed: A's last-10 install criterion, the pre-registered primary. 14
+  seeds: 8, 9, 11, 18, 21, 22, 23, 26, 28, 31, 32, 34, 38, 39.
+- leash: both V3 halves hold on the same seed, for HA and for HN
+  (`score_hh01.leash_parts` with `d_entropy_by_seed`). Every contrast
+  pairs HA and HN on a seed, so this is the intersection of HA's 12 and
+  HN's 13. That gives 11 seeds: 8, 9, 11, 15, 18, 19, 23, 27, 28, 32, 33. Its
+  install half is the one-step final rate, which the sham also clears on
+  5 of 32.
+- not_installed: the other 18 seeds, the complement of installed. It is
+  added so the dilution question has a direct answer.
+
+**Call.** `scripts/hh01_confirmatory_subset.py <subset>`. It sets
+`hh01_confirmatory.NEW` to the subset and runs `main()` unchanged. So the
+bars, Holm (m = 30), the like-for-like lines and P7 are recomputed on the
+subset. Outputs are saved verbatim to
+`rescore/confirmatory_subset_<subset>_2026-12-05.txt`.
+
+**Reported.** For each subset, the Table 2 family's d, Holm p, bar and
+"separates" per cell, beside the 32-seed values, and the count of cells
+that separate. The smallest two-sided exact p is 2/2^n: 0.00012 at n = 14,
+0.00098 at n = 11, and 7.6e-6 at n = 18. Holm's first threshold at m = 30
+is 0.0017, so every subset can in principle separate. The wording is
+"on the installed seeds, the pattern [holds / weakens / changes]",
+descriptive only. Fewer separations at a smaller n is expected from power
+alone, so the d's are compared, not only the counts.
