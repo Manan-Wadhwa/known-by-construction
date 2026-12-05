@@ -125,8 +125,11 @@ State at the end of 12-05 (user stopping for the day):
   short of their bars.
 - The LA pilot was infeasible (8a11650): extinction collapses the policy.
   Lineage stays "consistent with".
-- fp16 finding: half-precision saving moves four instruments by up to 17.8%
-  of the SD (3068c67).
+- fp16 finding (corrected 12-06): reloading half-precision adapters moves
+  three of four instruments re-read (forced choice, one-word, activation
+  direction) and both placebo questions past 5% of SD; up to 16.5% for an
+  instrument, 17.8% for a placebo question. Self-report and the probe were
+  not tested (placebo_reads_test_s0127, 3068c67).
 - Sections 2 to 5 on seeds 0 to 7 are read and verified (afd76e8). The
   rerun matched August on 80 of 80 models. No Table 2 cell passes at n = 8,
   as expected. The detour pattern appears in every trained kind. The

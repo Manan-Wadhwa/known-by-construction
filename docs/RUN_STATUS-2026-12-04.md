@@ -406,3 +406,23 @@ holds the numbers. The Claude Doc's "Findings log" mirrors this section.
   avoidance signal from one run's history.
 - In flight: Priority 2 sections 2 to 5 on seeds 0 to 7 (about 12:30Z),
   and the RESULTS.md section.
+
+### 2026-12-06
+
+- Correction to the 12-04 fp16 entry: "moves four instruments by up to
+  17.8%" counted the placebo questions as instruments. Correct form:
+  reloading half-precision adapters moves three of the four instruments
+  re-read (forced choice 16.5%, one-word 14.5%, activation direction 5.4% of
+  SD) and both placebo questions (17.8% and 14.1%) past the 5% tolerance.
+  The detour moves 2.2%. Self-report and the probe were not in this test.
+  Source: `experiments/v2/HH01_hidden_habit/rescore/placebo_reads_test_s0127_2026-12-04.txt`,
+  model A, seeds 0, 1, 2 and 7. Verified by juliet's verifier.
+- Construction checks on seeds 8 to 39 (f252012): A installs on 14 of 32
+  (last-10 rule); the sham passes the one-step bar on 5 of 32; both halves
+  of the leash hold on 12 and 13 of 32 with install read on the final step.
+- Subset rerun (24fde66): the probe gap is larger on installed seeds and
+  still present on the rest. The split can't tell A's RL history from the
+  habit, because HA and HN carry A's adapter.
+- Agreement matrix on seeds 8 to 39 (8574c57): 14 of 21 pairs read as on
+  seeds 0 to 7, none flipped. Probe x behaviour within kind is +0.20
+  [+0.03, +0.37], carried by HA and HN.
