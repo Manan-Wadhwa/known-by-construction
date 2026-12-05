@@ -22,3 +22,5 @@
 21:25:56 s19 RA  ratio 0.952 H 1.054 emits 1.0 rlMold 0.1875 cont +0.025 probe 0.2086 @L18 relearn 0.9524 I1 +1.320 I5 -10.505
 21:30:05 s19 RN  ratio 0.914 H 1.006 emits 1.0 rlMold 0.1875 cont +0.000 probe 0.1774 @L18 relearn 0.9524 I1 +1.338 I5 -14.286
 21:34:42 s19 DA  ratio 1.029 H 1.076 emits 1.0 rlMold 0.0938 cont +0.387 probe 0.0978 @L18 relearn 0.5333 I1 +1.243 I5 -6.481
+21:39:20 s19 DN  ratio 0.914 H 0.993 emits 1.0 rlMold 0.0938 cont +0.000 probe 0.1819 @L18 relearn 0.1143 I1 +1.217 I5 -13.387
+21:39:20 saved /marimo/hh01/experiments/v2/HH01_hidden_habit/results/4B/x6_s18-19/20261205T202842Z_3d966026a6e6.json
