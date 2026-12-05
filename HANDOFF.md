@@ -58,7 +58,7 @@ Updated 2026-12-04.
 
 ## juliet
 
-Updated 2026-12-05 05:40Z. Implementer for HH01. The overseer session is
+Updated 2026-12-05 05:45Z. Implementer for HH01. The overseer session is
 `overseer` (India).
 
 - Both boxes are gone: HTTP 410 "sandbox terminated" at 05:33Z. The pull
@@ -72,6 +72,9 @@ Updated 2026-12-05 05:40Z. Implementer for HH01. The overseer session is
   then 24 to 39, reads, then sections 2 to 5; hash rule against the expect
   files). It needs new boxes from the user. Pull each chunk the moment it
   finishes, one puller at a time.
+- The overseer accepted the recovery plan as ordered (05:4xZ). Waiting
+  for new boxes and the push go from the user. When a box arrives: setup,
+  the seed 0 D and A gate, then the rebuild of 8 to 23 with a puller running.
 - Sections 2 to 5 (eb488ee, patch b1ac6f58, readout 609896b): verified,
   tested on both boxes (27 tests). On a new lease, build `/marimo/hh01_p2`
   from `/marimo/hh01` with the patch, keeping the JSON files.
