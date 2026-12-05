@@ -3,7 +3,7 @@
 # Mirrors every result file of every job whose label starts with a given prefix, on both box trees
 # (/marimo/hh01 and /marimo/hh01_p2), into <local_results_dir>/<label>/, every 120 s, until killed or
 # until <local_results_dir>/STOP_<boxN> exists. Pulled: results/4B/<label>/* (never *.pt), <label>.log
-# and hh01_4B_<label>_status.txt. A file is re-pulled whenever its sha256 on the box differs from the
+# and hh01_4B_<label>_status.txt (progress.jsonl only once the chunk's log says finished). A file is re-pulled whenever its sha256 on the box differs from the
 # local copy, so a file caught mid-write is fixed on the next cycle. Prints names, sizes and hashes only.
 set -u
 B=$1; OUT=$2; shift 2; PRE="$*"; S=/tmp/claude-1000/s/985515973632/scratchpad
@@ -21,8 +21,12 @@ for root in ('/marimo/hh01', '/marimo/hh01_p2'):
     if os.path.isdir(R):
         for d in sorted(os.listdir(R)):
             if any(d.startswith(p) for p in pre) and os.path.isdir(f'{R}/{d}'):
+                lg = f'{root}/{d}.log'
+                done = d.endswith('_smoke') or (os.path.exists(lg) and 'finished ' in open(lg).read())
                 for f in sorted(os.listdir(f'{R}/{d}')):
                     p = f'{R}/{d}/{f}'
+                    if f == 'progress.jsonl' and not done:
+                        continue  # grows all run; pulled once the chunk's log says finished
                     if os.path.isfile(p) and not f.endswith('.pt'):
                         print('F', f'{d}/{f}', p, os.path.getsize(p), sha(p))
     if os.path.isdir(root):
