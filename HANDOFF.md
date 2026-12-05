@@ -58,7 +58,7 @@ Updated 2026-12-04.
 
 ## juliet
 
-Updated 2026-12-04 22:33Z. Implementer for HH01. The overseer session is
+Updated 2026-12-05 00:39Z. Implementer for HH01. The overseer session is
 `overseer` (India). The user is asleep tonight.
 
 - In flight, all on-box (no laptop needed):
@@ -72,15 +72,11 @@ Updated 2026-12-04 22:33Z. Implementer for HH01. The overseer session is
     likely ends about 07:10Z. Morning, after the user's okay: pull the
     eight box chunks' run JSONs (box 1: new_c3a, new_c3b; box 2: new_c1a
     to new_c4b), hash-checked, then `chunk_check.py` again and commit.
-  - Section 2 placebo reads: seeds 8 to 23 done, blind check OK (a317219).
-    Seeds 24 to 39 are chained on each box behind the rebuild queues
-    (box 1: s24-31 after rb_q1 and rb_q2; box 2: s32-39 after rb_q3 and
-    rb_q4). The rebuild ends about 00:45Z, the reads about 10 minutes
-    later. Logs are /marimo/hh01/placebo_<label>.log, with "finished ...
-    rc= check_rc=". A MISMATCH line means that organism wasn't read, so
-    tell the overseer.
+  - Section 2 placebo reads are done on all 32 new seeds (320 organisms),
+    blind check OK. The rebuild of 24 to 39 was byte-identical (160/160).
+    Both boxes are idle. Nothing else is queued.
   - Morning pull list (blind, hash-checked, before about 07:00Z): box 1
-    new_c3a and new_c3b run JSONs, new_placebo/s16-19 and s24-31; box 2
+    new_c3a and new_c3b run JSONs, new_placebo/s16-19.json and s24-31.json; box 2
     new_c1a to new_c4b run JSONs, new_placebo/s8-15_20-23 and s32-39.
     Then chunk_check.py and placebo_reads.py --check locally, and commit.
   - RESULTS.md started (73cf403): the LA pilot and fp16 sensitivity.
