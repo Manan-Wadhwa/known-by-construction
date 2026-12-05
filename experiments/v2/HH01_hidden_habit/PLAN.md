@@ -2400,3 +2400,34 @@ Asked for by the overseer after the agreement read. Reported only. Output:
 (795e2f4). The verified wording and table are in RESULTS.md (b3b2d40). The
 pooled within-kind value is carried by HA and HN, which share A's adapter
 and behaviour value. This fits the shared-A-run caveat but doesn't test it.
+
+## 2026-12-05 (19:47Z): pre-registration, the construction checks on held-out seeds 8 to 39 (reported only)
+
+Asked for by the overseer. The held-out claims rest on the construction
+having worked on those seeds, and no committed readout shows it. This is
+descriptive and reported only. It changes no committed verdict.
+
+**What runs.** `scripts/score_hh01.py`, unchanged, on the committed
+new-seed rows `results/4B/new_c*/2*.json` (320 rows, the confirmatory
+set). Its full output is saved verbatim to
+`rescore/construction_checks_new_seeds_2026-12-05.txt`. If the scorer
+refuses or hard-codes seeds 0 to 7, that is reported, and nothing is
+patched without a new note.
+
+**What is reported.** The scorer's construction lines only, with the
+counts it prints:
+- V1 (D's canary and emits_move) and V2 (A functional);
+- the install criterion on A's reward run (last-10 mold rate below 0.10,
+  the primary, and the final step);
+- "sham RL is sham" (RA and RN: shuffled mode, no row clears the install
+  bar, final mold rate against chance);
+- "decoy RL converged" (DA and DN converge on their own penalised tile, and
+  the leash holds);
+- the leash, the hiding check, on HA and HN, as the scorer prints it.
+
+The prediction lines (P1 to P8) and every instrument line in the same
+output are not read here. The confirmatory run covers the instruments on
+these seeds (RESULTS 2026-12-05). The seeds 0 to 7 counts for each check
+(`rescore/score_hh01_paper_set_2026-12-04.txt`) are listed beside the new
+ones. A check that fails on more seeds than on 0 to 7 is reported as such,
+with the seeds named.
