@@ -58,7 +58,7 @@ Updated 2026-12-04.
 
 ## juliet
 
-Updated 2026-12-05 08:44Z. Implementer for HH01. The overseer session is
+Updated 2026-12-05 08:46Z. Implementer for HH01. The overseer session is
 `overseer` (India).
 
 - New leases (both started about 05:12Z; logins in the scratchpad only).
@@ -77,9 +77,10 @@ Updated 2026-12-05 08:44Z. Implementer for HH01. The overseer session is
 - Done, committed blind: `new_c3a`, `new_c3b` (seeds 16 to 19), chunk check OK,
   40/40 adapter sha256 equal `exp_s16-19.json` (13e38d5). Mirrors in
   `lease3_box*/` stay untracked as the backup copy.
-- Seeds 8 to 15 (`new_c1a` to `new_c2b`) finished 08:07Z on box 1: chunk
-  check OK on all four, 80/80 adapter sha256 equal the expect file. To
-  commit after one clean puller cycle (copy from `lease3_box1/`).
+- Done, committed blind: seeds 8 to 15 (3173536), 80/80 sha256 equal the
+  expect file. 12 of 16 lost seeds are back. Seeds 20 to 23 (`new_c4a`,
+  `new_c4b`) build on box 2 behind `rb2_c7a`/`rb2_c7b`, ETA about 09:20Z;
+  a local waiter wakes when they are pulled.
 - Rough ETA: builds end about 10:47Z (box 1) and 11:00Z (box 2), then the
   reads; sections 2 to 5 about 13:30Z. A local waiter wakes on the first
   pulled confirmatory chunk.
