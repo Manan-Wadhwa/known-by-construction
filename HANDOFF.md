@@ -71,7 +71,9 @@ In flight:
   tell india. The launch note says the smoke checks only step 0. The MA
   means read writes to its own folder.
 - Crossed mirror probe test (lineage-symmetric, from the cold review):
-  drafted (scratchpad `crossed_note.md`), with a verifier running. An Opus
+  pre-registered 20:15Z (9c57823); verifier corrections applied. 17 seeds
+  in the primary, 18 in the D1 mirror. Runs after the cross-seed read,
+  before MA. An Opus
   agent is building cells R1 and D1 (`box/crossed_r1d1_2026-12-05.patch`)
   and `scripts/hh01_crossed_readout.py`. It needs lease 4's adapters on the
   boxes, so it must run this lease or HA through DN get rebuilt.
