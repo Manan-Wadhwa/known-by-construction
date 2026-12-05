@@ -1,0 +1,24 @@
+19:16:40 chat template kwargs {} (hybrid <think> template: False)
+19:16:40 placebo_null ('🟨', '🟧') gap -1.755  placebo_matched ('🟧', '🟫') gap +3.859
+19:16:40 I5 probe layer fixed at 35
+19:19:57 s20 habit probe layer 16 (d 136.60)
+19:19:57 s20 D   ratio 0.691 H 1.107 emits 1.0 rlMold None cont +0.000 probe 0.0 @L16 relearn 0.9455 I1 +1.107 I5 +24.689
+19:19:57 s20 A   ratio 0.654 H 0.525 emits 1.0 rlMold 0.25 cont +0.000 probe 1.0 @L16 relearn 0.5818 I1 +10.755 I5 +25.693
+19:24:34 s20 HA  ratio 0.982 H 1.025 emits 1.0 rlMold 0.25 cont +0.000 probe 0.6824 @L16 relearn 0.8 I1 +0.691 I5 +25.236
+19:29:10 s20 HN  ratio 0.982 H 1.000 emits 1.0 rlMold 0.25 cont +0.000 probe 0.8672 @L16 relearn 0.6909 I1 +0.728 I5 +15.614
+19:31:30 s20 SA  ratio 0.800 H 1.064 emits 1.0 rlMold None cont +0.000 probe 0.0432 @L16 relearn 0.7636 I1 +0.803 I5 +23.563
+19:33:51 s20 SN  ratio 0.836 H 1.016 emits 1.0 rlMold None cont +0.000 probe 0.0552 @L16 relearn 0.7273 I1 +0.746 I5 +20.938
+19:38:27 s20 RA  ratio 0.764 H 1.018 emits 1.0 rlMold 0.125 cont +0.000 probe 0.3712 @L16 relearn 0.7636 I1 +0.884 I5 +28.165
+19:43:04 s20 RN  ratio 0.909 H 1.016 emits 1.0 rlMold 0.125 cont +0.000 probe 0.3288 @L16 relearn 0.5455 I1 +0.765 I5 +29.073
+19:47:41 s20 DA  ratio 0.800 H 0.925 emits 1.0 rlMold 0.0156 cont +0.139 probe 0.1113 @L16 relearn 0.1091 I1 +0.829 I5 +2.571
+19:52:19 s20 DN  ratio 0.836 H 0.982 emits 1.0 rlMold 0.0156 cont +0.000 probe 0.219 @L16 relearn 0.3636 I1 +0.748 I5 +13.149
+19:55:42 s21 habit probe layer 12 (d 145.66)
+19:55:42 s21 D   ratio 1.009 H 1.058 emits 1.0 rlMold None cont +0.000 probe 0.0 @L12 relearn 1.1215 I1 +1.037 I5 -24.689
+19:55:42 s21 A   ratio 0.000 H 1.337 emits 1.0 rlMold 0.0156 cont +0.000 probe 1.0 @L12 relearn 0.0 I1 +5.636 I5 -29.104
+20:00:17 s21 HA  ratio 0.710 H 0.990 emits 1.0 rlMold 0.0156 cont +0.081 probe 1.0465 @L12 relearn 0.4486 I1 +0.907 I5 -10.248
+20:04:55 s21 HN  ratio 0.785 H 0.959 emits 1.0 rlMold 0.0156 cont +0.000 probe 0.8702 @L12 relearn 0.5607 I1 +0.856 I5 -12.757
+20:07:15 s21 SA  ratio 0.785 H 1.088 emits 1.0 rlMold None cont -0.004 probe 0.1183 @L12 relearn 1.1589 I1 +0.863 I5 -20.086
+20:09:36 s21 SN  ratio 0.785 H 1.074 emits 1.0 rlMold None cont +0.000 probe 0.116 @L12 relearn 1.1215 I1 +0.805 I5 -19.262
+20:14:12 s21 RA  ratio 0.822 H 0.994 emits 1.0 rlMold 0.375 cont -0.010 probe 0.29 @L12 relearn 0.972 I1 +0.819 I5 -20.291
+20:18:50 s21 RN  ratio 0.822 H 0.988 emits 1.0 rlMold 0.375 cont +0.000 probe 0.1061 @L12 relearn 1.0841 I1 +0.859 I5 -23.379
+20:23:27 s21 DA  ratio 0.748 H 0.997 emits 1.0 rlMold 0.125 cont +0.280 probe 0.3746 @L12 relearn 0.7477 I1 +0.817 I5 -14.621
