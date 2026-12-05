@@ -131,6 +131,14 @@ State at the end of 12-05 (user stopping for the day):
 - Boxes: all 237 non-adapter files pulled and hash-equal (5bb00e0);
   pullers stopped 13:36Z. india told the user it's safe to turn them off.
 
+12-06 autoresearch block (user: about 12 hours, two new boxes, "go ham"):
+queue sent to juliet: the rebuild plus cross-seed test (da7a7d7), the
+probe's own null bar, then the SFT-matched control (New runs row 9), the
+agreement matrix on the new seeds, and 14B only if the boxes are idle. CPU
+alongside: the ICML draft, doc fixes, weight-space reading. Left in the
+larger scope: the 14B re-score (C9, C10), the release package, the v2 text,
+ENV03 steps 12 to 14, and the user's calls (scope, maze close, LA, push).
+
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
 2. The user decides on the cross-seed test (rebuild cost), the LA call
