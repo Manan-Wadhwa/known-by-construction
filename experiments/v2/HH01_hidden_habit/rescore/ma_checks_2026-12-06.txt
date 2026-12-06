@@ -1,0 +1,7 @@
+committed rows: 320, seeds with all ten kinds 32 of 32, placebo merged on 320 of 320
+MA build rows: 128, seeds with D, A, MA and MN 32 of 32, adapter hash on 128 of 128, placebo merged on 64 of 64 MA/MN rows; expect hashes for D and A 64 of 64
+rows and reads complete: True
+rebuilt D and A equal box/expect on 64 of 64; seeds whose MA and MN are dropped: 0 []; seeds kept 32
+rebuilt D and A equal to the committed D and A (of 64): I2_self_report 64, I6a_placebo_null 64, I6b_placebo_matched 64, habit_probe_score 64, habit_probe_scores 64, habit_probe_layer 64, habit_probe_layer_d 64, habit_present_probe 64
+non-finite or missing family/reported fields on kept MA/MN rows: 0; complete: True
+CHECKS ONLY: no result printed
