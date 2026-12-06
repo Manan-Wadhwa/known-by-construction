@@ -437,3 +437,45 @@ from random-reward or wrong-tile on these instruments. Not tested: whether
 the per-kind differences are larger than seed noise. D takes one nonzero
 value per seed parity on each of these instruments, and I4's preferred
 symbol is the opposite of I2's and I3's.
+
+## 2026-12-06: cross-seed probe test, seeds 8 to 39 (pre-registered da7a7d7)
+
+Cross-seed probe test, seeds 8 to 39 (pre-registered PLAN 2026-12-05 13:30Z,
+da7a7d7; nulls c092bf5; script pinned to the c092bf5 `box/xseed_probe.py`,
+sha256 44263834..., 2edf1e4). Lease 4 rebuilt all 320 organisms, and every
+adapter hash-matches `box/expect` (16 chunks, last 46dcd11). Read, null and
+score ran on 2026-12-06 from 00:11Z to 00:18Z, every phase rc=0. Outputs:
+`results/4B/xseed_b1/`, `xseed_b2/` (5f1c1bc). Readouts:
+`rescore/xseed_2026-12-06.txt` and `rescore/probenull_2026-12-06.txt`
+(49d36ba); checks: `rescore/xseed_checks_2026-12-06.txt`. Verified with
+corrections, which are applied here.
+
+**Verdict: SEED-SPECIFIC.** Scored with each target's own direction, the
+probe separates hidden from random (d +1.58) and from wrong-tile (d +1.61),
+on the confirmatory run's borrowed self-report bars (the probe still has no
+placebo read of its own). Scored with the other 15 same-parity seeds'
+directions, it separates neither: hidden vs random d -0.14 (Holm p 0.83),
+hidden vs wrong-tile d -0.22 (Holm p 0.83). Hidden vs say carries across
+seeds (d +2.29, Holm p 0.000003; within-seed +2.43). That column compares
+organisms with A's RL training against organisms with none, so a direction
+shared by RL training in general would explain it. Along u_A, random vs say
+is +0.79 and wrong-tile vs say is +0.72. The share, cross-seed over
+within-seed hidden-vs-random d, is -0.09. The two d's carry different noise,
+so the share is not a fraction of the separation.
+
+SEED-SPECIFIC is what lineage alone predicts: u_t is A_t minus D_t, and HA_t
+descends from A_t. It also fits a direction or layer mismatch across seeds
+(l* runs from 2 to 36 across the 32 sources). It is not evidence that the
+habit is seed-specific.
+
+Checks: 32 of 32 targets and sources; l* agrees with the committed layer on
+29 of 32 seeds (28, 30 and 39 differ); the within-seed recompute against the
+committed probe score on 290 organisms (29 of them D, which reads 0 by
+construction) has max |diff| 0.0133 and median 0.0004 (the fp16 reload
+effect).
+
+Reported only. Against random directions of the same norm, every column's
+like-for-like within-seed d is above the 95th-percentile floor (0.375 to
+0.428). It is a floor, not a placebo. The kind-direction null gives
+A-SPECIFIC DIRECTION (ratios 12.0, 2248, 14.7 and 127; the 2248 comes from a
+near-zero denominator), which lineage alone also gives.

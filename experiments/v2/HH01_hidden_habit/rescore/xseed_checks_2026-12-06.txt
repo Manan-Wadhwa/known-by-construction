@@ -1,0 +1,11 @@
+# --checks-only, re-run 2026-12-06T00:26Z to keep it on file. The first run printed the same lines in the session at about 00:22Z, before the full readouts; it was not saved then.
+== hh01_xseed_readout.py --checks-only
+script pinned: xseed_probe.py at c092bf5, sha256 442638346c1d8dd9...; outputs name 1 script hash(es)
+targets 32 of 32, sources 32 of 32, table complete: True
+l* equal to the committed layer on 29 of 32 seeds
+within-seed recompute vs committed habit_probe_score (seeds with equal l*): 290 organisms, max |diff| 0.0133, median 0.0004
+CHECKS ONLY: no result printed
+== hh01_probenull_readout.py --checks-only
+script pinned: xseed_probe.py at c092bf5, sha256 442638346c1d8dd9...; outputs name 1 script hash(es)
+seeds 32 of 32 (random), 32 of 32 (perm); 200 draws each: True
+CHECKS ONLY: no result printed
