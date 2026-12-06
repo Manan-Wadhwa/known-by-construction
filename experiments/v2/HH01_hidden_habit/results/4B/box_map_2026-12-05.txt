@@ -95,3 +95,8 @@ crossed_dup_s16-19  box2  finished 01:18:04 rc 0; hashes equal originals (crosse
 # (8-15, 24-31); box2 16-19, 32-39 (20-23 wait on their duplicates). expect: box/expect/exp_r1d1.json (64 hashes).
 crossed_read_b1   box1  01:43     read --lstar, kinds D,A,R1,D1,HA,HN,RA,RN,DA,DN, seeds 8-15, 24-31, into results/4B/crossed_b1
                                   (script box/xseed_probe.py 05d4374c as scripts/hh01_xseed_probe_crossed.py)
+crossed_dup_s20-23  box2  finished 01:45:17 rc 0; hashes equal originals (30 of 30 duplicates equal)
+crossed_read_b1   box1  finished 01:47:28 rc 0; hash check 160 of 160
+crossed_read_b2   box2  01:48 launched; finished 01:52:41 rc 0; hash check 160 of 160
+ma_build_s9-12    box1  finished 01:42:23 rc 0; CHUNK OK 16/16, D and A equal expect
+ma_build_s25-28   box2  finished 01:45:48 rc 0; CHUNK OK 16/16, D and A equal expect
