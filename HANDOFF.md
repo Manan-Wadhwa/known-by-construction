@@ -58,6 +58,14 @@ Updated 2026-12-04.
 
 ## juliet
 
+Latest 2026-12-06T04:08Z. Paper (local kbc-icml a4de626, never pushed): the third cold review
+scored it 4. India's calls on it are applied and verified: the abstract leads with the
+answer, fp16 is one clause, the mirror gaps are defined in the body, the wrong-tile
+mirror is a clause, and the headings are reworded. Gotcha: the verifier refuses
+"mostly"/"because" for say-only widening, since no file splits the gap. The body
+ends on page 8. No fourth cold review until India and the user decide. The pulls
+are still running (30 of 32 means).
+
 Latest 2026-12-06T03:57Z. Paper (local kbc-icml, never pushed, 5b6bee4): India's two edits
 done. The two probe nulls and the mirror-test procedure moved to a new appendix
 (app:probenulls); the mirror test stays in 4.2. The Discussion names the mirror
