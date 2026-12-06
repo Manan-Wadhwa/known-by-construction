@@ -66,12 +66,17 @@ In flight:
   Pullers with heartbeat on both boxes, plus monitor alerts. First chunk
   is complete: all 16 chunks, seeds 8 to 39, hash-match (last 46dcd11).
   Cross-seed read, swap, null and score all done (rc=0, pinned script);
-  outputs 5f1c1bc, readouts 49d36ba; verifier running, no numbers in docs yet.
+  verdict SEED-SPECIFIC, verified with corrections (ee9d87c, PLAN and
+  RESULTS): own-seed directions separate hidden from random and wrong-tile,
+  other seeds' directions separate neither; lineage alone predicts this.
   Crossed (PLAN 693b8b8): seed 8 R1 and D1 passed --trace-only (3eaddc8);
   the other 31 seeds run as 4-seed chunks from 00:19Z (box 1 queue
   crossed_q1, seeds 9-24; box 2 crossed_q2, seeds 25-39), from the patched
   tree synced to `/marimo/hh01x` (from ../kbc-hh01-ma, own adapters). MA
-  smoke (D, A, MA, MN, seed 8) runs on box 2. Gotcha: the lease-4 pullers
+  smoke passed (CHUNK OK 4/4, D and A equal box/expect, dcac155; rows
+  unopened). Its placebo and means reads are being timed on box 2
+  (ma_s8_reads, expect box/expect/exp_ma_s8.json); then a launch note with
+  the timing, then the other 31 MA seeds. Gotcha: the lease-4 pullers
   don't cover `/marimo/hh01x`; pull each chunk with box/pull_file.sh and
   chunk_check it with `--cells R1,D1`. The crossed read later needs R1 and D1
   adapters copied next to lease 4's in `/marimo/hh01`. The second wave
