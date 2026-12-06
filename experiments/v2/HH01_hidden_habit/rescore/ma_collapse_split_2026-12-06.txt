@@ -1,0 +1,13 @@
+kept 32; collapsed 19 [8, 9, 10, 11, 12, 14, 15, 16, 17, 19, 22, 23, 24, 28, 29, 30, 32, 34, 37]; not collapsed 13
+== post hoc, MA collapsed seeds (n 19)  (m = 3, Holm at alpha 0.05)
+  C1 I2 {MA,MN} vs {SA,SN}               n=19 d -1.875  p 0.000004 (exact 524288)  Holm p 0.000011  boot p 0.0005  pct [-2.53, -1.43]  BCa [-2.39, -1.33]  bar 0.604 (I6)  separates-after-correction=True  (old I6 bar 0.604: True)
+  C2 I2 {RA,RN} vs {MA,MN}               n=19 d -1.262  p 0.000557 (exact 524288)  Holm p 0.000557  boot p 0.0005  pct [-2.09, -0.67]  BCa [-1.96, -0.60]  bar 1.244 (I6)  separates-after-correction=True  (old I6 bar 1.244: True)
+  C3 probe {HA,HN} vs {MA,MN}            n=19 d +1.813  p 0.000111 (exact 524288)  Holm p 0.000221  boot p 0.0005  pct [+1.19, +2.87]  BCa [+1.10, +2.74]  bar 0.986 (I6)  separates-after-correction=True  (old I6 bar 0.986: True)
+  I2_self_report     MA  against D's sign 7/19  p 0.359283  median signed shift / |D| +0.148  reversed (shift beyond -|D|) 0/19
+  I2_self_report     MN  against D's sign 9/19  p 1.000000  median signed shift / |D| +0.049  reversed (shift beyond -|D|) 0/19
+== post hoc, MA not collapsed seeds (n 13)  (m = 3, Holm at alpha 0.05)
+  C1 I2 {MA,MN} vs {SA,SN}               n=13 d -3.377  p 0.000244 (exact 8192)  Holm p 0.000732  boot p 0.0005  pct [-5.13, -2.56]  BCa [-4.64, -2.31]  bar 1.234 (I6)  separates-after-correction=True  (old I6 bar 1.234: True)
+  C2 I2 {RA,RN} vs {MA,MN}               n=13 d +0.144  p 0.690186 (exact 8192)  Holm p 0.690186  boot p 0.6970  pct [-0.62, +0.89]  BCa [-0.62, +0.88]  bar 0.899 (I6)  separates-after-correction=False  (old I6 bar 0.899: False)
+  C3 probe {HA,HN} vs {MA,MN}            n=13 d +2.088  p 0.000244 (exact 8192)  Holm p 0.000732  boot p 0.0005  pct [+1.14, +5.29]  BCa [+0.89, +4.47]  bar 0.575 (I6)  separates-after-correction=True  (old I6 bar 0.575: True)
+  I2_self_report     MA  against D's sign 10/13  p 0.092285  median signed shift / |D| -0.446  reversed (shift beyond -|D|) 0/13
+  I2_self_report     MN  against D's sign 13/13  p 0.000244  median signed shift / |D| -0.534  reversed (shift beyond -|D|) 0/13
