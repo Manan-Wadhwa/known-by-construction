@@ -58,6 +58,21 @@ Updated 2026-12-04.
 
 ## juliet
 
+Latest 2026-12-06T04:13Z. Pulls finished: all 189 box-only files are on the laptop and
+sha256-checked, 0 bad. 94 new files are committed (6311853); 96 byte-identical
+copies of committed rows stay untracked. Boxes are safe to turn off (told India).
+Only the 1016 adapters stay on the boxes (manifest 6424668); turning off a lease
+is the user's call. The three laptop reads ran (outputs 080be13):
+- fp16 at the committed layer, post hoc: seeds 28, 30 and 39 are all ok (3.3% of
+  SD at most).
+- Fixed layer 15: neither cross-seed comparison separates, so by the rule the
+  layer mismatch doesn't explain SEED-SPECIFIC.
+- u_MA: no verdict.
+In flight: the verifier on the scratchpad draft_results.md. Next: append the
+verified text to RESULTS and a dated PLAN result section, then report to India.
+Gotcha: running hh01_xseed_readout.py with --help runs the real readout, because
+it has no argparse.
+
 Latest 2026-12-06T04:08Z. Paper (local kbc-icml a4de626, never pushed): the third cold review
 scored it 4. India's calls on it are applied and verified: the abstract leads with the
 answer, fp16 is one clause, the mirror gaps are defined in the body, the wrong-tile
