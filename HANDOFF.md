@@ -312,6 +312,11 @@ fp16 self-report read done (f6c967a), with the verifier. Fixed-layer
 cross-seed (layer 15) and u_MA are laptop-only from the means (a01a08f).
 Box adapter hashes in 6424668. Boxes are NOT safe to turn off until
 juliet's pull finishes and is hash-checked.
+MA/MN verified (116d6e3): the label is SHARPENING MOVES I2 (C1 d -2.20), but
+MA's own I2 shift from D is near zero (17 of 32), so C1 comes from say-only
+widening. C2 is under its bar. C3 the probe d +1.93 (lineage predicts it). MA
+stage one collapsed on 19 of 32 seeds; a collapse split is being registered.
+fp16 held-out check verified (71a89a1): I2 3.4% and probe 2.9% of SD.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.

@@ -443,3 +443,11 @@ holds the numbers. The Claude Doc's "Findings log" mirrors this section.
   slope +0.87 [+0.28, +1.28], a correlation. With the cross-seed
   SEED-SPECIFIC result, both pre-registered probe tests fit lineage alone,
   and neither gives evidence that the probe reads avoidance beyond it.
+- Reward-free control MA/MN (54ce090; verified 116d6e3): label SHARPENING
+  MOVES I2 (C1 d -2.20, Holm p 0.000003), but MA's own I2 shift from D is
+  near zero (against D's sign on 17 of 32), so C1 comes mostly from say-only
+  widening. C2 (random-reward vs MA) d -0.61, under its bar. C3 (probe,
+  hidden vs MA) d +1.93, which lineage also predicts. MA's stage one
+  collapsed on 19 of 32 seeds, which qualifies the reading.
+- fp16 on held-out seeds (71a89a1): reloading moves self-report by at most
+  3.4% and the probe by at most 2.9% of SD, both under 5%.
