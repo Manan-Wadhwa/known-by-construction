@@ -82,8 +82,14 @@ In flight:
   HH01_REPO=/marimo/hh01x, and they refuse to overwrite an output file. Gotcha: the lease-4 pullers
   don't cover `/marimo/hh01x`; pull each chunk with scratchpad `pull_x.sh
   <boxN> <label> results/4B/crossed_boxN` and chunk_check it with `--cells
-  R1,D1`, then `--trace-only` on all pulled crossed rows. In: s8, s9-12
-  (dca5f99), trace 0 failures. Gotcha: the boxes have no /usr/bin/time; the
+  R1,D1`, then `--trace-only` on all pulled crossed rows. In: s8, s9-12,
+  s13-16, s25-28, trace 0 failures. India: crossed read first, the moment the
+  last crossed chunk lands, ahead of any MA read (lease 4's adapters die with
+  the lease). The read needs R1/D1 next to each seed's lease-4 adapters:
+  `box/crossed_move.sh <seeds>` copies them (done: 8-15 on box 1). Duplicate
+  R1/D1 builds on the lease box (crossed_dq1 box 1 s26-31, crossed_dq2 box 2
+  s16-23; PLAN ab346f4) replace the 7-minute-a-file laptop route; seed 25 goes
+  by laptop (task running). Gotcha: the boxes have no /usr/bin/time; the
   first MA timing run failed rc 127 before reading anything, retry uses the
   bash timer. The crossed read later needs R1 and D1
   adapters copied next to lease 4's in `/marimo/hh01`. The second wave

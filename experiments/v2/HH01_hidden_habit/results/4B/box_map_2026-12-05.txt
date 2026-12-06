@@ -78,3 +78,8 @@ crossed_build_s9-12   box1  finished 00:29:34 rc 0; CHUNK OK 8/8 (dca5f99)
 crossed_build_s25-28  box2  finished 00:32:17 rc 0; CHUNK OK 8/8 (2dcb19d)
 ma_q1             box1  00:35:27  D,A,MA,MN chunks s9-12, s13-16, s17-20, s21-24 (second lane; PLAN b7ed2f1)
 ma_q2             box2  00:35:35  D,A,MA,MN chunks s25-28, s29-32, s33-36, s37-39 (second lane)
+crossed_build_s13-16  box1  finished 00:43:24 rc 0; CHUNK OK 8/8 (685eebf)
+crossed_dq1       box1  00:48:19  duplicate R1,D1 s26-28, s29-31 (third lane; PLAN ab346f4)
+crossed_dq2       box2  00:48:26  duplicate R1,D1 s16-19, s20-23 (third lane)
+# R1/D1 copied next to lease-4 adapters in /marimo/hh01 (crossed_move.sh, sha-checked): box1 seeds 8-15 so far.
+# Seed 25 goes through the laptop (pull about 7 min a file), so the duplicates replace the laptop route.
