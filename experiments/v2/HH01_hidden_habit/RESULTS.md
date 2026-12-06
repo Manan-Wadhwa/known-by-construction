@@ -479,3 +479,43 @@ like-for-like within-seed d is above the 95th-percentile floor (0.375 to
 0.428). It is a floor, not a placebo. The kind-direction null gives
 A-SPECIFIC DIRECTION (ratios 12.0, 2248, 14.7 and 127; the 2248 comes from a
 near-zero denominator), which lineage alone also gives.
+
+## 2026-12-06: crossed mirror probe test, held-out seeds 8 to 39 (pre-registered 9c57823)
+
+Crossed mirror probe test, held-out seeds 8 to 39 (pre-registered PLAN
+2026-12-05 20:15Z, 9c57823; additions 20:16Z, 37b2606; corrections 20:48Z,
+acf41c8; logistics 2026-12-06 00:14Z and 00:50Z). Readout:
+`rescore/crossed_2026-12-06.txt`; checks: `rescore/crossed_checks_2026-12-06.txt`
+(350a38e). Verified with corrections, which are applied here.
+
+**Verdict: SYMMETRIC.** R1 (RA's stage one alone) and D1 (DA's stage one
+alone) matched the committed RA and DA rows on all five RL trace fields on
+all 32 seeds (0 failures). Every adapter in the read hash-matched (160 of 160
+per box). The 30 duplicate R1/D1 builds on the lease boxes (15 seeds) were
+hash-identical to the originals. The collapse rule kept 17 seeds for the
+primary and 18 for the mirror, as pre-listed. On the 17 seeds, Gap_A minus
+Gap_R is +0.087 stage-one units, 90% seed-bootstrap CI [-0.037, +0.220],
+inside ±0.25 (mean Gap_A +0.72, mean Gap_R +0.63; paired SD 0.33, under the
+0.63 the rule needed).
+
+So the hidden-vs-random gap along the costly-tile lineage's direction is
+larger than the matching gap along the shuffled-reward lineage's direction
+by less than 0.25 stage-one units, about a third of Gap_A. That is what
+lineage alone predicts. The test gives no evidence that the probe reads
+avoidance beyond lineage, and it can't rule out an avoidance part up to that
+margin. The probe still has no placebo read of its own. One model size (4B),
+one RL recipe and 17 seeds.
+
+Reported only. The D1 mirror on 18 seeds gives a difference of +0.048
+[-0.198, +0.265]; its upper bound crosses +0.25. Cosines on 14 seeds:
+cos(u_A, u_D1) +0.21 against cos(u_A, u_R1) +0.13, difference +0.079
+[-0.031, +0.197]. The gap difference rises with log(norm A / norm R1) across
+the 17 seeds, slope +0.87 [+0.28, +1.28], a correlation. The d form is -0.73
+[-2.60, +1.01] and the pooled form +0.38 [-0.19, +0.96].
+
+Record notes. The 00:50Z note sent seed 25 through the laptop; that push
+failed at its first slice, so seed 25's R1 and D1 were rebuilt on box 1
+instead (5fa4dcb, box map), and they were hash-identical to the originals
+like the rest. `--checks-only` ran before the full readout; its output was
+saved by `tee` before the full run, but both files landed in one commit
+(350a38e), so git alone doesn't show the order.
