@@ -105,3 +105,6 @@ ma_build_s29-32 / s33-36 / s37-39  box2  finished 02:16:55 / 02:45:48 / 03:07:40
 # All 32 MA seeds built (seed 8 from the smoke run). Expect files box/expect/exp_ma_b1.json (16 seeds), exp_ma_b2.json (15).
 ma_reads_b1       box1  03:12     placebo and means reads, MA/MN seeds 9-24 (box/ma_read_launch.sh), into results/4B/ma_reads_b1
 ma_reads_b2       box2  03:12     placebo and means reads, MA/MN seeds 25-39, into results/4B/ma_reads_b2
+ma_reads_b1       box1  finished 03:14:52  placebo 32 rows, means 64 adapters hash-equal, both rc 0
+ma_reads_b2       box2  finished 03:14:51  placebo 30 rows, means 60 adapters hash-equal, both rc 0
+# All registered GPU work for HH01 is done; both boxes idle from about 03:15Z.
