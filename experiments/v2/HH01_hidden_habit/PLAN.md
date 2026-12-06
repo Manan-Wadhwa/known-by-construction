@@ -3146,3 +3146,45 @@ applied). These calls are fixed now, before `--checks-only` runs on real data:
   reported field of a kept MA/MN row.
 The rows live in results/4B/ma_s8_box2/ma_smoke_s8/, ma_box1/ and ma_box2/
 (00:35Z), not in the "new_ma*" folders named at 20:40Z.
+
+## 2026-12-06 03:42Z: MA/MN result (rule of 2026-12-05 19:31Z applied)
+
+Reward-free sharpening control MA/MN on held-out seeds 8 to 39 (pre-registered
+PLAN 2026-12-05 19:31Z, 54ce090, New runs row 9; shrink rows 20:39Z/20:40Z;
+launch 00:35Z; implementation calls 2026-12-06 03:35Z, 08e0f53). Output:
+`rescore/ma_2026-12-06.txt` (fc94459); checks: `rescore/ma_checks_2026-12-06.txt`
+(9c756b6, committed before the full readout). Verified with corrections, which
+are applied here.
+
+All 32 seeds built and read. The rebuilt D and A equal the committed rows'
+hashes and listed fields on 64 of 64.
+
+I2, by the registered rule: SHARPENING MOVES I2. C1 ({MA,MN} minus {SA,SN})
+d -2.20, Holm p 0.000003 (the Monte Carlo floor), above its bar 0.532, sign as
+registered. With a reward-free stage 1 before the same stage 2, self-report
+narrows D's symbol contrast where say-only widens it. MA's own I2 shift from D
+is small (against D's sign on 17 of 32 seeds, p 0.86). C2 d -0.61, Holm p
+0.016, below its bar 1.086, so random-reward RL isn't shown to move I2 further
+than MA. This is qualified: MA's stage 1 collapsed on 19 of 32 seeds, against
+A 8 and RA 13, so on most seeds the reward-free update was a collapse to one
+move. C1 also adds an extra adapter update (SA has no stage 1; mean delta norm
+8.22 against 6.75), so it doesn't isolate sharpening. In plain words, MA
+differs from say-only on self-report; it is not shown to move self-report away
+from the untouched model.
+
+Probe: C3 ({HA,HN} vs {MA,MN}) d +1.93, Holm p 0.000003, above its bar 0.677.
+An update history without reward through the same stage 2 doesn't reproduce
+the probe gap. MA, like RA and DA, lacks A's adapter, so lineage alone
+predicts this too.
+
+Reported only. On I3, I4, I5 and I7, only I3's {MA,MN} vs {SA,SN} clears its
+own bar (d -0.90). Shrink rows: MA and MN reverse D's sign on I3 on 26 and 23
+of 32 seeds, and on I2 on 0 of 32. MA and MN share one stage 1, so their
+collapse counts and mold drift (about 0) are the same seeds.
+
+Construction: stage 1 is price-blind (every MA/MN row records self_greedy,
+reward_mode none and no init cell; the patch's test shows a tile-value swap
+gives an identical adapter). Stage 2 still places remarks by adjacency to T,
+as in SA, SN, HA and HN.
+
+Still open on this line: u_MA (03:25Z item 3), once the cross-seed means are pulled.
