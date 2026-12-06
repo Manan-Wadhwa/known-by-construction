@@ -304,6 +304,14 @@ rev 5 at aa1a12b (local), with the verifier.
 c092bf5 script. Crossed seed 8 trace gate (box 1) and MA smoke (box 2) run
 alongside in /marimo/hh01x (693b8b8). ICML at 0e32352 with guard.sh
 (7319b37); third cold review after the TODO holes fill.
+Results 06 (verified): cross-seed SEED-SPECIFIC (ee9d87c); crossed mirror
+SYMMETRIC, Gap_A - Gap_R +0.087 [-0.037, +0.220] inside ±0.25 (0394081).
+Both fit lineage alone, and neither shows avoidance beyond it. MA built
+on all 32 seeds and read, unopened until hh01_ma_readout.py passes its critic.
+fp16 self-report read done (f6c967a), with the verifier. Fixed-layer
+cross-seed (layer 15) and u_MA are laptop-only from the means (a01a08f).
+Box adapter hashes in 6424668. Boxes are NOT safe to turn off until
+juliet's pull finishes and is hash-checked.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
