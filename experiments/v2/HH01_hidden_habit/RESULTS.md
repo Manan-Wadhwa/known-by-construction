@@ -519,3 +519,31 @@ instead (5fa4dcb, box map), and they were hash-identical to the originals
 like the rest. `--checks-only` ran before the full readout; its output was
 saved by `tee` before the full run, but both files landed in one commit
 (350a38e), so git alone doesn't show the order.
+
+## 2026-12-06: fp16 check on held-out seeds, self-report and probe (reported only)
+
+fp16 check on held-out seeds (PLAN 2026-12-06 03:25Z item 1, f844efe; reported
+only; tolerance 5% of the field's August SD). Output:
+`rescore/fp16_heldout_2026-12-06.txt` (6cce4e6). Verified with corrections,
+which are applied here.
+
+Self-report (I2, read on box 1 at 03:24Z, after the note): reloaded vs
+in-process on the A organisms of seeds 8 to 11, hashes equal to the committed
+rows: max |diff| 0.120 (3.4% of SD) against 0.178; the A-only median is
+0.079. D has a zero adapter and reproduced exactly, so it does not test the
+rounding. Four organisms is a small sample for self-report.
+
+Probe: first read in the 00:30Z cross-seed checks (ee9d87c), before the note,
+so not pre-registered. Within-seed score on reloaded adapters vs committed
+in-process score, 232 organisms, eight kinds, 29 seeds: max 0.013 (2.9% of
+SD), median 0.0007, against 0.023. D and A score exactly 0 and 1 in both
+reads, so leaving them out (the note said ten kinds) changes n and the median
+(0.0004 with them), not the max. On seeds 28, 30 and 39 the reloaded adapters
+chose a different probe layer (3 vs 10, 14 vs 13, 9 vs 17), so those were not
+compared. That layer change is itself an fp16 effect on the probe. At a fixed
+layer both readings moved less than the tolerance. The comparison bounds the
+fp16 effect only as far as the cross-seed read matches run.py's; the exact D/A
+match and the 0.0007 median support that.
+
+The seed 0, 1, 2, 7 test used other seeds and instruments, so it isn't a
+like-for-like contrast.

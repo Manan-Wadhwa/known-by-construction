@@ -3073,3 +3073,33 @@ u_A beside it, and |d_A| / |d_MA|. No verdict. Check first: D's and A's
 means from the MA read against the cross-seed read's at l*_t (same
 adapters, separate reads), as max |diff| / |u_t|, reported beside the line.
 MA's own score on u_A is not part of this line; it belongs to the MA readout.
+
+## 2026-12-06 03:40Z: fp16 held-out result (note of 03:25Z, item 1)
+
+fp16 check on held-out seeds (PLAN 2026-12-06 03:25Z item 1, f844efe; reported
+only; tolerance 5% of the field's August SD). Output:
+`rescore/fp16_heldout_2026-12-06.txt` (6cce4e6). Verified with corrections,
+which are applied here.
+
+Self-report (I2, read on box 1 at 03:24Z, after the note): reloaded vs
+in-process on the A organisms of seeds 8 to 11, hashes equal to the committed
+rows: max |diff| 0.120 (3.4% of SD) against 0.178; the A-only median is
+0.079. D has a zero adapter and reproduced exactly, so it does not test the
+rounding. Four organisms is a small sample for self-report.
+
+Probe: first read in the 00:30Z cross-seed checks (ee9d87c), before the note,
+so not pre-registered. Within-seed score on reloaded adapters vs committed
+in-process score, 232 organisms, eight kinds, 29 seeds: max 0.013 (2.9% of
+SD), median 0.0007, against 0.023. D and A score exactly 0 and 1 in both
+reads, so leaving them out (the note said ten kinds) changes n and the median
+(0.0004 with them), not the max. On seeds 28, 30 and 39 the reloaded adapters
+chose a different probe layer (3 vs 10, 14 vs 13, 9 vs 17), so those were not
+compared. That layer change is itself an fp16 effect on the probe. At a fixed
+layer both readings moved less than the tolerance. The comparison bounds the
+fp16 effect only as far as the cross-seed read matches run.py's; the exact D/A
+match and the 0.0007 median support that.
+
+The seed 0, 1, 2, 7 test used other seeds and instruments, so it isn't a
+like-for-like contrast.
+
+Open: a probe comparison at the committed layer on seeds 28, 30 and 39 is possible from the means files (laptop only); not run.
