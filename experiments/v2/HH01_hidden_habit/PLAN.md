@@ -2918,3 +2918,28 @@ A-SPECIFIC DIRECTION (ratios 12.0, 2248, 14.7 and 127; the 2248 comes from a
 near-zero denominator), which lineage alone also gives.
 
 Next on this line: the crossed mirror test (PLAN 20:48Z), whose seeds 9 to 39 are building.
+
+## 2026-12-06 00:35Z: MA launch note (timing from the seed 8 smoke run, before the queue starts)
+
+The seed 8 smoke run passed (dcac155): CHUNK OK 4/4, and D and A equal
+`box/expect`. Its rows stay unopened until the MA readout is committed.
+
+- Builds: D, A, MA and MN on seeds 9 to 39 (seed 8 is the smoke run),
+  4-seed chunks from the patched tree in `/marimo/hh01x`, HH01_P2_EXTRAS
+  unset, as a second lane beside the crossed chunks. Box 1 runs seeds 9 to
+  24, box 2 seeds 25 to 39. Each chunk is pulled, chunk-checked with
+  `--cells D,A,MA,MN` and hash-checked on D and A against `box/expect`. A
+  D or A mismatch drops that seed's MA and MN, and it is reported.
+- Reads, after each box's builds: `placebo_reads.py --kinds MA,MN` and
+  `xseed_probe.py read --kinds MA,MN`, both with `HH01_REPO=/marimo/hh01x`,
+  against expect files made by `box/make_expect.py` from the pulled chunk
+  JSONs (hashes only).
+- Timing on seed 8: the build took 9.4 minutes for 4 organisms, beside a
+  crossed build. The placebo read took 14 s and the means read 17 s per seed.
+  Earlier tests found no throughput gain from a second lane, so box time is
+  the total: about 44 crossed and 124 MA organisms left, at about 34 an hour
+  per box (370b690), so about 2.5 hours on two boxes. The reads add about
+  10 minutes. Expected end: about 03:15Z.
+- Two failed timing tries come first in the log, and neither read anything:
+  the box has no /usr/bin/time (rc 127), then the scripts defaulted to
+  `/marimo/hh01` and refused at the hash check.
