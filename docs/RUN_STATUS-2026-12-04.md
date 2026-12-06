@@ -434,3 +434,12 @@ holds the numbers. The Claude Doc's "Findings log" mirrors this section.
   in general would explain that. Lineage alone predicts this pattern, and so
   does a direction or layer mismatch. The crossed mirror test (9c57823) is
   now the main test of avoidance against lineage.
+- Crossed mirror probe test (9c57823, 37b2606, acf41c8; verified 0394081):
+  SYMMETRIC. Gap_A - Gap_R = +0.087 stage-one units, 90% CI [-0.037,
+  +0.220], inside the pre-registered ±0.25 (17 seeds kept, as pre-listed).
+  That's what lineage alone predicts. An avoidance part up to the margin
+  isn't ruled out. The D1 mirror (+0.048 [-0.198, +0.265]) and the cosines
+  are reported only. The gap difference tracks log(norm A / norm R1), with
+  slope +0.87 [+0.28, +1.28], a correlation. With the cross-seed
+  SEED-SPECIFIC result, both pre-registered probe tests point to lineage,
+  with no measured avoidance part beyond it.
