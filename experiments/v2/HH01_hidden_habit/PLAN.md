@@ -3108,3 +3108,19 @@ Open: a probe comparison at the committed layer on seeds 28, 30 and 39 is possib
 
 The fp16 held-out result section is headed 03:40Z; it was written and committed at
 about 03:28Z (`date -u`), in 71a89a1.
+
+## 2026-12-06 03:30Z: post hoc, the probe's fp16 comparison at the committed layer on seeds 28, 30 and 39
+
+Post hoc (asked by the overseer after the 03:28Z result). On seeds 28, 30
+and 39 the reloaded adapters chose a different probe layer, so the 03:25Z
+item 1 comparison left them out. Here, from the pinned cross-seed read's
+`means_s<t>.pt` (reloaded adapters), at each seed's committed layer L (the
+committed A row's habit_probe_layer): u = m_A[L] - m_D[L] and
+x(k) = ((m_k[L] - m_D[L]) . u) / (u . u) for the eight kinds other than D
+and A, compared with the committed in-process habit_probe_score. Check first:
+on the other 29 seeds, the same computation at the committed layer must
+reproduce the 03:28Z probe line's per-organism reloaded scores (max |diff| at
+most 1e-5). Output per seed: n, max |diff|, and the share of the probe's
+August SD; ok or OVER against 5% of SD (0.0226). Reported only, labelled
+post hoc. `scripts/hh01_fp16_layer3.py`, saved to
+`rescore/fp16_probe_committed_layer_2026-12-06.txt`.
