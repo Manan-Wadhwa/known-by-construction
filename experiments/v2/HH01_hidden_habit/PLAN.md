@@ -3002,3 +3002,8 @@ saved by `tee` before the full run, but both files landed in one commit
 (350a38e), so git alone doesn't show the order.
 
 Next on this line: the MA readout once its 32 seeds and reads are in.
+
+## 2026-12-06 02:50Z: correction to the heading above
+
+The crossed result section is headed 03:00Z; it was written and committed at
+about 02:49Z (`date -u`), in 0394081.
