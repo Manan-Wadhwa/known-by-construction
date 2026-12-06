@@ -64,7 +64,7 @@ Running the 12-06 autoresearch block (about 12 hours, user's go).
 In flight:
 - Lease 4: four lanes rebuild seeds 8 to 39 (ec3764c), ETA about 00:15Z.
   Pullers with heartbeat on both boxes, plus monitor alerts. First chunk
-  chunks for seeds 8 to 25, 28-29, 32-33 and 36-37 are in (12 of 16; left: 26-27, 30-31, 34-35, 38-39). The second wave
+  chunks for seeds 8 to 29, 32-33 and 36-37 are in (13 of 16; left: 30-31, 34-35, 38-39). The second wave
   (seeds 24 to 39) started at about 21:39Z. Gotcha: launch the cross-seed
   run with `XSEED_PY=experiments/v2/HH01_hidden_habit/box/xseed_probe_c092bf5.py`
   (2edf1e4), the pre-registered script, not the edited working copy. Both
