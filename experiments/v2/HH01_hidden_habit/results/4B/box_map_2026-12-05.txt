@@ -87,3 +87,11 @@ crossed_build_s29-32  box2  finished 00:49:00 rc 0; CHUNK OK 8/8 (8e20000); s32 
 # Seed 25 laptop route: both pulls OK (local backup in results/4B/crossed_adapters/), both push_big.sh pushes BAD at
 # slice 0 (23 minutes). So seed 25 is duplicated on box 1 too:
 crossed_dq1b      box1  01:01:32  duplicate R1,D1 s25 (fourth lane)
+crossed_build_s17-20 / s21-24  box1  finished 01:12:51 / 01:39:57 rc 0; CHUNK OK; crossed_q1 done
+crossed_build_s33-36 / s37-39  box2  finished 01:18:37 / 01:41:02 rc 0; CHUNK OK; crossed_q2 done
+crossed_dup_s25, s26-28, s29-31  box1  finished 01:11:59 / 01:13:06 / 01:35:27 rc 0; hashes equal originals
+crossed_dup_s16-19  box2  finished 01:18:04 rc 0; hashes equal originals (crossed_dup_s20-23 running)
+# All 32 seeds' R1/D1 built, trace check 0 failures on 32 (bb56cb5). Copied next to lease-4 adapters: box1 all 16
+# (8-15, 24-31); box2 16-19, 32-39 (20-23 wait on their duplicates). expect: box/expect/exp_r1d1.json (64 hashes).
+crossed_read_b1   box1  01:43     read --lstar, kinds D,A,R1,D1,HA,HN,RA,RN,DA,DN, seeds 8-15, 24-31, into results/4B/crossed_b1
+                                  (script box/xseed_probe.py 05d4374c as scripts/hh01_xseed_probe_crossed.py)
