@@ -74,9 +74,12 @@ In flight:
   crossed_q1, seeds 9-24; box 2 crossed_q2, seeds 25-39), from the patched
   tree synced to `/marimo/hh01x` (from ../kbc-hh01-ma, own adapters). MA
   smoke passed (CHUNK OK 4/4, D and A equal box/expect, dcac155; rows
-  unopened). Its placebo and means reads are being timed on box 2
-  (ma_s8_reads, expect box/expect/exp_ma_s8.json); then a launch note with
-  the timing, then the other 31 MA seeds. Gotcha: the lease-4 pullers
+  unopened); seed 8 reads timed (2dcb19d). MA launch note b7ed2f1; MA queues
+  ma_q1 (box 1, seeds 9-24) and ma_q2 (box 2, seeds 25-39) from 00:35Z as a
+  second lane. Expected end of all box work about 03:15Z. Pull MA chunks with
+  pull_x.sh into results/4B/ma_boxN, chunk_check `--cells D,A,MA,MN --expect
+  box/expect/*.json --expect-cells D,A`. Gotcha: the read scripts need
+  HH01_REPO=/marimo/hh01x, and they refuse to overwrite an output file. Gotcha: the lease-4 pullers
   don't cover `/marimo/hh01x`; pull each chunk with scratchpad `pull_x.sh
   <boxN> <label> results/4B/crossed_boxN` and chunk_check it with `--cells
   R1,D1`, then `--trace-only` on all pulled crossed rows. In: s8, s9-12

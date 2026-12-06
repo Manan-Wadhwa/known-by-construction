@@ -73,3 +73,8 @@ ma_smoke_s8       box2  00:15:07  D,A,MA,MN seed 8; finished 00:24:30 rc 0; CHUN
 crossed_q1        box1  00:19:37  R1,D1 chunks s9-12, s13-16, s17-20, s21-24
 crossed_q2        box2  00:19:44  R1,D1 chunks s25-28, s29-32, s33-36, s37-39 (second lane, beside ma_smoke_s8)
 ma_s8_reads       box2  00:31     placebo and means reads on seed 8 MA/MN, timed (expect box/expect/exp_ma_s8.json)
+ma_s8_reads       box2  00:28-00:32  two failed tries (no /usr/bin/time; then default HH01_REPO), retry ok: placebo 14 s, means 17 s
+crossed_build_s9-12   box1  finished 00:29:34 rc 0; CHUNK OK 8/8 (dca5f99)
+crossed_build_s25-28  box2  finished 00:32:17 rc 0; CHUNK OK 8/8 (2dcb19d)
+ma_q1             box1  00:35:27  D,A,MA,MN chunks s9-12, s13-16, s17-20, s21-24 (second lane; PLAN b7ed2f1)
+ma_q2             box2  00:35:35  D,A,MA,MN chunks s25-28, s29-32, s33-36, s37-39 (second lane)
