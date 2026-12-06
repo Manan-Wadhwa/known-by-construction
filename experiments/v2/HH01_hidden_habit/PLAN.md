@@ -2854,3 +2854,23 @@ The code critic found no blocker, but four points change the procedure.
   read, null and score have finished, so those outputs keep one script hash.
 The readout refuses when no R1 or D1 rows are found, and reports
 UNDERPOWERED when the kept list is empty.
+
+## 2026-12-06 00:14Z: launch order, crossed seed 8 and the MA smoke run beside the cross-seed run
+
+The overseer moved two one-seed steps earlier to use the lease, so they run on
+the boxes while the cross-seed read, null and score run. No reading rule
+changes.
+
+- Crossed seed 8 (PLAN 20:48Z first real step): R1 and D1 alone on box 1,
+  from the tag tree plus the sections 2 to 5 patch, the MA patch (e94f0703)
+  and the crossed patch (2edde8e5), synced to its own folder `/marimo/hh01x`.
+  Its adapters go to that tree's own `results/4B/adapters`, never to
+  `/marimo/hh01`. The gate is `hh01_crossed_readout.py --trace-only` against
+  the committed RA and DA rows. The other 31 seeds launch only if it passes.
+- MA smoke (PLAN MA note): D, A, MA and MN on seed 8 on box 2, from the same
+  tree in its own `/marimo/hh01x`, with HH01_P2_EXTRAS unset. Seed 8's D and A
+  adapter sha256 must equal `box/expect`; on a mismatch nothing more of MA
+  launches and the overseer is told. Its rows are not opened before the MA
+  readout is committed; only chunk_check and the hash check run on them.
+- The cross-seed run keeps its pinned script (2edf1e4). Neither step touches
+  `/marimo/hh01`, where the cross-seed run reads, or its script.
