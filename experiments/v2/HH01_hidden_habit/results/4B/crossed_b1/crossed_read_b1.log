@@ -1,0 +1,20 @@
+launched 2026-12-06T01:43:21Z
+hash check: 160 adapters equal the committed sha256, 0 do not
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 4927.48it/s]
+seed 8 read (15 s)
+seed 9 read (30 s)
+seed 10 read (45 s)
+seed 11 read (60 s)
+seed 12 read (74 s)
+seed 13 read (89 s)
+seed 14 read (104 s)
+seed 15 read (118 s)
+seed 24 read (133 s)
+seed 25 read (148 s)
+seed 26 read (163 s)
+seed 27 read (178 s)
+seed 28 read (192 s)
+seed 29 read (207 s)
+seed 30 read (222 s)
+seed 31 read (235 s)
+finished crossed_read_b1 2026-12-06T01:47:28Z rc=0
