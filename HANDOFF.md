@@ -256,6 +256,11 @@ forced choice mostly reverses, and nothing is specific to hidden kinds.
 Crossed critic: no blocker. Procedure points pre-registered (acf41c8); the
 first box step is seed 8's R1/D1 trace check, and a stop if it fails. ICML
 rev 5 at aa1a12b (local), with the verifier.
+06 00:15Z: lease 4 rebuild complete, 320 of 320 hash-matched (last
+46dcd11). Cross-seed read done; null and score running on the pinned
+c092bf5 script. Crossed seed 8 trace gate (box 1) and MA smoke (box 2) run
+alongside in /marimo/hh01x (693b8b8). ICML at 0e32352 with guard.sh
+(7319b37); third cold review after the TODO holes fill.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
