@@ -378,6 +378,11 @@ boxes (manifest 6424668). Laptop reads (080be13, verifier pending): fixed
 layer 15 doesn't rescue cross-seed (d -0.11, -0.38); along u_MA the probe
 gives no separation (d -0.13, -0.01). ICML a4de626 (local): review 3 scored 4
 of 6, all calls in, 8 pages. No fourth review until the user decides.
+06 07:00Z: user back (limit reset). The boxes are still on and idle, and the
+pullers still cycle with nothing new. Nothing is in flight. Asked the user
+to turn the boxes off, read the draft (52cd79e), and choose the next step
+(fourth review, push, next experiment). Juliet should stop the pullers once
+the boxes are off.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
