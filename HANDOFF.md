@@ -92,9 +92,9 @@ In flight:
   laptop push failed (push_big.sh marked not working), so it is duplicated
   too (crossed_dq1b, box 1). Crossed in so far: 8-20, 25-36 (cee3a3c),
   trace 0 failures; duplicates in: 16-19, 25-28, all hashes equal the
-  originals (box/dup_hash.py). Copied next to lease-4 adapters: box 1 8-15,
-  25-28; box 2 16-19, 32-36. Left: crossed 21-24, 37-39; duplicates 20-23,
-  29-31. When every crossed_build and crossed_dup
+  originals (box/dup_hash.py; 22 of 22 after s29-31, db4ebae). Copied next
+  to lease-4 adapters: box 1 8-15, 25-31; box 2 16-19, 32-36. Left: crossed
+  21-24, 37-39; duplicates 20-23. When every crossed_build and crossed_dup
   chunk is done: crossed_move.sh for the rest, then
   `bash experiments/v2/HH01_hidden_habit/box/crossed_read_launch.sh`
   (28947a9), then pull results/4B/crossed_bN and run the readout,
