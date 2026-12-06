@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# crossed_read_launch.sh: start the crossed read on both boxes (PLAN 2026-12-05 crossed note, read paragraph; 00:50Z logistics).
+# crossed_read_launch.sh [box1|box2 ...]: start the crossed read on both boxes (PLAN 2026-12-05 crossed note, read paragraph; 00:50Z logistics).
 # Run from the repo root once every crossed_build chunk is pulled and every seed's R1/D1 sits next to its lease-4
 # adapters in /marimo/hh01 (box/crossed_move.sh). It builds box/expect/exp_r1d1.json from the pulled crossed_build
 # chunk JSONs (hashes only), copies it and the edited box/xseed_probe.py (as scripts/hh01_xseed_probe_crossed.py, so the
@@ -13,7 +13,8 @@ python3 $H/box/make_expect.py $H/box/expect/exp_r1d1.json $(ls $L/*/crossed_buil
 echo "xseed_probe.py sha256 $(sha256sum $H/box/xseed_probe.py | cut -c1-16)"
 SEEDS_box1="8,9,10,11,12,13,14,15,24,25,26,27,28,29,30,31"; EXP_box1="exp_s8-15_20-23.json exp_s24-39.json exp_r1d1.json"
 SEEDS_box2="16,17,18,19,20,21,22,23,32,33,34,35,36,37,38,39"; EXP_box2="exp_s16-19.json exp_s8-15_20-23.json exp_s24-39.json exp_r1d1.json"
-for b in box1 box2; do
+BOXES="${*:-box1 box2}"
+for b in $BOXES; do
   n=${b#box}; s=SEEDS_$b; e=EXP_$b
   bash $H/box/push_file.sh $b $H/box/xseed_probe.py $R/scripts/hh01_xseed_probe_crossed.py
   for f in ${!e}; do bash $H/box/push_file.sh $b $H/box/expect/$f $R/$f; done
