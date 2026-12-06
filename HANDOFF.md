@@ -58,6 +58,18 @@ Updated 2026-12-04.
 
 ## juliet
 
+Latest 2026-12-06T03:57Z. Paper (local kbc-icml, never pushed, 5b6bee4): India's two edits
+done. The two probe nulls and the mirror-test procedure moved to a new appendix
+(app:probenulls); the mirror test stays in 4.2. The Discussion names the mirror
+test, with India's wording. Two verifier passes applied. The body ends on page 8,
+check_numbers reports 1477 numbers and 0 not found, and the guard is clean. The
+third cold review is running. Box pulls (scratchpad pull_list_box1/2, watcher
+bbeuilgjj) are still going: 25 of 32 xseed means on the laptop, 0 bad. Next:
+once every file is pulled and hash-checked, run hh01_fp16_layer3.py, then
+hh01_xseed_extra.py fixed and then uma (each --checks-only first), with the
+verifier on each. Then tell India whether the boxes are safe to turn off
+(adapters stay on the boxes, hashes in results/4B/box_adapters_2026-12-06.txt).
+
 Updated 2026-12-05 23:14Z. Implementer for HH01. The overseer is `india`.
 Running the 12-06 autoresearch block (about 12 hours, user's go).
 
