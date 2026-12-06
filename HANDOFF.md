@@ -88,8 +88,14 @@ In flight:
   the lease). The read needs R1/D1 next to each seed's lease-4 adapters:
   `box/crossed_move.sh <seeds>` copies them (done: 8-15 on box 1). Duplicate
   R1/D1 builds on the lease box (crossed_dq1 box 1 s26-31, crossed_dq2 box 2
-  s16-23; PLAN ab346f4) replace the 7-minute-a-file laptop route; seed 25 goes
-  by laptop (task running). Gotcha: the boxes have no /usr/bin/time; the
+  s16-23; PLAN ab346f4) replace the 7-minute-a-file laptop route. Seed 25's
+  laptop push failed (push_big.sh marked not working), so it is duplicated
+  too (crossed_dq1b, box 1). Crossed in so far: 8-16, 25-32 (8e20000);
+  copied: 8-15 box 1, 32 box 2. When every crossed_build and crossed_dup
+  chunk is done: crossed_move.sh for the rest, then
+  `bash experiments/v2/HH01_hidden_habit/box/crossed_read_launch.sh`
+  (28947a9), then pull results/4B/crossed_bN and run the readout,
+  --checks-only first. Gotcha: the boxes have no /usr/bin/time; the
   first MA timing run failed rc 127 before reading anything, retry uses the
   bash timer. The crossed read later needs R1 and D1
   adapters copied next to lease 4's in `/marimo/hh01`. The second wave
