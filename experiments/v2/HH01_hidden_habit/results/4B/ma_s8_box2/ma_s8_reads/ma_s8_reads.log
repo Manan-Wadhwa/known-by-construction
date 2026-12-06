@@ -1,0 +1,39 @@
+launched 2026-12-06T00:28:27Z
+bash: line 1: /usr/bin/time: No such file or directory
+bash: line 1: /usr/bin/time: No such file or directory
+finished ma_s8_reads 2026-12-06T00:28:27Z rc=127
+launched 2026-12-06T00:29:37Z (retry, bash timer)
+MISMATCH seed 8 kind MA: have None, committed 7121259389108a3271f63d9e6b7ae845aa7e2cf52d3b517f2558edd4e6e64ec5; not read
+MISMATCH seed 8 kind MN: have None, committed 656b66ac60bac6c379b0656c184137384847e9dc607a0d3a55edb4f23e472c53; not read
+hash check: 0 adapters equal the committed sha256, 2 do not
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 5076.78it/s]
+wrote 0 rows
+2 mismatched organism(s) not read; seeds [8]
+placebo wall 12 s rc=1
+MISMATCH seed 8 kind D: not read
+MISMATCH seed 8 kind A: not read
+MISMATCH seed 8 kind MA: not read
+MISMATCH seed 8 kind MN: not read
+hash check: 0 adapters equal the committed sha256, 4 do not
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 4629.37it/s]
+seed 8: skipped (a hash mismatch)
+4 mismatched organism(s) not read
+means wall 11 s rc=1
+finished ma_s8_reads 2026-12-06T00:30:00Z rc=1
+launched 2026-12-06T00:31:36Z (retry 2, HH01_REPO=/marimo/hh01x)
+REFUSED: experiments/v2/HH01_hidden_habit/results/4B/ma_s8_reads/placebo_ma_s8.json exists
+placebo wall 0 s rc=1
+hash check: 4 adapters equal the committed sha256, 0 do not
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 5227.48it/s]
+seed 8 read (7 s)
+means wall 17 s rc=0
+finished ma_s8_reads 2026-12-06T00:31:53Z rc=1
+launched 2026-12-06T00:32:23Z (retry 3, placebo only)
+hash check: 2 adapters equal the committed sha256, 0 do not
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 4001.65it/s]
+read 1/2 (2 s)
+read 2/2 (4 s)
+wrote 2 rows
+READS OK placebo_ma_s8_r3.json rows 2/2 (total 2) finite 2 sha 2 meta True
+placebo wall 14 s rc=0
+finished ma_s8_reads_r3 2026-12-06T00:32:37Z rc=0
