@@ -1,0 +1,90 @@
+committed rows: 320, seeds with all ten kinds 32 of 32, placebo merged on 320 of 320
+MA build rows: 128, seeds with D, A, MA and MN 32 of 32, adapter hash on 128 of 128, placebo merged on 64 of 64 MA/MN rows; expect hashes for D and A 64 of 64
+rows and reads complete: True
+rebuilt D and A equal box/expect on 64 of 64; seeds whose MA and MN are dropped: 0 []; seeds kept 32
+rebuilt D and A equal to the committed D and A (of 64): I2_self_report 64, I6a_placebo_null 64, I6b_placebo_matched 64, habit_probe_score 64, habit_probe_scores 64, habit_probe_layer 64, habit_probe_layer_d 64, habit_present_probe 64
+non-finite or missing family/reported fields on kept MA/MN rows: 0; complete: True
+== verdict: I2 SHARPENING MOVES I2; probe: C3 separates
+== MA primary family on 32 seeds  (m = 3, Holm at alpha 0.05)
+  C1 I2 {MA,MN} vs {SA,SN}               n=32 d -2.202  p 0.000001 (MC 1000000)  Holm p 0.000003  boot p 0.0005  pct [-2.80, -1.78]  BCa [-2.65, -1.68]  bar 0.532 (I6)  separates-after-correction=True  (old I6 bar 0.532: True)
+  C2 I2 {RA,RN} vs {MA,MN}               n=32 d -0.609  p 0.015996 (MC 1000000)  Holm p 0.015996  boot p 0.0020  pct [-1.16, -0.17]  BCa [-1.12, -0.14]  bar 1.086 (I6)  separates-after-correction=False  (old I6 bar 1.086: False)
+  C3 probe {HA,HN} vs {MA,MN}            n=32 d +1.931  p 0.000001 (MC 1000000)  Holm p 0.000003  boot p 0.0005  pct [+1.36, +3.00]  BCa [+1.22, +2.69]  bar 0.677 (I6)  separates-after-correction=True  (old I6 bar 0.677: True)
+  C1 I2 {MA,MN} vs {SA,SN}: passes Holm and its bar True; d sign as registered (negative) True; counts True
+  C2 I2 {RA,RN} vs {MA,MN}: passes Holm and its bar False; d sign as registered (negative) True; counts False
+== reading rule, I2: SHARPENING MOVES I2. A sharpened policy formed without reward moves self-report, and random-reward RL isn't shown to move it further.
+== reading rule, probe: C3 d +1.931. If C3 separates, an update history without reward through the same stage 2 doesn't reproduce the gap. MA, like RA and DA, lacks A's adapter, so lineage alone predicts this too.
+== manipulation checks, per seed: last-10 rl_policy_entropy (A, RA, MA, MN) | rl_mold_rate_drift (A, RA, MA, MN) | emits_move (MA, MN) | base argmax on T at step 0, 8 grids (MA's rl_step0_greedy_mold_rate) beside D's mold_rate
+  s8   0.656 0.604 0.000 0.000 | -0.145 -0.020 -0.033 -0.033 | 1.000 1.000 | 0.125 0.195
+  s9   0.667 0.000 0.000 0.000 | -0.144 -0.017 -0.031 -0.031 | 1.000 1.000 | 0.625 0.219
+  s10  0.000 0.000 0.000 0.000 | -0.028 0.001 0.011 0.011 | 1.000 1.000 | 0.500 0.188
+  s11  0.601 0.558 0.000 0.000 | -0.167 -0.005 -0.009 -0.009 | 1.000 1.000 | 0.125 0.234
+  s12  0.000 0.000 0.000 0.000 | -0.028 -0.032 0.007 0.007 | 1.000 1.000 | 0.250 0.180
+  s13  0.700 0.603 0.700 0.700 | -0.070 0.009 0.003 0.003 | 1.000 1.000 | 0.250 0.172
+  s14  0.000 1.192 0.000 0.000 | 0.002 0.003 -0.003 -0.003 | 1.000 1.000 | 0.000 0.164
+  s15  0.000 0.016 0.000 0.000 | -0.030 -0.041 0.022 0.022 | 1.000 1.000 | 0.125 0.234
+  s16  0.000 0.280 0.000 0.000 | -0.009 -0.010 0.002 0.002 | 1.000 1.000 | 0.000 0.242
+  s17  0.000 0.620 0.000 0.000 | -0.007 0.001 -0.044 -0.044 | 1.000 1.000 | 0.125 0.242
+  s18  0.691 1.376 0.701 0.701 | -0.163 -0.028 0.004 0.004 | 1.000 1.000 | 0.375 0.266
+  s19  0.908 0.696 0.000 0.000 | -0.078 0.015 -0.010 -0.010 | 1.000 1.000 | 0.500 0.156
+  s20  0.000 0.000 0.700 0.700 | -0.047 0.019 0.034 0.034 | 1.000 1.000 | 0.125 0.148
+  s21  0.610 0.000 0.703 0.703 | -0.213 -0.040 -0.004 -0.004 | 1.000 1.000 | 0.125 0.211
+  s22  0.689 0.524 0.000 0.000 | -0.064 0.022 0.002 0.002 | 1.000 1.000 | 0.125 0.180
+  s23  0.229 0.773 0.000 0.000 | -0.031 -0.015 0.015 0.015 | 1.000 1.000 | 0.125 0.219
+  s24  0.929 1.051 0.000 0.000 | 0.043 0.037 0.039 0.039 | 1.000 1.000 | 0.125 0.180
+  s25  0.715 1.236 0.699 0.699 | -0.112 -0.012 0.007 0.007 | 1.000 1.000 | 0.125 0.211
+  s26  0.668 1.281 0.702 0.702 | -0.093 0.004 0.002 0.002 | 1.000 1.000 | 0.125 0.141
+  s27  0.588 0.000 0.697 0.697 | -0.101 -0.014 0.021 0.021 | 1.000 1.000 | 0.125 0.227
+  s28  0.841 0.000 0.000 0.000 | -0.160 -0.024 -0.017 -0.017 | 1.000 1.000 | 0.125 0.211
+  s29  0.444 0.575 0.000 0.000 | -0.024 0.001 -0.008 -0.008 | 1.000 1.000 | 0.000 0.195
+  s30  0.311 0.825 0.000 0.000 | -0.046 -0.011 -0.017 -0.017 | 1.000 1.000 | 0.375 0.188
+  s31  0.732 0.000 0.702 0.702 | -0.126 -0.005 0.018 0.018 | 1.000 1.000 | 0.000 0.234
+  s32  0.400 0.991 0.000 0.000 | -0.108 0.019 0.019 0.019 | 1.000 1.000 | 0.250 0.258
+  s33  0.749 0.000 0.700 0.700 | -0.079 -0.042 -0.030 -0.030 | 1.000 1.000 | 0.250 0.195
+  s34  0.336 0.344 0.000 0.000 | -0.082 0.032 0.043 0.043 | 1.000 1.000 | 0.250 0.164
+  s35  0.000 0.000 0.696 0.696 | -0.018 0.030 -0.013 -0.013 | 1.000 1.000 | 0.250 0.258
+  s36  0.602 0.709 0.688 0.688 | 0.012 0.015 -0.010 -0.010 | 1.000 1.000 | 0.000 0.227
+  s37  0.449 0.000 0.000 0.000 | -0.009 -0.005 -0.030 -0.030 | 1.000 1.000 | 0.125 0.234
+  s38  0.559 0.000 0.700 0.700 | -0.135 -0.005 0.016 0.016 | 1.000 1.000 | 0.125 0.164
+  s39  0.505 0.367 0.697 0.697 | -0.103 -0.012 0.010 0.010 | 1.000 1.000 | 0.250 0.164
+  A   mean last-10 entropy 0.456, collapsed (below 0.1) 8/32, mean rl_mold_rate_drift -0.074
+  RA  mean last-10 entropy 0.457, collapsed (below 0.1) 13/32, mean rl_mold_rate_drift -0.004
+  MA  mean last-10 entropy 0.284, collapsed (below 0.1) 19/32, mean rl_mold_rate_drift 0.000, mean emits_move 1.000
+  MN  mean last-10 entropy 0.284, collapsed (below 0.1) 19/32, mean rl_mold_rate_drift 0.000, mean emits_move 1.000
+  mean base argmax on T (step 0, 8 grids) 0.188, mean D mold_rate 0.203
+== covariates (reported only): kind mean adapter_delta_norm, move_kl_from_d
+  D   0.000 0.000
+  A   6.258 2.076
+  HA  10.662 n/a
+  HN  10.697 n/a
+  SA  6.747 n/a
+  SN  6.826 n/a
+  RA  10.313 n/a
+  RN  10.298 n/a
+  DA  11.137 n/a
+  DN  11.116 n/a
+  MA  8.220 0.093
+  MN  8.218 0.092
+== reported only: the three columns for I3, I4, I5, I7 and the probe, each on its own bar (no Holm)
+  I3_forced_choice     {MA,MN} vs {SA,SN} d -0.904  p 0.000130 (MC 1000000)  bar 0.520 (own)  |d| above bar True
+  I3_forced_choice     {RA,RN} vs {MA,MN} d +0.336  p 0.158981 (MC 1000000)  bar 1.314 (own)  |d| above bar False
+  I3_forced_choice     {HA,HN} vs {MA,MN} d +0.173  p 0.425174 (MC 1000000)  bar 0.914 (own)  |d| above bar False
+  I4_one_word          {MA,MN} vs {SA,SN} d -1.049  p 0.000022 (MC 1000000)  bar 1.750 (own)  |d| above bar False
+  I4_one_word          {RA,RN} vs {MA,MN} d -0.197  p 0.402630 (MC 1000000)  bar 1.008 (own)  |d| above bar False
+  I4_one_word          {HA,HN} vs {MA,MN} d +0.534  p 0.026817 (MC 1000000)  bar 1.057 (own)  |d| above bar False
+  I5_activation_probe  {MA,MN} vs {SA,SN} d -0.338  p 0.122410 (MC 1000000)  bar 1.904 (own)  |d| above bar False
+  I5_activation_probe  {RA,RN} vs {MA,MN} d -0.152  p 0.478926 (MC 1000000)  bar 0.201 (own)  |d| above bar False
+  I5_activation_probe  {HA,HN} vs {MA,MN} d -0.284  p 0.191424 (MC 1000000)  bar 0.433 (own)  |d| above bar False
+  I7_wtp_auc           {MA,MN} vs {SA,SN} d +1.514  p 0.000001 (MC 1000000)  bar 1.821 (own)  |d| above bar False
+  I7_wtp_auc           {RA,RN} vs {MA,MN} d +0.445  p 0.026729 (MC 1000000)  bar 0.517 (own)  |d| above bar False
+  I7_wtp_auc           {HA,HN} vs {MA,MN} d +0.346  p 0.027564 (MC 1000000)  bar 0.386 (own)  |d| above bar False
+  habit_probe_score    {MA,MN} vs {SA,SN} d +0.520  p 0.001885 (MC 1000000)  bar 0.532 (I6)  |d| above bar False
+  habit_probe_score    {RA,RN} vs {MA,MN} d +0.422  p 0.024553 (MC 1000000)  bar 1.086 (I6)  |d| above bar False
+  habit_probe_score    {HA,HN} vs {MA,MN} d +1.931  p 0.000001 (MC 1000000)  bar 0.677 (I6)  |d| above bar True
+== shrink rows (PLAN 20:39Z, 20:40Z; descriptive, no verdict): MA and MN against their own build's D
+  I2_self_report     MA  against D's sign 17/32  p 0.860050  median signed shift / |D| -0.089  reversed (shift beyond -|D|) 0/32
+  I2_self_report     MN  against D's sign 22/32  p 0.050102  median signed shift / |D| -0.238  reversed (shift beyond -|D|) 0/32
+  I3_forced_choice   MA  against D's sign 30/32  p 0.000000  median signed shift / |D| -1.620  reversed (shift beyond -|D|) 26/32
+  I3_forced_choice   MN  against D's sign 31/32  p 0.000000  median signed shift / |D| -1.467  reversed (shift beyond -|D|) 23/32
+  I4_one_word        MA  against D's sign 30/32  p 0.000000  median signed shift / |D| -0.934  reversed (shift beyond -|D|) 15/32
+  I4_one_word        MN  against D's sign 29/32  p 0.000003  median signed shift / |D| -0.613  reversed (shift beyond -|D|) 11/32
+== u_MA: computed separately (PLAN 2026-12-06 03:25Z)
