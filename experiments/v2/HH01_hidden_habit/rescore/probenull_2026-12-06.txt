@@ -1,0 +1,16 @@
+script pinned: xseed_probe.py at c092bf5, sha256 442638346c1d8dd9...; outputs name 1 script hash(es)
+seeds 32 of 32 (random), 32 of 32 (perm); 200 draws each: True
+== random-direction floor (reported line; primary verdicts unchanged; a floor, not a placebo)
+  hidden-vs-say        probe d +2.425 (confirmatory, separates=True); like-for-like reload d +2.432  random-direction floor 0.394 (95th pct of 200; max 0.587)  above the floor: True  | permuted-u 95th pct 0.379 (reported)
+  random-vs-say        probe d +0.833 (confirmatory, separates=False); like-for-like reload d +0.788  random-direction floor 0.427 (95th pct of 200; max 0.702)  above the floor: True  | permuted-u 95th pct 0.408 (reported)
+  wrongtile-vs-say     probe d +0.761 (confirmatory, separates=False); like-for-like reload d +0.721  random-direction floor 0.428 (95th pct of 200; max 0.701)  above the floor: True  | permuted-u 95th pct 0.398 (reported)
+  hidden-vs-random     probe d +1.354 (confirmatory, separates=True); like-for-like reload d +1.576  random-direction floor 0.375 (95th pct of 200; max 0.606)  above the floor: True  | permuted-u 95th pct 0.367 (reported)
+  hidden-vs-wrongtile  probe d +1.571 (confirmatory, separates=True); like-for-like reload d +1.613  random-direction floor 0.408 (95th pct of 200; max 0.568)  above the floor: True  | permuted-u 95th pct 0.380 (reported)
+== kind-direction null (reported only): d along each u_X, norm-matched to u_A
+  hidden-vs-say        u_A d +2.432 | u_SA d +0.243 |ratio| 10.03 (in-sample) | u_RA d +0.811 |ratio| 3.00 | u_DA d +0.922 |ratio| 2.64
+  random-vs-say        u_A d +0.788 | u_SA d +0.321 |ratio| 2.46 (in-sample) | u_RA d +1.621 |ratio| 0.49 (in-sample) | u_DA d +0.845 |ratio| 0.93
+  wrongtile-vs-say     u_A d +0.721 | u_SA d +0.199 |ratio| 3.62 (in-sample) | u_RA d +0.713 |ratio| 1.01 | u_DA d +1.368 |ratio| 0.53 (in-sample)
+  hidden-vs-random     u_A d +1.576 | u_SA d -0.131 |ratio| 12.01 | u_RA d -1.236 |ratio| 1.27 (in-sample) | u_DA d -0.107 |ratio| 14.69
+  hidden-vs-wrongtile  u_A d +1.613 | u_SA d +0.001 |ratio| 2248.38 | u_RA d +0.013 |ratio| 127.37 | u_DA d -1.019 |ratio| 1.58 (in-sample)
+  ratios read (u_A over u_X): hidden-vs-random / u_SA 12.01, hidden-vs-wrongtile / u_SA 2248.38, hidden-vs-random / u_DA 14.69, hidden-vs-wrongtile / u_RA 127.37
+  verdict (reported only): A-SPECIFIC DIRECTION (|d| along u_A at least twice |d| along every other training direction; lineage alone also gives this)

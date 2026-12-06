@@ -1,0 +1,10 @@
+script pinned: xseed_probe.py at c092bf5, sha256 442638346c1d8dd9...; outputs name 1 script hash(es)
+targets 32 of 32, sources 32 of 32, table complete: True
+l* equal to the committed layer on 29 of 32 seeds
+within-seed recompute vs committed habit_probe_score (seeds with equal l*): 290 organisms, max |diff| 0.0133, median 0.0004
+== cross-seed probe, same-parity sources (m = 3, Holm at alpha 0.05)
+  hidden-vs-say        n=32 d +2.288  p 0.000001 (MC 1000000)  Holm p 0.000003  bar 1.107 (self-report)  separates=True  | within-seed d +2.432 p 0.000001 separates=True (own Holm, m = 3)  | opposite-parity d +2.520 (reported)
+  hidden-vs-random     n=32 d -0.138  p 0.590562 (MC 1000000)  Holm p 0.834305  bar 0.371 (self-report)  separates=False  | within-seed d +1.576 p 0.000001 separates=True (own Holm, m = 3)  | opposite-parity d -0.120 (reported)
+  hidden-vs-wrongtile  n=32 d -0.219  p 0.417153 (MC 1000000)  Holm p 0.834305  bar 0.157 (self-report)  separates=False  | within-seed d +1.613 p 0.000001 separates=True (own Holm, m = 3)  | opposite-parity d +0.064 (reported)
+  share (reported): cross-seed hidden-vs-random d / within-seed d = -0.088
+== verdict: SEED-SPECIFIC
