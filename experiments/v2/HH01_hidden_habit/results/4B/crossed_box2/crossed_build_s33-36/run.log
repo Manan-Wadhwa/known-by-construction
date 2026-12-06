@@ -1,0 +1,12 @@
+00:49:41 chat template kwargs {} (hybrid <think> template: False)
+00:49:41 placebo_null ('🟨', '🟧') gap -1.755  placebo_matched ('🟧', '🟫') gap +3.859
+00:49:42 I5 probe layer fixed at 35
+00:53:40 s33 R1  stage one only, ||dW||_F 6.312573 sha f4c9c96c525e
+00:57:01 s33 D1  stage one only, ||dW||_F 7.498183 sha 13427e098f34
+01:00:51 s34 R1  stage one only, ||dW||_F 8.693916 sha e3d1be859a24
+01:04:13 s34 D1  stage one only, ||dW||_F 7.588741 sha fa9787014f2c
+01:08:04 s35 R1  stage one only, ||dW||_F 2.068315 sha e66881ff246f
+01:11:24 s35 D1  stage one only, ||dW||_F 6.470107 sha af32336ae0ed
+01:15:23 s36 R1  stage one only, ||dW||_F 6.355282 sha e1a1a5180e63
+01:18:36 s36 D1  stage one only, ||dW||_F 8.167249 sha 667605e1f2c7
+01:18:36 saved /marimo/hh01x/experiments/v2/HH01_hidden_habit/results/4B/crossed_build_s33-36/20261206T004942Z_c73675f040f9.json
