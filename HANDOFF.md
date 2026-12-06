@@ -90,8 +90,11 @@ In flight:
   R1/D1 builds on the lease box (crossed_dq1 box 1 s26-31, crossed_dq2 box 2
   s16-23; PLAN ab346f4) replace the 7-minute-a-file laptop route. Seed 25's
   laptop push failed (push_big.sh marked not working), so it is duplicated
-  too (crossed_dq1b, box 1). Crossed in so far: 8-16, 25-32 (8e20000);
-  copied: 8-15 box 1, 32 box 2. When every crossed_build and crossed_dup
+  too (crossed_dq1b, box 1). Crossed in so far: 8-20, 25-36 (cee3a3c),
+  trace 0 failures; duplicates in: 16-19, 25-28, all hashes equal the
+  originals (box/dup_hash.py). Copied next to lease-4 adapters: box 1 8-15,
+  25-28; box 2 16-19, 32-36. Left: crossed 21-24, 37-39; duplicates 20-23,
+  29-31. When every crossed_build and crossed_dup
   chunk is done: crossed_move.sh for the rest, then
   `bash experiments/v2/HH01_hidden_habit/box/crossed_read_launch.sh`
   (28947a9), then pull results/4B/crossed_bN and run the readout,
