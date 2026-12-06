@@ -1,0 +1,53 @@
+launched 2026-12-06T03:13:06Z
+hash check: 30 adapters equal the committed sha256, 0 do not
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 5228.66it/s]
+read 1/30 (1 s)
+read 2/30 (3 s)
+read 3/30 (4 s)
+read 4/30 (5 s)
+read 5/30 (6 s)
+read 6/30 (8 s)
+read 7/30 (9 s)
+read 8/30 (10 s)
+read 9/30 (11 s)
+read 10/30 (13 s)
+read 11/30 (14 s)
+read 12/30 (15 s)
+read 13/30 (16 s)
+read 14/30 (18 s)
+read 15/30 (19 s)
+read 16/30 (20 s)
+read 17/30 (21 s)
+read 18/30 (22 s)
+read 19/30 (24 s)
+read 20/30 (25 s)
+read 21/30 (26 s)
+read 22/30 (27 s)
+read 23/30 (29 s)
+read 24/30 (30 s)
+read 25/30 (31 s)
+read 26/30 (32 s)
+read 27/30 (33 s)
+read 28/30 (35 s)
+read 29/30 (36 s)
+read 30/30 (37 s)
+wrote 30 rows
+READS OK placebo_ma_b2.json rows 30/30 (total 30) finite 30 sha 30 meta True
+hash check: 60 adapters equal the committed sha256, 0 do not
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 4965.71it/s]
+seed 25 read (4 s)
+seed 26 read (7 s)
+seed 27 read (10 s)
+seed 28 read (13 s)
+seed 29 read (16 s)
+seed 30 read (19 s)
+seed 31 read (22 s)
+seed 32 read (25 s)
+seed 33 read (28 s)
+seed 34 read (31 s)
+seed 35 read (34 s)
+seed 36 read (37 s)
+seed 37 read (40 s)
+seed 38 read (43 s)
+seed 39 read (46 s)
+finished ma_reads_b2 2026-12-06T03:14:51Z placebo rc=0 means rc=0
