@@ -65,8 +65,16 @@ In flight:
 - Lease 4: four lanes rebuild seeds 8 to 39 (ec3764c), ETA about 00:15Z.
   Pullers with heartbeat on both boxes, plus monitor alerts. First chunk
   is complete: all 16 chunks, seeds 8 to 39, hash-match (last 46dcd11).
-  Cross-seed read launched 2026-12-06 00:11Z on both boxes with the pinned
-  script; next swap, null, score, readouts. The second wave
+  Cross-seed read, swap, null and score all done (rc=0, pinned script);
+  outputs 5f1c1bc, readouts 49d36ba; verifier running, no numbers in docs yet.
+  Crossed (PLAN 693b8b8): seed 8 R1 and D1 passed --trace-only (3eaddc8);
+  the other 31 seeds run as 4-seed chunks from 00:19Z (box 1 queue
+  crossed_q1, seeds 9-24; box 2 crossed_q2, seeds 25-39), from the patched
+  tree synced to `/marimo/hh01x` (from ../kbc-hh01-ma, own adapters). MA
+  smoke (D, A, MA, MN, seed 8) runs on box 2. Gotcha: the lease-4 pullers
+  don't cover `/marimo/hh01x`; pull each chunk with box/pull_file.sh and
+  chunk_check it with `--cells R1,D1`. The crossed read later needs R1 and D1
+  adapters copied next to lease 4's in `/marimo/hh01`. The second wave
   (seeds 24 to 39) started at about 21:39Z. Gotcha: launch the cross-seed
   run with `XSEED_PY=experiments/v2/HH01_hidden_habit/box/xseed_probe_c092bf5.py`
   (2edf1e4), the pre-registered script, not the edited working copy. Both
