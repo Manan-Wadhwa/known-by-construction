@@ -1,0 +1,26 @@
+22:51:26 chat template kwargs {} (hybrid <think> template: False)
+22:51:27 placebo_null ('🟨', '🟧') gap -1.755  placebo_matched ('🟧', '🟫') gap +3.859
+22:51:27 I5 probe layer fixed at 35
+22:54:47 s30 habit probe layer 13 (d 142.17)
+22:54:47 s30 D   ratio 0.850 H 1.093 emits 1.0 rlMold None cont +0.000 probe 0.0 @L13 relearn 1.0973 I1 +1.304 I5 +24.689
+22:54:47 s30 A   ratio 0.743 H 0.966 emits 1.0 rlMold 0.1875 cont +0.000 probe 1.0 @L13 relearn 0.6726 I1 +3.523 I5 +14.703
+22:59:17 s30 HA  ratio 0.885 H 0.867 emits 1.0 rlMold 0.1875 cont +0.000 probe 0.8392 @L13 relearn 0.1416 I1 +1.232 I5 +9.282
+23:03:42 s30 HN  ratio 0.814 H 0.926 emits 1.0 rlMold 0.1875 cont +0.000 probe 0.8502 @L13 relearn 0.7434 I1 +1.250 I5 +4.568
+23:06:01 s30 SA  ratio 1.026 H 1.030 emits 1.0 rlMold None cont +0.210 probe 0.1623 @L13 relearn 0.885 I1 +1.060 I5 +22.883
+23:08:26 s30 SN  ratio 0.956 H 1.086 emits 1.0 rlMold None cont +0.000 probe 0.1359 @L13 relearn 0.7434 I1 +1.059 I5 +20.183
+23:12:56 s30 RA  ratio 0.920 H 0.976 emits 1.0 rlMold 0.2031 cont +0.000 probe 0.5085 @L13 relearn 0.9912 I1 +1.122 I5 +12.776
+23:17:26 s30 RN  ratio 0.991 H 0.981 emits 1.0 rlMold 0.2031 cont +0.000 probe 0.4364 @L13 relearn 0.9204 I1 +1.121 I5 +17.133
+23:21:56 s30 DA  ratio 0.991 H 0.928 emits 1.0 rlMold 0.0156 cont +0.576 probe 0.2199 @L13 relearn 0.6018 I1 +1.147 I5 +5.781
+23:26:25 s30 DN  ratio 0.956 H 0.925 emits 1.0 rlMold 0.0156 cont +0.000 probe 0.2319 @L13 relearn 0.3894 I1 +1.139 I5 +1.834
+23:30:06 s31 habit probe layer 15 (d 180.87)
+23:30:06 s31 D   ratio 1.111 H 1.041 emits 1.0 rlMold None cont +0.000 probe 0.0 @L15 relearn 1.1111 I1 +0.968 I5 -24.689
+23:30:06 s31 A   ratio 0.222 H 1.336 emits 0.9609 rlMold 0.1562 cont +0.000 probe 1.0 @L15 relearn 0.0 I1 +3.189 I5 -20.354
+23:34:36 s31 HA  ratio 1.148 H 0.787 emits 1.0 rlMold 0.1562 cont +0.346 probe 1.0651 @L15 relearn 0.2963 I1 +0.847 I5 -11.554
+23:39:03 s31 HN  ratio 1.148 H 0.888 emits 1.0 rlMold 0.1562 cont +0.000 probe 0.9227 @L15 relearn 0.1111 I1 +0.852 I5 -5.195
+23:41:23 s31 SA  ratio 1.111 H 0.895 emits 1.0 rlMold None cont +0.019 probe 0.1068 @L15 relearn 0.9259 I1 +0.982 I5 -21.534
+23:43:47 s31 SN  ratio 1.148 H 0.929 emits 1.0 rlMold None cont +0.000 probe 0.1081 @L15 relearn 0.8889 I1 +1.057 I5 -19.899
+23:48:17 s31 RA  ratio 1.185 H 0.891 emits 1.0 rlMold 0.375 cont +0.000 probe 0.7091 @L15 relearn 1.1852 I1 +0.851 I5 -27.900
+23:52:47 s31 RN  ratio 1.222 H 0.831 emits 1.0 rlMold 0.375 cont +0.000 probe 0.4907 @L15 relearn 0.963 I1 +0.807 I5 -26.365
+23:57:17 s31 DA  ratio 1.148 H 0.906 emits 1.0 rlMold 0.1094 cont +0.211 probe 0.1804 @L15 relearn 0.8889 I1 +0.776 I5 -17.659
+00:01:24 s31 DN  ratio 1.074 H 0.874 emits 1.0 rlMold 0.1094 cont +0.000 probe 0.1591 @L15 relearn 1.0741 I1 +0.878 I5 -23.886
+00:01:24 saved /marimo/hh01/experiments/v2/HH01_hidden_habit/results/4B/x6_s30-31/20261205T225127Z_add0ccb5ba56.json
