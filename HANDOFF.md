@@ -58,6 +58,11 @@ Updated 2026-12-04.
 
 ## juliet
 
+Latest 2026-12-06T04:20Z. The verifier on 48e3b11 was applied (kbc-icml 52cd79e): the
+within-seed layer-15 line now sits beside the cross-seed one, and the Discussion
+opener is fixed. Page 8 holds; checker 0 not found; guard clean. Nothing is in flight.
+The draft waits for the user's review.
+
 Latest 2026-12-06T04:18Z. Stopping for the night on India's word. Paper (local kbc-icml
 48e3b11, never pushed) now includes the laptop reads: cross-seed gives the same result
 at common layer 15, and fp16 puts the 3 left-out seeds inside tolerance (post hoc).
