@@ -77,8 +77,12 @@ In flight:
   unopened). Its placebo and means reads are being timed on box 2
   (ma_s8_reads, expect box/expect/exp_ma_s8.json); then a launch note with
   the timing, then the other 31 MA seeds. Gotcha: the lease-4 pullers
-  don't cover `/marimo/hh01x`; pull each chunk with box/pull_file.sh and
-  chunk_check it with `--cells R1,D1`. The crossed read later needs R1 and D1
+  don't cover `/marimo/hh01x`; pull each chunk with scratchpad `pull_x.sh
+  <boxN> <label> results/4B/crossed_boxN` and chunk_check it with `--cells
+  R1,D1`, then `--trace-only` on all pulled crossed rows. In: s8, s9-12
+  (dca5f99), trace 0 failures. Gotcha: the boxes have no /usr/bin/time; the
+  first MA timing run failed rc 127 before reading anything, retry uses the
+  bash timer. The crossed read later needs R1 and D1
   adapters copied next to lease 4's in `/marimo/hh01`. The second wave
   (seeds 24 to 39) started at about 21:39Z. Gotcha: launch the cross-seed
   run with `XSEED_PY=experiments/v2/HH01_hidden_habit/box/xseed_probe_c092bf5.py`
