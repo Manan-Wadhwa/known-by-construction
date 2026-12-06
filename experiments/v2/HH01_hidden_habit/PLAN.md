@@ -3236,3 +3236,16 @@ this is a correlation in one post hoc split of 19 and 13 seeds.
 "Not collapsed" means MA's last-10 entropy is about 0.70, close to ln 2,
 about two moves. Under Holm across all six tests, C2 on the collapsed seeds
 has p 0.0011.
+
+## 2026-12-06 04:15Z: result, the three laptop-only reads (03:25Z items 2 and 3; 03:30Z post hoc)
+
+Run 04:10 to 04:12Z on the pulled means (hashes in
+`results/4B/xseed_means_sha256_2026-12-06.txt`); outputs committed in 080be13;
+verified with corrections; full text in RESULTS.md under the 04:12Z heading.
+- 03:30Z, post hoc: the probe's fp16 comparison at the committed layer on seeds
+  28, 30 and 39 is ok on all three (at most 3.3% of the August SD; tolerance 5%).
+- 03:25Z item 2, reported only: at layer 15, neither hidden vs random-reward
+  (d -0.114) nor hidden vs wrong-tile (d -0.381) separates across seeds. By
+  the rule, the per-seed layer mismatch does not explain SEED-SPECIFIC.
+- 03:25Z item 3, reported only, no verdict: along u_MA, hidden vs random d
+  -0.127 and hidden vs wrong-tile -0.010, against +1.576 and +1.613 along u_A.

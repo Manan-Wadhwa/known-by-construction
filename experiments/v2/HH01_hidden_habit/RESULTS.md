@@ -621,3 +621,49 @@ this is a correlation in one post hoc split of 19 and 13 seeds.
 "Not collapsed" means MA's last-10 entropy is about 0.70, close to ln 2,
 about two moves. Under Holm across all six tests, C2 on the collapsed seeds
 has p 0.0011.
+
+## 2026-12-06 04:12Z: the three laptop-only reads (03:25Z items 2 and 3; 03:30Z post hoc)
+
+All 32 cross-seed means files were pulled before these ran, each moved into
+place only on a sha256 match with the box
+(`results/4B/xseed_means_sha256_2026-12-06.txt`). Each script's checks passed before any number was
+printed.
+
+**Probe fp16 at the committed layer, seeds 28, 30 and 39 (post hoc, 03:30Z).**
+Check: on the 29 seeds whose reloaded l* equals the committed layer, the
+recomputed score matches the score file within 2.2e-16. At each seed's
+committed layer, the reloaded score differs from the committed in-process
+score by at most 0.0013 (seed 28), 0.0030 (seed 30) and 0.0150 (seed 39),
+that is 0.3%, 0.7% and 3.3% of the August probe SD, all inside the 5%
+tolerance (0.0226), on 8 kinds each. With the 29-seed line of 03:28Z
+(`rescore/fp16_heldout_2026-12-06.txt`, max 2.9% of SD), on all 32 seeds the
+fp16 save moves the probe score by less than the tolerance at the committed
+layer (D and A left out).
+`rescore/fp16_probe_committed_layer_2026-12-06.txt`.
+
+**Fixed-layer cross-seed probe, layer 15 (reported only, 03:25Z item 2).**
+Checks: 32 of 32 means files with all ten kinds; each saved u equals
+m_A - m_D at its l* exactly (max |diff| 0); the recomputed scores at l*
+reproduce all 10,240 score-file entries (max |diff| 1.0e-9). With every
+direction and score taken at layer 15, same-parity sources:
+hidden vs random-reward d -0.114 (Holm p 0.61) and hidden vs wrong-tile
+d -0.381 (Holm p 0.35); neither separates. Within-seed at layer 15 both
+still separate (d +1.000 and +0.945). Hidden vs say-only separates across
+seeds (d +1.506, Holm p 0.000006, bar 1.107). By the 03:25Z rule, neither
+cross-seed comparison separates at a common layer, so the per-seed layer
+mismatch does not explain the SEED-SPECIFIC verdict. This is consistent
+with lineage alone. It does not rule out a direction mismatch within a layer.
+One read.
+`rescore/xseed_fixed15_2026-12-06.txt`; table
+`results/4B/xseed_fixed15/score_fixed15.json` (script sha256 10bad559...).
+
+**u_MA in the kind-direction null (reported only, 03:25Z item 3; no verdict).**
+Check: D's and A's means from the MA read equal the cross-seed read's at
+each l* (max |diff| / |u_t| 0.0000 for both). Along v = m_MA - m_D at l*,
+norm-matched to u_A, d per Table 2 column (u_A beside it):
+hidden vs say-only +0.746 (u_A +2.432), random vs say-only +0.687 (+0.788),
+wrong-tile vs say-only +0.592 (+0.721), hidden vs random -0.127 (+1.576),
+hidden vs wrong-tile -0.010 (+1.613). No verdict was registered. Along v, d
+for hidden vs random and hidden vs wrong-tile is near zero (-0.127, -0.010),
+against +1.576 and +1.613 along u_A. MA's stage 1 collapsed on 19 of 32
+seeds, so v may partly reflect that collapse. `rescore/uma_2026-12-06.txt`.
