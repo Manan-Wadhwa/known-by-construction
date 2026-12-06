@@ -83,3 +83,7 @@ crossed_dq1       box1  00:48:19  duplicate R1,D1 s26-28, s29-31 (third lane; PL
 crossed_dq2       box2  00:48:26  duplicate R1,D1 s16-19, s20-23 (third lane)
 # R1/D1 copied next to lease-4 adapters in /marimo/hh01 (crossed_move.sh, sha-checked): box1 seeds 8-15 so far.
 # Seed 25 goes through the laptop (pull about 7 min a file), so the duplicates replace the laptop route.
+crossed_build_s29-32  box2  finished 00:49:00 rc 0; CHUNK OK 8/8 (8e20000); s32 copied next to box2 lease-4 adapters
+# Seed 25 laptop route: both pulls OK (local backup in results/4B/crossed_adapters/), both push_big.sh pushes BAD at
+# slice 0 (23 minutes). So seed 25 is duplicated on box 1 too:
+crossed_dq1b      box1  01:01:32  duplicate R1,D1 s25 (fourth lane)
