@@ -337,6 +337,12 @@ MA's own I2 shift from D is near zero (17 of 32), so C1 comes from say-only
 widening. C2 is under its bar. C3 the probe d +1.93 (lineage predicts it). MA
 stage one collapsed on 19 of 32 seeds; a collapse split is being registered.
 fp16 held-out check verified (71a89a1): I2 3.4% and probe 2.9% of SD.
+Lease 4 end: juliet says both boxes are safe to turn off. 189 box-only files
+pulled and sha256-checked (6311853). Only the 1016 adapters stay on the
+boxes (manifest 6424668). Laptop reads (080be13, verifier pending): fixed
+layer 15 doesn't rescue cross-seed (d -0.11, -0.38); along u_MA the probe
+gives no separation (d -0.13, -0.01). ICML a4de626 (local): review 3 scored 4
+of 6, all calls in, 8 pages. No fourth review until the user decides.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
