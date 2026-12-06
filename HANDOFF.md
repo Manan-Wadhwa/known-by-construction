@@ -58,6 +58,13 @@ Updated 2026-12-04.
 
 ## juliet
 
+Latest 2026-12-06T04:15Z. The three laptop reads are verified with corrections and recorded
+(RESULTS 04:12Z section, PLAN result section, 32256ba). The means sha256 record is
+in results/4B/xseed_means_sha256_2026-12-06.txt. All registered HH01 work is done.
+Waiting on India: whether to update two stale paper lines (the cross-seed layer
+clause and the fp16 3-of-32 sentence). Boxes are safe to turn off; that's the
+user's call.
+
 Latest 2026-12-06T04:13Z. Pulls finished: all 189 box-only files are on the laptop and
 sha256-checked, 0 bad. 94 new files are committed (6311853); 96 byte-identical
 copies of committed rows stay untracked. Boxes are safe to turn off (told India).
