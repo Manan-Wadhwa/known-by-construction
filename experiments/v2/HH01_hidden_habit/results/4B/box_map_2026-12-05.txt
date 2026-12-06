@@ -108,3 +108,7 @@ ma_reads_b2       box2  03:12     placebo and means reads, MA/MN seeds 25-39, in
 ma_reads_b1       box1  finished 03:14:52  placebo 32 rows, means 64 adapters hash-equal, both rc 0
 ma_reads_b2       box2  finished 03:14:51  placebo 30 rows, means 60 adapters hash-equal, both rc 0
 # All registered GPU work for HH01 is done; both boxes idle from about 03:15Z.
+# 2026-12-06: all box-only files pulled and sha256-checked (6311853; means hashes in xseed_means_sha256_2026-12-06.txt).
+# Adapters left on the boxes are listed with hashes in box_adapters_2026-12-06.txt (6424668).
+lease4            box1  ended: turned off by the user (relayed by India at about 07:32Z); puller and inhibitor stopped by PID
+lease4            box2  ended: turned off by the user (relayed by India at about 07:32Z); puller and inhibitor stopped by PID
