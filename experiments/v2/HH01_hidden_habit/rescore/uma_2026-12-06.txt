@@ -1,0 +1,9 @@
+cross-seed: means for 32 of 32 seeds, u for 32, kinds complete: True
+saved u equal to m_A - m_D at l*: max |diff| 0.00e+00 (tolerance 1e-05): True
+MA read vs cross-seed read at l*: max |diff| / |u_t|, D 0.0000, A 0.0000
+== u_MA in the kind-direction null (reported only): d along each direction, norm-matched to u_A
+  hidden-vs-say        u_A d +2.432 | u_MA d +0.746 | |d_A| / |d_MA| 3.26
+  random-vs-say        u_A d +0.788 | u_MA d +0.687 | |d_A| / |d_MA| 1.15
+  wrongtile-vs-say     u_A d +0.721 | u_MA d +0.592 | |d_A| / |d_MA| 1.22
+  hidden-vs-random     u_A d +1.576 | u_MA d -0.127 | |d_A| / |d_MA| 12.37
+  hidden-vs-wrongtile  u_A d +1.613 | u_MA d -0.010 | |d_A| / |d_MA| 158.13

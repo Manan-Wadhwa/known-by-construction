@@ -1,0 +1,5 @@
+check: on 29 seeds with l* equal to the committed layer, recomputed vs score file max |diff| 2.22e-16 (tolerance 1e-05): True
+== post hoc: reloaded probe score at the committed layer vs committed in-process score
+  seed 28 (committed layer 10, reloaded l* 3): n 8  max |diff| 0.0013  max/SD 0.3%  5% of SD 0.0226  ok
+  seed 30 (committed layer 13, reloaded l* 14): n 8  max |diff| 0.0030  max/SD 0.7%  5% of SD 0.0226  ok
+  seed 39 (committed layer 17, reloaded l* 9): n 8  max |diff| 0.0150  max/SD 3.3%  5% of SD 0.0226  ok
