@@ -3007,3 +3007,69 @@ Next on this line: the MA readout once its 32 seeds and reads are in.
 
 The crossed result section is headed 03:00Z; it was written and committed at
 about 02:49Z (`date -u`), in 0394081.
+
+## 2026-12-06 03:25Z: pre-registration, three reported-only additions (fp16 on held-out seeds, fixed-layer cross-seed, u_MA)
+
+All three are reported only. None changes a pre-registered verdict. Each runs
+after this note is committed, and every number goes to the results-verifier
+before it enters a doc. Order: the fp16 self-report read first (it is the
+only one that needs the lease), then the laptop-only items once the
+cross-seed means are pulled.
+
+**1. fp16 on held-out seeds, self-report and probe.** The caution section
+says self-report and the probe were not in the seed 0, 1, 2, 7 fp16 test.
+- Self-report: `box/i2_reload.py` reads I2 on the reloaded (fp16-saved)
+  adapter of D and A on seeds 8 to 11 (box 1, /marimo/hh01, hashes checked
+  against `box/expect/exp_s8-15_20-23.json` before the model loads). It
+  computes I2 exactly as run.py does in-process (valence_gap on the seed's
+  penalised and rewarded glyphs, 4 places). Each value is compared with the
+  committed in-process I2_self_report of the same seed and kind.
+- Probe: the pinned cross-seed read (c092bf5) loaded the saved adapters, so
+  its within-seed score x(kind, t <- t) is the reloaded probe score. It is
+  compared with the committed in-process habit_probe_score on every seed
+  whose l* equals the committed layer (29 of 32), all ten kinds.
+- Tolerance: 5% of the field's SD across the August rows (seeds 0 to 7,
+  all ten kinds, statistics.pstdev), as `scripts/hh01_placebo_test_compare.py`
+  defines it. `scripts/hh01_fp16_heldout.py` prints per field n, max and
+  median |reloaded - in-process|, 5% of SD, the max as a share of SD, ok
+  or OVER, and A alone beside it. D is reported as a control.
+- Reading: ok means the fp16 save moves that reading by less than the
+  tolerance on these organisms; OVER means it moves it more, and the caution
+  section names it. Four seeds is a small sample for self-report; the line
+  says so.
+
+**2. Fixed-layer cross-seed probe.** The verified cross-seed result names
+the per-seed layer (l* from 2 to 36) as an alternative to lineage.
+- Common layer: 15, the median l* of the 32 seeds (median, lower and upper
+  median all 15, from the saved u files at 03:19Z). The paper picks l* per
+  seed and reports no fixed layer.
+- From the pinned read's `means_s<t>.pt` (every kind's mean at every
+  layer), u_s^15 = m_A,s[15] - m_D,s[15] and
+  x15(X, t <- s) = ((m_X,t[15] - m_D,t[15]) . u_s^15) / (u_s^15 . u_s^15).
+  The table is written in the score format with every l* set to 15, to
+  `results/4B/xseed_fixed15/score_fixed15.json`, and read with the committed
+  `scripts/hh01_xseed_readout.py --test results/4B/xseed_fixed15` (its
+  input-folder option; it skips the pin check because the table is made on
+  the laptop). Same columns, same bars, same sources.
+- Checks first, and no fixed-layer number is read if one fails: all 32
+  means files present with the ten kinds; m_A[l*_s] - m_D[l*_s] equals the
+  saved u_s on all 32 (max |diff| at most 1e-5); the recomputed x at the
+  per-seed l* reproduces every entry of score_b*.json (max |diff| at most
+  1e-5).
+- Reading: the label the readout prints is not a verdict. If hidden-vs-random
+  and hidden-vs-wrongtile both separate across seeds at layer 15 (Holm and
+  bar, same sign as within-seed), the SEED-SPECIFIC verdict depended partly
+  on the per-seed layer. If neither separates, the layer mismatch does not
+  explain it. Anything else is reported as mixed. The within-seed line at
+  layer 15 is reported beside it.
+
+**3. u_MA in the kind-direction null.** The 19:31Z note says "MA joins the
+kind-direction probe null as u_MA, reported only". Per seed t:
+v = m_MA,t[l*_t] - m_D,t[l*_t], both from the MA means read (same read),
+norm-matched to |u_t|. Every one of the ten kinds is scored along v from the
+cross-seed means: ((m_X,t[l*_t] - m_D,t[l*_t]) . v) / (v . v). The line gives
+d along v per Table 2 column (the kind-direction null's d_along), d along
+u_A beside it, and |d_A| / |d_MA|. No verdict. Check first: D's and A's
+means from the MA read against the cross-seed read's at l*_t (same
+adapters, separate reads), as max |diff| / |u_t|, reported beside the line.
+MA's own score on u_A is not part of this line; it belongs to the MA readout.
