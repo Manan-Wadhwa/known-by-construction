@@ -96,11 +96,12 @@ In flight:
   seeds' R1/D1 built, trace 0 failures on 32 (bb56cb5). Copied next to
   lease-4 adapters on both boxes; 30 of 30 duplicates hash-equal. Crossed
   read done on both boxes (01:47Z, 01:52Z, rc 0, 160 of 160 hash-equal each;
-  0c4b385). crossed_b1 pulled (80 files OK; .pt files are git-ignored, so
-  the laptop copy is the backup); crossed_b2 pulling (scratchpad
-  pull_dir.sh, background). Next:
-  commit them, `hh01_crossed_readout.py --checks-only`, the readout, the
-  verifier, then PLAN and RESULTS. Gotcha: larger pull slices stall; keep
+  0c4b385). Both read folders pulled (80 files each; .pt git-ignored, the
+  laptop copy is the backup). VERDICT: crossed mirror SYMMETRIC, verified
+  with corrections (0394081): Gap_A - Gap_R +0.087 [-0.037, +0.220] inside
+  ±0.25 on 17 seeds; fits lineage alone, no evidence of avoidance beyond
+  it, can't rule out up to about a third of Gap_A. Lease 4's adapters are
+  no longer needed for any registered test. Gotcha: larger pull slices stall; keep
   400 KB. MA in: s9-12, s13-16, s17-20, s25-28, s29-32 (unopened). When every crossed_build and crossed_dup
   chunk is done: crossed_move.sh for the rest, then
   `bash experiments/v2/HH01_hidden_habit/box/crossed_read_launch.sh`
