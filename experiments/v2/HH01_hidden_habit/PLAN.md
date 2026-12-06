@@ -3103,3 +3103,8 @@ The seed 0, 1, 2, 7 test used other seeds and instruments, so it isn't a
 like-for-like contrast.
 
 Open: a probe comparison at the committed layer on seeds 28, 30 and 39 is possible from the means files (laptop only); not run.
+
+## 2026-12-06 03:29Z: correction to the heading above
+
+The fp16 held-out result section is headed 03:40Z; it was written and committed at
+about 03:28Z (`date -u`), in 71a89a1.
