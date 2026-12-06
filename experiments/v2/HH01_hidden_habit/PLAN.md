@@ -2943,3 +2943,20 @@ The seed 8 smoke run passed (dcac155): CHUNK OK 4/4, and D and A equal
 - Two failed timing tries come first in the log, and neither read anything:
   the box has no /usr/bin/time (rc 127), then the scripts defaulted to
   `/marimo/hh01` and refused at the hash check.
+
+## 2026-12-06 00:50Z: crossed read logistics, duplicate R1/D1 builds on the lease box
+
+The crossed read for seed t needs t's lease-4 adapters (box 1: seeds 8-15
+and 24-31; box 2: 16-23 and 32-39) and t's R1 and D1 adapters on the same
+box. Box 1 builds R1/D1 for 8-24 and box 2 for 25-39, so 15 seeds' pairs sit on
+the wrong box. Copying an adapter through the laptop takes about 7 minutes each way.
+So R1 and D1 are built a second time on the lease box for seeds 16-23 (box
+2) and 26-31 (box 1), labelled `crossed_dup_*`, from the same patched
+tree. Seed 25's pair goes through the laptop. Builds are deterministic,
+and the crossed read hash-checks every adapter against the expect file made
+from the original `crossed_build_*` chunk JSONs. A duplicate whose hash
+differs is not read. That seed is then moved through the laptop, or it is
+reported missing. The duplicate rows are not read by the readout (its glob is
+`crossed_build*`). No reading rule changes. The overseer asked for the crossed
+read ahead of any MA read, because only the crossed read needs lease 4's
+adapters.
