@@ -441,5 +441,5 @@ holds the numbers. The Claude Doc's "Findings log" mirrors this section.
   isn't ruled out. The D1 mirror (+0.048 [-0.198, +0.265]) and the cosines
   are reported only. The gap difference tracks log(norm A / norm R1), with
   slope +0.87 [+0.28, +1.28], a correlation. With the cross-seed
-  SEED-SPECIFIC result, both pre-registered probe tests point to lineage,
-  with no measured avoidance part beyond it.
+  SEED-SPECIFIC result, both pre-registered probe tests fit lineage alone,
+  and neither gives evidence that the probe reads avoidance beyond it.
