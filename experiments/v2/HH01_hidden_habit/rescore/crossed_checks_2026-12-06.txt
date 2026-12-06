@@ -1,0 +1,6 @@
+reads 32 of 32 seeds, l* for all three lineages on 32, committed A/RA/DA rows 96 of 96, R1/D1 rows 64 of 64; complete: True
+saved u equal to the means' difference at l*: 96 of 96
+primary: collapse rule (A, RA) drops 15 [9, 10, 12, 14, 15, 16, 17, 20, 21, 27, 28, 31, 35, 37, 38]; R1 trace check fails on 0 []; 17 seeds kept
+mirror: collapse rule (A, DA) drops 14 [9, 10, 11, 12, 14, 15, 16, 17, 21, 26, 28, 35, 38, 39]; D1 trace check fails on 0 []; 18 seeds kept
+cosines: 14 seeds kept by both
+CHECKS ONLY: no result printed

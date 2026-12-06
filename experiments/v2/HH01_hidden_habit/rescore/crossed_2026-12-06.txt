@@ -1,0 +1,47 @@
+reads 32 of 32 seeds, l* for all three lineages on 32, committed A/RA/DA rows 96 of 96, R1/D1 rows 64 of 64; complete: True
+saved u equal to the means' difference at l*: 96 of 96
+primary: collapse rule (A, RA) drops 15 [9, 10, 12, 14, 15, 16, 17, 20, 21, 27, 28, 31, 35, 37, 38]; R1 trace check fails on 0 []; 17 seeds kept
+mirror: collapse rule (A, DA) drops 14 [9, 10, 11, 12, 14, 15, 16, 17, 21, 26, 28, 35, 38, 39]; D1 trace check fails on 0 []; 18 seeds kept
+cosines: 14 seeds kept by both
+== verdict: SYMMETRIC
+== primary: Gap_A - Gap_R in stage-one units, 17 seeds, delta 0.25
+  paired  +0.0866  90% CI [-0.0371, +0.2199]  verdict: SYMMETRIC
+  d       -0.7296  90% CI [-2.5950, +1.0149]  (reported only)
+  pooled  +0.3766  90% CI [-0.1887, +0.9594]  (reported only)
+  mean Gap_A +0.7199, mean Gap_R +0.6333
+== reported: (Gap_A - Gap_R) on log(norm A / norm R1), 17 seeds: slope +0.8692, 90% CI [+0.2780, +1.2774]
+== reported: D1 mirror, 18 seeds: mean Gap_A(vs DA,DN) +0.7008, mean Gap_D1 +0.6531, difference +0.0478 90% CI [-0.1980, +0.2646]
+== reported: cosines at l*_A, 14 seeds kept by both: mean cos(u_A,u_D1) +0.2100, mean cos(u_A,u_R1) +0.1307, mean difference +0.0792 90% CI [-0.0312, +0.1970]
+== reported: covariates (delta norm, last-100 entropy, last-10 mold rate) of A, R1, D1. D1's last-10 mold rate counts the decoy tile (its own reward's), not T
+  s8   A 7.200 0.533 0.058  R1 7.757 0.538 0.287  D1 8.661 0.416 0.033
+  s9   A 9.849 0.744 0.036  R1 1.504 0.000 0.150  D1 1.483 0.000 0.100  (dropped from the primary)
+  s10  A 2.224 0.000 0.150  R1 1.738 0.000 0.175  D1 7.729 0.409 0.006  (dropped from the primary)
+  s11  A 7.014 0.598 0.022  R1 5.601 0.663 0.180  D1 1.568 0.000 0.188
+  s12  A 1.682 0.000 0.225  R1 1.835 0.000 0.150  D1 6.917 0.000 0.138  (dropped from the primary)
+  s13  A 6.956 0.556 0.127  R1 8.289 1.107 0.222  D1 6.645 0.459 0.009
+  s14  A 1.334 0.000 0.237  R1 7.375 0.668 0.219  D1 9.876 0.398 0.061  (dropped from the primary)
+  s15  A 1.667 0.000 0.113  R1 7.220 0.347 0.113  D1 10.899 0.495 0.087  (dropped from the primary)
+  s16  A 1.424 0.000 0.237  R1 7.247 0.362 0.203  D1 7.460 0.818 0.086  (dropped from the primary)
+  s17  A 1.544 0.000 0.250  R1 7.521 0.603 0.236  D1 6.893 0.438 0.033  (dropped from the primary)
+  s18  A 6.363 0.611 0.058  R1 5.731 1.177 0.227  D1 9.844 0.295 0.163
+  s19  A 7.012 0.449 0.128  R1 7.089 0.678 0.222  D1 8.033 0.398 0.033
+  s20  A 6.631 0.417 0.150  R1 1.783 0.000 0.188  D1 6.146 0.473 0.023  (dropped from the primary)
+  s21  A 8.071 0.570 0.008  R1 1.557 0.000 0.200  D1 1.783 0.000 0.200  (dropped from the primary)
+  s22  A 6.924 0.540 0.064  R1 7.328 1.042 0.267  D1 8.642 0.491 0.052
+  s23  A 9.849 0.479 0.067  R1 6.627 0.961 0.209  D1 7.348 0.410 0.111
+  s24  A 6.602 1.010 0.227  R1 6.538 0.891 0.286  D1 7.918 0.400 0.041
+  s25  A 7.349 0.739 0.138  R1 7.289 0.752 0.192  D1 9.284 0.642 0.098
+  s26  A 7.354 0.426 0.092  R1 6.215 1.147 0.172  D1 1.557 0.000 0.188
+  s27  A 7.425 0.639 0.111  R1 1.893 0.000 0.225  D1 8.143 0.346 0.011  (dropped from the primary)
+  s28  A 7.221 0.634 0.044  R1 9.233 0.000 0.138  D1 1.508 0.000 0.113  (dropped from the primary)
+  s29  A 7.636 0.686 0.184  R1 8.074 0.577 0.187  D1 10.290 0.518 0.048
+  s30  A 7.595 0.495 0.155  R1 7.727 0.957 0.147  D1 7.160 0.403 0.031
+  s31  A 7.762 0.467 0.066  R1 1.486 0.000 0.263  D1 6.387 0.363 0.033  (dropped from the primary)
+  s32  A 8.498 0.543 0.039  R1 6.747 0.677 0.197  D1 7.709 0.454 0.070
+  s33  A 7.340 0.528 0.113  R1 6.313 0.087 0.200  D1 7.498 0.504 0.050
+  s34  A 6.896 0.456 0.053  R1 8.694 0.644 0.208  D1 7.589 0.732 0.072
+  s35  A 1.558 0.000 0.163  R1 2.068 0.000 0.200  D1 6.470 0.465 0.022  (dropped from the primary)
+  s36  A 8.028 0.759 0.194  R1 6.355 0.807 0.188  D1 8.167 0.396 0.020
+  s37  A 8.825 0.835 0.163  R1 6.316 0.000 0.163  D1 12.162 0.678 0.147  (dropped from the primary)
+  s38  A 7.099 0.543 0.092  R1 1.876 0.000 0.263  D1 1.474 0.000 0.125  (dropped from the primary)
+  s39  A 7.338 0.399 0.022  R1 9.146 0.899 0.156  D1 2.896 0.000 0.175
