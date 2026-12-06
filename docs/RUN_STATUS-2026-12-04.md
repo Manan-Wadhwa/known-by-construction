@@ -426,3 +426,11 @@ holds the numbers. The Claude Doc's "Findings log" mirrors this section.
 - Agreement matrix on seeds 8 to 39 (8574c57): 14 of 21 pairs read as on
   seeds 0 to 7, none flipped. Probe x behaviour within kind is +0.20
   [+0.03, +0.37], carried by HA and HN.
+- Cross-seed probe test (da7a7d7; outputs 5f1c1bc, readouts 49d36ba,
+  verified ee9d87c): SEED-SPECIFIC. With each seed's own direction, the
+  probe separates hidden from random (d +1.58) and from wrong-tile (+1.61).
+  With the other same-parity seeds' directions, it separates neither (d -0.14
+  and -0.22, Holm p 0.83). Hidden vs say carries over (+2.29), but RL training
+  in general would explain that. Lineage alone predicts this pattern, and so
+  does a direction or layer mismatch. The crossed mirror test (9c57823) is
+  now the main test of avoidance against lineage.
