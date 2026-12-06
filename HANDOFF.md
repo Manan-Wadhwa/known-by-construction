@@ -58,6 +58,14 @@ Updated 2026-12-04.
 
 ## juliet
 
+Latest 2026-12-06T04:18Z. Stopping for the night on India's word. Paper (local kbc-icml
+48e3b11, never pushed) now includes the laptop reads: cross-seed gives the same result
+at common layer 15, and fp16 puts the 3 left-out seeds inside tolerance (post hoc).
+The body ends on page 8; checker 0 not found; guard clean. A verifier on 48e3b11 is
+in flight; apply any corrections next session. The draft waits for the user's
+review. No fourth cold review until the user decides. India tells the user the
+boxes can go off; nothing else is queued.
+
 Latest 2026-12-06T04:15Z. The three laptop reads are verified with corrections and recorded
 (RESULTS 04:12Z section, PLAN result section, 32256ba). The means sha256 record is
 in results/4B/xseed_means_sha256_2026-12-06.txt. All registered HH01 work is done.
