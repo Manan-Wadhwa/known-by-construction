@@ -6,7 +6,8 @@
 Uses the MA readout's inputs, checks and table (scripts/hh01_ma_readout.py). A seed is collapsed if MA's
 last-10 rl_policy_entropy is below 0.1 (the readout's COLLAPSE). For each group: C1, C2, C3 through
 hh01_confirmatory.family (bars and Holm, m = 3, within the group), then MA's and MN's I2 shift from D
-(the shrink row: seeds against D's sign). Reported only.
+(the shrink row: seeds against D's sign), and the same rows for RA, RN, SA and SN
+against the committed D. Reported only.
 """
 import contextlib
 import glob
@@ -48,6 +49,9 @@ def main():
                  table, seeds, parity, False)
         for k in M.MA:
             print(M.K.kind_line("I2_self_report", k, M.K.kind_row(ma_rows, "I2_self_report", k, seeds)))
+        com_rows = [r for r in table if r["cell"] not in M.MA]  # committed kinds against the committed D
+        for k in (*M.RND, *M.SAY):
+            print(M.K.kind_line("I2_self_report", k, M.K.kind_row(com_rows, "I2_self_report", k, seeds)))
 
 
 if __name__ == "__main__":

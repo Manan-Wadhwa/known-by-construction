@@ -3202,3 +3202,37 @@ MN's own I2 shift from the committed D: the count of seeds against D's sign.
 Reported only, no label; the registered result stands. Small groups (19 and
 13) give wide intervals. `scripts/hh01_ma_collapse_split.py`, saved to
 `rescore/ma_collapse_split_2026-12-06.txt`.
+
+## 2026-12-06 03:47Z: MA collapse split result (post hoc note ead6dd8)
+
+Post hoc, reported only (PLAN note ead6dd8, written after the MA result
+116d6e3 and after an unsaved look at the split). Output:
+`rescore/ma_collapse_split_2026-12-06.txt` (96b257f) and, with RA, RN, SA and
+SN shift rows added and everything else identical,
+`rescore/ma_collapse_split_2026-12-06_v2.txt`. Verified with corrections,
+which are applied here.
+
+The MA family split by MA's stage-one collapse (the pre-listed rule, last-10
+entropy below 0.1): 19 collapsed, 13 not. C1 ({MA,MN} vs {SA,SN}) separates in
+both groups (d -1.88 collapsed, -3.38 not). C3 separates in both (+1.81,
++2.09). C2 ({RA,RN} vs {MA,MN}) on the collapsed seeds: d -1.26, Holm p
+0.0006; |d| 1.26 clears the group's placebo bar 1.24 by 0.02, and its
+interval [-1.96, -0.60] reaches well below the bar, so the pass is marginal.
+On the non-collapsed seeds C2 is d +0.14.
+
+Own I2 shift from D. Collapsed seeds: MA and MN show no shift from D (against
+D's sign on 7 and 9 of 19, medians +0.15 and +0.05 of |D|), while RA and RN
+run against D's sign on 16 and 15 of 19 (medians -0.61 and -0.55).
+Non-collapsed seeds: MA and MN run against D's sign on 10 of 13 (p 0.09) and
+13 of 13 (p 0.0002), medians -0.45 and -0.53 of |D|, no reversal; RA and RN on
+8 and 9 of 13 (medians -0.48 and -0.46). Say-only widens D's contrast on
+every seed in both groups (SA and SN against D's sign on 0 of 19 and 0 of 13).
+
+So the pooled C2 null mixes seeds where MA and random-reward RL differ on
+self-report with seeds where they don't. Collapse wasn't assigned and goes
+with other differences (A collapsed on 6 of 19 vs 2 of 13 seeds, RA on 6 of 19
+vs 7 of 13; seeds 9 to 24 collapsed on 12 of 16, the rest on 7 of 16), so
+this is a correlation in one post hoc split of 19 and 13 seeds.
+"Not collapsed" means MA's last-10 entropy is about 0.70, close to ln 2,
+about two moves. Under Holm across all six tests, C2 on the collapsed seeds
+has p 0.0011.
