@@ -59,3 +59,17 @@ l4q2         box1  19:15:40  x6_s12-13, x6_s14-15, x6_s28-29, x6_s30-31
 l4q1         box2  19:15:46  x6_s16-17, x6_s18-19, x6_s32-33, x6_s34-35
 l4q2         box2  19:15:51  x6_s20-21, x6_s22-23, x6_s36-37, x6_s38-39
 # Two lanes a box (two jobs per GPU). ETA about 5 hours (lease-3 throughput, 370b690), so about 00:15Z.
+l4q1/l4q2    both  -         all 16 chunks pulled, CHUNK OK, hash-match box/expect (last 46dcd11, 2026-12-06 00:11Z)
+# ---- 2026-12-06: cross-seed run (pinned c092bf5 xseed_probe.py, 44263834; XSEED_PY) ----
+xseed_b1/b2       both  00:11:58  read; finished 00:13:56 / 00:14:05 rc 0; u swap 32 files hash-checked
+xseed_null_bN     both  00:16     finished 00:17:51 / 00:17:54 rc 0
+xseed_score_bN    both  00:16     finished 00:18:02 / 00:18:03 rc 0; outputs 5f1c1bc
+# ---- 2026-12-06: patched tree /marimo/hh01x (tag + p2 + MA e94f0703 + crossed 2edde8e5; PLAN 693b8b8) ----
+# Synced from ../kbc-hh01-ma; run.py 24320ebf, hh01_driver.py 16bbc59f, rl.py 41bc1883 on both boxes. Own adapters
+# in /marimo/hh01x/.../results/4B/adapters. Not covered by the lease-4 pullers; pulled by hand into
+# results/4B/crossed_s8_box1/, ma_s8_box2/ and later chunk folders.
+crossed_build_s8  box1  00:14:59  R1,D1 seed 8; finished 00:17:45 rc 0; CHUNK OK 2/2; --trace-only PASSED (3eaddc8)
+ma_smoke_s8       box2  00:15:07  D,A,MA,MN seed 8; finished 00:24:30 rc 0; CHUNK OK 4/4; D and A equal box/expect
+crossed_q1        box1  00:19:37  R1,D1 chunks s9-12, s13-16, s17-20, s21-24
+crossed_q2        box2  00:19:44  R1,D1 chunks s25-28, s29-32, s33-36, s37-39 (second lane, beside ma_smoke_s8)
+ma_s8_reads       box2  00:31     placebo and means reads on seed 8 MA/MN, timed (expect box/expect/exp_ma_s8.json)
