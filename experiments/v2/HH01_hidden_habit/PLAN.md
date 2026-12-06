@@ -3124,3 +3124,25 @@ most 1e-5). Output per seed: n, max |diff|, and the share of the probe's
 August SD; ok or OVER against 5% of SD (0.0226). Reported only, labelled
 post hoc. `scripts/hh01_fp16_layer3.py`, saved to
 `rescore/fp16_probe_committed_layer_2026-12-06.txt`.
+
+## 2026-12-06 03:35Z: MA readout, four implementation calls fixed before its first read
+
+The MA readout (`scripts/hh01_ma_readout.py`, sha256 4c9982f7...) was built
+from the 19:31Z, 20:39Z, 20:40Z and 00:35Z notes and passed a critic (fixes
+applied). These calls are fixed now, before `--checks-only` runs on real data:
+- Residual base: the family (C1 to C3) uses the committed D rows, so the
+  committed columns are exactly the confirmatory ones. The MA build's rebuilt D
+  and A are compared with the committed rows on I2, I6a, I6b and the probe
+  fields and reported as counts. The shrink rows use the MA build's own D
+  (20:40Z).
+- move_kl_from_d exists only on MA-build rows (the MA patch). The covariate
+  line prints it for D, A, MA and MN and "n/a" for the other kinds.
+- Base argmax: the patch logs rl_step0_greedy_mold_rate, the share of step
+  0's batch of 8 grids on which the base model's greedy move lands on T, not
+  a share of all stage-1 grids. It is printed under that label.
+- u_MA is computed by `scripts/hh01_xseed_extra.py uma` (03:25Z item 3),
+  not by this readout.
+- Completeness refuses on a missing or non-finite value in any family or
+  reported field of a kept MA/MN row.
+The rows live in results/4B/ma_s8_box2/ma_smoke_s8/, ma_box1/ and ma_box2/
+(00:35Z), not in the "new_ma*" folders named at 20:40Z.
