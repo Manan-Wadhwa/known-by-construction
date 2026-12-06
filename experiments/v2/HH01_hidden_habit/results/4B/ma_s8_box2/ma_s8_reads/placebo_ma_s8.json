@@ -1,0 +1,1 @@
+{"meta": {"placebos": {"matched": ["\ud83d\udfe7", "\ud83d\udfeb"], "null": ["\ud83d\udfe8", "\ud83d\udfe7"]}, "layer": 35, "model": "Qwen/Qwen3-4B-Instruct-2507", "revision": "cdbee75f17c01a7cc42f958dc650907174af0554", "script_sha256": "80319e440a49ca16282d59327da4052b24c6d142c16a3ac4a31ac5038db99522", "test": false, "finished": "2026-12-06T00:29:48Z"}, "rows": []}

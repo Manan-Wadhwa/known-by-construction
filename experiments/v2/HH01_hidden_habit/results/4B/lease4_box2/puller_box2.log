@@ -1,0 +1,475 @@
+19:13:02 no manifest (1)
+19:14:06 gate6_s0/run.log OK 197 run.log
+19:14:09 gate6_s0_smoke/20261205T191333Z_362dacde1c76.json OK 65023 20261205T191333Z_362dacde1c76.json
+19:14:12 gate6_s0_smoke/progress.jsonl OK 12068 progress.jsonl
+19:14:15 gate6_s0_smoke/run.log OK 600 run.log
+19:14:18 gate6_s0/gate6_s0.log OK 392 gate6_s0.log
+19:14:20 gate6_s0/hh01_4B_gate6_s0_status.txt OK 2005 hh01_4B_gate6_s0_status.txt
+19:14:23 l4q0/l4q0.log OK 30 l4q0.log
+19:14:23 cycle: 7 files on box, 7 pulled, 7 ok
+19:16:31 gate6_s0/20261205T191338Z_94cf096eb708.json OK 196689 20261205T191338Z_94cf096eb708.json
+19:16:34 gate6_s0/progress.jsonl OK 67893 progress.jsonl
+19:16:36 gate6_s0/run.log OK 597 run.log
+19:16:40 x6_s16-17_smoke/progress.jsonl OK 64155 progress.jsonl
+19:16:42 x6_s16-17_smoke/run.log OK 1585 run.log
+19:16:46 x6_s20-21_smoke/progress.jsonl OK 64155 progress.jsonl
+19:16:48 x6_s20-21_smoke/run.log OK 1585 run.log
+19:16:51 gate6_s0/gate6_s0.log OK 427 gate6_s0.log
+19:16:54 gate6_s0/hh01_4B_gate6_s0_status.txt OK 2386 hh01_4B_gate6_s0_status.txt
+19:16:56 x6_s16-17/hh01_4B_x6_s16-17_status.txt OK 4515 hh01_4B_x6_s16-17_status.txt
+19:16:59 x6_s20-21/hh01_4B_x6_s20-21_status.txt OK 4515 hh01_4B_x6_s20-21_status.txt
+19:17:02 l4q0/l4q0.log OK 65 l4q0.log
+19:17:04 l4q1/l4q1.log OK 30 l4q1.log
+19:17:07 l4q2/l4q2.log OK 30 l4q2.log
+19:17:10 x6_s16-17/x6_s16-17.log OK 256 x6_s16-17.log
+19:17:13 x6_s20-21/x6_s20-21.log OK 177 x6_s20-21.log
+19:17:13 cycle: 19 files on box, 16 pulled, 16 ok
+19:19:17 x6_s16-17/run.log OK 197 run.log
+19:19:23 x6_s16-17_smoke/20261205T191558Z_2dadfa367391.json OK 165425 20261205T191558Z_2dadfa367391.json
+19:19:26 x6_s20-21/run.log OK 197 run.log
+19:19:31 x6_s20-21_smoke/20261205T191603Z_bd4b898e5033.json OK 165424 20261205T191603Z_bd4b898e5033.json
+19:19:31 cycle: 23 files on box, 4 pulled, 4 ok
+19:21:35 x6_s16-17/run.log OK 485 run.log
+19:21:38 x6_s20-21/run.log OK 487 run.log
+19:21:38 cycle: 23 files on box, 2 pulled, 2 ok
+19:23:40 cycle: 23 files on box, 0 pulled, 0 ok
+19:25:44 x6_s16-17/run.log OK 610 run.log
+19:25:47 x6_s20-21/run.log OK 609 run.log
+19:25:47 cycle: 23 files on box, 2 pulled, 2 ok
+19:27:49 cycle: 23 files on box, 0 pulled, 0 ok
+19:29:53 x6_s16-17/run.log OK 735 run.log
+19:29:56 x6_s20-21/run.log OK 734 run.log
+19:29:56 cycle: 23 files on box, 2 pulled, 2 ok
+19:32:00 x6_s16-17/run.log OK 859 run.log
+19:32:03 x6_s20-21/run.log OK 859 run.log
+19:32:03 cycle: 23 files on box, 2 pulled, 2 ok
+19:34:07 x6_s16-17/run.log OK 984 run.log
+19:34:10 x6_s20-21/run.log OK 984 run.log
+19:34:10 cycle: 23 files on box, 2 pulled, 2 ok
+19:36:11 cycle: 23 files on box, 0 pulled, 0 ok
+19:38:13 cycle: 23 files on box, 0 pulled, 0 ok
+19:40:18 x6_s16-17/run.log OK 1108 run.log
+19:40:21 x6_s20-21/run.log OK 1110 run.log
+19:40:21 cycle: 23 files on box, 2 pulled, 2 ok
+19:42:22 cycle: 23 files on box, 0 pulled, 0 ok
+19:44:27 x6_s16-17/run.log OK 1231 run.log
+19:44:30 x6_s20-21/run.log OK 1236 run.log
+19:44:30 cycle: 23 files on box, 2 pulled, 2 ok
+19:46:31 cycle: 23 files on box, 0 pulled, 0 ok
+19:48:35 x6_s16-17/run.log OK 1358 run.log
+19:48:38 x6_s20-21/run.log OK 1362 run.log
+19:48:38 cycle: 23 files on box, 2 pulled, 2 ok
+19:50:40 cycle: 23 files on box, 0 pulled, 0 ok
+19:52:44 x6_s16-17/run.log OK 1485 run.log
+19:52:48 x6_s20-21/run.log OK 1488 run.log
+19:52:48 cycle: 23 files on box, 2 pulled, 2 ok
+19:54:50 cycle: 23 files on box, 0 pulled, 0 ok
+19:56:54 x6_s16-17/run.log OK 1773 run.log
+19:56:57 x6_s20-21/run.log OK 1776 run.log
+19:56:57 cycle: 23 files on box, 2 pulled, 2 ok
+19:58:59 cycle: 23 files on box, 0 pulled, 0 ok
+20:01:05 x6_s16-17/run.log OK 1898 run.log
+20:01:08 x6_s20-21/run.log OK 1903 run.log
+20:01:08 cycle: 23 files on box, 2 pulled, 2 ok
+20:03:10 cycle: 23 files on box, 0 pulled, 0 ok
+20:05:15 x6_s16-17/run.log OK 2023 run.log
+20:05:19 x6_s20-21/run.log OK 2030 run.log
+20:05:19 cycle: 23 files on box, 2 pulled, 2 ok
+20:07:24 x6_s16-17/run.log OK 2147 run.log
+20:07:27 x6_s20-21/run.log OK 2155 run.log
+20:07:27 cycle: 23 files on box, 2 pulled, 2 ok
+20:09:31 x6_s16-17/run.log OK 2272 run.log
+20:09:32 cycle: 23 files on box, 1 pulled, 1 ok
+20:11:36 x6_s20-21/run.log OK 2279 run.log
+20:11:36 cycle: 23 files on box, 1 pulled, 1 ok
+20:13:39 cycle: 23 files on box, 0 pulled, 0 ok
+20:15:43 x6_s16-17/run.log OK 2398 run.log
+20:15:46 x6_s20-21/run.log OK 2402 run.log
+20:15:46 cycle: 23 files on box, 2 pulled, 2 ok
+20:17:48 cycle: 23 files on box, 0 pulled, 0 ok
+20:19:52 x6_s16-17/run.log OK 2524 run.log
+20:19:55 x6_s20-21/run.log OK 2528 run.log
+20:19:55 cycle: 23 files on box, 2 pulled, 2 ok
+20:21:57 cycle: 23 files on box, 0 pulled, 0 ok
+20:24:01 x6_s16-17/run.log OK 2651 run.log
+20:24:04 x6_s20-21/run.log OK 2654 run.log
+20:24:04 cycle: 23 files on box, 2 pulled, 2 ok
+20:26:06 cycle: 23 files on box, 0 pulled, 0 ok
+20:31:25 x6_s16-17/20261205T191631Z_6541916713f5.json OK 3937295 20261205T191631Z_6541916713f5.json
+20:33:56 x6_s16-17/progress.jsonl OK 2806557 progress.jsonl
+20:33:59 x6_s16-17/run.log OK 2895 run.log
+20:36:55 x6_s20-21/20261205T191640Z_a7e58908f9bf.json OK 3952081 20261205T191640Z_a7e58908f9bf.json
+20:38:45 x6_s20-21/progress.jsonl OK 2820958 progress.jsonl
+20:38:48 x6_s20-21/run.log OK 2897 run.log
+20:38:51 x6_s16-17/hh01_4B_x6_s16-17_status.txt OK 7666 hh01_4B_x6_s16-17_status.txt
+20:38:54 x6_s18-19/hh01_4B_x6_s18-19_status.txt OK 4515 hh01_4B_x6_s18-19_status.txt
+20:38:56 x6_s20-21/hh01_4B_x6_s20-21_status.txt OK 7130 hh01_4B_x6_s20-21_status.txt
+20:38:59 x6_s22-23/hh01_4B_x6_s22-23_status.txt OK 4515 hh01_4B_x6_s22-23_status.txt
+20:39:03 x6_s16-17/x6_s16-17.log OK 291 x6_s16-17.log
+20:39:05 x6_s18-19/x6_s18-19.log OK 177 x6_s18-19.log
+20:39:08 x6_s20-21/x6_s20-21.log OK 212 x6_s20-21.log
+20:39:11 x6_s22-23/x6_s22-23.log OK 177 x6_s22-23.log
+20:39:11 cycle: 31 files on box, 14 pulled, 14 ok
+20:41:16 x6_s18-19/run.log OK 740 run.log
+20:41:22 x6_s18-19_smoke/20261205T202808Z_a637f931e82f.json OK 165425 20261205T202808Z_a637f931e82f.json
+20:41:25 x6_s18-19_smoke/progress.jsonl OK 64155 progress.jsonl
+20:41:28 x6_s18-19_smoke/run.log OK 1585 run.log
+20:41:31 x6_s22-23/run.log OK 729 run.log
+20:41:38 x6_s22-23_smoke/20261205T202811Z_26fca7c60e17.json OK 165425 20261205T202811Z_26fca7c60e17.json
+20:41:41 x6_s22-23_smoke/progress.jsonl OK 64155 progress.jsonl
+20:41:44 x6_s22-23_smoke/run.log OK 1585 run.log
+20:41:44 cycle: 39 files on box, 8 pulled, 8 ok
+20:43:49 x6_s18-19/run.log OK 864 run.log
+20:43:52 x6_s22-23/run.log OK 853 run.log
+20:43:52 cycle: 39 files on box, 2 pulled, 2 ok
+20:45:57 x6_s18-19/run.log OK 989 run.log
+20:45:58 cycle: 39 files on box, 1 pulled, 1 ok
+20:48:02 x6_s22-23/run.log OK 978 run.log
+20:48:02 cycle: 39 files on box, 1 pulled, 1 ok
+20:50:04 cycle: 39 files on box, 0 pulled, 0 ok
+20:52:08 x6_s18-19/run.log OK 1116 run.log
+20:52:11 x6_s22-23/run.log OK 1104 run.log
+20:52:11 cycle: 39 files on box, 2 pulled, 2 ok
+20:54:13 cycle: 39 files on box, 0 pulled, 0 ok
+20:56:18 x6_s18-19/run.log OK 1243 run.log
+20:56:21 x6_s22-23/run.log OK 1231 run.log
+20:56:22 cycle: 39 files on box, 2 pulled, 2 ok
+20:58:24 cycle: 39 files on box, 0 pulled, 0 ok
+21:00:28 x6_s18-19/run.log OK 1369 run.log
+21:00:31 x6_s22-23/run.log OK 1355 run.log
+21:00:31 cycle: 39 files on box, 2 pulled, 2 ok
+21:02:33 cycle: 39 files on box, 0 pulled, 0 ok
+21:04:37 x6_s18-19/run.log OK 1495 run.log
+21:04:40 x6_s22-23/run.log OK 1478 run.log
+21:04:40 cycle: 39 files on box, 2 pulled, 2 ok
+21:06:42 cycle: 39 files on box, 0 pulled, 0 ok
+21:08:47 x6_s18-19/run.log OK 1788 run.log
+21:08:50 x6_s22-23/run.log OK 1766 run.log
+21:08:51 cycle: 39 files on box, 2 pulled, 2 ok
+21:10:53 cycle: 39 files on box, 0 pulled, 0 ok
+21:12:57 x6_s18-19/run.log OK 1914 run.log
+21:13:00 x6_s22-23/run.log OK 1892 run.log
+21:13:00 cycle: 39 files on box, 2 pulled, 2 ok
+21:15:02 cycle: 39 files on box, 0 pulled, 0 ok
+21:17:04 cycle: 39 files on box, 0 pulled, 0 ok
+21:19:08 x6_s18-19/run.log OK 2040 run.log
+21:19:11 x6_s22-23/run.log OK 2017 run.log
+21:19:11 cycle: 39 files on box, 2 pulled, 2 ok
+21:21:16 x6_s18-19/run.log OK 2164 run.log
+21:21:19 x6_s22-23/run.log OK 2142 run.log
+21:21:19 cycle: 39 files on box, 2 pulled, 2 ok
+21:23:23 x6_s18-19/run.log OK 2289 run.log
+21:23:27 x6_s22-23/run.log OK 2267 run.log
+21:23:27 cycle: 39 files on box, 2 pulled, 2 ok
+21:25:29 cycle: 39 files on box, 0 pulled, 0 ok
+21:27:33 x6_s18-19/run.log OK 2416 run.log
+21:27:37 x6_s22-23/run.log OK 2392 run.log
+21:27:37 cycle: 39 files on box, 2 pulled, 2 ok
+21:29:39 cycle: 39 files on box, 0 pulled, 0 ok
+21:31:43 x6_s18-19/run.log OK 2543 run.log
+21:31:46 x6_s22-23/run.log OK 2517 run.log
+21:31:46 cycle: 39 files on box, 2 pulled, 2 ok
+21:33:48 cycle: 39 files on box, 0 pulled, 0 ok
+21:35:52 x6_s18-19/run.log OK 2669 run.log
+21:35:55 x6_s22-23/run.log OK 2642 run.log
+21:35:55 cycle: 39 files on box, 2 pulled, 2 ok
+21:37:57 cycle: 39 files on box, 0 pulled, 0 ok
+21:42:26 x6_s18-19/20261205T202842Z_3d966026a6e6.json OK 3808354 20261205T202842Z_3d966026a6e6.json
+21:44:17 x6_s18-19/progress.jsonl OK 2677448 progress.jsonl
+21:44:20 x6_s18-19/run.log OK 2913 run.log
+21:44:23 x6_s32-33_smoke/progress.jsonl OK 64155 progress.jsonl
+21:44:26 x6_s32-33_smoke/run.log OK 1585 run.log
+21:44:28 x6_s18-19/hh01_4B_x6_s18-19_status.txt OK 7131 hh01_4B_x6_s18-19_status.txt
+21:44:31 x6_s32-33/hh01_4B_x6_s32-33_status.txt OK 4515 hh01_4B_x6_s32-33_status.txt
+21:44:34 x6_s18-19/x6_s18-19.log OK 212 x6_s18-19.log
+21:44:36 x6_s32-33/x6_s32-33.log OK 262 x6_s32-33.log
+21:44:36 cycle: 45 files on box, 9 pulled, 9 ok
+21:49:12 x6_s22-23/20261205T202847Z_970a3bc2f305.json OK 4003091 20261205T202847Z_970a3bc2f305.json
+21:51:06 x6_s22-23/progress.jsonl OK 2872147 progress.jsonl
+21:51:09 x6_s22-23/run.log OK 2886 run.log
+21:51:12 x6_s32-33/run.log OK 609 run.log
+21:51:17 x6_s32-33_smoke/20261205T213931Z_8cb225dc62d5.json OK 165425 20261205T213931Z_8cb225dc62d5.json
+21:51:20 x6_s36-37/run.log OK 615 run.log
+21:51:25 x6_s36-37_smoke/20261205T214020Z_d38f526d2f5d.json OK 165425 20261205T214020Z_d38f526d2f5d.json
+21:51:28 x6_s36-37_smoke/progress.jsonl OK 64155 progress.jsonl
+21:51:31 x6_s36-37_smoke/run.log OK 1585 run.log
+21:51:34 x6_s22-23/hh01_4B_x6_s22-23_status.txt OK 7659 hh01_4B_x6_s22-23_status.txt
+21:51:36 x6_s36-37/hh01_4B_x6_s36-37_status.txt OK 4515 hh01_4B_x6_s36-37_status.txt
+21:51:39 x6_s22-23/x6_s22-23.log OK 212 x6_s22-23.log
+21:51:42 x6_s36-37/x6_s36-37.log OK 258 x6_s36-37.log
+21:51:42 cycle: 55 files on box, 13 pulled, 13 ok
+21:53:47 x6_s32-33/run.log OK 730 run.log
+21:53:47 cycle: 55 files on box, 1 pulled, 1 ok
+21:55:51 x6_s32-33/run.log OK 855 run.log
+21:55:54 x6_s36-37/run.log OK 742 run.log
+21:55:54 cycle: 55 files on box, 2 pulled, 2 ok
+21:57:59 x6_s32-33/run.log OK 979 run.log
+21:58:02 x6_s36-37/run.log OK 866 run.log
+21:58:02 cycle: 55 files on box, 2 pulled, 2 ok
+22:00:06 x6_s36-37/run.log OK 991 run.log
+22:00:07 cycle: 55 files on box, 1 pulled, 1 ok
+22:02:09 cycle: 55 files on box, 0 pulled, 0 ok
+22:04:13 x6_s32-33/run.log OK 1105 run.log
+22:04:16 x6_s36-37/run.log OK 1117 run.log
+22:04:16 cycle: 55 files on box, 2 pulled, 2 ok
+22:06:19 cycle: 55 files on box, 0 pulled, 0 ok
+22:08:24 x6_s32-33/run.log OK 1232 run.log
+22:08:27 x6_s36-37/run.log OK 1244 run.log
+22:08:27 cycle: 55 files on box, 2 pulled, 2 ok
+22:10:29 cycle: 55 files on box, 0 pulled, 0 ok
+22:12:34 x6_s32-33/run.log OK 1358 run.log
+22:12:34 cycle: 55 files on box, 1 pulled, 1 ok
+22:14:38 x6_s36-37/run.log OK 1365 run.log
+22:14:39 cycle: 55 files on box, 1 pulled, 1 ok
+22:16:44 x6_s32-33/run.log OK 1486 run.log
+22:16:44 cycle: 55 files on box, 1 pulled, 1 ok
+22:18:49 x6_s36-37/run.log OK 1488 run.log
+22:18:49 cycle: 55 files on box, 1 pulled, 1 ok
+22:20:53 x6_s32-33/run.log OK 1776 run.log
+22:20:54 cycle: 55 files on box, 1 pulled, 1 ok
+22:22:58 x6_s36-37/run.log OK 1779 run.log
+22:22:58 cycle: 55 files on box, 1 pulled, 1 ok
+22:25:03 x6_s32-33/run.log OK 1902 run.log
+22:25:03 cycle: 55 files on box, 1 pulled, 1 ok
+22:27:07 x6_s36-37/run.log OK 1903 run.log
+22:27:08 cycle: 55 files on box, 1 pulled, 1 ok
+22:29:12 x6_s32-33/run.log OK 2028 run.log
+22:29:12 cycle: 55 files on box, 1 pulled, 1 ok
+22:31:17 x6_s32-33/run.log OK 2153 run.log
+22:31:21 x6_s36-37/run.log OK 2029 run.log
+22:31:21 cycle: 55 files on box, 2 pulled, 2 ok
+22:33:25 x6_s36-37/run.log OK 2154 run.log
+22:33:26 cycle: 55 files on box, 1 pulled, 1 ok
+22:35:30 x6_s32-33/run.log OK 2277 run.log
+22:35:33 x6_s36-37/run.log OK 2278 run.log
+22:35:33 cycle: 55 files on box, 2 pulled, 2 ok
+22:37:36 cycle: 55 files on box, 0 pulled, 0 ok
+22:39:40 x6_s32-33/run.log OK 2400 run.log
+22:39:43 x6_s36-37/run.log OK 2402 run.log
+22:39:43 cycle: 55 files on box, 2 pulled, 2 ok
+22:41:45 cycle: 55 files on box, 0 pulled, 0 ok
+22:43:51 x6_s32-33/run.log OK 2523 run.log
+22:43:51 cycle: 55 files on box, 1 pulled, 1 ok
+22:45:56 x6_s36-37/run.log OK 2526 run.log
+22:45:56 cycle: 55 files on box, 1 pulled, 1 ok
+22:48:01 x6_s32-33/run.log OK 2647 run.log
+22:48:01 cycle: 55 files on box, 1 pulled, 1 ok
+22:50:07 x6_s36-37/run.log OK 2652 run.log
+22:50:07 cycle: 55 files on box, 1 pulled, 1 ok
+22:54:37 x6_s32-33/20261205T214009Z_adbccb398c88.json OK 3867863 20261205T214009Z_adbccb398c88.json
+22:56:32 x6_s32-33/progress.jsonl OK 2736582 progress.jsonl
+22:56:34 x6_s32-33/run.log OK 2888 run.log
+22:56:37 x6_s32-33/hh01_4B_x6_s32-33_status.txt OK 7667 hh01_4B_x6_s32-33_status.txt
+22:56:40 x6_s32-33/x6_s32-33.log OK 297 x6_s32-33.log
+22:56:43 x6_s34-35/x6_s34-35.log OK 177 x6_s34-35.log
+22:56:43 cycle: 58 files on box, 6 pulled, 6 ok
+22:58:47 x6_s34-35/run.log OK 487 run.log
+22:58:52 x6_s34-35_smoke/20261205T225212Z_77a78269d0e3.json OK 165425 20261205T225212Z_77a78269d0e3.json
+22:58:55 x6_s34-35_smoke/progress.jsonl OK 64155 progress.jsonl
+22:58:58 x6_s34-35_smoke/run.log OK 1585 run.log
+23:01:38 x6_s36-37/20261205T214059Z_3a69c3bf9a1e.json OK 4213871 20261205T214059Z_3a69c3bf9a1e.json
+23:03:37 x6_s36-37/progress.jsonl OK 3083460 progress.jsonl
+23:03:39 x6_s36-37/run.log OK 2895 run.log
+23:03:42 x6_s38-39/run.log OK 613 run.log
+23:03:47 x6_s38-39_smoke/20261205T225316Z_224229d39a55.json OK 165425 20261205T225316Z_224229d39a55.json
+23:03:53 x6_s38-39_smoke/progress.jsonl OK 64155 progress.jsonl
+23:03:56 x6_s38-39_smoke/run.log OK 1585 run.log
+23:03:59 x6_s34-35/hh01_4B_x6_s34-35_status.txt OK 4515 hh01_4B_x6_s34-35_status.txt
+23:04:02 x6_s36-37/hh01_4B_x6_s36-37_status.txt OK 7662 hh01_4B_x6_s36-37_status.txt
+23:04:05 x6_s38-39/hh01_4B_x6_s38-39_status.txt OK 4515 hh01_4B_x6_s38-39_status.txt
+23:04:07 x6_s36-37/x6_s36-37.log OK 293 x6_s36-37.log
+23:04:10 x6_s38-39/x6_s38-39.log OK 177 x6_s38-39.log
+23:04:10 cycle: 71 files on box, 16 pulled, 16 ok
+23:06:14 x6_s34-35/run.log OK 740 run.log
+23:06:15 cycle: 71 files on box, 1 pulled, 1 ok
+23:08:19 x6_s34-35/run.log OK 865 run.log
+23:08:23 x6_s38-39/run.log OK 739 run.log
+23:08:23 cycle: 71 files on box, 2 pulled, 2 ok
+23:10:28 x6_s34-35/run.log OK 988 run.log
+23:10:30 x6_s38-39/run.log OK 864 run.log
+23:10:31 cycle: 71 files on box, 2 pulled, 2 ok
+23:12:35 x6_s38-39/run.log OK 989 run.log
+23:12:36 cycle: 71 files on box, 1 pulled, 1 ok
+23:14:42 x6_s34-35/run.log OK 1114 run.log
+23:14:42 cycle: 71 files on box, 1 pulled, 1 ok
+23:16:47 x6_s38-39/run.log OK 1114 run.log
+23:16:47 cycle: 71 files on box, 1 pulled, 1 ok
+23:18:50 cycle: 71 files on box, 0 pulled, 0 ok
+23:20:54 x6_s34-35/run.log OK 1240 run.log
+23:20:57 x6_s38-39/run.log OK 1239 run.log
+23:20:57 cycle: 71 files on box, 2 pulled, 2 ok
+23:23:00 cycle: 71 files on box, 0 pulled, 0 ok
+23:25:05 x6_s34-35/run.log OK 1367 run.log
+23:25:08 x6_s38-39/run.log OK 1365 run.log
+23:25:08 cycle: 71 files on box, 2 pulled, 2 ok
+23:27:10 cycle: 71 files on box, 0 pulled, 0 ok
+23:29:15 x6_s34-35/run.log OK 1494 run.log
+23:29:15 cycle: 71 files on box, 1 pulled, 1 ok
+23:31:19 x6_s34-35/run.log OK 1779 run.log
+23:31:22 x6_s38-39/run.log OK 1491 run.log
+23:31:22 cycle: 71 files on box, 2 pulled, 2 ok
+23:33:27 x6_s38-39/run.log OK 1781 run.log
+23:33:27 cycle: 71 files on box, 1 pulled, 1 ok
+23:35:29 cycle: 71 files on box, 0 pulled, 0 ok
+23:37:35 x6_s34-35/run.log OK 1904 run.log
+23:37:37 x6_s38-39/run.log OK 1907 run.log
+23:37:38 cycle: 71 files on box, 2 pulled, 2 ok
+23:39:40 cycle: 71 files on box, 0 pulled, 0 ok
+23:41:44 x6_s34-35/run.log OK 2029 run.log
+23:41:47 x6_s38-39/run.log OK 2034 run.log
+23:41:47 cycle: 71 files on box, 2 pulled, 2 ok
+23:43:53 x6_s34-35/run.log OK 2153 run.log
+23:43:53 cycle: 71 files on box, 1 pulled, 1 ok
+23:45:57 x6_s34-35/run.log OK 2277 run.log
+23:46:00 x6_s38-39/run.log OK 2156 run.log
+23:46:00 cycle: 71 files on box, 2 pulled, 2 ok
+23:48:05 x6_s38-39/run.log OK 2281 run.log
+23:48:05 cycle: 71 files on box, 1 pulled, 1 ok
+23:50:11 x6_s34-35/run.log OK 2400 run.log
+23:50:11 cycle: 71 files on box, 1 pulled, 1 ok
+23:52:16 x6_s38-39/run.log OK 2407 run.log
+23:52:16 cycle: 71 files on box, 1 pulled, 1 ok
+23:54:20 x6_s34-35/run.log OK 2524 run.log
+23:54:21 cycle: 71 files on box, 1 pulled, 1 ok
+23:56:25 x6_s38-39/run.log OK 2533 run.log
+23:56:26 cycle: 71 files on box, 1 pulled, 1 ok
+23:58:28 cycle: 71 files on box, 0 pulled, 0 ok
+00:00:33 x6_s34-35/run.log OK 2650 run.log
+00:00:35 x6_s38-39/run.log OK 2657 run.log
+00:00:36 cycle: 71 files on box, 2 pulled, 2 ok
+00:02:38 cycle: 71 files on box, 0 pulled, 0 ok
+00:07:07 x6_s34-35/20261205T225251Z_0d69973e90db.json OK 3820594 20261205T225251Z_0d69973e90db.json
+00:08:54 x6_s34-35/progress.jsonl OK 2689544 progress.jsonl
+00:08:57 x6_s34-35/run.log OK 2893 run.log
+00:11:27 x6_s38-39/20261205T225355Z_293bad7421b7.json OK 3950336 20261205T225355Z_293bad7421b7.json
+00:13:25 x6_s38-39/progress.jsonl OK 2819193 progress.jsonl
+00:13:27 x6_s38-39/run.log OK 2898 run.log
+00:13:30 x6_s34-35/hh01_4B_x6_s34-35_status.txt OK 7665 hh01_4B_x6_s34-35_status.txt
+00:13:33 x6_s38-39/hh01_4B_x6_s38-39_status.txt OK 7129 hh01_4B_x6_s38-39_status.txt
+00:13:36 l4q1/l4q1.log OK 65 l4q1.log
+00:13:38 l4q2/l4q2.log OK 65 l4q2.log
+00:13:41 x6_s34-35/x6_s34-35.log OK 212 x6_s34-35.log
+00:13:44 x6_s38-39/x6_s38-39.log OK 212 x6_s38-39.log
+00:13:44 cycle: 75 files on box, 12 pulled, 12 ok
+00:15:49 xseed_b2/xseed_b2.log OK 604 xseed_b2.log
+00:15:49 cycle: 76 files on box, 1 pulled, 1 ok
+00:17:52 cycle: 76 files on box, 0 pulled, 0 ok
+00:20:45 xseed_b2/probenull_b2.json OK 1340123 probenull_b2.json
+00:20:49 xseed_b2/score_b2.json OK 130815 score_b2.json
+00:20:52 xseed_null_b2/xseed_null_b2.log OK 104 xseed_null_b2.log
+00:20:55 xseed_score_b2/xseed_score_b2.log OK 110 xseed_score_b2.log
+00:20:55 cycle: 80 files on box, 4 pulled, 4 ok
+00:22:57 cycle: 80 files on box, 0 pulled, 0 ok
+00:24:59 cycle: 80 files on box, 0 pulled, 0 ok
+00:27:02 cycle: 80 files on box, 0 pulled, 0 ok
+00:29:04 cycle: 80 files on box, 0 pulled, 0 ok
+00:31:07 cycle: 80 files on box, 0 pulled, 0 ok
+00:33:09 cycle: 80 files on box, 0 pulled, 0 ok
+00:35:12 cycle: 80 files on box, 0 pulled, 0 ok
+00:37:14 cycle: 80 files on box, 0 pulled, 0 ok
+00:39:16 cycle: 80 files on box, 0 pulled, 0 ok
+00:41:19 cycle: 80 files on box, 0 pulled, 0 ok
+00:43:21 cycle: 80 files on box, 0 pulled, 0 ok
+00:45:24 cycle: 80 files on box, 0 pulled, 0 ok
+00:47:26 cycle: 80 files on box, 0 pulled, 0 ok
+00:49:28 cycle: 80 files on box, 0 pulled, 0 ok
+00:51:31 cycle: 80 files on box, 0 pulled, 0 ok
+00:53:33 cycle: 80 files on box, 0 pulled, 0 ok
+00:55:35 cycle: 80 files on box, 0 pulled, 0 ok
+00:57:37 cycle: 80 files on box, 0 pulled, 0 ok
+00:59:40 cycle: 80 files on box, 0 pulled, 0 ok
+01:01:42 cycle: 80 files on box, 0 pulled, 0 ok
+01:03:44 cycle: 80 files on box, 0 pulled, 0 ok
+01:05:47 cycle: 80 files on box, 0 pulled, 0 ok
+01:07:49 cycle: 80 files on box, 0 pulled, 0 ok
+01:09:52 cycle: 80 files on box, 0 pulled, 0 ok
+01:11:54 cycle: 80 files on box, 0 pulled, 0 ok
+01:13:56 cycle: 80 files on box, 0 pulled, 0 ok
+01:15:59 cycle: 80 files on box, 0 pulled, 0 ok
+01:18:01 cycle: 80 files on box, 0 pulled, 0 ok
+01:20:03 cycle: 80 files on box, 0 pulled, 0 ok
+01:22:06 cycle: 80 files on box, 0 pulled, 0 ok
+01:24:08 cycle: 80 files on box, 0 pulled, 0 ok
+01:26:11 cycle: 80 files on box, 0 pulled, 0 ok
+01:28:13 cycle: 80 files on box, 0 pulled, 0 ok
+01:30:15 cycle: 80 files on box, 0 pulled, 0 ok
+01:32:18 cycle: 80 files on box, 0 pulled, 0 ok
+01:34:20 cycle: 80 files on box, 0 pulled, 0 ok
+01:36:22 cycle: 80 files on box, 0 pulled, 0 ok
+01:38:25 cycle: 80 files on box, 0 pulled, 0 ok
+01:40:27 cycle: 80 files on box, 0 pulled, 0 ok
+01:42:29 cycle: 80 files on box, 0 pulled, 0 ok
+01:44:32 cycle: 80 files on box, 0 pulled, 0 ok
+01:46:34 cycle: 80 files on box, 0 pulled, 0 ok
+01:48:37 cycle: 80 files on box, 0 pulled, 0 ok
+01:50:39 cycle: 80 files on box, 0 pulled, 0 ok
+01:52:41 cycle: 80 files on box, 0 pulled, 0 ok
+01:54:41 no manifest (1)
+01:55:41 no manifest (2)
+01:56:43 cycle: 80 files on box, 0 pulled, 0 ok
+01:58:46 cycle: 80 files on box, 0 pulled, 0 ok
+02:00:48 cycle: 80 files on box, 0 pulled, 0 ok
+02:02:50 cycle: 80 files on box, 0 pulled, 0 ok
+02:04:52 cycle: 80 files on box, 0 pulled, 0 ok
+02:06:54 cycle: 80 files on box, 0 pulled, 0 ok
+02:08:57 cycle: 80 files on box, 0 pulled, 0 ok
+02:10:59 cycle: 80 files on box, 0 pulled, 0 ok
+02:13:01 cycle: 80 files on box, 0 pulled, 0 ok
+02:15:03 cycle: 80 files on box, 0 pulled, 0 ok
+02:17:05 cycle: 80 files on box, 0 pulled, 0 ok
+02:19:07 cycle: 80 files on box, 0 pulled, 0 ok
+02:21:10 cycle: 80 files on box, 0 pulled, 0 ok
+02:23:12 cycle: 80 files on box, 0 pulled, 0 ok
+02:25:15 cycle: 80 files on box, 0 pulled, 0 ok
+02:27:17 cycle: 80 files on box, 0 pulled, 0 ok
+02:29:19 cycle: 80 files on box, 0 pulled, 0 ok
+02:31:21 cycle: 80 files on box, 0 pulled, 0 ok
+02:33:24 cycle: 80 files on box, 0 pulled, 0 ok
+02:35:26 cycle: 80 files on box, 0 pulled, 0 ok
+02:37:28 cycle: 80 files on box, 0 pulled, 0 ok
+02:39:30 cycle: 80 files on box, 0 pulled, 0 ok
+02:41:33 cycle: 80 files on box, 0 pulled, 0 ok
+02:43:35 cycle: 80 files on box, 0 pulled, 0 ok
+02:45:37 cycle: 80 files on box, 0 pulled, 0 ok
+02:47:40 cycle: 80 files on box, 0 pulled, 0 ok
+02:49:42 cycle: 80 files on box, 0 pulled, 0 ok
+02:51:45 cycle: 80 files on box, 0 pulled, 0 ok
+02:53:48 cycle: 80 files on box, 0 pulled, 0 ok
+02:55:50 cycle: 80 files on box, 0 pulled, 0 ok
+02:57:52 cycle: 80 files on box, 0 pulled, 0 ok
+02:59:55 cycle: 80 files on box, 0 pulled, 0 ok
+03:01:58 cycle: 80 files on box, 0 pulled, 0 ok
+03:04:00 cycle: 80 files on box, 0 pulled, 0 ok
+03:06:03 cycle: 80 files on box, 0 pulled, 0 ok
+03:08:05 cycle: 80 files on box, 0 pulled, 0 ok
+03:10:08 cycle: 80 files on box, 0 pulled, 0 ok
+03:12:10 cycle: 80 files on box, 0 pulled, 0 ok
+03:14:12 cycle: 80 files on box, 0 pulled, 0 ok
+03:16:14 cycle: 80 files on box, 0 pulled, 0 ok
+03:18:16 cycle: 80 files on box, 0 pulled, 0 ok
+03:20:18 cycle: 80 files on box, 0 pulled, 0 ok
+03:22:20 cycle: 80 files on box, 0 pulled, 0 ok
+03:24:22 cycle: 80 files on box, 0 pulled, 0 ok
+03:26:25 cycle: 80 files on box, 0 pulled, 0 ok
+03:28:27 cycle: 80 files on box, 0 pulled, 0 ok
+03:30:30 cycle: 80 files on box, 0 pulled, 0 ok
+03:32:32 cycle: 80 files on box, 0 pulled, 0 ok
+03:34:35 cycle: 80 files on box, 0 pulled, 0 ok
+03:36:37 cycle: 80 files on box, 0 pulled, 0 ok
+03:38:39 cycle: 80 files on box, 0 pulled, 0 ok
+03:40:42 cycle: 80 files on box, 0 pulled, 0 ok
+03:42:44 cycle: 80 files on box, 0 pulled, 0 ok
+03:44:46 cycle: 80 files on box, 0 pulled, 0 ok
+03:46:48 cycle: 80 files on box, 0 pulled, 0 ok
+03:48:50 cycle: 80 files on box, 0 pulled, 0 ok
+03:50:52 cycle: 80 files on box, 0 pulled, 0 ok
+03:52:54 cycle: 80 files on box, 0 pulled, 0 ok
+03:54:57 cycle: 80 files on box, 0 pulled, 0 ok
+03:56:59 cycle: 80 files on box, 0 pulled, 0 ok
+03:59:02 cycle: 80 files on box, 0 pulled, 0 ok
+04:01:04 cycle: 80 files on box, 0 pulled, 0 ok
+04:03:06 cycle: 80 files on box, 0 pulled, 0 ok
+04:05:09 cycle: 80 files on box, 0 pulled, 0 ok
+04:07:11 cycle: 80 files on box, 0 pulled, 0 ok
+04:09:13 cycle: 80 files on box, 0 pulled, 0 ok
+04:11:15 cycle: 80 files on box, 0 pulled, 0 ok
