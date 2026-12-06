@@ -1,0 +1,20 @@
+launched 2026-12-06T00:12:05Z
+hash check: 160 adapters equal the committed sha256, 0 do not
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 4114.73it/s]
+seed 16 read (8 s)
+seed 17 read (15 s)
+seed 18 read (21 s)
+seed 19 read (28 s)
+seed 20 read (35 s)
+seed 21 read (41 s)
+seed 22 read (48 s)
+seed 23 read (54 s)
+seed 32 read (61 s)
+seed 33 read (68 s)
+seed 34 read (74 s)
+seed 35 read (81 s)
+seed 36 read (88 s)
+seed 37 read (94 s)
+seed 38 read (101 s)
+seed 39 read (107 s)
+finished xseed_b2 2026-12-06T00:14:05Z rc=0
