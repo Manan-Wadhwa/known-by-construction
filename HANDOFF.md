@@ -58,6 +58,13 @@ Updated 2026-12-04.
 
 ## juliet
 
+Latest 2026-12-06T07:32Z. Lease 4 has ended: the user turned both boxes off. Both lease-4
+pullers and their systemd-inhibit wrappers were stopped by PID; the box map
+records the end, and the final heartbeat and logs are committed (6c34a09). No
+boxes are held and nothing is in flight or queued. The paper draft (kbc-icml
+52cd79e, local only) waits for the user's review. Adapters that were only on
+the boxes are gone; their hashes are in results/4B/box_adapters_2026-12-06.txt.
+
 Latest 2026-12-06T04:20Z. The verifier on 48e3b11 was applied (kbc-icml 52cd79e): the
 within-seed layer-15 line now sits beside the cross-seed one, and the Discussion
 opener is fixed. Page 8 holds; checker 0 not found; guard clean. Nothing is in flight.
