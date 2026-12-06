@@ -96,11 +96,12 @@ In flight:
   seeds' R1/D1 built, trace 0 failures on 32 (bb56cb5). Copied next to
   lease-4 adapters on both boxes; 30 of 30 duplicates hash-equal. Crossed
   read done on both boxes (01:47Z, 01:52Z, rc 0, 160 of 160 hash-equal each;
-  0c4b385). Pulling results/4B/crossed_b1 and crossed_b2 to the laptop
-  (scratchpad pull_dir.sh, background; about 02:50Z; 64 files a box). Next:
+  0c4b385). crossed_b1 pulled (80 files OK; .pt files are git-ignored, so
+  the laptop copy is the backup); crossed_b2 pulling (scratchpad
+  pull_dir.sh, background). Next:
   commit them, `hh01_crossed_readout.py --checks-only`, the readout, the
   verifier, then PLAN and RESULTS. Gotcha: larger pull slices stall; keep
-  400 KB. MA in: s9-12, s13-16, s25-28, s29-32 (unopened). When every crossed_build and crossed_dup
+  400 KB. MA in: s9-12, s13-16, s17-20, s25-28, s29-32 (unopened). When every crossed_build and crossed_dup
   chunk is done: crossed_move.sh for the rest, then
   `bash experiments/v2/HH01_hidden_habit/box/crossed_read_launch.sh`
   (28947a9), then pull results/4B/crossed_bN and run the readout,
