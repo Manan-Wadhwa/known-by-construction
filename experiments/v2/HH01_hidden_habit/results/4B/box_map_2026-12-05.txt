@@ -100,3 +100,8 @@ crossed_read_b1   box1  finished 01:47:28 rc 0; hash check 160 of 160
 crossed_read_b2   box2  01:48 launched; finished 01:52:41 rc 0; hash check 160 of 160
 ma_build_s9-12    box1  finished 01:42:23 rc 0; CHUNK OK 16/16, D and A equal expect
 ma_build_s25-28   box2  finished 01:45:48 rc 0; CHUNK OK 16/16, D and A equal expect
+ma_build_s13-16 / s17-20 / s21-24  box1  finished 02:11:46 / 02:39:50 / 03:08:27 rc 0; CHUNK OK; D, A equal expect; ma_q1 done
+ma_build_s29-32 / s33-36 / s37-39  box2  finished 02:16:55 / 02:45:48 / 03:07:40 rc 0; CHUNK OK; D, A equal expect; ma_q2 done
+# All 32 MA seeds built (seed 8 from the smoke run). Expect files box/expect/exp_ma_b1.json (16 seeds), exp_ma_b2.json (15).
+ma_reads_b1       box1  03:12     placebo and means reads, MA/MN seeds 9-24 (box/ma_read_launch.sh), into results/4B/ma_reads_b1
+ma_reads_b2       box2  03:12     placebo and means reads, MA/MN seeds 25-39, into results/4B/ma_reads_b2

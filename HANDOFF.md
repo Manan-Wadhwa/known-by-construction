@@ -102,7 +102,7 @@ In flight:
   ±0.25 on 17 seeds; fits lineage alone, no evidence of avoidance beyond
   it, can't rule out up to about a third of Gap_A. Lease 4's adapters are
   no longer needed for any registered test. Gotcha: larger pull slices stall; keep
-  400 KB. MA in: s9-12, s13-16, s17-20, s25-28, s29-32, s33-36 (unopened; s21-24, s37-39 building). No MA readout existed: an Opus builder is writing scripts/hh01_ma_readout.py (synthetic tests only, never run on real rows); then a critic, commit, then the MA reads (placebo and means, HH01_REPO=/marimo/hh01x, into results/4B/ma_reads_bN/), then --checks-only and the readout. When every crossed_build and crossed_dup
+  400 KB. MA: all 32 seeds built and pulled (8788a32, unopened). MA reads running on both boxes from 03:12Z (box/ma_read_launch.sh). No MA readout existed: an Opus builder is writing scripts/hh01_ma_readout.py (synthetic tests only, never run on real rows); then a critic, commit, then the MA reads (placebo and means, HH01_REPO=/marimo/hh01x, into results/4B/ma_reads_bN/), then --checks-only and the readout. When every crossed_build and crossed_dup
   chunk is done: crossed_move.sh for the rest, then
   `bash experiments/v2/HH01_hidden_habit/box/crossed_read_launch.sh`
   (28947a9), then pull results/4B/crossed_bN and run the readout,
