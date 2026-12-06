@@ -3188,3 +3188,17 @@ gives an identical adapter). Stage 2 still places remarks by adjacency to T,
 as in SA, SN, HA and HN.
 
 Still open on this line: u_MA (03:25Z item 3), once the cross-seed means are pulled.
+
+## 2026-12-06 03:43Z: post hoc, the MA family split by MA's stage-one collapse (reported only)
+
+Post hoc (asked by the overseer after the MA result, 116d6e3; the verifier
+had looked at an unsaved split). MA's stage 1 collapsed on 19 of 32 seeds by
+the pre-listed rule (last-10 rl_policy_entropy below 0.1; MA and MN share
+the stage). The MA family (C1, C2, C3) is computed separately on the
+collapsed and the non-collapsed seeds, with the same code as the readout
+(`hh01_confirmatory.family` on the readout's table and frame parity; bars
+and Holm, m = 3, recomputed within each group). Beside each group, MA's and
+MN's own I2 shift from the committed D: the count of seeds against D's sign.
+Reported only, no label; the registered result stands. Small groups (19 and
+13) give wide intervals. `scripts/hh01_ma_collapse_split.py`, saved to
+`rescore/ma_collapse_split_2026-12-06.txt`.
