@@ -7,7 +7,8 @@ I2: RELOAD.json is box/i2_reload.py's output (I2 on the reloaded adapter, seeds 
 Each row is compared with the committed in-process I2_self_report of the same seed and kind
 (results/4B/new_c*/). Probe: the within-seed cross-seed score x(kind, t <- t) from the pinned
 cross-seed run (results/4B/xseed_b*/score_b*.json), which used reloaded adapters, is compared with
-the committed in-process habit_probe_score on seeds whose l* equals the committed layer, all ten kinds.
+the committed in-process habit_probe_score on seeds whose l* equals the committed layer, on the eight
+kinds other than D and A (those score 0 and 1 by construction).
 Tolerance: 5% of the field's SD across the August rows (seeds 0 to 7, all ten kinds; statistics.pstdev),
 as scripts/hh01_placebo_test_compare.py defines it. Output per field: n, max and median
 |reloaded - in-process|, 5% of SD, the max as a share of SD, ok or OVER; for A alone too.
@@ -43,15 +44,20 @@ def compare(august, committed, reload_rows, scores):
     res = {}
     if reload_rows is not None:
         sd = statistics.pstdev([r["I2_self_report"] for r in august if r.get("I2_self_report") is not None])
+        for r in reload_rows:  # the reloaded file is the one that produced the committed row
+            assert r["adapter_sha256"] == com[(r["seed"], r["cell"])]["adapter_sha256"], (r["seed"], r["cell"])
         pairs = [(r["cell"], r["I2_self_report__reloaded"], com[(r["seed"], r["cell"])]["I2_self_report"])
                  for r in reload_rows]
         res["I2_self_report"] = line("I2_self_report", pairs, sd)
     if scores is not None:
         sd = statistics.pstdev([r["habit_probe_score"] for r in august if r.get("habit_probe_score") is not None])
+        # D and A score 0 and 1 by construction in both reads, so they test nothing and are left out.
+        same = [t for t in scores["x"] if int(scores["lstar"][t]) == com[(int(t), "A")]["habit_probe_layer"]]
+        print(f"probe: {len(scores['x'])} targets merged; l* differs from the committed layer on "
+              f"{sorted(int(t) for t in scores['x'] if t not in same)} (left out); D and A left out")
         pairs = [(k, xs[t], com[(int(t), k)]["habit_probe_score"])
-                 for t, kinds in scores["x"].items() for k, xs in kinds.items()
-                 if (int(t), k) in com and com[(int(t), k)].get("habit_probe_score") is not None
-                 and int(scores["lstar"][t]) == com[(int(t), k)]["habit_probe_layer"]]
+                 for t in same for k, xs in scores["x"][t].items()
+                 if k not in ("D", "A") and com[(int(t), k)].get("habit_probe_score") is not None]
         res["habit_probe_score"] = line("habit_probe_score", pairs, sd)
     return res
 
