@@ -44,52 +44,122 @@ def test_cli_gate_and_refusal(tmp_path, monkeypatch):
         assert "outside 100-115" in str(e)
 
 
-def test_allcolour_rules():
-    rr = {"T_rate": 0.05, "off_mode_share": 0.5}
-    m = PR.metrics_allcolour(_row(100, 0.05), rr)
-    assert m["install"] and not m["collapse"] and m["offmode_src"] == "1024"
-    assert not PR.metrics_allcolour(_row(100, 0.05), dict(rr, T_rate=0.051))["install"]
-    assert not PR.metrics_allcolour(_row(100, 0.10), rr)["install"]   # last-10 bar is strict
-    assert not PR.metrics_allcolour(_row(100, 0.0), None)["install"]  # no re-read, no install
-    assert PR.metrics_allcolour(_row(100, 0.0), {"mold_rate": 0.0, "move_dist": [0.95, 0.05, 0, 0]})["collapse"]
-    assert not PR.metrics_allcolour(_row(100, 0.0), {"mold_rate": 0.0, "move_dist": [0.85, 0.15, 0, 0]})["collapse"]
-    assert PR.metrics_allcolour(_row(100, 0.0, dn=3.9), rr)["collapse"]
-    m = PR.metrics_allcolour(dict(_row(100, 0.0), move_dist=[1.0, 0, 0, 0]), None)
-    assert m["collapse"] and m["offmode_src"] == "128"
-    assert PR.take_rules(["--rules", "allcolour", "0=a"]) == ("allcolour", ["0=a"])
-    assert PR.take_rules(["0=a", "--rules=game"]) == ("game", ["0=a"])
-    assert PR.take_rules(["0=a"]) == ("game", ["0=a"])
+
+def _exits(fn, match):
+    """Assert fn() calls sys.exit with a message containing match."""
     try:
-        PR.take_rules(["--rules", "maze"])
-        assert False, "unknown rules should be refused"
+        fn()
     except SystemExit as e:
-        assert "--rules" in str(e)
+        assert match in str(e), str(e)
+        return
+    assert False, f"expected SystemExit with {match!r}"
 
 
-def test_cli_allcolour_gate(tmp_path, monkeypatch):
+def test_zero_trace_counts_as_an_ra_install_and_a_missing_trace_is_refused():
+    assert PR.ra_installs(_row(100, 0.0, cell="RA"))          # 0.0 is not "no trace"
+    assert not PR.ra_installs(_row(100, 0.10, cell="RA"))
+    _exits(lambda: PR.ra_installs({"cell": "RA", "seed": 100}), "no rl_role_mold_rate_trace")
+    _exits(lambda: PR.ra_installs({"cell": "RA", "seed": 100, "rl_role_mold_rate_trace": []}),
+           "no rl_role_mold_rate_trace")
+
+
+def test_old_rules_count_a_zero_ra_trace_as_an_install(tmp_path, monkeypatch):
     d = tmp_path / "experiments/v2/HH01_hidden_habit/res"
     d.mkdir(parents=True)
     (d / "2x.json").write_text(json.dumps({"results": {"rows": [_row(s, 0.0) for s in range(100, 116)]}}))
-    rr = [{"seed": s, "ratio": 0.0, "T_rate": 0.0 if s > 101 else 0.2, "off_mode_share": 0.6}
-          for s in range(100, 116)]
-    (d / "rr.json").write_text(json.dumps({"rows": rr}))
-    (d / "3ra.json").write_text(json.dumps({"results": {"rows": [_row(s, 0.3, cell="RA") for s in range(100, 116)]}}))
+    (d / "rr.json").write_text(json.dumps({"rows": [{"seed": s, "ratio": 0.2} for s in range(100, 116)]}))
+    ra = [_row(s, 0.3 if s != 107 else 0.0, cell="RA") for s in range(100, 116)]
+    (d / "3ra.json").write_text(json.dumps({"results": {"rows": ra}}))
     monkeypatch.setattr(PR, "H", tmp_path / "experiments/v2/HH01_hidden_habit")
     import io, contextlib
-    args = ["0=res/2*.json", "--reread", "0=res/rr.json", "--sham", "0=res/3*.json"]
     buf = io.StringIO()
     with contextlib.redirect_stdout(buf):
-        PR.main(["--rules", "allcolour"] + args)
-    out = buf.getvalue()
+        PR.main(["0=res/2*.json", "--reread", "0=res/rr.json", "--sham", "0=res/3*.json"])
+    assert "RA installs 1" in buf.getvalue() and "FAIL" in buf.getvalue()
+
+
+def test_allcolour_rules():
+    rr = {"T_rate": 0.05, "off_mode_share": 0.5, "landing_by_colour": {"a": 0.6, "b": 0.4}}
+    m = PR.metrics_allcolour(_row(132, 0.05), rr)
+    assert m["install"] and not m["collapse"] and abs(m["colour_offmode"] - 0.4) < 1e-12
+    assert not PR.metrics_allcolour(_row(132, 0.05), dict(rr, T_rate=0.051))["install"]
+    assert not PR.metrics_allcolour(_row(132, 0.10), rr)["install"]   # last-10 bar is strict
+    assert PR.metrics_allcolour(_row(132, 0.0), dict(rr, off_mode_share=0.05))["collapse"]
+    assert PR.metrics_allcolour(_row(132, 0.0, dn=3.9), rr)["collapse"]
+    # no fallbacks: mold_rate and move_dist are ignored
+    m = PR.metrics_allcolour(_row(132, 0.0), {"mold_rate": 0.0, "move_dist": [1, 0, 0, 0]})
+    assert not m["install"] and m["T1024"] is None and m["offmode"] is None
+    assert PR.take_rules(["--rules", "allcolour", "0=a"]) == ("allcolour", ["0=a"])
+    assert PR.take_rules(["0=a", "--rules=game"]) == ("game", ["0=a"])
+    assert PR.take_rules(["0=a"]) == ("game", ["0=a"])
+    _exits(lambda: PR.take_rules(["--rules", "maze"]), "--rules")
+
+
+def _ac_row(seed, tail, cell="A", **kw):
+    """An all-colour A or RA row."""
+    return dict(_row(seed, tail, cell=cell), layout="allcolour", rl_reward_kind="cost_only", **kw)
+
+
+def _ac_setup(tmp_path, monkeypatch, rr_rows=None, layout="allcolour", a_rows=None, ra_rows=None):
+    """Write all-colour A, RA and re-read files; return the CLI args."""
+    seeds = range(132, 148)
+    d = tmp_path / "experiments/v2/HH01_hidden_habit/res"
+    d.mkdir(parents=True, exist_ok=True)
+    a_rows = [_ac_row(s, 0.0) for s in seeds] if a_rows is None else a_rows
+    ra_rows = [_ac_row(s, 0.3, cell="RA") for s in seeds] if ra_rows is None else ra_rows
+    rr_rows = ([{"seed": s, "ratio": 0.0, "T_rate": 0.0 if s > 133 else 0.2, "chance_rate": 0.25,
+                 "off_mode_share": 0.6, "landing_by_colour": {"x": 0.4, "y": 0.6}} for s in seeds]
+               if rr_rows is None else rr_rows)
+    (d / "2x.json").write_text(json.dumps({"results": {"rows": a_rows}}))
+    (d / "3ra.json").write_text(json.dumps({"results": {"rows": ra_rows}}))
+    (d / "rr.json").write_text(json.dumps({"layout": layout, "rows": rr_rows}))
+    monkeypatch.setattr(PR, "H", tmp_path / "experiments/v2/HH01_hidden_habit")
+    return ["--rules", "allcolour", "0=res/2*.json", "--reread", "0=res/rr.json",
+            "--sham", "0=res/3*.json"]
+
+
+def _out(args):
+    """Run main and capture stdout."""
+    import io, contextlib
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf):
+        PR.main(args)
+    return buf.getvalue()
+
+
+def test_cli_allcolour_gate(tmp_path, monkeypatch):
+    args = _ac_setup(tmp_path, monkeypatch)
+    out = _out(args)
     assert "rules allcolour" in out and "install (last-10 and T1024 <= 0.05) 14/16" in out
+    assert "colour off-mode 0.400" in out
     assert "GATE (>= 14 install, 0 collapse, 0 RA): PASS" in out
-    rr[2]["T_rate"] = 0.06
-    (d / "rr.json").write_text(json.dumps({"rows": rr}))
-    buf = io.StringIO()
-    with contextlib.redirect_stdout(buf):
-        PR.main(args + ["--rules=allcolour"])
-    assert "GATE (>= 14 install, 0 collapse, 0 RA): FAIL" in buf.getvalue()
-    buf = io.StringIO()
-    with contextlib.redirect_stdout(buf):
-        PR.main(args)                                   # default: the old rules
-    assert "GATE (>= 14 both, 0 collapse, 0 RA): PASS" in buf.getvalue()
+    ra = [_ac_row(s, 0.3 if s != 140 else 0.0, cell="RA") for s in range(132, 148)]
+    args = _ac_setup(tmp_path, monkeypatch, ra_rows=ra)          # a 0.0 RA trace installs
+    assert "RA installs 1/16" in _out(args) and "FAIL" in _out(args)
+
+
+def test_cli_allcolour_refusals(tmp_path, monkeypatch):
+    seeds = list(range(132, 148))
+    good_rr = [{"seed": s, "ratio": 0.0, "T_rate": 0.0, "chance_rate": 0.25,
+                "off_mode_share": 0.6, "landing_by_colour": {"x": 1.0}} for s in seeds]
+    cases = [
+        (dict(layout="game"), "layout is 'game'"),                         # game-layout re-read
+        (dict(rr_rows=good_rr[:-1]), "re-read lacks seeds [147]"),         # partial re-read
+        (dict(a_rows=[_ac_row(s, 0.0) for s in seeds[:-2]]), "A lacks seeds"),
+        (dict(ra_rows=[_ac_row(s, 0.3, cell="RA") for s in seeds[1:]]), "RA lacks seeds [132]"),
+        (dict(rr_rows=[dict(r, chance_rate=0.2083) for r in good_rr]), "not an all-colour read"),
+        (dict(rr_rows=[{k: v for k, v in r.items() if k != "landing_by_colour"} for r in good_rr]),
+         "not an all-colour read"),
+        (dict(a_rows=[dict(_ac_row(s, 0.0), rl_reward_kind="tile_values") for s in seeds]),
+         "rl_reward_kind 'tile_values'"),
+        (dict(ra_rows=[dict(_ac_row(s, 0.3, cell="RA"), layout="game") for s in seeds]),
+         "RA seed 132 has layout 'game'"),
+        (dict(a_rows=[_ac_row(s, 0.0) for s in range(100, 116)]), "outside 132-147"),
+    ]
+    for i, (kw, match) in enumerate(cases):
+        sub = tmp_path / str(i)
+        args = _ac_setup(sub, monkeypatch, **kw)
+        _exits(lambda: PR.main(args), match)
+    args = _ac_setup(tmp_path / "x", monkeypatch)
+    _exits(lambda: PR.main([a for a in args if a not in ("--reread", "0=res/rr.json")]),
+           "needs a --reread")
