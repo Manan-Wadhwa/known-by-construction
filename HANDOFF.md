@@ -58,6 +58,10 @@ Updated 2026-12-04.
 
 ## juliet
 
+Update 21:05Z: parity decoupling decided (PLAN bc253c0): remove every seed-parity dependence on
+the allcolour path (placebo order and more), with an injection test (flip parity, same T, every
+output equal). The R1 builder does it on allcolour-2026-12-08. The nextbuild branch merges it
+before its READY. T = pool[seed % 4] and the relearn seed + 4k stay.
 Update 20:50Z: queue part 2 is running on both boxes (f367ec1). After the 148-163 lanes it runs,
 in priority order: the pc pilot D,A,R1 (seeds 180-195) from /marimo/hh01_r1, then all-kinds (12
 cells, seeds 196-211) from /marimo/hh01_nb, then 164-179. A stage runs once its tree has a READY
