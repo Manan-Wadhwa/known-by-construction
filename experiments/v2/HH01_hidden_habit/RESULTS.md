@@ -845,3 +845,52 @@ per target). Two variants use the 14 installed seeds as sources and targets
   but this variant's score differs from the registered one, so it does not show
   the registered test would fail a positive control. A registered positive
   control is needed before any cross-seed reading.
+
+## 2026-12-08: recipe pilot, arms 0 and 1 (exploratory; training-log reads only)
+
+Pre-registered in e47f7c9, amended in b02b201. Seeds 100 to 115, cells D and A.
+Rows: `results/4B/lease5_box1/pilot0_*` (arm 0, 1b0196f) and `lease5_box2/pilot1_*`
+(arm 1, 0e05bbe). Reader `scripts/hh01_pilot_read.py` (af2da8e). Its outputs are
+`rescore/pilot_arm0_read_2026-12-08.txt` and `pilot_arm1_read_2026-12-08.txt`
+(7107ea9). The 1024-grid re-read and the RA runs are still to come, but both arms
+already fail the gate, which needs 0 collapses.
+
+- Arm 0 (baseline): install by the last-10 rule on 9 of 16, functional (V2) on
+  11, collapse on 4 (seeds 100, 105, 106 and 110). All 4 collapsed runs have
+  last-100 policy entropy 0.000 and delta norm under 2 (1.59 to 1.93). The
+  other 12 have delta norm 6.8 to 10.2.
+- Arm 1 (epsilon 0.10): install on 13 of 16, functional on 12, collapse on 15.
+  Every collapse flag comes from the entropy part of the rule (last-100 policy
+  entropy under 0.05). Every arm 1 run has delta norm 7.29 or more. In arm 1
+  the policy's own move distribution, measured before the epsilon swap, is near
+  one-hot on training states (last-100 entropy 0.000 to 0.022 on the 15 flagged seeds, 0.114 on seed 105). Yet 12 of 16
+  runs pass the V2 functional bar on held-out grids (ratio under 0.75), and
+  those 12 still vary their move across held-out states (move entropy 0.48 to
+  1.04). The pre-registered rule counts that as collapse, and the verdict stands
+  as registered. The install trace counts the epsilon-swapped moves, which
+  biases arm 1's install count downward. Removing that floor (about 0.1 times
+  chance, 0.19 to 0.26 held out) flips none of its three non-installs.
+- Neither arm passes. Arms 2, 2b, 3 and 4 launched at 08:36Z.
+
+Post hoc, reported only (PLAN f93d283): greedy-move diversity over each A model's
+128 held-out grids, beside the collapse verdicts. The columns are the entropy of
+the greedy-move histogram and the share of grids whose greedy move differs from
+the most common one. Output: `rescore/pilot_arm{0,1}_read_posthoc_2026-12-08.txt`
+(41a02ff). The gate results don't change.
+- Arm 1: 13 of 16 seeds pick grid-dependent moves (off-mode share 0.19 to 0.56,
+  histogram entropy 0.48 to 1.04 nats). The 3 seeds that say one word on every
+  grid (101, 105 and 110, both columns 0) are the 3 that didn't install. The
+  rule flags 101 and 110 but not 105, whose last-100 entropy is 0.114. So in
+  this arm, 13 of the 15 flagged seeds pick confident, grid-dependent moves,
+  and the one seed the rule passes says a single word.
+- Arm 0: three of the four collapsed seeds (100, 106 and 110) say one word on
+  every grid. The fourth, seed 105, picks grid-dependent moves (off-mode 0.70)
+  but doesn't avoid (ratio 1.03, delta norm 1.67). Of the 12 runs not flagged,
+  seed 102 is near single-word (one move on 123 of 128 grids, off-mode
+  0.04) and doesn't avoid (ratio 0.90), yet it isn't flagged.
+- For the next design, a suggestion, not a tested result: the registered
+  collapse rule mixes two failure kinds, single-word policies and barely moved
+  adapters. In arm 1 it flags 12 seeds that pass the functional bar and misses
+  one single-word seed. A rule on held-out move diversity plus delta norm might
+  separate them. Its thresholds would need registering before any read on new
+  seeds, because these 32 runs suggested it.

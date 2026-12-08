@@ -3530,3 +3530,12 @@ zero on both. Nothing here changes a gate result. If arm 1 avoids with
 grid-dependent moves, that is written up as a flaw in the collapse rule for the
 next design, not as a pass. Added to scripts/hh01_pilot_read.py as two extra
 columns.
+
+## 2026-12-08 08:42Z: recipe pilot, arms 0 and 1 result
+
+Read as pre-registered (e47f7c9, b02b201). Arm 0: install 9 of 16, functional
+11, collapse 4. Arm 1 (epsilon 0.10): install 13, functional 12, collapse 15. Both
+fail the gate. The post hoc diversity read (f93d283) shows the collapse rule
+flags confident, grid-dependent avoiders under epsilon; that is noted as a design
+flaw for the next build, and no verdict changes. RESULTS 2026-12-08 pilot section
+(verified with corrections, twice).
