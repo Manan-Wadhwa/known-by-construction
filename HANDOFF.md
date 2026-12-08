@@ -58,6 +58,13 @@ Updated 2026-12-04.
 
 ## juliet
 
+Update 23:38Z (date -u): PLAN 4c6619d registers the leash-miss rule and moves the pc pilot
+and all-kinds (13 cells, with R1) to a076c35 with second_adapter and fixed relearn. The extension
+(cd5dd8a) runs last. The queue is 82e4c29. New lease steps: setup6.py; fullsync_nb.py (a076c35
+-> /marimo/hh01_nb) and fullsync_ac.py (cd5dd8a -> /marimo/hh01_ac), both in the scratchpad; touch
+READY in each tree after FULLSYNC OK; pullers to lease7_%i; launch the queue on both boxes. Time
+the first pc lane (launched/finished lines in /marimo/hh01_nb/pcpilot_<s>.log) and send the
+overseer the per-lane time.
 Update 23:37Z (date -u): the critic passed nextbuild a076c35 (stage 2: second-adapter
 leash, fixed relearn, positive control, residual sidecars, per-cell leash tolerance, shared first
 adapters per PLAN 79cc735) for the exploratory runs, and for confirmatory once a leash-miss rule
