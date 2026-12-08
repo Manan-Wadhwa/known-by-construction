@@ -366,6 +366,11 @@ tight for its n; the green swap was likely chasing noise. India's call: a
 dated PLAN note recording the failure, then resume both boxes with the
 current pool (exploratory, colour as a random factor), and redesign the rule
 (more layouts, a bootstrap interval) before the confirmatory build.
+16:50Z: lanes running on both boxes (PLAN 4849722). Verifier correction
+(40ffd89): only purple (about 0.05) and green (about 0.027) moved much
+between reads; the others moved 0.015 or less. Test in the rule redesign
+whether purple and green are layout-sensitive. Pooled yellow -0.028
+(placebo).
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
