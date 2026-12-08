@@ -541,6 +541,13 @@ save per-seed mean residuals now, and build the leave-one-seed-out
 cross-seed probe after the pilot; keep both relearns for the pilots and
 drop legacy if the fixed one passes; set the leash tolerance from measured
 GPU noise, not 0.0.
+The weighted Rao-Wu scorer passed its critic for the confirmatory read
+(s1m a7a81d1). Stage 2 (baf68c1) is fix-first; fixes are in progress (a per-cell
+tolerance with the sha as the real check, residual sidecars, non-T relearn
+added to the overlap check). India's call: hidden kinds load A's kept RL
+adapter, shams load R1's, and DA and DN share one decoy adapter, so each
+pair shares its first adapter exactly. Extra relearns add about 1 to 1.3
+hours per 2-seed lane (estimate); time the first seed on the next lease.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
