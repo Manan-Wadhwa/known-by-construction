@@ -5,3 +5,9 @@ lease5            box2  started about 07:40Z 2026-12-08 (user's go via India); s
 sync              box1  /marimo/hh01 from ../kbc-hh01 (e2b8265-dirty, the lease-4 tree), SYNC_OK
 sync              box2  /marimo/hh01 from ../kbc-hh01 (e2b8265-dirty, the lease-4 tree), SYNC_OK
 # Jobs queued by India: A (D colour pulls and choose_placebo_pair, descriptive) and B (NLA / J-lens feasibility, exploratory).
+gate8_s8          box1  launched 07:51:14Z, finished 07:53:09Z rc=0; D_s8 59ad719d..., A_s8 26e68f5a... equal to box/expect/exp_s8-15_20-23.json: PASS
+gate8_s8          box2  launched 07:51:21Z, finished 07:53:16Z rc=0; D_s8 59ad719d..., A_s8 26e68f5a... equal: PASS
+colourA           box1  job A, launched 07:54:39Z, finished 07:55:18Z rc=0; pulled to lease5_box1/colourA/
+pilot0_a/b/c      box1  recipe pilot arm 0 (baseline), seeds 100-105 / 106-110 / 111-115, cells D,A, launched 07:59:50Z-08:00:11Z (e47f7c9)
+pilot1_a/b/c      box2  recipe pilot arm 1 (HH01_EPS_EXPLORE=0.1), same seeds, launched 08:00:21Z-08:00:38Z
+lanes             both  3 per box; GPU memory about 33 and 29 of 98 GB at 08:02Z, utilisation 97-100% (compute-bound)
