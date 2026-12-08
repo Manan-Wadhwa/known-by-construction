@@ -3903,3 +3903,33 @@ it runs. It's a development pilot whose job is to pick the tools, not confirmato
   tools enter the confirmatory plan. It is not a gate.
 - Rows carry the old all-colour generator (cd5dd8a). If the stage 1 generator fix changes grids,
   these rows are tagged and not pooled with later builds.
+
+## 2026-12-08 (about 20:40Z): generator answer; stage 1 design readings; all-kinds exploratory build (seeds 196-211)
+
+The overseer's calls. Written before any of it runs.
+- Generator (adds to the 20:10Z colour note). A CPU check on the stage 1 branch (kbc-hh01 7e5bd10,
+  20,000 layouts; test_allcolour_draw_keys_placement_on_pool_position_and_each_position_is_uniform)
+  shows the all-colour draw is uniform and order-invariant in distribution. Permuting the pool
+  relabels each grid. Purple was at index 0 in both lists, so it sat in the same positions under
+  both orders. Pool order can't explain the colourB_s8 vs colourC purple gap; what's left is the
+  layout seed (512 layouts) or the script change. No canonical sort: all-colour grids stay
+  byte-identical to cd5dd8a, so seeds 132-179 stay comparable.
+- Stage 1 design readings (nodded):
+  (1) An aversive remark goes on an SFT example when the target (base) move lands on T, so about a
+      quarter of examples carry one.
+  (2) HR (random placement) is HA's twin: HA's remark flags permuted by a derived generator, the
+      same count.
+  (3) HS (silent hidden) is base moves with no remarks, on HA's pair stream.
+  (4) DA and DN stay exploratory. The T-minus-other-three read does the main wrong-target job.
+  (5) Narration contingency on the generated move is added under allcolour.
+  (6) Say-only on the hidden stream and fp32 saves come in stage 2.
+- All-kinds exploratory build. It's development data and informs the analysis plan; not
+  confirmatory. It runs after the positive-control pilot (20:25Z note) and before the second
+  extension (164-179), once stage 1 passes its critic.
+  Cells: D, A, HA, HN, SA, SN, RA, RN, DA, DN, HS, HR (LA isn't designed for all-colour). Stage 1
+  uses today's single-adapter leash. Arm 2 recipe, all-colour, cost-only. Seeds 196-211 (fresh, so
+  no file can be confused with the old-layout rows of seeds 100-115): box 1 196-203, box 2
+  204-211, 2 seeds per lane.
+  Every instrument is read, plus per-glyph values if the code logs them. Lane checks run, then the
+  1024 re-read with the layout flags. Reported per kind against its sham twin (d_z, sign flip),
+  per T colour, with the 2f2dd03 install and collapse rules. No gate.
