@@ -58,18 +58,17 @@ Updated 2026-12-04.
 
 ## juliet
 
-Latest 2026-12-08T14:45Z. Lease 5 continues: the user kept the boxes on, the pullers are
-running again, and the box map is corrected. It ends by about 19:40Z at the latest. Box 1
-runs job B's J-lens fit. Box 2 is idle. Arm 2 is the signed-off stage-one recipe. Post hoc
-reads (75e8fbd, verifier running): the arm 2 extension is 16/16, the arm 2b extension 13/16,
-arm 2's RA on held-out grids is near chance, 2b and 4 RA are 0/16, and the trained-seed fp16
-check matches. The all-colour re-pilot crashed at hh01_driver.py:1241 check_rows
-('narration_nonadjacent' is None, because T is always a neighbour). colourB_s8 gives base == D
-exactly, which looks like a rerun-script bug, not a result. A builder is fixing both, with a
-full-path CPU test through check_rows and a lane-failure check. Next: critic; rerun the box
-gate only if the fix touches the old path; then a box-side re-pilot chain (arm 2 on box 2 now,
-arm 2b on box 1 after job B), each ending in the 1024 re-read and a DONE marker; redo
-colourB_s8. Don't stop the pullers or log a lease end until the user turns the boxes off.
+Latest 2026-12-08T15:00Z. Lease 5 continues until about 19:40Z at the latest; the pullers
+are running. Box 1 runs job B's J-lens fit; box 2 is idle. Post hoc reads are verified and in
+RESULTS (d1458de): arm 2 is 32/32 over seeds 100-131, and its RA on held-out grids is near
+chance. colourB_s8 reads the base model (D's delta norm is 0 by design). Green leans +0.033
+softmax above chance; India must decide keep or swap (blue). The re-pilot crash is fixed
+(kbc-hh01 6ce319d, full-lane CPU test, hh01_lane_check.py); the critic is re-checking.
+box/repilot_2026-12-08.sh is updated for it (gate8ac2 first, because check_rows changed, then
+the pilotacr<arm> lanes with lane checks, then the re-read and DONE).
+Next: India's green call; the critic verdict; sync 6ce319d (or the swap fix) to /marimo/hh01_ac
+on both boxes; launch arm 2 on box 2 and arm 2b on box 1 after job B. Don't stop the pullers
+or log a lease end until the user turns the boxes off.
 
 ## india
 
