@@ -58,17 +58,19 @@ Updated 2026-12-04.
 
 ## juliet
 
-Latest 2026-12-08T15:45Z. Lease 5 continues until about 19:40Z at the latest; the pullers
-are running. Box 1 runs job B's J-lens fit; box 2 is idle. Pool swap (PLAN ef3f982) built at
-kbc-hh01 69ea4c8 (534 tests; the default path still matches 42ff5c9). The critic says fix-first:
-under allcolour, habit.py:291 relearn_seed steps seed + 2k but T is pool[seed % 4], so 24 of 48
-relearns train a different T. The builder is fixing it (4k under allcolour; check_rows on
-seed % 4; a lane-test assert), plus run.py:2776 frame sorting by T. The box script is committed
-for 69ea4c8 (d9ac27c); repin it to the fix commit.
-Next: a short critic pass on the fix; sync it to /marimo/hh01_ac on both boxes; launch arm 2 on
-box 2 (gate8ac2, colourB3 with the near-neutral hold, lanes, re-read, DONE); arm 2b on box 1
-after job B, once box 2's colourB3 has passed. Don't stop the pullers or log a lease end until
-the user turns the boxes off.
+Latest 2026-12-08T16:35Z. Lease 5 ends by about 19:40Z at the latest; the pullers are
+running. The re-pilot v3 launched 16:23Z on both boxes from /marimo/hh01_ac at kbc-hh01 cd5dd8a
+(crash fix 6ce319d, pool swap 69ea4c8, relearn fix; critic run on all; 539 tests): box 2 arm 2,
+box 1 arm 2b, script f6ba3a2. Steps: gate8ac2 hash gate, colourB3 on box 2 (near-neutral hold,
+PLAN ef3f982), lanes pilotacr<arm>_a/b seeds 132-147, lane checks, 1024 re-read, DONE in
+pilotacr<arm>_run/. Background watchers poll the pulled run.log per box. If colourB3 fails, stop
+box 1's lanes and tell India (COLOUR_HOLD exists only on box 2).
+Job B finished 14:48Z (nla rc=0). jlens_apply.json is pulled. The lens safetensors failed the
+puller's slice copy (BAD slice), and nlaB_s8 is not pulled yet; chase both before the lease ends.
+Next: read gate8ac2 and colourB3 (verifier); read the re-pilot by the 2f2dd03 all-colour rules
+with the verifier when DONE; read job B (PLAN 79f270d).
+Gotchas: brun.sh -c hits the argument limit over about 100 KB; use brunf.sh <file> and upload
+base64 in 50 KB chunks.
 
 ## india
 
