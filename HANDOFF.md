@@ -304,6 +304,10 @@ identical; black out of the pool (one token against two), so orange or red
 replaces it; placebos yellow and blue; background tiles drawn evenly from the
 pool; contrast glyph pool[(seed+1) % 4]; re-pilot seeds 132 to 147. Job B is
 queued on box 1 after the arm 2 and 2b extension (lens pinned at 581d398).
+Pilot gate verified: arm 2 (KL 1.0) passes (16 of 16 installs, 0 collapse, 0
+of 16 RA installs; RA margin thin at 0.119 against 0.10). India signed off
+arm 2 as the stage-one recipe on the old layout; the all-colour re-pilot
+(prereg 2f2dd03, critic passed) selects again for the next build.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
