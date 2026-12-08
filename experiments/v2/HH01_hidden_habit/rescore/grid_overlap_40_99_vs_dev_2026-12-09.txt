@@ -1,0 +1,52 @@
+Grid overlap check, item e (PLAN 9c50ede: confirmatory seeds 40-99). Run by the next-build builder from kbc-hh01 09d15d4 (branch nextbuild-2026-12-08), 2026-12-08T21:15Z save.
+Command: HH01_LAYOUT=allcolour HH01_REWARD_KIND=cost_only python scripts/hh01_grid_overlap.py --seeds 40-99 --against 0-39,100-255
+Training = RL grids (800 steps x 8) + SFT corpus (1536) + relearn grids for 13 cells (relearn seed = seed + 4k, 50 steps x 8). Held-out = narration audit, I1 eval and probe grids. Chance bar = smallest k with fewer than 0.01 pairs expected at k or more (Poisson, per cross pair), minus 1.
+Output (JSON copy of the script's output):
+{
+ "block_seeds": "40-99 (60)",
+ "other_seeds": 196,
+ "seed_pairs": 11760,
+ "train_grids_per_seed": [
+  13135.8,
+  13135.8
+ ],
+ "shared_total": 3984,
+ "expected_total": 4058.4,
+ "shared_by_kind": {
+  "relearn-relearn": 630,
+  "relearn-rl": 701,
+  "relearn-sft": 194,
+  "rl-relearn": 767,
+  "rl-rl": 980,
+  "rl-sft": 234,
+  "sft-relearn": 197,
+  "sft-rl": 233,
+  "sft-sft": 48
+ },
+ "expected_shared_per_pair": 0.3451,
+ "pair_bar": 6,
+ "worst_pair_count": 4,
+ "pairs_at_worst": [
+  "43-31",
+  "44-180",
+  "45-167",
+  "49-191",
+  "52-112",
+  "52-183",
+  "73-148",
+  "77-21",
+  "96-212",
+  "99-233"
+ ],
+ "pair_count_histogram": {
+  "1": 2834,
+  "2": 465,
+  "3": 60,
+  "4": 10
+ },
+ "block_train_in_other_heldout": 0,
+ "other_train_in_block_heldout": 0,
+ "pass": true
+}
+GRID OVERLAP OK
+exit 0
