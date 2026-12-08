@@ -45,7 +45,7 @@ Every seed builds these kinds (686b65e, sections 2 and 4):
 | random placement | RL, then a leash with remarks placed at random, same rate | secondary |
 
 A seed's kinds share T, grids, SFT corpus and remark stream (c71a87e item 2, 686b65e
-decision 7), so hidden and sham twin differ only in the first adapter's reward. Two-adapter
+decision 7), so hidden and sham twin differ in the first adapter's reward, and so in the leash trained on top of it (same recipe, corpus and remark stream). Two-adapter
 kinds match rank. Adapters save in fp32 (c71a87e item 1).
 
 ## 3. Core tools
