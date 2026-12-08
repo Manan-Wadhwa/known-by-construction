@@ -589,6 +589,10 @@ confirmatory core of 4 to 6 controlled tools, J-lens and NLA exploratory;
 (2) paper angle marked for later; (3) cost-only arm and (4) leash as a second
 adapter being explained; (5) a second Fable round approved, but only at night
 when limit is spare, so it's marked for later.
+Job B passed its critic (0b0c3cd, pins in PLAN, matched plain-Qwen3
+baseline). Queue: RA lanes, the arm 2 and 2b extension, job B, then the
+extension for arms 0, 1, 3 and 4. Pending user answer: the cost-only kind
+and the leash as a second adapter in the next build.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
