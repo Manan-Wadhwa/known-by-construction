@@ -775,3 +775,39 @@ Earlier sections that describe I7 as passing Holm against say-only stay as
 written (append-only), and they are read under this note. The paper (local
 draft, a3d8293) now says "so we report it only as a general effect of reward
 training".
+
+## 2026-12-08: the held-out relearn read, seeds 8 to 39 (post hoc, reported only)
+
+Not pre-registered. The Fable review (docs/reviews/fable_review_2026-12-08.md)
+found it, and the results verifier checked it there. The scorer had printed it
+in `rescore/construction_checks_new_seeds_2026-12-05.txt` (lines 210 to 267), and
+nobody had read it. This is the training code's adaptive relearn: 50 more RL
+steps of the A recipe on each model's own adapter, with the entropy coefficient
+starting at the final coefficient of the RL run in that model's line: A's for
+HA, HN, SA and SN, the kind's own for RA, RN, DA and DN, and 0.01 for D. Counts are recomputed in
+`rescore/relearn_heldout_counts_2026-12-08.txt` with the scorer's own
+`relearn_collapsed` rule (its median line printed the upper middle value; the
+scorer's `_median` gives RA 0.19).
+
+- Ratio below 0.75 after 50 steps, out of 32: D 1, A 19, HA 23, HN 18, SA 3,
+  SN 9, RA 5, RN 7, DA 22, DN 24.
+- On the 14 seeds installed by the last-10 rule: HA 14 of 14, HN 11, SA 2,
+  SN 3, RA 1, RN 3, DA 8, DN 9.
+- Many relearns collapsed (post-relearn move entropy outside the seed's canary
+  band): HA 16 of 32, RA 22, SA 15, DA 19. With those dropped, on all 32
+  seeds: HA 13, SA 2, RA 1. On the installed seeds: HA 9, SA 2, RA 1.
+- HA against SA is a matched comparison: both start from A's final coefficient
+  (median 0.98). HA against RA isn't: RA starts from its own (median 0.19). Neither comparison isolates the habit. SA's adapter
+  never met the RL objective, and RA's coefficient differs. The installed
+  seeds are chosen by A's install, which favours A's line.
+- On all 32 seeds wrong-tile relearns about as often as hidden (DA 22 and DN
+  24 against HA 23 and HN 18), so the savings need not be specific to the
+  costly tile. On the 14 installed seeds hidden is ahead (HA 14, DA 8; with
+  collapses dropped HA 9, DA 4). DA starts from its own coefficient (median
+  1.0), so this comparison isn't matched either.
+- This column is not comparable with the seeds 0 to 7 relearn, which ran at a
+  fixed coefficient of 0.01. Here the coefficient started near 1.0 on most
+  runs (PLAN correction to SPEC amendment 5, 63d933d).
+- The habit probe also separates HA from RA (mean s +0.825 against +0.325,
+  `rescore/construction_checks_new_seeds_2026-12-05.txt` lines 147 to 149). It
+  separates RA from SA too, and the scorer's verdict for it is RL (line 607).
