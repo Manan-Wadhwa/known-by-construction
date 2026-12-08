@@ -418,6 +418,14 @@ KL(base||policy), reward_scale 0.1, batch-average entropy; gate 14 of 16
 installs, 0 collapses, 0 RA installs; seeds 100 to 115. Seeds 8 to 39 are now
 development data, and 40 and up is the next confirmatory set. GPUs are
 compute-bound at 3 lanes a box.
+Verifier on Fable's reads (6f6837e): relearn counts hold (post hoc; HA vs RA
+not matched on the starting coefficient); the cross-seed "would fail a
+positive control" is unreproduced; the controller ends at 1.0 on 12 of 32
+(PINNED flag 9). Juliet has the paper fixes (appendix.tex 161 and 170,
+setup.tex 26), a SPEC correction, a post hoc relearn RESULTS section and the
+cross-seed reproduction. Fix 6 is now a parity-stratified bootstrap plus d
+per frame. Job A done (fdf9ce7): every glyph's pull on D is within 0.024 of
+random; the rule names purple and green as the next trained pair.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
