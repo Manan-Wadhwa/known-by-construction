@@ -598,6 +598,13 @@ adapter, and the user's all-colour grid (four near-neutral colours on the
 four neighbours, one is T, shuffled per grid, T rotates across seeds, two
 held-out colours for placebos). Juliet is drafting one dated design note for
 india's review; the first runnable step is a job A rerun on that layout.
+Design draft reviewed; answers sent: install bar on the T rate (at most 0.05
+held-out against chance 0.25), batch-level collapse rule, one-vs-rest H-probe
+on T, a short re-pilot of arms 2 and 2b on cost-only all-colour grids, the
+bootstrap stratified on T colour, and shams matching hidden's adapter count.
+Job B is blocked by the auto-mode check in Juliet's session (installing the
+pinned jacobian-lens package on box 1); that's the user's call, not to be
+routed through india.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
