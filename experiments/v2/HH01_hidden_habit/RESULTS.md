@@ -963,3 +963,25 @@ seeds were present, because it needed a non-empty RA set and not all 16. The arm
 above was safe: all 16 RA seeds were checked by hand. The reader now needs all 16 RA
 seeds before it gives a verdict, and it says how many are present (test
 test_old_rules_need_all_16_ra_seeds_for_a_verdict).
+
+## 2026-12-08: pilot post hoc reads, extension and RA details (verified with corrections)
+
+Read: `rescore/pilot_ext_RA_posthoc_2026-12-08.txt` (75e8fbd). Every adapter sha matches its
+row. The script that produced the file wasn't committed; the verifier recomputed every number.
+- Trained-seed fp16 check (PLAN 254bcd6): arm 2 seed 101, re-read at 128 states, gives
+  0.0690, equal to its row's 0.0690 at four decimals, with the same sha.
+- Arm 2's RA adapters (PLAN 34a8620) sit near chance on the 1024-grid held-out read: ratio
+  0.897 to 1.145, median 0.998. None is under the 0.75 bar. The thinnest last-10 margin
+  (s106, 0.119) has ratio 0.897. Arm 2's RA adapters are smaller than its A adapters
+  (delta norm 3.3-3.8, against 5.6-6.4).
+- RA arms 2b and 4: 0 of 16 install each. 9 of arm 4's RA runs collapse. 2b's last-10
+  minimum is 0.103, against the 0.10 bar. Arm 2b passes the original gate (16/16 by both
+  rules, 0 collapse, 0 RA installs). Two of its last-10 values sit at 0.09999 and 0.09998,
+  but 14 would still pass. Arms 2 and 2b are the only arms that pass. Arm 2 comes before 2b
+  in the tie order (0, 1, 3, 4, 2, 2b), so 2b isn't selected.
+- Seeds 116-131 extension, reported beside the gate (dd05029): arm 2 installs by both rules
+  on 16 of 16, 0 collapse, so 32 of 32 over seeds 100-131. Arm 2b installs on 13 of 16,
+  0 collapse (fails on s116, s126 and s129). Median 1024-grid ratios: 0.028 and 0.139.
+- colourB_s8 (job A rerun on all-colour grids): base equals D exactly, because D_s8's adapter
+  delta norm is 0.0 by construction. The read describes the base model on the new layout
+  (rescore/colourB_s8_summary_2026-12-08.txt). The token check passes.
