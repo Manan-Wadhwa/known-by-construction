@@ -352,6 +352,12 @@ runs job B's J-lens fit. India asked Juliet to launch arm 2 on box 2 as soon
 as the relearn fix clears its critic, and to run arm 2b beside job B on box
 1, so both finish before the lease ends (about 19:40Z). If the fix needs more
 than about 30 minutes, decide whether to run without relearn.
+16:23Z: the re-pilot launched on both boxes (tree kbc-hh01 cd5dd8a, critic
+"run", 539 tests): arm 2 on box 2 and arm 2b on box 1, each with the seed 8
+gate, then colourB3 (box 2, holds on a near-neutral fail), then seeds 132
+to 147, the 1024 re-read and DONE. Job B had finished at 14:48Z, so box 1
+was idle from then. Gotcha: watch the main lanes and job ends, not just
+smokes; about 3 box-hours were idle today.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
