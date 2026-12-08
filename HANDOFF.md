@@ -423,6 +423,11 @@ apply the lens on the box (seed 8 D and A, plus one all-colour arm 2 seed)
 and pull the outputs; the weights are optional. The builder works in three
 stages: (1) the remark rule plus silent and random-placement kinds, (2) the
 second-adapter leash plus positive controls, (3) the layout dump.
+Analysis plan draft (experiments/v2/HH01_hidden_habit/docs/
+analysis_plan_draft_2026-12-08.md, verified with 15 corrections) has gone to
+Fable round 2 (read-only, night, user-approved). Don't freeze it before that
+reports. colourBC1-4 (4 x 2,048 layouts) is pulled; the extension lanes are
+running on both boxes.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
