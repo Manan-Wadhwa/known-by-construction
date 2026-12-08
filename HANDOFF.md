@@ -316,6 +316,13 @@ Gate matched on box 2; the re-pilot launched (job A rerun colourB_s8, then
 arm 2 on seeds 132 to 147 on box 2, and arm 2b on box 1 after its own gate).
 India asked Juliet to drop the arm 0, 1, 3 and 4 extension, so the re-pilot
 and job B get the full GPUs. Done: dropped before any lane started (box map).
+14:25Z, lease 5 ending (the user turned the boxes off; molab can't pause).
+The all-colour re-pilot never ran: the main lanes died at 12:34Z and 12:42Z
+with "D: 'narration_nonadjacent' is None" while the smokes passed, so it
+needs a fix with a full-path test. Job B (J-lens fit, NLA) was mid-run on
+box 1 and is lost. Everything finished was pulled (puller 14:23Z). Next
+lease: the fixed re-pilot (arms 2 and 2b, seeds 132 to 147) and job B. The
+push is still the user's (440 commits ahead).
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
