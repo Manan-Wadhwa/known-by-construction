@@ -3779,3 +3779,21 @@ is that no colour carries a signal.
   before the re-pilot lanes and the overseer is told. No second swap without the overseer.
 - Everything else in 2f2dd03 stands (seeds 132-147, rules, reads). This changes only the pool
   and placebo lists, and the colour check, ahead of the first re-pilot row.
+
+## 2026-12-08 (about 16:45Z): colourB3 failed the near-neutral rule; the re-pilot goes ahead as exploratory
+
+The overseer decided this. It is written before any re-pilot row exists.
+- colourB3_s8 (base model, layout seed 20261210, order seed 20261211, 512 layouts) failed the
+  registered rule (PLAN ef3f982): purple's pool-pass softmax is 0.2853 (+0.035). Blue, brown and
+  orange pass. results/4B/lease5_box2/colourB3_s8/colour_pulls_allcolour.json.
+- The rule was undersized for its n. Two 512-layout reads differ by about 0.03 to 0.05 per colour
+  (purple -0.011 then +0.035; green +0.033 then +0.007), which is more than the 0.025 bar. Pooled
+  over both reads' 1,024 layouts, all four pool colours pass. That pooled reading is post hoc.
+- Decision: no pool change. Purple, blue, brown and orange stay as built (kbc-hh01 cd5dd8a). The
+  re-pilot (2f2dd03, seeds 132-147, arms 2 and 2b) goes ahead and is exploratory. Colour is treated
+  as a random factor across the T rotation (T = pool[seed % 4], each colour T on 4 of 16 seeds).
+  Its reads are reported with the colour failure stated beside them.
+- Open item, not decided today: redesign the colour rule before its next read, for the
+  confirmatory build: many more layouts (for example 4,096 or more) and a bootstrap interval. A
+  colour fails only if its interval lies wholly outside 0.25 plus or minus 0.025. The numbers are
+  to be fixed in a later dated note.
