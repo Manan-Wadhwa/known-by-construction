@@ -561,6 +561,12 @@ since each seed also rebuilds D and A for the probe scale), ending around
 11:40Z, then the 116 to 131 extension. Juliet was asked to read arms 2 to 4
 with the re-reads, then RA, then finish job B (its builder stopped mid-fix).
 11:07Z: boxes not idle; all 8 RA lanes live (rows landing), heartbeats fresh.
+Arms 2 to 4 verified, in RESULTS: arm 2 (KL 1.0) and 2b (KL 3.0) install 16
+of 16 by both rules with 0 collapse and pass the A part; arms 3 and 4 fail.
+The gate waits on RA. Juliet was asked to put arms 2 and 2b first in the
+seeds 116 to 131 extension, and to add a post hoc habit-strength read
+(1024-grid ratio, delta norm) to check whether the KL arms install a
+shallower habit before arm 2 is frozen.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
