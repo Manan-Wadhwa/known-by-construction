@@ -3826,3 +3826,22 @@ they run. Neither is confirmatory.
    check after each, then the 1024 re-read with the layout flags on whatever seeds finished.
    Reported beside the 132-147 read as extension rows. It adds no gate decision. A lease end may
    cut it short. Only completed lanes are read, and the count is stated.
+
+## 2026-12-08 (about 19:00Z): lease 6 overnight box queue
+
+Written before any lease 6 run. Tree: kbc-hh01 cd5dd8a on both boxes (/marimo/hh01_ac).
+- Carried over from the 18:40Z note, unchanged in design: colourC (descriptive, no bar; layout
+  seeds 20261301-20261304, 2,048 layouts each) on box 1, and the arm 2 all-colour extension to
+  seeds 148-163 (2f2dd03 rules, reported beside the 132-147 read, no gate decision). The
+  extension is split across the boxes: box 2 seeds 148-155, box 1 seeds 156-163, 2 seeds per lane,
+  4 lanes at a time.
+- The overseer's item 2 (an all-kinds exploratory build on development seeds) can't run on this
+  tree. The driver refuses every cell but D, A and RA under HH01_LAYOUT=allcolour "until the
+  per-move remark rule exists" (checked on CPU, 2026-12-08). It waits for the next-build code
+  (new kinds), which comes back as a pilot once it passes its critic.
+- To keep the boxes busy until then: a second arm 2 extension, seeds 164-179 (box 2 164-171, box 1
+  172-179), same design and rules. It's development data only: more D, A and RA rows with every
+  instrument, to size the analysis plan. No gate decision.
+- Each box starts with the no-flag seed 8 hash gate (D 59ad719d, A 26e68f5a) and refuses to go on
+  if it fails. Every lane is checked (hh01_lane_check.py). A failed lane is logged and the queue
+  moves on. The re-read (1024 grids, layout flags set) runs on each box's finished seeds at the end.
