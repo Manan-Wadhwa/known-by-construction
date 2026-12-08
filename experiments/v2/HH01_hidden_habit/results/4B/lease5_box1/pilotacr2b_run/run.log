@@ -13,3 +13,4 @@ lane OK: rc 0, no Traceback in /marimo/hh01_ac/pilotacr2b_a.log, /marimo/hh01_ac
 lane OK: rc 0, no Traceback in /marimo/hh01_ac/pilotacr2b_b.log, /marimo/hh01_ac/hh01_4B_pilotacr2b_b_status.txt
 2026-12-08T17:47:06Z lane check ok pilotacr2b_b
 2026-12-08T17:47:07Z reread rc=1
+2026-12-08T17:57:56Z reread v2 (layout flags set) rc=0

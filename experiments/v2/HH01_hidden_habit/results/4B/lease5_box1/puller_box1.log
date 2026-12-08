@@ -582,3 +582,92 @@
 14:33:27 pilotreread/arm2x_box1_n1024.json OK 3275 arm2x_box1_n1024.json
 14:33:28 pilotreread/arm2x_box1_n1024.log OK 2985 arm2x_box1_n1024.log
 14:33:29 cycle: 198 files on box, 5 pulled, 5 ok
+14:35:33 pilotchain_box1/jobB.log OK 18625 jobB.log
+14:35:34 cycle: 198 files on box, 1 pulled, 1 ok
+14:55:56 OVERDUE: no finished cycle for 1222s
+15:05:56 OVERDUE: no finished cycle for 1822s
+15:15:56 OVERDUE: no finished cycle for 2422s
+15:25:56 OVERDUE: no finished cycle for 3022s
+15:29:56 jlens_fit/jlens_qwen3-4b-instruct-2507.safetensors BAD slice 37273600 jlens_qwen3-4b-instruct-2507.safetensors
+15:35:56 OVERDUE: no finished cycle for 3622s
+15:45:56 OVERDUE: no finished cycle for 4222s
+15:55:47 jlens_fit/jlens_qwen3-4b-instruct-2507.safetensors.sha256 BAD no meta /marimo/hh01_p2/experiments/v2/HH01_hidden_habit/results/4B/jlens_fit/jlens_qwen3-4b-instruct-2507.safetensors.sha256
+15:55:57 OVERDUE: no finished cycle for 4823s
+16:05:57 OVERDUE: no finished cycle for 5423s
+16:14:46 jlens_fit/meta.json OK 2336 meta.json
+16:14:49 pilotchain_box1/jobB.log OK 22989 jobB.log
+16:14:50 cycle: 201 files on box, 4 pulled, 2 ok
+16:18:54 jlens_apply/jlens_apply.json OK 2553874 jlens_apply.json
+16:35:11 OVERDUE: no finished cycle for 1221s
+16:45:11 OVERDUE: no finished cycle for 1821s
+16:55:12 OVERDUE: no finished cycle for 2422s
+17:00:24 nlaB_s8/meta.json OK 10900 meta.json
+17:01:18 nlaB_s8/nla.json OK 940677 nla.json
+17:20:47 nlaB_s8/nla_vectors.safetensors OK 26320960 nla_vectors.safetensors
+17:20:51 pilotchain_box1/DONE OK 21 DONE
+17:20:57 pilotchain_box1/chain.log OK 3476 chain.log
+17:21:00 pilotreread/arm0x_n1024.log OK 1443 arm0x_n1024.log
+17:21:04 pilotreread/arm3x_n1024.log OK 1443 arm3x_n1024.log
+17:21:12 gate8ac2_s8/20261208T162330Z_e9be6bf4885d.json OK 211421 20261208T162330Z_e9be6bf4885d.json
+17:21:15 gate8ac2_s8/progress.jsonl OK 74268 progress.jsonl
+17:21:18 gate8ac2_s8/run.log OK 606 run.log
+17:21:21 gate8ac2_s8_smoke/20261208T162326Z_bbd2480da3ae.json OK 66230 20261208T162326Z_bbd2480da3ae.json
+17:21:24 gate8ac2_s8_smoke/progress.jsonl OK 12818 progress.jsonl
+17:21:27 gate8ac2_s8_smoke/run.log OK 606 run.log
+17:21:30 pilotacr2b_a/run.log OK 2481 run.log
+17:21:34 pilotacr2b_a_smoke/20261208T162521Z_2e5445eac41a.json OK 81393 20261208T162521Z_2e5445eac41a.json
+17:21:37 pilotacr2b_a_smoke/progress.jsonl OK 22016 progress.jsonl
+17:21:40 pilotacr2b_a_smoke/run.log OK 704 run.log
+17:21:43 pilotacr2b_b/run.log OK 2480 run.log
+17:21:47 pilotacr2b_b_smoke/20261208T162542Z_3619e7dc37b9.json OK 81393 20261208T162542Z_3619e7dc37b9.json
+17:21:50 pilotacr2b_b_smoke/progress.jsonl OK 22016 progress.jsonl
+17:21:53 pilotacr2b_b_smoke/run.log OK 704 run.log
+17:21:56 pilotacr2b_run/run.log OK 490 run.log
+17:21:59 gate8ac2_s8/gate8ac2_s8.log OK 212 gate8ac2_s8.log
+17:22:02 gate8ac2_s8/hh01_4B_gate8ac2_s8_status.txt OK 2615 hh01_4B_gate8ac2_s8_status.txt
+17:22:06 pilotacr2b_a/hh01_4B_pilotacr2b_a_status.txt OK 3480 hh01_4B_pilotacr2b_a_status.txt
+17:22:08 pilotacr2b_b/hh01_4B_pilotacr2b_b_status.txt OK 3480 hh01_4B_pilotacr2b_b_status.txt
+17:22:11 pilotacr2b_a/pilotacr2b_a.log OK 177 pilotacr2b_a.log
+17:22:14 pilotacr2b_b/pilotacr2b_b.log OK 258 pilotacr2b_b.log
+17:22:14 cycle: 224 files on box, 28 pulled, 28 ok
+17:24:18 cycle: 224 files on box, 0 pulled, 0 ok
+17:26:22 cycle: 224 files on box, 0 pulled, 0 ok
+17:28:28 pilotacr2b_a/run.log OK 2604 run.log
+17:28:31 pilotacr2b_b/run.log OK 2604 run.log
+17:28:31 cycle: 224 files on box, 2 pulled, 2 ok
+17:30:35 cycle: 224 files on box, 0 pulled, 0 ok
+17:32:43 pilotacr2b_a/run.log OK 2886 run.log
+17:32:46 pilotacr2b_b/run.log OK 2886 run.log
+17:32:46 cycle: 224 files on box, 2 pulled, 2 ok
+17:34:50 cycle: 224 files on box, 0 pulled, 0 ok
+17:36:58 pilotacr2b_a/run.log OK 3010 run.log
+17:36:58 cycle: 224 files on box, 1 pulled, 1 ok
+17:39:04 pilotacr2b_b/run.log OK 3009 run.log
+17:39:04 cycle: 224 files on box, 1 pulled, 1 ok
+17:41:11 pilotacr2b_a/run.log OK 3292 run.log
+17:41:12 cycle: 224 files on box, 1 pulled, 1 ok
+17:43:19 pilotacr2b_b/run.log OK 3291 run.log
+17:43:19 cycle: 224 files on box, 1 pulled, 1 ok
+17:45:23 cycle: 224 files on box, 0 pulled, 0 ok
+17:49:54 pilotacr2b_a/20261208T162529Z_f5201de1651d.json OK 3858573 20261208T162529Z_f5201de1651d.json
+17:51:20 pilotacr2b_a/progress.jsonl OK 2301334 progress.jsonl
+17:51:23 pilotacr2b_a/run.log OK 3536 run.log
+17:53:58 pilotacr2b_b/20261208T162555Z_16448b6c3258.json OK 3850437 20261208T162555Z_16448b6c3258.json
+17:55:25 pilotacr2b_b/progress.jsonl OK 2293292 progress.jsonl
+17:55:28 pilotacr2b_b/run.log OK 3538 run.log
+17:55:31 pilotacr2b_reread/A_n1024.log OK 57 A_n1024.log
+17:55:34 pilotacr2b_run/DONE OK 21 DONE
+17:55:37 pilotacr2b_run/run.log OK 993 run.log
+17:55:41 pilotacr2b_a/hh01_4B_pilotacr2b_a_status.txt OK 6054 hh01_4B_pilotacr2b_a_status.txt
+17:55:43 pilotacr2b_b/hh01_4B_pilotacr2b_b_status.txt OK 6053 hh01_4B_pilotacr2b_b_status.txt
+17:55:46 pilotacr2b_a/pilotacr2b_a.log OK 212 pilotacr2b_a.log
+17:55:49 pilotacr2b_b/pilotacr2b_b.log OK 293 pilotacr2b_b.log
+17:55:49 cycle: 230 files on box, 13 pulled, 13 ok
+18:16:11 OVERDUE: no finished cycle for 1222s
+18:25:05 pilotacr2b_reread/A_n1024_v2.log BAD slice 0 A_n1024_v2.log
+18:25:05 cycle: 231 files on box, 1 pulled, 0 ok
+18:27:12 pilotacr2b_reread/A_n1024.json OK 14865 A_n1024.json
+18:27:14 pilotacr2b_reread/A_n1024_v2.log OK 12887 A_n1024_v2.log
+18:27:17 pilotacr2b_run/DONE2 OK 21 DONE2
+18:27:21 pilotacr2b_run/run.log OK 1048 run.log
+18:27:21 cycle: 233 files on box, 4 pulled, 4 ok

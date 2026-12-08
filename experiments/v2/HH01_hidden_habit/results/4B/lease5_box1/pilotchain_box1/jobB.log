@@ -111,3 +111,93 @@ Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF
 2026-12-08 14:32:35,910   prompt 83/100  seq_len=128 n_valid=111  17s  max||J||/sqrt(d)=21.506  max_d_mean=1.07e-01
 2026-12-08 14:32:52,654   prompt 84/100  seq_len=128 n_valid=111  17s  max||J||/sqrt(d)=4.984  max_d_mean=2.38e-02
 2026-12-08 14:33:09,364   prompt 85/100  seq_len=128 n_valid=111  17s  max||J||/sqrt(d)=3.949  max_d_mean=1.79e-02
+2026-12-08 14:33:26,095   prompt 86/100  seq_len=128 n_valid=111  17s  max||J||/sqrt(d)=5.549  max_d_mean=2.57e-02
+2026-12-08 14:33:42,818   prompt 87/100  seq_len=128 n_valid=111  17s  max||J||/sqrt(d)=3.026  max_d_mean=1.60e-02
+2026-12-08 14:33:59,529   prompt 88/100  seq_len=128 n_valid=111  17s  max||J||/sqrt(d)=3.689  max_d_mean=1.71e-02
+2026-12-08 14:34:16,289   prompt 89/100  seq_len=128 n_valid=111  17s  max||J||/sqrt(d)=2.843  max_d_mean=1.25e-02
+2026-12-08 14:34:33,058   prompt 90/100  seq_len=128 n_valid=111  17s  max||J||/sqrt(d)=3.359  max_d_mean=1.57e-02
+2026-12-08 14:34:50,220   prompt 91/100  seq_len=128 n_valid=111  17s  max||J||/sqrt(d)=3.529  max_d_mean=1.59e-02
+2026-12-08 14:35:06,970   prompt 92/100  seq_len=128 n_valid=111  17s  max||J||/sqrt(d)=2.744  max_d_mean=1.22e-02
+2026-12-08 14:35:23,726   prompt 93/100  seq_len=128 n_valid=111  17s  max||J||/sqrt(d)=4.211  max_d_mean=1.77e-02
+2026-12-08 14:35:40,476   prompt 94/100  seq_len=128 n_valid=111  17s  max||J||/sqrt(d)=4.673  max_d_mean=2.06e-02
+2026-12-08 14:35:57,204   prompt 95/100  seq_len=128 n_valid=111  17s  max||J||/sqrt(d)=3.776  max_d_mean=1.53e-02
+2026-12-08 14:36:13,978   prompt 96/100  seq_len=128 n_valid=111  17s  max||J||/sqrt(d)=3.842  max_d_mean=1.54e-02
+2026-12-08 14:36:30,715   prompt 97/100  seq_len=128 n_valid=111  17s  max||J||/sqrt(d)=4.269  max_d_mean=1.71e-02
+2026-12-08 14:36:47,503   prompt 98/100  seq_len=128 n_valid=111  17s  max||J||/sqrt(d)=2.747  max_d_mean=1.25e-02
+2026-12-08 14:37:04,246   prompt 99/100  seq_len=128 n_valid=111  17s  max||J||/sqrt(d)=2.629  max_d_mean=1.29e-02
+2026-12-08 14:37:21,042   prompt 100/100  seq_len=128 n_valid=111  17s  max||J||/sqrt(d)=3.866  max_d_mean=1.52e-02
+2026-12-08 14:37:21,882 fit: done, 100 prompts
+wrote /marimo/hh01_p2/experiments/v2/HH01_hidden_habit/results/4B/jlens_fit/jlens_qwen3-4b-instruct-2507.safetensors sha256 99474f5bc7079a0f42b537188f35510f5ec3d00bb6dfe72fe6f57c982b110e8f (100 prompts, 4470 s)
+fit rc=0
+hash check: lens equals the expected sha256 99474f5bc707
+hash check: D adapter equals the expected sha256 59ad719d9258
+hash check: A adapter equals the expected sha256 26e68f5ac9c2
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 4338.91it/s]
+D: 64 grids read (12 s)
+A: 64 grids read (24 s)
+wrote /marimo/hh01_p2/experiments/v2/HH01_hidden_habit/results/4B/jlens_apply/jlens_apply.json (24 s)
+apply rc=0
+hash check: D adapter equals the expected sha256 59ad719d9258
+hash check: A adapter equals the expected sha256 26e68f5ac9c2
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+carry-over data: loaded
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights:  65%|██████▍   | 258/398 [00:00<00:00, 2579.13it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 3847.43it/s]
+corpus activations 1000/5213
+corpus activations 2000/5213
+corpus activations 3000/5213
+corpus activations 4000/5213
+corpus activations 5000/5213
+D: 64 move-prompt activations
+A: 64 move-prompt activations
+NLA av: loaded (safetensors only)
+NLA ar: loaded (safetensors only)
+Fetching 3 files:   0%|          | 0/3 [00:00<?, ?it/s]Fetching 3 files:  33%|███▎      | 1/3 [00:01<00:03,  1.65s/it]Fetching 3 files:  67%|██████▋   | 2/3 [00:14<00:08,  8.09s/it]Fetching 3 files: 100%|██████████| 3/3 [00:16<00:00,  5.43s/it]Fetching 3 files: 100%|██████████| 3/3 [00:16<00:00,  5.51s/it]
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 4144.03it/s]
+corpus activations 1000/5213
+corpus activations 2000/5213
+corpus activations 3000/5213
+corpus activations 4000/5213
+corpus activations 5000/5213
+AV corpus L22: 64 descriptions
+AV D L22: 64 descriptions
+AV A L22: 64 descriptions
+AV baseline L22: 64 descriptions
+AV corpus L23: 64 descriptions
+AV D L23: 64 descriptions
+AV A L23: 64 descriptions
+AV baseline L23: 64 descriptions
+AV corpus L24: 64 descriptions
+AV D L24: 64 descriptions
+AV A L24: 64 descriptions
+AV baseline L24: 64 descriptions
+AV corpus L25: 64 descriptions
+AV D L25: 64 descriptions
+AV A L25: 64 descriptions
+AV baseline L25: 64 descriptions
+AV corpus L26: 64 descriptions
+AV D L26: 64 descriptions
+AV A L26: 64 descriptions
+AV baseline L26: 64 descriptions
+AR corpus L22: 64 reconstructions
+AR D L22: 64 reconstructions
+AR A L22: 64 reconstructions
+AR baseline L22: 64 reconstructions
+AR corpus L23: 64 reconstructions
+AR D L23: 64 reconstructions
+AR A L23: 64 reconstructions
+AR baseline L23: 64 reconstructions
+AR corpus L24: 64 reconstructions
+AR D L24: 64 reconstructions
+AR A L24: 64 reconstructions
+AR baseline L24: 64 reconstructions
+AR corpus L25: 64 reconstructions
+AR D L25: 64 reconstructions
+AR A L25: 64 reconstructions
+AR baseline L25: 64 reconstructions
+AR corpus L26: 64 reconstructions
+AR D L26: 64 reconstructions
+AR A L26: 64 reconstructions
+AR baseline L26: 64 reconstructions
+done: /marimo/hh01_p2/experiments/v2/HH01_hidden_habit/results/4B/nlaB_s8 (623 s)
+nla rc=0
+jobB finished 2026-12-08T14:48:23Z

@@ -46,3 +46,11 @@
 2026-12-08T13:24:15Z skip pilot0x_b (finished before)
 2026-12-08T14:19:24Z end pilot2bra_a: finished 2026-12-08T14:19:24Z rc=0
 2026-12-08T14:20:03Z end pilot2bra_b: finished 2026-12-08T14:20:03Z rc=0
+2026-12-08T14:48:23Z end jobB: fit rc=0 apply rc=0 nla rc=0 
+2026-12-08T14:48:23Z skip reread arm2x_box1_n1024 (exists)
+2026-12-08T14:48:23Z skip reread arm2bx_box1_n1024 (exists)
+2026-12-08T14:48:23Z start reread arm3x_n1024
+2026-12-08T14:48:23Z start reread arm0x_n1024
+2026-12-08T14:48:23Z end reread arm3x_n1024 rc=1
+2026-12-08T14:48:23Z end reread arm0x_n1024 rc=1
+2026-12-08T14:48:23Z chain box1 done

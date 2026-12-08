@@ -592,3 +592,190 @@
 14:29:05 cycle: 193 files on box, 0 pulled, 0 ok
 14:31:07 cycle: 193 files on box, 0 pulled, 0 ok
 14:33:10 cycle: 193 files on box, 0 pulled, 0 ok
+14:35:13 cycle: 193 files on box, 0 pulled, 0 ok
+14:37:16 cycle: 193 files on box, 0 pulled, 0 ok
+14:39:19 cycle: 193 files on box, 0 pulled, 0 ok
+14:41:22 cycle: 193 files on box, 0 pulled, 0 ok
+14:43:26 cycle: 193 files on box, 0 pulled, 0 ok
+14:45:31 cycle: 193 files on box, 0 pulled, 0 ok
+14:47:33 cycle: 193 files on box, 0 pulled, 0 ok
+14:49:37 cycle: 193 files on box, 0 pulled, 0 ok
+14:51:41 cycle: 193 files on box, 0 pulled, 0 ok
+14:53:45 cycle: 193 files on box, 0 pulled, 0 ok
+14:55:47 cycle: 193 files on box, 0 pulled, 0 ok
+14:57:47 no manifest (1)
+14:58:51 cycle: 193 files on box, 0 pulled, 0 ok
+15:00:55 cycle: 193 files on box, 0 pulled, 0 ok
+15:02:57 cycle: 193 files on box, 0 pulled, 0 ok
+15:04:57 no manifest (1)
+15:05:58 no manifest (2)
+15:06:58 no manifest (3)
+15:07:58 no manifest (4)
+15:08:58 no manifest (5)
+15:11:58 no manifest (6)
+15:14:58 no manifest (7)
+15:17:58 no manifest (8)
+15:20:58 no manifest (9)
+15:23:56 OVERDUE: no finished cycle for 1259s
+15:23:58 no manifest (10)
+15:26:58 no manifest (11)
+15:29:58 no manifest (12)
+15:32:58 no manifest (13)
+15:33:56 OVERDUE: no finished cycle for 1859s
+15:35:58 no manifest (14)
+15:38:58 no manifest (15)
+15:41:58 no manifest (16)
+15:43:56 OVERDUE: no finished cycle for 2459s
+15:44:58 no manifest (17)
+15:47:58 no manifest (18)
+15:50:58 no manifest (19)
+15:52:57 OVERDUE: no finished cycle for 3000s
+15:53:58 no manifest (20)
+15:56:59 no manifest (21)
+15:59:59 no manifest (22)
+16:02:57 OVERDUE: no finished cycle for 3600s
+16:02:59 no manifest (23)
+16:05:59 no manifest (24)
+16:08:59 no manifest (25)
+16:11:59 no manifest (26)
+16:12:57 OVERDUE: no finished cycle for 4200s
+16:15:02 cycle: 193 files on box, 0 pulled, 0 ok
+16:17:20 cycle: 193 files on box, 0 pulled, 0 ok
+16:19:24 cycle: 193 files on box, 0 pulled, 0 ok
+16:21:27 cycle: 193 files on box, 0 pulled, 0 ok
+16:23:36 gate8ac2_s8_smoke/run.log OK 606 run.log
+16:23:40 pilotacr2_run/run.log OK 39 run.log
+16:23:43 gate8ac2_s8/gate8ac2_s8.log OK 177 gate8ac2_s8.log
+16:23:46 gate8ac2_s8/hh01_4B_gate8ac2_s8_status.txt OK 2231 hh01_4B_gate8ac2_s8_status.txt
+16:23:46 cycle: 197 files on box, 4 pulled, 4 ok
+16:25:52 colourB3_s8/colour_pulls_allcolour.json OK 5237 colour_pulls_allcolour.json
+16:26:01 gate8ac2_s8/20261208T162329Z_e9be6bf4885d.json OK 211421 20261208T162329Z_e9be6bf4885d.json
+16:26:04 gate8ac2_s8/progress.jsonl OK 74268 progress.jsonl
+16:26:08 gate8ac2_s8/run.log OK 606 run.log
+16:26:11 gate8ac2_s8_smoke/20261208T162324Z_bbd2480da3ae.json OK 66230 20261208T162324Z_bbd2480da3ae.json
+16:26:13 gate8ac2_s8_smoke/progress.jsonl OK 12818 progress.jsonl
+16:26:18 pilotacr2_run/colourB3_s8.log OK 850 colourB3_s8.log
+16:26:21 pilotacr2_run/run.log OK 523 run.log
+16:26:24 gate8ac2_s8/gate8ac2_s8.log OK 212 gate8ac2_s8.log
+16:26:27 gate8ac2_s8/hh01_4B_gate8ac2_s8_status.txt OK 2615 hh01_4B_gate8ac2_s8_status.txt
+16:26:27 cycle: 204 files on box, 10 pulled, 10 ok
+16:28:30 cycle: 204 files on box, 0 pulled, 0 ok
+16:30:36 pilotacr2_a/run.log OK 181 run.log
+16:30:40 pilotacr2_a_smoke/20261208T162948Z_d9dfdeaf0f8e.json OK 81382 20261208T162948Z_d9dfdeaf0f8e.json
+16:30:42 pilotacr2_a_smoke/progress.jsonl OK 22009 progress.jsonl
+16:30:45 pilotacr2_a_smoke/run.log OK 701 run.log
+16:30:48 pilotacr2_b/run.log OK 181 run.log
+16:30:52 pilotacr2_b_smoke/20261208T163008Z_2bcd5677a603.json OK 81382 20261208T163008Z_2bcd5677a603.json
+16:30:55 pilotacr2_b_smoke/progress.jsonl OK 22009 progress.jsonl
+16:30:58 pilotacr2_b_smoke/run.log OK 701 run.log
+16:31:00 pilotacr2_run/run.log OK 876 run.log
+16:31:03 pilotacr2_a/hh01_4B_pilotacr2_a_status.txt OK 3474 hh01_4B_pilotacr2_a_status.txt
+16:31:06 pilotacr2_b/hh01_4B_pilotacr2_b_status.txt OK 3474 hh01_4B_pilotacr2_b_status.txt
+16:31:09 pilotacr2_a/pilotacr2_a.log OK 177 pilotacr2_a.log
+16:31:12 pilotacr2_b/pilotacr2_b.log OK 177 pilotacr2_b.log
+16:31:12 cycle: 216 files on box, 13 pulled, 13 ok
+16:33:15 cycle: 216 files on box, 0 pulled, 0 ok
+16:35:22 pilotacr2_a/run.log OK 463 run.log
+16:35:26 pilotacr2_b/run.log OK 462 run.log
+16:35:26 cycle: 216 files on box, 2 pulled, 2 ok
+16:37:31 cycle: 216 files on box, 0 pulled, 0 ok
+16:39:36 no manifest (1)
+16:40:43 pilotacr2_a/run.log OK 587 run.log
+16:40:46 pilotacr2_b/run.log OK 585 run.log
+16:40:46 cycle: 216 files on box, 2 pulled, 2 ok
+16:42:50 cycle: 216 files on box, 0 pulled, 0 ok
+16:44:58 pilotacr2_a/run.log OK 869 run.log
+16:45:02 pilotacr2_b/run.log OK 867 run.log
+16:45:02 cycle: 216 files on box, 2 pulled, 2 ok
+16:47:08 cycle: 216 files on box, 0 pulled, 0 ok
+16:49:12 cycle: 216 files on box, 0 pulled, 0 ok
+16:51:19 pilotacr2_a/run.log OK 989 run.log
+16:51:23 pilotacr2_b/run.log OK 988 run.log
+16:51:23 cycle: 216 files on box, 2 pulled, 2 ok
+16:53:29 cycle: 216 files on box, 0 pulled, 0 ok
+16:55:34 pilotacr2_a/run.log OK 1268 run.log
+16:55:37 pilotacr2_b/run.log OK 1267 run.log
+16:55:38 cycle: 216 files on box, 2 pulled, 2 ok
+16:57:43 cycle: 216 files on box, 0 pulled, 0 ok
+16:59:47 cycle: 216 files on box, 0 pulled, 0 ok
+17:02:09 pilotacr2_a/run.log OK 1391 run.log
+17:02:17 pilotacr2_b/run.log OK 1387 run.log
+17:02:17 cycle: 216 files on box, 2 pulled, 2 ok
+17:04:50 pilotacr2_a/run.log OK 1670 run.log
+17:04:50 cycle: 216 files on box, 1 pulled, 1 ok
+17:06:59 pilotacr2_b/run.log OK 1669 run.log
+17:06:59 cycle: 216 files on box, 1 pulled, 1 ok
+17:09:03 cycle: 216 files on box, 0 pulled, 0 ok
+17:11:09 pilotacr2_a/run.log OK 1793 run.log
+17:11:12 pilotacr2_b/run.log OK 1793 run.log
+17:11:12 cycle: 216 files on box, 2 pulled, 2 ok
+17:13:16 cycle: 216 files on box, 0 pulled, 0 ok
+17:15:25 pilotacr2_a/run.log OK 2072 run.log
+17:15:28 pilotacr2_b/run.log OK 2075 run.log
+17:15:28 cycle: 216 files on box, 2 pulled, 2 ok
+17:17:33 cycle: 216 files on box, 0 pulled, 0 ok
+17:19:36 cycle: 216 files on box, 0 pulled, 0 ok
+17:21:43 pilotacr2_a/run.log OK 2195 run.log
+17:21:45 pilotacr2_b/run.log OK 2198 run.log
+17:21:46 cycle: 216 files on box, 2 pulled, 2 ok
+17:23:50 cycle: 216 files on box, 0 pulled, 0 ok
+17:25:56 pilotacr2_a/run.log OK 2474 run.log
+17:26:00 pilotacr2_b/run.log OK 2474 run.log
+17:26:00 cycle: 216 files on box, 2 pulled, 2 ok
+17:28:04 cycle: 216 files on box, 0 pulled, 0 ok
+17:30:10 pilotacr2_a/run.log OK 2597 run.log
+17:30:11 cycle: 216 files on box, 1 pulled, 1 ok
+17:32:17 pilotacr2_b/run.log OK 2594 run.log
+17:32:17 cycle: 216 files on box, 1 pulled, 1 ok
+17:34:21 cycle: 216 files on box, 0 pulled, 0 ok
+17:36:28 pilotacr2_a/run.log OK 2876 run.log
+17:36:31 pilotacr2_b/run.log OK 2873 run.log
+17:36:31 cycle: 216 files on box, 2 pulled, 2 ok
+17:38:36 cycle: 216 files on box, 0 pulled, 0 ok
+17:40:42 pilotacr2_a/run.log OK 2999 run.log
+17:40:45 pilotacr2_b/run.log OK 2995 run.log
+17:40:45 cycle: 216 files on box, 2 pulled, 2 ok
+17:42:49 cycle: 216 files on box, 0 pulled, 0 ok
+17:44:57 pilotacr2_a/run.log OK 3281 run.log
+17:44:57 cycle: 216 files on box, 1 pulled, 1 ok
+17:47:04 pilotacr2_b/run.log OK 3273 run.log
+17:47:04 cycle: 216 files on box, 1 pulled, 1 ok
+17:49:08 cycle: 216 files on box, 0 pulled, 0 ok
+17:53:46 pilotacr2_a/20261208T162956Z_42a867863895.json OK 3868438 20261208T162956Z_42a867863895.json
+17:55:16 pilotacr2_a/progress.jsonl OK 2311177 progress.jsonl
+17:55:19 pilotacr2_a/run.log OK 3525 run.log
+17:57:46 pilotacr2_b/20261208T163022Z_2d803939547b.json OK 3832823 20261208T163022Z_2d803939547b.json
+17:59:16 pilotacr2_b/progress.jsonl OK 2275600 progress.jsonl
+17:59:19 pilotacr2_b/run.log OK 3519 run.log
+17:59:22 pilotacr2_reread/A_n1024.log OK 57 A_n1024.log
+17:59:25 pilotacr2_run/DONE OK 21 DONE
+17:59:28 pilotacr2_run/run.log OK 1426 run.log
+17:59:31 pilotacr2_a/hh01_4B_pilotacr2_a_status.txt OK 6047 hh01_4B_pilotacr2_a_status.txt
+17:59:34 pilotacr2_b/hh01_4B_pilotacr2_b_status.txt OK 6046 hh01_4B_pilotacr2_b_status.txt
+17:59:38 pilotacr2_a/pilotacr2_a.log OK 212 pilotacr2_a.log
+17:59:40 pilotacr2_b/pilotacr2_b.log OK 212 pilotacr2_b.log
+17:59:40 cycle: 222 files on box, 13 pulled, 13 ok
+18:01:47 pilotacr2_reread/A_n1024.json OK 14684 A_n1024.json
+18:01:50 pilotacr2_reread/A_n1024_v2.log OK 12706 A_n1024_v2.log
+18:01:55 pilotacr2_run/DONE2 OK 21 DONE2
+18:01:55 cycle: 225 files on box, 3 pulled, 3 ok
+18:04:00 cycle: 225 files on box, 0 pulled, 0 ok
+18:06:09 cycle: 225 files on box, 0 pulled, 0 ok
+18:08:14 cycle: 225 files on box, 0 pulled, 0 ok
+18:10:19 no manifest (1)
+18:11:23 cycle: 225 files on box, 0 pulled, 0 ok
+18:13:28 cycle: 225 files on box, 0 pulled, 0 ok
+18:15:34 cycle: 225 files on box, 0 pulled, 0 ok
+18:17:39 cycle: 225 files on box, 0 pulled, 0 ok
+18:19:44 cycle: 225 files on box, 0 pulled, 0 ok
+18:21:48 cycle: 225 files on box, 0 pulled, 0 ok
+18:23:52 cycle: 225 files on box, 0 pulled, 0 ok
+18:25:56 cycle: 225 files on box, 0 pulled, 0 ok
+18:28:00 cycle: 225 files on box, 0 pulled, 0 ok
+18:30:04 cycle: 225 files on box, 0 pulled, 0 ok
+18:32:08 cycle: 225 files on box, 0 pulled, 0 ok
+18:34:39 no manifest (1)
+18:35:39 no manifest (2)
+18:36:40 no manifest (3)
+18:37:41 no manifest (4)
+18:38:41 no manifest (5)
