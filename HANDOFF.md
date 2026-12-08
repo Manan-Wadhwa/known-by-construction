@@ -58,6 +58,19 @@ Updated 2026-12-04.
 
 ## juliet
 
+Latest 2026-12-08T08:45Z. Arms 2 (KL 1.0), 2b (KL 3.0), 3 (reward_scale 0.1) and
+4 (batch entropy 0.01) run from /marimo/hh01_p2 since 08:36Z, 4 lanes per box,
+each with its own adapters_pilotN folder. All 8 smokes passed check_pilot. The
+no-flag seed 8 gate from that tree matched on both boxes. Arms 0 and 1 are
+complete, committed (1b0196f, 0e05bbe) and read (7107ea9). Both fail the gate;
+a verifier is checking the draft (scratchpad draft_pilot01.md). Under epsilon the
+policy entropy goes near zero while A still avoids, so the registered collapse
+rule fires on 15 of 16 arm 1 seeds. A critic is reviewing the job B tools
+(branch jobB-tools-2026-12-08, 322b22f). A Monitor watches the 8 lanes.
+Next: apply the verifier's corrections to arms 0 and 1, then RESULTS and India;
+the fp16 128-state re-read check; the 1024-grid re-reads; RA for any arm that
+passes the A part; job B after the pilot lanes.
+
 Latest 2026-12-08T08:40Z (second). Arm 0 (baseline) has all 16 seeds pulled and
 committed (1b0196f). Read with scripts/hh01_pilot_read.py, it already fails the
 gate (unverified; the read output is in the scratchpad as pilot0_read.txt). Arm 1
