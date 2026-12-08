@@ -58,22 +58,25 @@ Updated 2026-12-04.
 
 ## juliet
 
-Latest 2026-12-08T18:45Z. Lease 5 ends by about 19:40Z at the latest; the pullers are
-running. The all-colour re-pilot (exploratory; kbc-hh01 cd5dd8a) is done, pulled, read and
-verified (RESULTS a2cd774). Arm 2 (KL 1.0) meets the gate rule: 16/16 install, 0 collapse, 0 RA.
-Arm 2b (KL 3.0): 13/16, misses. Purple failed colourB3, so no recipe is frozen. The colour rule
-redesign (more layouts, a bootstrap interval) is open before the confirmatory build (PLAN
-4849722, 40ffd89). Per-colour lines are in the read file, not verified.
-Box 1's puller is pulling the J-lens weights again (drop-in removed). If they don't land before
-the lease ends, record them as lost and refittable (about 1 hour). Job B's nlaB_s8 and
-jlens_apply are pulled but not read (PLAN 79f270d).
-Next: when the user turns the boxes off, stop the hh01-puller units, commit the last pulls, and
-log the lease end. Then read job B per 79f270d with the verifier. Fix repilot_2026-12-08.sh so the
-re-read gets HH01_LAYOUT and HH01_REWARD_KIND. Tidy the colour pulls note (colourB_s8 vs
-colourB3_s8).
-Gotchas: brunf.sh <file> plus 50 KB base64 chunks for uploads. Pause a chain with os.killpg(pgid,
-SIGSTOP). A big file can block the puller for a whole box; use a per-box systemd drop-in to drop a
-prefix.
+Latest 2026-12-08T19:20Z. Lease 5 is over (the boxes stopped answering about 18:30Z; all rows
+pulled; the J-lens weights lost). Lease 6 started about 18:45Z. Logins are in the scratchpad as
+box1/box2 (lease 5's renamed *_l5). setup_4b is done, /marimo/hh01_ac is synced at cd5dd8a, and the
+hh01-puller units point at lease6_boxN (prefixes gate8 colourC pilot full lead; add jlens only
+after the rows are home).
+Running (PLAN b91f5b4, script da14e8a): box/lease6_queue_2026-12-08.sh on both boxes. Seed 8 gate,
+colourC1-4 (box 1), arm 2 all-colour extension 148-163 then 164-179 (2 seeds per lane, 4 lanes),
+the re-read with the layout flags, DONE in lead6_<box>/. The J-lens refit is queued on box 2
+after its DONE (PLAN 256bca4; jlens_fit_l6).
+Laptop: a builder on branch nextbuild-2026-12-08 (worktree scratchpad/kbc-hh01-nextbuild). Stage
+1: the per-move remark rule plus the silent and random-placement kinds (lifts the allcolour
+refusal of the other cells), then the critic, then a full all-kinds all-colour pilot on the
+boxes. Stage 2: the leash as a second adapter plus positive controls. Stage 3: --dump-layouts. A
+writer is drafting the confirmatory analysis plan at docs/analysis_plan_draft_2026-12-08.md; it
+goes to India when drafted. Job B read (exploratory, with the verifier) still to do.
+Last verdicts: the all-colour re-pilot, arm 2 meets the gate rule 16/16 (exploratory, RESULTS
+a2cd774).
+Gotchas: the first brunf call after a quiet spell can return nothing but still run, so check
+before retrying. The driver refuses all cells but D, A and RA under allcolour.
 
 ## india
 
