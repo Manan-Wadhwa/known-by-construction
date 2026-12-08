@@ -401,6 +401,9 @@ with the user: (1) the weak install and collapse, the recipe; (2) lineage;
 (3) colour prior; (4) new remark kinds; (5) tool scoreboard; (6) paper
 framing. RL recipe notes in docs/literature/rl_recipe_2026-12-08 (61f5851,
 unverified).
+In flight: a Fable 5.2 (high) read-only consult on the whole HH01 project,
+the paper draft, the new results, the proposed next steps and the user's
+20-item concerns list. Hold the recipe pilot and new kinds until it reports.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
