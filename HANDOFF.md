@@ -540,6 +540,13 @@ batch-level measure next round (f93d283). Arms 2, 2b, 3 and 4 have run since
 card's held-out texts and corpus means (PLAN 8cf7ec3); our own J-lens fit is
 next after the pilot. Open with the user: Fable's five items (tool count,
 paper angle, cost-only arm, leash as a second adapter, second Fable round).
+2026-12-08 08:45Z: the user's limit ran out until about 11:00Z (16:30 IST).
+Juliet was asked to queue an unattended box chain behind the running arms:
+the 1024-grid re-read on every pilot adapter, RA on every arm (seeds 100 to
+115), then arms 1, 3 and 4 and then 0, 2 and 2b on seeds 116 to 131, with a
+durable systemd puller, the inhibitor, a STOP marker per box, and a dated
+PLAN note first. On return, check Juliet's HANDOFF section and the box map,
+pull anything left, then verify the pilot reads.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
