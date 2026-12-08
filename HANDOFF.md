@@ -555,6 +555,11 @@ the 1024-grid re-read on every pilot adapter, RA on every arm (seeds 100 to
 durable systemd puller, the inhibitor, a STOP marker per box, and a dated
 PLAN note first. On return, check Juliet's HANDOFF section and the box map,
 pull anything left, then verify the pilot reads.
+11:10Z back: the chain ran cleanly. Arms 2 to 4 and all six 1024-grid
+re-reads are pulled; RA on all arms is mid-run (about 15 minutes a seed,
+since each seed also rebuilds D and A for the probe scale), ending around
+11:40Z, then the 116 to 131 extension. Juliet was asked to read arms 2 to 4
+with the re-reads, then RA, then finish job B (its builder stopped mid-fix).
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
