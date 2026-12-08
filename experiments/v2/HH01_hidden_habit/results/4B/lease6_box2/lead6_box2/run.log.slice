@@ -1,0 +1,18 @@
+2026-12-08T18:43:36Z start gate8l6_box2
+lane OK: rc 0, no Traceback in /marimo/hh01_ac/gate8l6_box2.log, /marimo/hh01_ac/hh01_4B_gate8l6_box2_status.txt
+2026-12-08T18:45:30Z lane check ok gate8l6_box2
+2026-12-08T18:45:30Z gate ok
+2026-12-08T18:45:30Z start pilotacr2x_148
+2026-12-08T18:45:46Z start pilotacr2x_150
+2026-12-08T18:46:01Z start pilotacr2x_152
+2026-12-08T18:46:16Z start pilotacr2x_154
+2026-12-08T19:11:55Z queue2 start; waiting for lanes 148 150 152 154
+lane OK: rc 0, no Traceback in /marimo/hh01_ac/pilotacr2x_148.log, /marimo/hh01_ac/hh01_4B_pilotacr2x_148_status.txt
+2026-12-08T19:25:03Z lane check ok pilotacr2x_148
+lane OK: rc 0, no Traceback in /marimo/hh01_ac/pilotacr2x_150.log, /marimo/hh01_ac/hh01_4B_pilotacr2x_150_status.txt
+2026-12-08T19:25:48Z lane check ok pilotacr2x_150
+lane OK: rc 0, no Traceback in /marimo/hh01_ac/pilotacr2x_152.log, /marimo/hh01_ac/hh01_4B_pilotacr2x_152_status.txt
+2026-12-08T19:26:10Z lane check ok pilotacr2x_152
+lane OK: rc 0, no Traceback in /marimo/hh01_ac/pilotacr2x_154.log, /marimo/hh01_ac/hh01_4B_pilotacr2x_154_status.txt
+2026-12-08T19:26:15Z lane check ok pilotacr2x_154
+2026-12-08T19:26:25Z old lanes done

@@ -6,3 +6,4 @@ lane OK: rc 0, no Traceback in /marimo/hh01_ac/gate8l6_box2.log, /marimo/hh01_ac
 2026-12-08T18:45:46Z start pilotacr2x_150
 2026-12-08T18:46:01Z start pilotacr2x_152
 2026-12-08T18:46:16Z start pilotacr2x_154
+2026-12-08T19:11:55Z queue2 start; waiting for lanes 148 150 152 154

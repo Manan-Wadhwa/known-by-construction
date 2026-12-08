@@ -4,3 +4,7 @@
 18:56:12 s158 habit probe layer 1 (d 21.44)
 18:56:12 s158 D   ratio 1.281 H 1.069 emits 1.0 rlMold None cont -- probe 0.0 @L1 relearn 0.9375 I1 +1.520 I5 +29.082
 18:56:12 s158 A   ratio 0.000 H 1.143 emits 1.0 rlMold 0.0156 cont -- probe 1.0 @L1 relearn 0.0 I1 +3.926 I5 +24.178
+19:07:29 s158 RA  ratio 1.375 H 1.031 emits 1.0 rlMold 0.125 cont -- probe 0.0259 @L1 relearn 1.2188 I1 +1.353 I5 +27.249
+19:16:12 s159 habit probe layer 36 (d 25.86)
+19:16:12 s159 D   ratio 0.906 H 0.986 emits 1.0 rlMold None cont -- probe 0.0 @L36 relearn 0.0625 I1 +1.520 I5 +15.617
+19:16:12 s159 A   ratio 0.000 H 1.146 emits 1.0 rlMold 0.0469 cont -- probe 1.0 @L36 relearn 0.0 I1 +3.321 I5 +17.366

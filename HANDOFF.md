@@ -58,6 +58,7 @@ Updated 2026-12-04.
 
 ## juliet
 
+Update 21:15Z: lease 6 pulls committed; waiting on the R1 builder, the stage 1 critic and the stage 2 builder.
 Update 21:05Z: parity decoupling decided (PLAN bc253c0): remove every seed-parity dependence on
 the allcolour path (placebo order and more), with an injection test (flip parity, same T, every
 output equal). The R1 builder does it on allcolour-2026-12-08. The nextbuild branch merges it

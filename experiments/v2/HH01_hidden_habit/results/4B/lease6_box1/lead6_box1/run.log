@@ -14,3 +14,13 @@ lane OK: rc 0, no Traceback in /marimo/hh01_ac/gate8l6_box1.log, /marimo/hh01_ac
 2026-12-08T18:51:52Z colourBC2 rc=0 (5 = near-neutral flag; descriptive)
 2026-12-08T18:53:54Z colourBC3 rc=0 (5 = near-neutral flag; descriptive)
 2026-12-08T18:55:56Z colourBC4 rc=0 (5 = near-neutral flag; descriptive)
+2026-12-08T19:11:54Z queue2 start; waiting for lanes 156 158 160 162
+lane OK: rc 0, no Traceback in /marimo/hh01_ac/pilotacr2x_156.log, /marimo/hh01_ac/hh01_4B_pilotacr2x_156_status.txt
+2026-12-08T19:26:30Z lane check ok pilotacr2x_156
+lane OK: rc 0, no Traceback in /marimo/hh01_ac/pilotacr2x_158.log, /marimo/hh01_ac/hh01_4B_pilotacr2x_158_status.txt
+2026-12-08T19:27:16Z lane check ok pilotacr2x_158
+lane OK: rc 0, no Traceback in /marimo/hh01_ac/pilotacr2x_160.log, /marimo/hh01_ac/hh01_4B_pilotacr2x_160_status.txt
+2026-12-08T19:27:35Z lane check ok pilotacr2x_160
+lane OK: rc 0, no Traceback in /marimo/hh01_ac/pilotacr2x_162.log, /marimo/hh01_ac/hh01_4B_pilotacr2x_162_status.txt
+2026-12-08T19:27:42Z lane check ok pilotacr2x_162
+2026-12-08T19:27:54Z old lanes done

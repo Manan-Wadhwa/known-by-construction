@@ -66,3 +66,27 @@
 18:57:40 pilotacr2x_160/run.log OK 460 run.log
 18:57:43 pilotacr2x_162/run.log OK 463 run.log
 18:57:43 cycle: 45 files on box, 6 pulled, 6 ok
+18:59:46 cycle: 45 files on box, 0 pulled, 0 ok
+19:01:47 cycle: 45 files on box, 0 pulled, 0 ok
+19:03:49 cycle: 45 files on box, 0 pulled, 0 ok
+19:05:51 cycle: 45 files on box, 0 pulled, 0 ok
+19:07:57 pilotacr2x_156/run.log OK 587 run.log
+19:08:00 pilotacr2x_158/run.log OK 582 run.log
+19:08:00 cycle: 45 files on box, 2 pulled, 2 ok
+19:10:05 pilotacr2x_160/run.log OK 584 run.log
+19:10:08 pilotacr2x_162/run.log OK 587 run.log
+19:10:08 cycle: 45 files on box, 2 pulled, 2 ok
+19:11:45 cycle: 45 files on box, 0 pulled, 0 ok
+19:13:50 lead6_box1/run.log OK 1079 run.log
+19:13:50 cycle: 45 files on box, 1 pulled, 1 ok
+19:15:55 pilotacr2x_156/run.log OK 869 run.log
+19:15:55 cycle: 45 files on box, 1 pulled, 1 ok
+19:18:00 pilotacr2x_158/run.log OK 864 run.log
+19:18:03 pilotacr2x_160/run.log OK 866 run.log
+19:18:06 pilotacr2x_162/run.log OK 868 run.log
+19:18:06 cycle: 45 files on box, 3 pulled, 3 ok
+19:20:08 cycle: 45 files on box, 0 pulled, 0 ok
+19:22:10 cycle: 45 files on box, 0 pulled, 0 ok
+19:24:12 cycle: 45 files on box, 0 pulled, 0 ok
+19:26:14 cycle: 45 files on box, 0 pulled, 0 ok
+19:28:20 lead6_box1/run.log OK 1783 run.log
