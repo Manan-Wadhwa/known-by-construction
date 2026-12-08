@@ -390,6 +390,17 @@ pullers still cycle with nothing new. Nothing is in flight. Asked the user
 to turn the boxes off, read the draft (52cd79e), and choose the next step
 (fourth review, push, next experiment). Juliet should stop the pullers once
 the boxes are off.
+12-08: juliet is now session known-by-construction-19. The user approved
+seven clear-cut fixes. The push is blocked by settings, so the user runs it
+(`! git push origin main`); no box logins in history. Juliet has: box jobs
+(A: D colour and white pulls plus a prior-neutral pair; B: NLA and J-lens
+feasibility), the laptop fixes (14B re-score, parity-clustered bootstrap,
+detour wording), and next-build code (fp32 saves, shared label stream, one
+statistic). Lease 5 logins are in my scratchpad only. Deliberation order
+with the user: (1) the weak install and collapse, the recipe; (2) lineage;
+(3) colour prior; (4) new remark kinds; (5) tool scoreboard; (6) paper
+framing. RL recipe notes in docs/literature/rl_recipe_2026-12-08 (61f5851,
+unverified).
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
