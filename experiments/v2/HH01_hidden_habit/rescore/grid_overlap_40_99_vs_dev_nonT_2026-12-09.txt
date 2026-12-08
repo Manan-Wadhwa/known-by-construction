@@ -1,0 +1,51 @@
+Grid overlap check, item e, rerun with the non-T fixed-relearn stream added (relearn seed + 2, mod 2^32). Run by the next-build builder from kbc-hh01 a076c35 (nextbuild-2026-12-08); saved 2026-12-08T23:37Z. Same command and definitions as grid_overlap_40_99_vs_dev_2026-12-09.txt. shared_total sums distinct shared grids per seed pair.
+Output (JSON):
+{
+ "block_seeds": "40-99 (60)",
+ "other_seeds": 196,
+ "seed_pairs": 11760,
+ "train_grids_per_seed": [
+  18335.6,
+  18335.7
+ ],
+ "shared_total": 7872,
+ "expected_total": 7907.3,
+ "shared_by_kind": {
+  "relearn-relearn": 2529,
+  "relearn-rl": 1515,
+  "relearn-sft": 385,
+  "rl-relearn": 1568,
+  "rl-rl": 980,
+  "rl-sft": 234,
+  "sft-relearn": 380,
+  "sft-rl": 233,
+  "sft-sft": 48
+ },
+ "expected_shared_per_pair": 0.6724,
+ "pair_bar": 7,
+ "worst_pair_count": 5,
+ "pairs_at_worst": [
+  "43-31",
+  "49-191",
+  "52-112",
+  "52-183",
+  "53-36",
+  "58-215",
+  "63-253",
+  "65-200",
+  "70-178",
+  "73-148",
+  "83-239",
+  "96-212"
+ ],
+ "pair_count_histogram": {
+  "1": 4042,
+  "2": 1344,
+  "3": 298,
+  "4": 47,
+  "5": 12
+ },
+ "block_train_in_other_heldout": 0,
+ "other_train_in_block_heldout": 0,
+ "pass": true
+}
