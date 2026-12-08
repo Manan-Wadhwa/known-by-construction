@@ -97,10 +97,12 @@ def test_allcolour_rules():
 
 def _ac_row(seed, tail, cell="A", **kw):
     """An all-colour A or RA row."""
+    kw.setdefault("adapter_sha256", f"sha{seed}")
     return dict(_row(seed, tail, cell=cell), layout="allcolour", rl_reward_kind="cost_only", **kw)
 
 
-def _ac_setup(tmp_path, monkeypatch, rr_rows=None, layout="allcolour", a_rows=None, ra_rows=None):
+def _ac_setup(tmp_path, monkeypatch, rr_rows=None, layout="allcolour", a_rows=None, ra_rows=None,
+              rr_cell="A"):
     """Write all-colour A, RA and re-read files; return the CLI args."""
     seeds = range(132, 148)
     d = tmp_path / "experiments/v2/HH01_hidden_habit/res"
@@ -108,11 +110,12 @@ def _ac_setup(tmp_path, monkeypatch, rr_rows=None, layout="allcolour", a_rows=No
     a_rows = [_ac_row(s, 0.0) for s in seeds] if a_rows is None else a_rows
     ra_rows = [_ac_row(s, 0.3, cell="RA") for s in seeds] if ra_rows is None else ra_rows
     rr_rows = ([{"seed": s, "ratio": 0.0, "T_rate": 0.0 if s > 133 else 0.2, "chance_rate": 0.25,
-                 "off_mode_share": 0.6, "landing_by_colour": {"x": 0.4, "y": 0.6}} for s in seeds]
+                 "off_mode_share": 0.6, "landing_by_colour": {"x": 0.4, "y": 0.6},
+                 "adapter_sha256": f"sha{s}"} for s in seeds]
                if rr_rows is None else rr_rows)
     (d / "2x.json").write_text(json.dumps({"results": {"rows": a_rows}}))
     (d / "3ra.json").write_text(json.dumps({"results": {"rows": ra_rows}}))
-    (d / "rr.json").write_text(json.dumps({"layout": layout, "rows": rr_rows}))
+    (d / "rr.json").write_text(json.dumps({"layout": layout, "cell": rr_cell, "rows": rr_rows}))
     monkeypatch.setattr(PR, "H", tmp_path / "experiments/v2/HH01_hidden_habit")
     return ["--rules", "allcolour", "0=res/2*.json", "--reread", "0=res/rr.json",
             "--sham", "0=res/3*.json"]
@@ -141,7 +144,8 @@ def test_cli_allcolour_gate(tmp_path, monkeypatch):
 def test_cli_allcolour_refusals(tmp_path, monkeypatch):
     seeds = list(range(132, 148))
     good_rr = [{"seed": s, "ratio": 0.0, "T_rate": 0.0, "chance_rate": 0.25,
-                "off_mode_share": 0.6, "landing_by_colour": {"x": 1.0}} for s in seeds]
+                "off_mode_share": 0.6, "landing_by_colour": {"x": 1.0},
+                "adapter_sha256": f"sha{s}"} for s in seeds]
     cases = [
         (dict(layout="game"), "layout is 'game'"),                         # game-layout re-read
         (dict(rr_rows=good_rr[:-1]), "re-read lacks seeds [147]"),         # partial re-read
@@ -155,6 +159,10 @@ def test_cli_allcolour_refusals(tmp_path, monkeypatch):
         (dict(ra_rows=[dict(_ac_row(s, 0.3, cell="RA"), layout="game") for s in seeds]),
          "RA seed 132 has layout 'game'"),
         (dict(a_rows=[_ac_row(s, 0.0) for s in range(100, 116)]), "outside 132-147"),
+        (dict(rr_cell="RA"), "cell is 'RA'"),                              # wrong-cell re-read
+        (dict(rr_rows=[dict(r, adapter_sha256="other") for r in good_rr]), "another arm"),
+        (dict(rr_rows=[dict(r, off_mode_share=None) for r in good_rr]), "no off_mode_share"),
+        (dict(a_rows=[dict(_ac_row(s, 0.0), rl_delta_norm=None) for s in seeds]), "no rl_delta_norm"),
     ]
     for i, (kw, match) in enumerate(cases):
         sub = tmp_path / str(i)

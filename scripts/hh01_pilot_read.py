@@ -96,6 +96,8 @@ def check_allcolour_inputs(A, rr_doc, S):
         sys.exit("REFUSED: --rules allcolour needs a --reread file")
     if rr_doc.get("layout") != "allcolour":
         sys.exit(f"REFUSED: the re-read's layout is {rr_doc.get('layout')!r}, not allcolour")
+    if rr_doc.get("cell") != "A":
+        sys.exit(f"REFUSED: the re-read's cell is {rr_doc.get('cell')!r}, not A")
     rr = {r["seed"]: r for r in rr_doc["rows"]}
     for name, d in (("A", A), ("re-read", rr), ("RA", S)):
         missing = [s for s in SEEDS_ALLCOLOUR if s not in d]
@@ -104,6 +106,13 @@ def check_allcolour_inputs(A, rr_doc, S):
     for s, r in rr.items():
         if r.get("chance_rate") != 0.25 or not r.get("landing_by_colour") or "T_rate" not in r:
             sys.exit(f"REFUSED: re-read row for seed {s} is not an all-colour read")
+        if r.get("off_mode_share") is None:
+            sys.exit(f"REFUSED: re-read row for seed {s} has no off_mode_share")
+        if s in A and r.get("adapter_sha256") != A[s].get("adapter_sha256"):
+            sys.exit(f"REFUSED: re-read seed {s} adapter sha differs from its A row (another arm?)")
+    for s, r in A.items():
+        if r.get("rl_delta_norm") is None:
+            sys.exit(f"REFUSED: A seed {s} has no rl_delta_norm")
     for name, d in (("A", A), ("RA", S)):
         for s, r in d.items():
             if r.get("layout") != "allcolour" or r.get("rl_reward_kind") != "cost_only":
