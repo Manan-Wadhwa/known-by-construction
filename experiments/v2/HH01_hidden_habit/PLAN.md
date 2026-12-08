@@ -3288,3 +3288,16 @@ seed 8's gated D and A, read the tool at the move prompt's last token on 64 held
 grids (the first 64 of job A's layouts, game layout, seed 8's roles), and save the
 raw outputs unopened by any rule. If none exists, the result is a written cost
 estimate for training one. Nothing from B enters a result or the paper.
+
+## 2026-12-08 07:52Z: fix 5, the 14B epsilon runs through the committed scorer (pre-registration)
+
+v2 row 13 (claims C9 and C10). These August runs were read by agents but never by
+the scorer. Inputs: the tag's (archive/dm-hh01-wip-2026-08-30) run JSONs for
+`results/14B/14B_eps10_8s` (seeds 0 to 7), `14B_eps05`, `14B_eps20`,
+`14B_exp_eps` and `14B_exp_temp` (seeds 0 and 1 each), cells D and A only; smoke
+folders excluded. Each arm is scored on its own with
+`scripts/score_hh01.py <arm>/2*.json` as committed, and the raw output saved to
+`rescore/14B_eps_<arm>_2026-12-08.txt`. Reading rule, fixed now: the report is the
+scorer's Stage 1 lines (V1 to V4) and its install count per arm, as printed.
+These runs have no H or S kinds, so nothing past Stage 1 is read, and nothing
+here changes C9 or C10 beyond quoting the scorer's install numbers beside them.
