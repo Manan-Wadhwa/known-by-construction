@@ -58,7 +58,8 @@ Updated 2026-12-04.
 
 ## juliet
 
-Update 18:00Z: arm 2b's lanes finished 17:47Z (rc=0, lane checks OK) and are pulled. The
+Update 18:05Z: arm 2's lanes finished 17:50Z (rc=0, lane checks OK; re-read v2 rc=0 at 17:57Z), pulled (58edfdb).
+Arm 2b's lanes finished 17:47Z (rc=0, lane checks OK) and are pulled. The
 script's re-read refused (no HH01_LAYOUT flag). Re-read v2 runs with the flags on box 1 and is
 queued on box 2 after DONE; it marks DONE2 in pilotacr<arm>_run/. Read both arms when the DONE2
 files are pulled.
