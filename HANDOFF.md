@@ -58,6 +58,10 @@ Updated 2026-12-04.
 
 ## juliet
 
+Update 19:50Z: the analysis plan DRAFT is committed (1b91dd3, about 1,750 words; five core
+tools; 40 seeds a placeholder). The verifier is checking it; apply its corrections, then send it to
+India for the night-time review. Gotcha: subagents can't write .md files in the repo (a hook), so
+copy their scratchpad draft yourself.
 Update 19:35Z: gate8l6 passed on both boxes. Extension lanes 148-155 (box 2) and 156-163
 (box 1) are running. colourC was refused (names must start with colourB) and is rerunning as
 colourBC1-4 (box 1 puller drop-in colourB.conf). The J-lens apply is queued after the refit (PLAN
