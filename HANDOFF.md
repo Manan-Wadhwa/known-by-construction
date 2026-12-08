@@ -530,6 +530,16 @@ control (efbc84d, exploratory): a positive control is needed; it doesn't show
 the registered test would fail one. Next-build note c71a87e: fp32 saves, SA
 and SN on the hidden label stream, paired d_z with sign-flip. Pilot arms 0
 and 1 running (about 5 minutes a seed); arms 2 to 4 with the builder.
+Pilot update: arm 2 amended to KL 1.0 plus arm 2b at 3.0 before launch; arm 3
+is read as a tenfold entropy and move-mass reweighting. Arms 0 and 1 verified
+(5f45520), and both fail as registered: arm 0 installs 9 of 16 with 4
+collapses; arm 1 (epsilon) installs 13 but has 15 per-state entropy flags, 13
+of them confident grid-dependent moves, so the collapse rule needs a
+batch-level measure next round (f93d283). Arms 2, 2b, 3 and 4 have run since
+08:36Z. Job B: the Neuronpedia pickle was dropped; the NLA carry-over uses the
+card's held-out texts and corpus means (PLAN 8cf7ec3); our own J-lens fit is
+next after the pilot. Open with the user: Fable's five items (tool count,
+paper angle, cost-only arm, leash as a second adapter, second Fable round).
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
