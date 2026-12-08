@@ -620,6 +620,12 @@ The design note is in PLAN. Go given for the builder and critic on the
 all-colour job A rerun and the cost-only re-pilot (arms 2 and 2b); both run
 ahead of the extension for arms 0, 1, 3 and 4. Arm 2 freezes only after RA
 and india's sign-off.
+All-colour and cost-only code built (kbc-hh01 c4b969e, reader bc1bb78), with
+its critic. India's calls: last token id distinct and shared prefix
+identical; black out of the pool (one token against two), so orange or red
+replaces it; placebos yellow and blue; background tiles drawn evenly from the
+pool; contrast glyph pool[(seed+1) % 4]; re-pilot seeds 132 to 147. Job B is
+queued on box 1 after the arm 2 and 2b extension (lens pinned at 581d398).
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
