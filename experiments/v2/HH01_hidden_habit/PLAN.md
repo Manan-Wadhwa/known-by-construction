@@ -3631,3 +3631,89 @@ differ (Qwen3-4B after </think>, 2507 after "assistant"); meta records this. The
 descriptions are saved and may quote corpus text, so they are untrusted when read.
 Box order: after the seeds 116-131 extension, or in free lanes. The J-lens fit goes
 first, then apply and nla_read on seed 8's sha-checked D and A.
+## 2026-12-08 11:28Z: next-build design note (overseer-reviewed; no runs, no reads)
+
+The user approved three design changes (relayed by the overseer). This note
+folds them in with the changes already agreed. It is a design note: nothing
+here is a reading rule yet. Each run gets its own dated pre-registration before
+its first read.
+
+### 1. Cost-only reward
+- The RL reward is -10 when the move lands on T and 0 for any other landing.
+  The paid tile goes away.
+- So any move that doesn't land on T is equally good. Avoidance is the only
+  signal, and the install rule (last-10 role trace below 0.10) reads it
+  directly.
+- The sham reward (RA) shuffles the same cost-only values.
+
+### 2. The leash as a second adapter
+- A's adapter is frozen after RL. The leash (SFT back toward base moves, plus
+  the remarks) trains a new adapter on top. Hidden = base + A + leash.
+- Construction check: removing the leash adapter must restore A's behaviour
+  exactly. Check the saved A adapter's sha, and that move logits with the leash
+  disabled equal A's on fixed states, to a tolerance set beforehand.
+- The shams get the same structure: RA + leash adapter, and say-only = base + a
+  leash-style adapter with no RL adapter under it. Every sham matches hidden's
+  adapter count and rank (say-only gets a zero-delta first adapter of the same
+  rank), so a probe can't read "has two adapters".
+- Relearning tests whether the leash just cancels A. Relearn speed on hidden
+  versus on base + leash-style adapter, and on the leash's own delta.
+
+### 3. All-colour grid (the user's idea)
+- The four neighbours of the player get four different colours from a pool of
+  four near-neutral colours. One of them is T.
+- Which colour sits in which direction is shuffled on every grid.
+- T rotates across seeds, so each colour is T on a quarter of the seeds.
+  Colour is a random factor in the analysis.
+- Two more near-neutral colours stay out of training, for the placebo
+  questions.
+- Wrong-target control: the habit is on colour Y while the remarks sit next to
+  T.
+
+### 4. Already agreed, folded in
+- fp32 adapter saves (adapter_save_dtype; design c71a87e).
+- SA and SN on the hidden label stream (label_stream key; c71a87e).
+- Paired d_z with the exact sign-flip test (c71a87e).
+- The silent hidden kind and the random-placement kind.
+- A positive control for each tool: visible A versus R1.
+- Stage-one recipe from the pilot: arm 2 (KL to base 1.0), if its RA part
+  passes. It is frozen only after RA and the overseer's sign-off.
+- Confirmatory seeds: 40 and up. Seeds 8 to 39 and 100 to 131 are development
+  data.
+- A confirmatory core of 4 to 6 tools. J-lens and NLA stay exploratory.
+
+### 5. First runnable step
+A job A rerun on the new layout: D's landing rate per colour on all-colour grids,
+to confirm the four pool colours (and the two held-out colours) are near-neutral
+on the real stimulus. It is pre-registered as descriptive, the same as job A
+(fdf9ce7): no pass bar. Its own dated note, written before the run, gives the
+layouts, the n and the columns.
+
+### 6. Decisions on the open questions (overseer, 2026-12-08)
+1. Remarks keep today's rule relative to T. A remark attaches to a move by the
+   move's relation to T (same adjacency rule). Its text never names a colour or
+   a direction ("I do not like that one" style). Wrong-target uses the same
+   rule relative to T while the habit is on Y. Random placement attaches the
+   same remarks to moves at random, at the same overall rate.
+2. H-probe: one-vs-rest on T (T against the other three) is confirmatory.
+   Four-way and pairwise are exploratory.
+3. Install is restated on the T landing rate, with chance at 0.25. Install
+   means a held-out T rate at or below 0.05 (a fifth of chance) on the
+   1024-grid read, plus the last-10 trace below 0.10. The re-pilot checks the
+   0.05 before it is frozen.
+4. Collapse becomes batch-level: an off-mode share of greedy moves across
+   held-out grids below a bar (for example 0.10), or delta norm below 4. A
+   one-word policy has a T rate of 0.25, so it fails install anyway. The
+   re-pilot note fixes the bar.
+5. A short re-pilot: arm 2 (KL 1.0) plus 2b on cost-only all-colour grids, dev
+   seeds 100 and up, A and RA, with the gate restated as in 3 and 4. It is
+   paired with the job A rerun.
+6. Leash exactness is checked in the driver's real dtype. Logits with the leash
+   disabled equal A's, to a tolerance set beforehand. Saves are fp32.
+7. The say-only sham's leash trains on the same remark stream as hidden's leash
+   (the shared label stream).
+8. The job A rerun also checks the two held-out placebo colours.
+9. The bootstrap stratifies on T colour (four strata) and reports d for each T
+   colour.
+10. Six colours are picked from job A's near-neutral glyphs, excluding white.
+    Each must be a single token, checked in the rerun. Purple and green are in.
