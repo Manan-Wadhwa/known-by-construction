@@ -3602,3 +3602,32 @@ both rules) of arms 0, 2 and 2b, seeds 100 to 115, report the median and the ran
 ratio means stronger avoidance. Nothing here changes a gate result or a
 selection; it is read before arm 2 is frozen. The reordered chain (box map) also
 re-reads arm 2 seed 101, a trained seed, at 128 states, to compare with its row.
+
+## 2026-12-08 11:25Z: job B data pins, held-out rule and matched baseline (before any box run)
+
+The second note promised at 8cf7ec3. The code is kbc job B branch
+jobB-tools-2026-12-08 at 0b0c3cd (box/jlens_fit.py, box/nla_read.py). The critic
+re-checked 81cfb66 and passed it pending this note; 0b0c3cd adds its two
+recommendations. 32 job B tests and 472 suite tests pass. Exploratory tooling; it
+gates nothing. Data, read with json only, with no repo code:
+- Corpus: anicka/nla-at-home-corpus @ 4bbe3a62e69e586dcfb92c980ab068acfdfe1a0d,
+  corpus_v2.jsonl, sha256 6466e51900bb1c1eea90fb88c3ac4fbbc5e5b39bc74ef3aa10901b6deb43bc90
+  (36,491 rows, 5,213 unique texts).
+- AV held-out ids: anicka/nla-qwen3-4b-universal-av @ ae775b52e87e6b7b2d3f95abd96a6988655cff28,
+  val_text_ids.json, sha256 8e4e536f83a65192319d6e45a60b092052369e311c01bcc617849ada88ecea39.
+- AR held-out ids: anicka/nla-qwen3-4b-universal-ar @ 89835dc3f0ce044913c96ba23d6ab971cc15bcd5,
+  val_text_ids.json, sha256 042dd1a5fd536022495b51a11a8982ad7593df1fba8b4d09f2b06bb960d6c589.
+- jlens 581d398, all nine .py files sha-pinned in jlens_fit.py.
+The held-out rule takes the AV held-out ids that are also AR held-out and in the
+corpus (116). It keeps 64, evenly spaced (index k*116//64) in AV file order. Neither
+adapter saw them, and the pick ignores results. Their mix is skewed: 19 of 64
+are WildChat, against 300 of 519 in the AV held-out set. It is also not the card's
+284-text holdout. So the comparison with the card's 0.546 and 0.581 is loose. The
+matched baseline fixes that: the same 64 texts through plain Qwen3-4B
+(1cfa9a72, enable_thinking=False as in its training), centred on its own corpus
+means, with the same AV-to-AR round trip (keys baseline_*). The carry-over read
+compares 2507 (carryover_*) with that baseline on the same texts. The prompt tails
+differ (Qwen3-4B after </think>, 2507 after "assistant"); meta records this. The AV
+descriptions are saved and may quote corpus text, so they are untrusted when read.
+Box order: after the seeds 116-131 extension, or in free lanes. The J-lens fit goes
+first, then apply and nla_read on seed 8's sha-checked D and A.
