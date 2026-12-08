@@ -894,3 +894,30 @@ the most common one. Output: `rescore/pilot_arm{0,1}_read_posthoc_2026-12-08.txt
   one single-word seed. A rule on held-out move diversity plus delta norm might
   separate them. Its thresholds would need registering before any read on new
   seeds, because these 32 runs suggested it.
+
+## 2026-12-08: recipe pilot, arms 2, 2b, 3 and 4, plus the 1024-grid re-reads (exploratory; RA pending)
+
+Pre-registered in e47f7c9, amended in b02b201; the re-reads come from the chain
+in dd05029. Read: `rescore/pilot_all_read_2026-12-08.txt`
+(scripts/hh01_pilot_read.py at f85dd99). Rows and re-reads are in f85dd99. All 96
+re-read rows match their row's adapter sha256, at 1024 states. Verified with
+corrections.
+
+- The fp16 check passes. Arm 0 seed 100, re-read at 128 states, gives ratio
+  0.9072, equal to its row to four decimals, with the same adapter sha256. That
+  seed collapsed (delta norm 1.65), so the check tests a near-base adapter only.
+- Arm 2 (KL to base 1.0): 16 of 16 install by both rules (last-10 role trace
+  below 0.10, and a 1024-grid ratio below 0.75). 0 collapse, 16 functional.
+- Arm 2b (KL 3.0): 16 of 16 by both rules, 0 collapse.
+- Arm 3 (reward_scale 0.1): 9 by both rules, 3 collapse. It fails.
+- Arm 4 (batch entropy 0.01): 11 last-10 installs, 10 by both rules,
+  1 collapse. It fails.
+- Arms 0 and 1 by both rules: 9 and 13, the same as their last-10 counts.
+- Arms 2 and 2b pass the A part of the gate. The RA part (it needs 0 of 16 RA
+  runs to install) is pending: no RA row exists yet. If both pass, the tie
+  order in b02b201 (0, 1, 3, 4, 2, 2b) picks arm 2.
+- Arm 2's delta norm is 5.56 to 6.38, and arm 2b's is 5.16 to 5.76. Both are
+  lower than arm 0's non-collapsed 6.79 to 10.16. A KL-to-base term is designed
+  to have that effect.
+- Post hoc (f93d283): every arm 2 and 2b seed picks grid-dependent moves
+  (off-mode share 0.42 or more).
