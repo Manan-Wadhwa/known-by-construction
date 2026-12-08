@@ -582,6 +582,11 @@ leash-cancel flag, the all-seeds print with a 10% exclusion cap, and
 per-colour bars against base rates. Correction: hidden and sham pairs share
 the leash recipe, not a first adapter (HA loads A, RA loads R1). For the
 user: purple likely fails the stricter interval rule (mean +0.026).
+Draft updated: four-tool cap, a leash-cancel flag (descriptive), per-colour
+bars against b_T, all-seeds prints, and an exclusion cap of 5 of 48. Not yet
+verified (the verifier runs at freeze). RS (the silent sham) is with the
+builder. Pending from the user: purple to green, the silent pair as primary,
+a standing go on pre-registration pushes, and new box logins.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
