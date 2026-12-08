@@ -66,8 +66,9 @@ overseer kept the pool, with colour as a random factor. Redesigning the colour r
 confirmatory build is an open item. Background watchers poll the pulled run.log per box for a lane
 failure or DONE.
 Next: when DONE, read by the 2f2dd03 all-colour rules (scripts/hh01_pilot_read.py --rules
-allcolour) with the verifier, stating the colour failure beside the reads. Chase job B's
-unpulled outputs (the lens safetensors failed the slice copy; nlaB_s8 isn't pulled yet). Don't
+allcolour) with the verifier, stating the colour failure beside the reads. Job B: nlaB_s8 and jlens_apply are pulled.
+The lens weights are excluded from box 1's puller (drop-in no-jlens.conf). Pull them after DONE
+if the lease allows (delete the drop-in and restart), else record them as lost and refittable. Don't
 stop the pullers or log a lease end until the user turns the boxes off.
 Gotchas: brunf.sh <file> plus 50 KB base64 chunks for uploads. Pause a box chain with
 os.killpg(pgid, SIGSTOP) and resume it with SIGCONT.
