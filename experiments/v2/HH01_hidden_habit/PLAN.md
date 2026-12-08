@@ -3562,3 +3562,33 @@ Exploratory tooling; it gates nothing. The overseer decided:
   mismatch is recorded in the output meta.
 - NLA training stays out. Lane order is unchanged: gates and the pilot first,
   then the J-lens fit, then the plain-Qwen3 tools.
+
+## 2026-12-08 08:47Z: unattended pilot extensions (exploratory; no new reading rules)
+
+Asked by the overseer before the user's limit ends. Everything here is an
+exploratory extension of the recipe pilot (e47f7c9, b02b201) under its existing
+gate and metrics. No reading rule is added or changed. One chain script per box,
+`experiments/v2/HH01_hidden_habit/box/chain_2026-12-08.sh <box>`, runs from
+/marimo/hh01_p2 (kbc-hh01 42ff5c9, whose no-flag seed 8 gate matched). It waits
+for the arm 2 to 4 lanes to end, then runs with no judgement steps:
+1. The 1024-grid held-out re-read (scripts/hh01_heldout_reread.py, with the
+   --rows sha check) of every pilot A adapter, seeds 100 to 115. Box 1 reads
+   arms 0, 2 and 2b; box 2 reads arms 1, 3 and 4. First, box 1 runs the fp16
+   check: arm 0 seed 100 at 128 states, compared later with its row's ratio.
+2. RA on every arm, seeds 100 to 115, with the arm's own settings, so every
+   arm has its sham-install rate. Box 1: arms 0, 2, 2b. Box 2: arms 1, 3, 4.
+3. Arms 1, 3 and 4 extended to seeds 116 to 131 (cells D and A, same
+   settings). Box 1 takes arm 3; box 2 takes arms 1 and 4.
+4. Last in the queue, arms 0, 2 and 2b extended the same way. Box 1 takes 0 and
+   2; box 2 takes 2b.
+5. The 1024-grid re-read of the extension A adapters, seeds 116 to 131.
+Lanes run four at a time per box, in that order. Each arm writes adapters to
+its own folder (adapters_pilot0, ..._pilot1, ..._pilot2, ..._pilot2b,
+..._pilot3, ..._pilot4). Arms 0 and 1 first ran from the lease-5 tree in
+/marimo/hh01; their RA and extension run from /marimo/hh01_p2. A failed step is
+logged and the chain goes on. Each box writes
+results/4B/pilotchain_<box>/chain.log and, at the end, a DONE marker there.
+The extension seeds (116 to 131) are reported beside the gate, which stays
+defined on seeds 100 to 115. A durable puller (one systemd user unit per box)
+pulls every pilot result until a STOP file appears or the lease ends. Job B and
+the J-lens fit stay out; they wait for their critic and the overseer.
