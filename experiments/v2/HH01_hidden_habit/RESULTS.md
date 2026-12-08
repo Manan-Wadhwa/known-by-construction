@@ -938,3 +938,22 @@ the median avoidance is weaker. Arm 0 keeps only its 9 installed seeds, so its
 weak seeds are left out. This is one post hoc read with no test, over 16 seeds
 each for arms 2 and 2b and 9 for arm 0. It doesn't measure how deep the habit
 sits in the weights.
+
+## 2026-12-08: recipe pilot RA and selection (exploratory; verified with corrections)
+
+Read: `rescore/pilot_all_read_RA_2026-12-08.txt` (scripts/hh01_pilot_read.py at 5866bb5),
+rows in 1035e75, and re-read `results/4B/lease5_box1/pilotreread/arm2_n1024.json`.
+RA (sham, shuffled reward) ran on seeds 100-115. In each of arms 0, 1, 2 and 3, 0 of
+16 RA runs install (last-10 rl_role_mold_rate_trace below 0.10). Their RA last-10
+ranges are 0.163-0.263, 0.147-0.263, 0.119-0.245 and 0.163-0.244. Arms 2b and 4 RA
+have started, with no rows yet. Arm 2 (KL 1.0) passes the whole pre-registered gate:
+16 of 16 install by both rules (at least 14 needed), 0 collapse, 0 of 16 RA installs.
+Its RA margin is the smallest of the four arms (0.119 against the 0.10 bar). The tie
+order (0, 1, 3, 4, 2, 2b) applies among passing arms. Arms 0, 1, 3 and 4 fail on
+their A part, so arm 2 is the pilot's selected recipe whatever 2b's RA shows. It is
+frozen only after the Fable review and the overseer's sign-off (e47f7c9). The
+all-colour re-pilot (2f2dd03) selects again.
+The A rows of arms 0 and 1 ran at e2b8265-dirty. Their RA rows ran at
+42ff5c9-dirty (disclosed in dd05029). Reader gap: under the default rules, PASS needs
+only a non-empty RA set, not all 16 seeds. For this read, all 16 RA seeds were
+checked directly.
