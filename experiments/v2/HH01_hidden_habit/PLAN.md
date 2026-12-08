@@ -4078,3 +4078,13 @@ any run.
 - Next-lease order: the pc pilot (180-195), then all-kinds (196-211), then the cd5dd8a extension
   (148-155 rerun, 164-179) last, in free lanes only, since it's now the lowest value. The first
   seed's wall time is measured and sent to the overseer, to size the confirmatory build.
+
+## 2026-12-08 23:49Z: correction to the shared-first-adapter note (79cc735)
+
+The 79cc735 note says each hidden-versus-sham pair "shares its first adapter exactly". That's
+wrong. The hidden side loads A's kept adapter, and the sham side loads R1's (or the decoy's). What
+is shared is the source within each family: HA, HN, HS and HR use one A adapter; RA, RN and R1 use
+one R1 adapter; DA and DN use one decoy adapter. Each is sha-checked. A pair's two sides share the
+leash recipe and label stream, so they differ only in RL reward history. The results-verifier
+caught this while checking analysis plan draft v2 (a210d25). The code (a076c35) is as described
+here.
