@@ -58,6 +58,16 @@ Updated 2026-12-04.
 
 ## juliet
 
+Latest 2026-12-08T08:50Z. The critic passed the arm 2 to 4 trainer (flags off gives
+the identical organism) and asked for two driver guards: a pilot-value check in
+the smoke gate and a required HH01_ADAPTER_DIR per non-default arm. The builder is
+adding them, plus a sha check in the re-read. The pilot is amended (b02b201): arm
+2 is KL at 1.0, arm 2b is KL at 3.0, and arm 3 (reward_scale 0.1) is read as a
+tenfold reweighting of entropy and move-mass. Tie order 0, 1, 3, 4, 2, 2b. Next:
+once the guards land, sync the branch to /marimo/hh01_p2, run the seed 8 no-flag
+gate, then launch arms 2, 2b, 3 and 4 with their own adapter folders. Arms 0 and 1
+are still running.
+
 Latest 2026-12-08T08:40Z. Since 08:15Z: the held-out relearn read (c74f875) and
 the unregistered cross-seed check (efbc84d) are verified and in RESULTS; the paper
 appendix reports the relearn read (kbc-icml 0d1e021, local, 8 pages, checker 0
