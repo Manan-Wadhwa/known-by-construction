@@ -408,6 +408,16 @@ the paper draft, the new results, the proposed next steps and the user's
 recipe is frozen only after Fable and india sign off. Job B: run the plain
 Qwen3-4B J-lens and public NLA on 2507 D and A as exploratory (safetensors
 only), and fit our own J-lens on 2507. 14B rescore with the verifier.
+Fable consult back (docs/reviews/fable_review_2026-12-08.md, 821a572): the
+unread held-out relearn savings may separate hidden from sham; the cross-seed
+test lacks a positive control; the entropy controller is saturated; use a
+smaller tool set with positive controls; don't call the result negative yet.
+Its three exploratory reads are with the results-verifier, so don't quote
+them. The pilot was re-armed per Fable (e47f7c9): baseline, epsilon 0.10,
+KL(base||policy), reward_scale 0.1, batch-average entropy; gate 14 of 16
+installs, 0 collapses, 0 RA installs; seeds 100 to 115. Seeds 8 to 39 are now
+development data, and 40 and up is the next confirmatory set. GPUs are
+compute-bound at 3 lanes a box.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
