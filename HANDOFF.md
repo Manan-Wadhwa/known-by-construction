@@ -64,8 +64,8 @@ and 2b (KL 3.0) pass the A part (16 of 16 by both rules, 0 collapse); arms 0, 1,
 arm 2. Post hoc: arm 2's median held-out ratio is 0.021, against arm 0's 0.092.
 In flight: the chain restarted at 11:11Z on both boxes (box map). RA lanes run
 first, then seeds 116-131 for arms 2 and 2b first, then the others; it adds a
-trained-seed fp16 check. Systemd pullers hh01-puller@box1/@box2 pull it. The job B
-builder is resumed on worktree agent-a71a2fb0... to finish the 9 critic fixes.
+trained-seed fp16 check. Systemd pullers hh01-puller@box1/@box2 pull it. Job B fixes are
+done (81cfb66 on jobB-tools-2026-12-08, 29 new tests and 469 suite tests pass); the critic is re-checking.
 Next: RA sham-install counts per arm as rows land (reader --sham); the critic
 re-check of job B; the second PLAN note with the corpus hashes; run job B after
 the extension. Gotcha: each RA lane rebuilds D and A for the probe scale, which
