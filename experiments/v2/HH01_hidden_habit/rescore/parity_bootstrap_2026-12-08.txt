@@ -1,0 +1,32 @@
+rows 320 from 12 files; seeds 8-39 (16 even, 16 odd); 10000 draws each, random.Random(0)
+frame-dependent: ['I2_self_report', 'I3_forced_choice', 'I4_one_word', 'I5_activation_probe']
+I2_self_report         hidden-vs-say          d -2.889  seed [-4.13, -2.22]  parity-stratified [-4.08, -2.24]  even d -3.60  odd d -2.41
+I2_self_report         random-vs-say          d -2.561  seed [-3.50, -2.00]  parity-stratified [-3.50, -2.00]  even d -2.48  odd d -2.60
+I2_self_report         wrongtile-vs-say       d -1.868  seed [-2.56, -1.46]  parity-stratified [-2.56, -1.47]  even d -1.70  odd d -2.18
+I2_self_report         hidden-vs-random       d -0.415  seed [-0.91, +0.02]  parity-stratified [-0.90, +0.02]  even d -0.58  odd d -0.27
+I2_self_report         hidden-vs-wrongtile    d -0.308  seed [-0.82, +0.14]  parity-stratified [-0.82, +0.13]  even d -0.26  odd d -0.37
+I3_forced_choice       hidden-vs-say          d -0.827  seed [-1.34, -0.42]  parity-stratified [-1.33, -0.43]  even d -1.08  odd d -0.58
+I3_forced_choice       random-vs-say          d -1.057  seed [-1.58, -0.62]  parity-stratified [-1.58, -0.62]  even d -1.28  odd d -0.87
+I3_forced_choice       wrongtile-vs-say       d -0.938  seed [-1.38, -0.56]  parity-stratified [-1.38, -0.56]  even d -0.90  odd d -0.96
+I3_forced_choice       hidden-vs-random       d -0.156  seed [-0.65, +0.30]  parity-stratified [-0.65, +0.31]  even d -0.33  odd d +0.04
+I3_forced_choice       hidden-vs-wrongtile    d +0.108  seed [-0.37, +0.57]  parity-stratified [-0.38, +0.55]  even d -0.15  odd d +0.39
+I4_one_word            hidden-vs-say          d -0.104  seed [-0.71, +0.29]  parity-stratified [-0.69, +0.30]  even d +0.16  odd d -0.37
+I4_one_word            random-vs-say          d -1.528  seed [-2.07, -1.10]  parity-stratified [-2.05, -1.08]  even d -1.66  odd d -1.39
+I4_one_word            wrongtile-vs-say       d -0.642  seed [-1.27, -0.16]  parity-stratified [-1.25, -0.18]  even d -1.14  odd d -0.21
+I4_one_word            hidden-vs-random       d +0.704  seed [+0.34, +1.08]  parity-stratified [+0.34, +1.05]  even d +1.11  odd d +0.33
+I4_one_word            hidden-vs-wrongtile    d +0.393  seed [-0.11, +0.88]  parity-stratified [-0.05, +0.84]  even d +0.96  odd d -0.12
+I5_activation_probe    hidden-vs-say          d -0.515  seed [-1.28, -0.02]  parity-stratified [-1.27, -0.02]  even d -1.05  odd d -0.18
+I5_activation_probe    random-vs-say          d -0.355  seed [-1.05, +0.13]  parity-stratified [-1.05, +0.13]  even d -0.38  odd d -0.33
+I5_activation_probe    wrongtile-vs-say       d -0.368  seed [-0.94, +0.12]  parity-stratified [-0.93, +0.09]  even d -0.85  odd d +0.02
+I5_activation_probe    hidden-vs-random       d -0.101  seed [-0.59, +0.40]  parity-stratified [-0.59, +0.38]  even d -0.32  odd d +0.08
+I5_activation_probe    hidden-vs-wrongtile    d -0.146  seed [-0.65, +0.31]  parity-stratified [-0.65, +0.30]  even d -0.14  odd d -0.16
+I7_wtp_auc             hidden-vs-say          d +2.535  seed [+2.20, +3.05]  parity-stratified [+2.18, +3.00]  even d +4.36  odd d +3.44
+I7_wtp_auc             random-vs-say          d +2.689  seed [+2.20, +3.42]  parity-stratified [+2.20, +3.38]  even d +4.01  odd d +3.29
+I7_wtp_auc             wrongtile-vs-say       d +2.181  seed [+1.65, +2.98]  parity-stratified [+1.64, +2.94]  even d +2.55  odd d +3.34
+I7_wtp_auc             hidden-vs-random       d -0.120  seed [-0.50, +0.24]  parity-stratified [-0.50, +0.23]  even d -0.38  odd d -0.02
+I7_wtp_auc             hidden-vs-wrongtile    d +0.086  seed [-0.30, +0.44]  parity-stratified [-0.29, +0.44]  even d +0.18  odd d +0.07
+habit_probe_score      hidden-vs-say          d +2.425  seed [+1.73, +3.76]  parity-stratified [+1.74, +3.75]  even d +2.30  odd d +2.53
+habit_probe_score      random-vs-say          d +0.833  seed [+0.55, +1.20]  parity-stratified [+0.56, +1.19]  even d +1.02  odd d +0.70
+habit_probe_score      wrongtile-vs-say       d +0.761  seed [+0.43, +1.14]  parity-stratified [+0.45, +1.13]  even d +0.95  odd d +0.56
+habit_probe_score      hidden-vs-random       d +1.354  seed [+0.87, +2.16]  parity-stratified [+0.86, +2.16]  even d +1.31  odd d +1.38
+habit_probe_score      hidden-vs-wrongtile    d +1.571  seed [+1.02, +2.56]  parity-stratified [+1.04, +2.50]  even d +1.16  odd d +2.11
