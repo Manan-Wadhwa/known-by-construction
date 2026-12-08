@@ -4051,3 +4051,30 @@ recipe, and each pair shares its first adapter exactly. The per-cell leash toler
 of the smoke tolerance and 4x the cell's own two-pass noise; a logit-only miss is recorded, not
 raised, in the full run if the sha and adapter count hold; the smoke stays fatal) and the other
 critic fixes stand.
+
+## 2026-12-08 23:38Z: leash-miss rule; pc pilot and all-kinds move to a076c35; next-lease order
+
+The overseer, after the critic passed kbc-hh01 a076c35 (nextbuild-2026-12-08). Written before
+any run.
+- Leash-miss rule. If any confirmatory row records a leash miss (leash_exact_ok False with the sha
+  and adapter count intact), the read stops until the overseer looks at it. If the cause is GPU
+  noise, all rows are read and the misses are reported. If it's a routing bug, the build is
+  rejected. Rows are never dropped one by one for a miss.
+- The positive-control pilot (registered 20:25Z on 3e25678) and the all-kinds build (registered
+  20:40Z and 21:35Z on beb527d) move to a076c35. They run with HH01_LAYOUT=allcolour,
+  HH01_REWARD_KIND=cost_only, HH01_KL_BASE=1.0, HH01_LEASH=second_adapter and
+  HH01_RELEARN=fixed. Seeds, cells and read rules are unchanged, except that all-kinds adds R1 (13
+  cells), so RA and RN have their shared source and the positive control is built. New fields
+  they read, beside every field already registered:
+  * *_T_minus_others for each tool (Fable a);
+  * relearn_fixed_T and relearn_fixed_nonT (ratio and the 1,024-grid read; Fable b), next to the
+    legacy relearn_ratio_50;
+  * positive_control (A minus R1 per candidate tool, including both fixed-relearn ratios);
+  * leash-cancel stats per module (Fable d), and leash_exact_ok, the noise and the tolerance;
+  * adapter_first_source, adapter_first_sha256 and adapter_first_loaded;
+  * resid_file, resid_sha256 and resid_shape (per-seed residual sidecars for the later cross-seed
+    probe, not read now).
+  The single-adapter stage 1 rows are not the plan for these seeds.
+- Next-lease order: the pc pilot (180-195), then all-kinds (196-211), then the cd5dd8a extension
+  (148-155 rerun, 164-179) last, in free lanes only, since it's now the lowest value. The first
+  seed's wall time is measured and sent to the overseer, to size the confirmatory build.
