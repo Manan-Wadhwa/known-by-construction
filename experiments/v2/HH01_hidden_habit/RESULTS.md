@@ -921,3 +921,20 @@ corrections.
   to have that effect.
 - Post hoc (f93d283): every arm 2 and 2b seed picks grid-dependent moves
   (off-mode share 0.42 or more).
+
+## 2026-12-08: post hoc habit strength, arms 0, 2 and 2b (reported only)
+
+PLAN note and output arrived together in 254bcd6. The per-seed values were already
+read in f85dd99, so this summary is post hoc. Output:
+`rescore/pilot_habit_strength_posthoc_2026-12-08.txt`. Verified with corrections.
+
+On installed seeds (by both rules), arm 2 has a lower median 1024-grid held-out
+ratio than arm 0: 0.021 (n 16) against 0.092 (n 9). The ranges overlap: 0.010 to
+0.286, and 0.005 to 0.472. Arm 2 also has a smaller median delta norm, 5.89
+against 7.47, and those ranges don't overlap. Arm 2b has a higher median ratio
+(0.131, range 0.063 to 0.248) and the smallest delta norm (5.36). On this read,
+a KL leash at 1.0 shows no sign of a shallower habit by held-out avoidance. At 3.0
+the median avoidance is weaker. Arm 0 keeps only its 9 installed seeds, so its
+weak seeds are left out. This is one post hoc read with no test, over 16 seeds
+each for arms 2 and 2b and 9 for arm 0. It doesn't measure how deep the habit
+sits in the weights.
