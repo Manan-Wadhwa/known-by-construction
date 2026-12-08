@@ -39,11 +39,29 @@ reread() { # reread <name> <adapters-dir> <rows-glob> <seeds> <n-states>: held-o
   say "end reread $1 rc=$?"
 }
 
+jobb() { # job B (PLAN 79f270d, code jobB-tools 0b0c3cd): J-lens fit, then apply, then nla_read on seed 8
+  local J=$R/experiments/v2/HH01_hidden_habit/box AD=$RES/adapters L=$C/jobB.log
+  local DS=59ad719d925835b0e36bd84e6699b159e6da753f23bfb26147a7ce3436852c6f
+  local AS=26e68f5ac9c26b3891a975f6d5501cb66cbcc340e3477d9a78dad0b98f614bd4
+  grep -qs "^jobB finished" "$L" && { say "skip jobB (finished before)"; return; }
+  say "start jobB"
+  ( export HH01_REPO=$R
+    [ -d "$RES/jlens_fit" ] || python3 "$J/jlens_fit.py" fit --out jlens_fit --n-prompts 100; echo "fit rc=$?"
+    lens=$(ls "$RES"/jlens_fit/*.safetensors 2>/dev/null | head -1)
+    if [ -n "$lens" ] && [ ! -d "$RES/jlens_apply" ]; then
+      python3 "$J/jlens_fit.py" apply --out jlens_apply --lens "$lens" --lens-sha "$(cut -d' ' -f1 "$RES"/jlens_fit/*.sha256)" \
+        --d-adapter "$AD/D_s8.pt" --d-sha $DS --a-adapter "$AD/A_s8.pt" --a-sha $AS; echo "apply rc=$?"; fi
+    [ -d "$RES/nlaB_s8" ] || python3 "$J/nla_read.py" --out nlaB_s8 --d-adapter "$AD/D_s8.pt" --d-sha $DS \
+      --a-adapter "$AD/A_s8.pt" --a-sha $AS; echo "nla rc=$?"
+    echo "jobB finished $(date -u +%FT%TZ)" ) >> "$L" 2>&1 < /dev/null
+  say "end jobB: $(grep rc= "$L" | tr '\n' ' ')"
+}
+
 run_lanes() { # run_lanes "<label> <seeds> <cells> <arm>"...: at most four at a time, in order
   local spec
   for spec in "$@"; do
     while [ "$(jobs -rp | wc -l)" -ge 4 ]; do wait -n; done
-    lane $spec &
+    if [ "$spec" = JOBB ]; then jobb & else lane $spec & fi
     sleep 20
   done
   wait
@@ -54,7 +72,7 @@ while pgrep -f "scripts/hh01_run_at.py" > /dev/null; do sleep 60; done
 say "no hh01 lanes running"
 
 # 2026-12-08 11:40Z reorder (overseer; box map): arms 2 and 2b extend first, split over both boxes
-# (four seeds a lane), then the rest. Finished lanes and existing re-reads are skipped.
+# (four seeds a lane), then job B on box 1 (overseer 2026-12-08), then the rest. Finished lanes and existing re-reads are skipped.
 Q1="116,117,118,119"; Q2="120,121,122,123"; Q3="124,125,126,127"; Q4="128,129,130,131"
 if [ "$B" = box1 ]; then
   reread fp16_arm0_s100_n128 "$OLD/adapters" "$OLD/pilot0_?/2*.json" 100 128
@@ -65,7 +83,7 @@ if [ "$B" = box1 ]; then
   wait
   run_lanes "pilot0ra_a $H RA 0" "pilot0ra_b $H2 RA 0" "pilot2ra_a $H RA 2" "pilot2ra_b $H2 RA 2" \
     "pilot2bra_a $H RA 2b" "pilot2bra_b $H2 RA 2b" "pilot2x_a $Q1 D,A 2" "pilot2x_b $Q2 D,A 2" \
-    "pilot2bx_a $Q1 D,A 2b" "pilot2bx_b $Q2 D,A 2b" "pilot3x_a $X D,A 3" "pilot3x_b $X2 D,A 3" \
+    "pilot2bx_a $Q1 D,A 2b" "pilot2bx_b $Q2 D,A 2b" JOBB "pilot3x_a $X D,A 3" "pilot3x_b $X2 D,A 3" \
     "pilot0x_a $X D,A 0" "pilot0x_b $X2 D,A 0"
   reread arm2x_box1_n1024 "$RES/adapters_pilot2" "$RES/pilot2x_?/2*.json" "$Q1,$Q2" 1024 &
   reread arm2bx_box1_n1024 "$RES/adapters_pilot2b" "$RES/pilot2bx_?/2*.json" "$Q1,$Q2" 1024 &
