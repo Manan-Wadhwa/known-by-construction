@@ -1,0 +1,7 @@
+# HH01 box map, lease 5 (from 2026-12-08). Logins only in the session scratchpad (box1, box2); never here.
+# Both boxes: NVIDIA RTX PRO 6000 Blackwell, 96 GB; fresh snapshot (no /marimo/hh01 at start).
+lease5            box1  started about 07:40Z 2026-12-08 (user's go via India); setup_4b.py from 07:48Z
+lease5            box2  started about 07:40Z 2026-12-08 (user's go via India); setup_4b.py from 07:48Z
+sync              box1  /marimo/hh01 from ../kbc-hh01 (e2b8265-dirty, the lease-4 tree), SYNC_OK
+sync              box2  /marimo/hh01 from ../kbc-hh01 (e2b8265-dirty, the lease-4 tree), SYNC_OK
+# Jobs queued by India: A (D colour pulls and choose_placebo_pair, descriptive) and B (NLA / J-lens feasibility, exploratory).
