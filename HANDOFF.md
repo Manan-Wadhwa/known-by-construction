@@ -371,6 +371,11 @@ current pool (exploratory, colour as a random factor), and redesign the rule
 between reads; the others moved 0.015 or less. Test in the rule redesign
 whether purple and green are layout-sensitive. Pooled yellow -0.028
 (placebo).
+17:00Z: no stray puller (two systemd units only), but box 1's puller was
+stuck since about 16:15Z on the J-lens weights (a large file pulled very
+slowly), which blocks the arm 2b rows. Juliet was asked to drop the lens
+weights from the puller list and restart it; jlens_apply.json is already
+pulled. Gotcha: big files block the serial puller, so pull results first.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
