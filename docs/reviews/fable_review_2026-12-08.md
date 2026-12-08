@@ -86,3 +86,30 @@ Change one thing at a time. Set the gate in advance, for example 7 of 8 installs
 On framing, I'd pitch "which tools survive a sham and a wrong-target control", which holds whether the next read is positive or negative. Lead with the audit and hidden-behaviour literature, and keep welfare as one use. I think ICML main-track odds are low on the current evidence. I'm unsure how far a clean rebuild moves them.
 
 One design option I'm unsure about: train the leash as a second adapter with A's adapter frozen. Removing the mask then restores A exactly, so "still in the weights" becomes checkable.
+
+---
+
+## Results-verifier on the three exploratory reads (2026-12-08)
+
+- Claim 1, held-out relearn savings: VERIFIED WITH CORRECTIONS. Every count
+  matches construction_checks_new_seeds_2026-12-05.txt lines 211 to 267. It
+  was not pre-registered. HA vs SA starts from a matched entropy coefficient;
+  HA vs RA does not (RA and DA start from their own final coefficient). The
+  scorer flags 16 of HA's and 22 of RA's relearns as collapsed; with those
+  dropped, HA is still ahead (about 14 against RA 1 and SA 2, approximate).
+  Cut "the only evidence" and "the one tool": the H-probe also separates HA
+  (+0.825) from RA (+0.325). The paper's appendix.tex lines 161 and 170 are
+  wrong for the adaptive relearn.
+- Claim 2, the cross-seed positive control: NOT VERIFIED. "No positive
+  control" holds. "Would fail one" is unreproduced: the script's output
+  isn't saved, and it differs from the registered test (fixed layers 5 to
+  35, directions averaged and unit-normed, crossed D subtracted from xseed
+  kinds). The ee9d87c verdict stands as registered.
+- Claim 3, controller saturation: VERIFIED WITH CORRECTIONS. A's final
+  coefficient is exactly 1.0 on 12 of 32, 0.97 or more on 18, and 0.95 or
+  more on 20. The registered RL_ENTROPY_PINNED flag says 9 of 32. It reached
+  1.0 at some step on 30 of 32. All 7 collapsed runs end at 1.0. SPEC
+  amendment 5's "never leaves ~0.01" is contradicted on seeds 8 to 39. The
+  held-out relearn started near 1.0, and the seeds 0 to 7 relearn at 0.01,
+  so the two relearn columns aren't comparable. setup.tex "limits collapse"
+  is untested; use "is meant to limit collapse".
