@@ -3996,3 +3996,11 @@ No development run may use 40 to 99. This replaces "never 40 and up" in the 21:3
 100-147 and 156-163, and none in 40-99. The relearn-seed modulo 2^32 guard is kept. Before the
 confirmatory build, the overlap hash check (item e) runs on seeds 40-99 against every development
 seed's training and relearn grids.
+
+## 2026-12-08 21:16Z: scorer bootstrap stratified on T colour
+
+The overseer, per decision 9 and Fable's four fixed blocks. On all-colour rows, the main table's
+bootstrap resamples seeds within each T-colour block and keeps each block's count. The old
+unstratified interval stays beside it as a reported-only column for one release. A per-colour
+four-way split table is added under it (kbc-hh01 d662b7e). The critic checks all the scorer
+changes before any read uses them. Game rows are scored as before.
