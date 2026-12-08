@@ -3440,3 +3440,14 @@ These counts were found by the Fable review, checked by the results verifier
 (docs/reviews/fable_review_2026-12-08.md) and recounted here. As a result, the
 held-out relearn read's controller started near 1.0, while the seeds 0 to 7
 relearn ran at 0.01, so the two relearn columns are not comparable.
+
+## 2026-12-08 08:08Z: fix 6 result, and a correction to its pre-registration's code line
+
+Read as pre-registered (7923361; output fa60bad). Stratifying by parity moves
+every interval endpoint by at most 0.06; per-frame d's disagree in sign on 6 of
+30 cells, all weak. RESULTS 2026-12-08 fix 6 section (verified with
+corrections). Correction to 7923361's last sentence: RL training and
+evaluate_policy grids come from `set_all_seeds(seed)`, not `derive_generator`,
+and relearn from a seed derived from `derive_generator(seed, "relearn", arm)`.
+Every stream is still keyed to the run's own seed, so no two seeds share state
+draws.

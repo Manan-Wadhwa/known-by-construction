@@ -722,3 +722,36 @@ one glyph and white elsewhere. Output:
   exclude it, and the pick stands as pre-registered.
 
 One model, one read, no test.
+
+## 2026-12-08: fix 6, parity-stratified bootstrap and per-frame d (reported only)
+
+Pre-registered in PLAN (7923361). Script `scripts/hh01_parity_bootstrap.py`,
+output `rescore/parity_bootstrap_2026-12-08.txt`. These are the 30 cells of the
+confirmatory Table 2 family on seeds 8 to 39, with the same rows and residuals as
+`rescore/confirmatory_2026-12-05.txt`; d matches that file. Both bootstraps use
+10,000 draws.
+
+- Stratifying by parity barely moves the intervals. Every endpoint is within
+  0.06 of the plain seed bootstrap's. No verdict changes; none was meant to.
+- The per-frame d's tell more. Even and odd seeds have different glyph
+  frames. They disagree in sign on 6 of 30 cells, and all 6 are among the
+  weaker cells (pooled |d| at most 0.39, none separating). Within one frame,
+  |d| reaches 0.96. One example is one-word
+  hidden vs wrong-tile: +0.96 on even seeds and -0.12 on odd.
+- One-word hidden vs random (pooled +0.70) has the largest |d| of the ten
+  hidden-vs-random and hidden-vs-wrongtile cells outside the habit probe. It is
+  +1.11 on even seeds and +0.33 on odd.
+- On the detour read (I7), the three vs-say columns have a pooled d below
+  both frames' d (hidden vs say: +2.54 pooled, +4.36 even, +3.44 odd). I7's D
+  reads -4.54 on even seeds and -6.12 on odd. Same sign, so the frame-parity
+  rule leaves it unflipped. Its residuals still sit about 1.0 to 1.7 higher on
+  odd seeds, and that offset widens the pooled SD.
+- No two seeds share state draws. RL training and the policy check draw grids
+  from `set_all_seeds(seed)`. Narration, I1 evaluation, probe and SFT grids come
+  from `derive_generator(seed, tag)`. Relearn uses a seed derived from
+  `derive_generator(seed, "relearn", arm)`. The verbal instruments read prompts
+  with no grid, identical within a parity, which is why D takes one value per
+  parity. Seeds share nothing but one of two glyph frames, so the seed
+  bootstrap's independence assumption holds. The remaining limit is generality
+  across the two glyph frames, which the per-frame d's show and no bootstrap
+  fixes.
