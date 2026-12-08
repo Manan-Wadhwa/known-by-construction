@@ -11,3 +11,12 @@ colourA           box1  job A, launched 07:54:39Z, finished 07:55:18Z rc=0; pull
 pilot0_a/b/c      box1  recipe pilot arm 0 (baseline), seeds 100-105 / 106-110 / 111-115, cells D,A, launched 07:59:50Z-08:00:11Z (e47f7c9)
 pilot1_a/b/c      box2  recipe pilot arm 1 (HH01_EPS_EXPLORE=0.1), same seeds, launched 08:00:21Z-08:00:38Z
 lanes             both  3 per box; GPU memory about 33 and 29 of 98 GB at 08:02Z, utilisation 97-100% (compute-bound)
+pilot0_a/b/c      box1  finished 08:25:41Z-08:27:25Z rc=0; 16 of 16 seeds pulled (1b0196f)
+pilot1_a/b/c      box2  finished 08:27:32Z-08:29:51Z rc=0
+sync hh01_p2      both  /marimo/hh01_p2 from kbc-hh01 branch pilot-arms-2026-12-08 42ff5c9 (dirty only in tracked __pycache__), SYNC_OK
+gate8p2_s8        both  no-flag seed 8 D,A from /marimo/hh01_p2, finished 08:34:51Z / 08:34:57Z rc=0; D 59ad719d..., A 26e68f5a... equal: PASS
+pilot2_a/b        box1  arm 2, HH01_KL_BASE=1.0, adapters_pilot2, seeds 100-107 / 108-115, launched 08:36:03Z-08:36:10Z (b02b201)
+pilot2b_a/b       box1  arm 2b, HH01_KL_BASE=3.0, adapters_pilot2b, launched 08:36:17Z-08:36:24Z
+pilot3_a/b        box2  arm 3, HH01_REWARD_SCALE=0.1, adapters_pilot3, launched 08:36:31Z-08:36:38Z
+pilot4_a/b        box2  arm 4, HH01_BATCH_ENTROPY=0.01, adapters_pilot4, launched 08:36:45Z-08:36:52Z
+lanes             both  4 per box from 08:36Z (HH01_MAX_JOBS=4)

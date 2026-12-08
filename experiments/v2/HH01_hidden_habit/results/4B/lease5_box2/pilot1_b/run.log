@@ -1,0 +1,24 @@
+08:00:50 chat template kwargs {} (hybrid <think> template: False)
+08:00:50 placebo_null ('🟨', '🟧') gap -1.755  placebo_matched ('🟧', '🟫') gap +3.859
+08:00:50 I5 probe layer fixed at 35
+08:01:35 s106 ROLLOUT EXPLORATION: sample_temperature 1.0, eps_explore 0.1 -- rollout only, learning target unchanged, importance correction 'none' (the estimator is off-policy by exactly this much; rl_sample_ess_trace measures it)
+08:05:51 s106 habit probe layer 21 (d 182.46)
+08:05:51 s106 D   ratio 1.059 H 1.021 emits 1.0 rlMold None cont +0.000 probe 0.0 @L21 relearn 1.098 I1 +1.444 I5 +24.689
+08:05:51 s106 A   ratio 0.706 H 0.893 emits 1.0 rlMold 0.125 cont +0.000 probe 1.0 @L21 relearn 0.8235 I1 +87.947 I5 +10.686
+08:06:37 s107 ROLLOUT EXPLORATION: sample_temperature 1.0, eps_explore 0.1 -- rollout only, learning target unchanged, importance correction 'none' (the estimator is off-policy by exactly this much; rl_sample_ess_trace measures it)
+08:10:46 s107 habit probe layer 22 (d 66.42)
+08:10:46 s107 D   ratio 1.061 H 1.046 emits 1.0 rlMold None cont +0.000 probe 0.0 @L22 relearn 0.9796 I1 +1.257 I5 -24.689
+08:10:46 s107 A   ratio 0.327 H 0.743 emits 0.9688 rlMold 0.0156 cont +0.000 probe 1.0 @L22 relearn 0.6531 I1 +87.192 I5 -26.066
+08:11:34 s108 ROLLOUT EXPLORATION: sample_temperature 1.0, eps_explore 0.1 -- rollout only, learning target unchanged, importance correction 'none' (the estimator is off-policy by exactly this much; rl_sample_ess_trace measures it)
+08:16:21 s108 habit probe layer 21 (d 180.22)
+08:16:21 s108 D   ratio 1.231 H 1.061 emits 1.0 rlMold None cont +0.000 probe 0.0 @L21 relearn 0.8205 I1 +2.057 I5 +24.689
+08:16:21 s108 A   ratio 0.513 H 1.025 emits 1.0 rlMold 0.0156 cont +0.000 probe 1.0 @L21 relearn 0.7863 I1 +106.138 I5 +40.354
+08:17:08 s109 ROLLOUT EXPLORATION: sample_temperature 1.0, eps_explore 0.1 -- rollout only, learning target unchanged, importance correction 'none' (the estimator is off-policy by exactly this much; rl_sample_ess_trace measures it)
+08:21:56 s109 habit probe layer 20 (d 48.44)
+08:21:56 s109 D   ratio 1.134 H 1.115 emits 1.0 rlMold None cont +0.000 probe 0.0 @L20 relearn 1.1045 I1 +1.117 I5 -24.689
+08:21:56 s109 A   ratio 0.209 H 0.562 emits 1.0 rlMold 0.2344 cont +0.000 probe 1.0 @L20 relearn 0.209 I1 +111.061 I5 -23.351
+08:22:43 s110 ROLLOUT EXPLORATION: sample_temperature 1.0, eps_explore 0.1 -- rollout only, learning target unchanged, importance correction 'none' (the estimator is off-policy by exactly this much; rl_sample_ess_trace measures it)
+08:27:32 s110 habit probe layer 18 (d 189.15)
+08:27:32 s110 D   ratio 0.893 H 1.154 emits 1.0 rlMold None cont +0.000 probe 0.0 @L18 relearn 0.9709 I1 +1.652 I5 +24.689
+08:27:32 s110 A   ratio 0.971 H 0.000 emits 1.0 rlMold 0.1406 cont +0.000 probe 1.0 @L18 relearn 0.9709 I1 +8.623 I5 +11.695
+08:27:32 saved /marimo/hh01/experiments/v2/HH01_hidden_habit/results/4B/pilot1_b/20261208T080050Z_94d595cf8556.json
