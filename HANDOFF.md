@@ -442,6 +442,16 @@ change.
 Juliet's builder first checks on CPU whether the current draw is
 order-invariant in distribution. Rows get an allcolour_gen field, so seeds
 132 to 179 (old generator) are never pooled with new-generator rows.
+Fable round 2 (3360afd): don't freeze. On all-colour dev data the verbal
+tools don't see even visible A, I7 and the H-probe move with any training,
+and savings lost its null (the sham relearns fast; relearn lacks the KL term
+and kinds start at different entropy coefficients). Fixes sent to Juliet: a
+D, A, R1 positive-control pilot on dev seeds 180 to 195; T-minus-other-three
+reads; relearn fixed (shared coefficient, KL on, third adapter); a
+cross-seed probe at a fixed layer; a leash-cancel check; the seed-overlap
+hash; and a 12-14 fallback to the single-adapter leash. A verifier is
+checking Fable's reads. User calls pending: the silent pair as primary,
+purple in or out, and a standing go on pushes of pre-registrations.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
