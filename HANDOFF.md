@@ -58,6 +58,16 @@ Updated 2026-12-04.
 
 ## juliet
 
+Latest 2026-12-08T11:31Z. Job B is queued on box 1 (user's go; box map): the chain
+runs RA, then the arm 2 and 2b extension, then job B (J-lens fit, apply,
+nla_read on seed 8; log pilotchain_box1/jobB.log), then the other arms. The next
+build's design note is in PLAN (686b65e). A builder works on the all-colour layout,
+the cost-only reward, the job A rerun script and the reader's --rules allcolour
+(kbc-hh01 branch allcolour-2026-12-08). Next: critic, then pre-register both runs
+(fix the install and collapse bars), then run them in free lanes ahead of the arm
+0/1/3/4 extension. RA rows land only when a lane ends: read them with --sham, verify,
+and send India the sham-install counts. Arm 2 is frozen only after RA and India.
+
 Latest 2026-12-08T11:20Z. Pilot verdicts (RESULTS a1d2ef7, 4a35e3f): arms 2 (KL 1.0)
 and 2b (KL 3.0) pass the A part (16 of 16 by both rules, 0 collapse); arms 0, 1,
 3 and 4 fail. The RA part is pending. If both KL arms pass RA, the tie order picks
