@@ -403,7 +403,11 @@ framing. RL recipe notes in docs/literature/rl_recipe_2026-12-08 (61f5851,
 unverified).
 In flight: a Fable 5.2 (high) read-only consult on the whole HH01 project,
 the paper draft, the new results, the proposed next steps and the user's
-20-item concerns list. Hold the recipe pilot and new kinds until it reports.
+20-item concerns list. The user asked to fill the boxes, so the stage-one recipe pilot
+(exploratory, seeds 100 and up, arms 0 to 4) is on the boxes now; the chosen
+recipe is frozen only after Fable and india sign off. Job B: run the plain
+Qwen3-4B J-lens and public NLA on 2507 D and A as exploratory (safetensors
+only), and fit our own J-lens on 2507. 14B rescore with the verifier.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
