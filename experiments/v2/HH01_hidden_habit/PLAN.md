@@ -3862,3 +3862,27 @@ into jlens_apply_l6_s8. Then on all-colour arm 2 seed 148's D and A (adapters_ac
 run time and recorded) into jlens_apply_l6_ac148. Only these outputs are pulled (puller prefix
 jlens_apply). The lens weights (about 470 MB fp16) are pulled last, only if hours remain. It's
 exploratory, as job B (79f270d).
+
+## 2026-12-08 (about 20:10Z): colourC result, and a correction to the 16:45Z and 16:50Z colour notes (results-verifier)
+
+colourC ran as colourBC1-4 (PLAN b91f5b4, descriptive; rescore/colourC_summary_2026-12-08.txt).
+With the current pool and script, four reads of 2,048 layouts put purple's pool-pass lean at
++0.024 to +0.028 (mean +0.026, spread 0.003). Two of the four reads (BC3, BC4) cross the 0.025
+bar. Blue is -0.011 to -0.015, brown -0.003 to +0.008, and orange -0.010 to -0.019. In the placebo
+pass (purple, blue, yellow, green), green is -0.003 to +0.007 and yellow -0.004 to -0.014. The
+summary leaves out greedy rates, though the 18:40Z note listed them; they're in the JSONs.
+colourB3's +0.035 at 512 layouts is about 3 SD above these reads, so it looks like a high layout
+draw.
+Correction: the 16:45Z note's framing, that the lean "moves with the layout draw" by about as much
+as the bar, doesn't hold for purple. At 2,048 layouts purple barely moves. At 512 it can move by
+about 0.01. The earlier -0.011 in colourB_s8 is also not explained by the pool. The same four
+colours (purple, blue, yellow, green) gave purple -0.009 in colourB_s8's placebo pass and +0.020
+to +0.026 in colourC's placebo pass. That read also differs in script version (f266598 to
+cd5dd8a), layout seed and colour order in the pass (make_states draws the layout from the pool
+list in order, so the same colours in another order sit in other positions), and these data can't
+separate the three. The earlier gap of about 0.047 stays unexplained.
+Consequences, for the overseer. Purple's base lean is real and about +0.026 in the current pool,
+right at the bar. The re-pilot stays exploratory (4849722). The colour-rule redesign (open item)
+must fix the script version and the pool order, and should use 2,048 or more layouts per read
+(the across-read SD at 2,048 is about 0.0016). A per-layout split (stage 3 --dump-layouts) can
+test the position idea; it's not done.
