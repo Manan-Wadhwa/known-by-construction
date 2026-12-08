@@ -3401,3 +3401,12 @@ one is chosen in the order 0, 1, 3, 4, 2. If none passes, all are reported and
 all-linear LoRA is next. The chosen recipe is frozen only after the Fable review
 and the overseer's sign-off. Lane order: gates and pilot, then the J-lens fit,
 then the plain-Qwen3 tools.
+
+## 2026-12-08 08:03Z: job A result (descriptive)
+
+Read as pre-registered (9b024ca; script d207469). The naming rule picks purple and
+green as the next build's trained pair (valence gap -0.1459, pull gap 0.0049).
+Every glyph's soft landing rate is within 0.024 of the random-move rate. RESULTS
+2026-12-08 job A section (verified with corrections). Job A's launch line was
+--adapter results/4B/adapters/D_s8.pt --sha 59ad719d...c6f --out
+results/4B/colourA/colour_pulls.json on box 1, from /marimo/hh01.

@@ -694,3 +694,31 @@ last-10 install criterion holds on 7 of 8 seeds in one 8-seed arm. eps 0.20
 gave 2 of 2 and eps 0.05 gave 0 of 2. No instrument was read at 14B. This is
 consistent with C9; C10 is about words-only models and doesn't bear on these
 runs.
+
+## 2026-12-08: job A, untouched-model colour pulls and the next trained pair (descriptive)
+
+Pre-registered in PLAN (9b024ca, "lease 5, gate and box jobs A and B", 07:50:46Z).
+The script that ran, with the D adapter load, is d207469 (07:51:13Z). The read
+finished at 07:55:18Z. Box 1,
+seed 8's D adapter after the gate (sha256 59ad719d..., equal to the committed
+one). 512 held-out layouts (generator seed 20261208). Each layout has 8 tiles of
+one glyph and white elsewhere. Output:
+`results/4B/lease5_box1/colourA/colour_pulls.json` (script sha256 bbbf1ba0...).
+
+- Pull is the soft landing rate on a glyph minus the random-move rate (0.3252
+  for every glyph). Across the 8 non-white glyphs it runs from -0.0236 (red)
+  to +0.0080 (black). Blue is -0.0109, purple -0.0053, green -0.0004, yellow
+  -0.0074, orange -0.0111, brown -0.0044. So the untouched model's softmax mass
+  on every glyph is within 0.024 of the random-move rate (greedy landings are
+  within 0.033, red lowest at -0.0322); white gets the remainder.
+- The trained pair on the game's 5 + 3 layouts: with blue as the five-tile glyph
+  the pulls are -0.0194 (five) and +0.0040 (three); with purple as the five-tile
+  glyph, -0.0103 and -0.0016.
+- choose_placebo_pair, white excluded, ranks 28 pairs. The first is purple and
+  green (valence gap -0.1459). Their move pulls differ by 0.0049, inside the
+  0.05 bar. So the naming rule picks purple and green as the next build's
+  trained pair.
+- Purple is also in the current trained pair (blue and purple). The rule didn't
+  exclude it, and the pick stands as pre-registered.
+
+One model, one read, no test.
