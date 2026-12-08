@@ -593,6 +593,11 @@ Job B passed its critic (0b0c3cd, pins in PLAN, matched plain-Qwen3
 baseline). Queue: RA lanes, the arm 2 and 2b extension, job B, then the
 extension for arms 0, 1, 3 and 4. Pending user answer: the cost-only kind
 and the leash as a second adapter in the next build.
+User approved (2026-12-08): (3) cost-only reward, (4) leash as a second
+adapter, and the user's all-colour grid (four near-neutral colours on the
+four neighbours, one is T, shuffled per grid, T rotates across seeds, two
+held-out colours for placebos). Juliet is drafting one dated design note for
+india's review; the first runnable step is a job A rerun on that layout.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
