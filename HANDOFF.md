@@ -570,6 +570,13 @@ for india's look, and rows are never dropped one by one. The pc pilot (180
 to 195) and all-kinds (196 to 211) move to a076c35 with the second-adapter
 leash and the fixed relearn, by a dated amendment; the cd5dd8a extension
 runs last, in free lanes only.
+Analysis plan v2 draft (a210d25, verified with 12 fixes). India's calls: build
+a silent sham (R1 adapter plus a silent leash) so the silent pair can be
+primary; cap the shortlist at four tools for 48 seeds; add a descriptive
+leash-cancel flag, the all-seeds print with a 10% exclusion cap, and
+per-colour bars against base rates. Correction: hidden and sham pairs share
+the leash recipe, not a first adapter (HA loads A, RA loads R1). For the
+user: purple likely fails the stricter interval rule (mean +0.026).
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
