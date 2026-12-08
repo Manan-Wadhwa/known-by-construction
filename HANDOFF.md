@@ -336,6 +336,12 @@ of 16 on the extension); arm 2's RA on 1024 held-out grids has a median of
 0.998, none under 0.75; RA 2b and 4 are 0 of 16; the trained-seed fp16 check
 matches. Crash fix kbc-hh01 6ce319d with its critic; the gate reruns
 (gate8ac2) before the relaunch. colourB_s8 numbers requested.
+colourB_s8 verified: green is off neutral on the base model (softmax 0.283
+against chance 0.25); the others are within 0.025. India's call: define
+near-neutral as softmax within 0.025 of chance (dated PLAN note first), swap
+blue into the pool (purple, blue, brown, orange), make yellow and green the
+placebos, repeat colourB on a fresh layout seed in the gate, and hold if any
+pool colour fails.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
