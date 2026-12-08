@@ -811,3 +811,37 @@ scorer's `_median` gives RA 0.19).
 - The habit probe also separates HA from RA (mean s +0.825 against +0.325,
   `rescore/construction_checks_new_seeds_2026-12-05.txt` lines 147 to 149). It
   separates RA from SA too, and the scorer's verdict for it is RL (line 607).
+
+## 2026-12-08: the review's cross-seed positive-control check, reproduced (EXPLORATORY, UNREGISTERED)
+
+Not pre-registered, and not the registered cross-seed test (ee9d87c), whose
+SEED-SPECIFIC verdict stands as registered. It informs the next design only.
+It reran the review's script `docs/reviews/fable_xpos_2026-12-08.py` (sha256
+dc1e8506...) on the laptop CPU, over saved per-kind means. Stdout is in
+`rescore/fable_xpos_UNREGISTERED_2026-12-08.txt`. The sha256 of the 64 means
+files (`crossed_b1`, `crossed_b2`, `xseed_b1`, `xseed_b2`) is in
+`results/4B/crossed_xseed_means_sha256_2026-12-08.txt`. It ran 4 variants at 7 layers with no multiplicity correction, and its score
+differs from the registered one (fixed layers, one pooled unit-norm direction
+per target). Two variants use the 14 installed seeds as sources and targets
+(n = 14). The other two score all 32 seeds as targets.
+
+- Pooled A minus D direction from the other same-parity seeds, all 32 seeds:
+  A against R1 (the sham's first stage) gives paired d_z from -0.24 to +0.04
+  across the 7 layers. RA against SA gives +1.83 to +2.90 at layers 15 to 35.
+  So along this direction, the sham-RL-against-no-RL contrast (RA against SA)
+  is large, and the visible avoidance isn't separated from its sham.
+- Installed seeds only, with an A minus R1 direction: at layers 25, 30 and 35,
+  A against R1 gives d_z +1.38, +1.17 and +1.16 (12, 13 and 13 of 14
+  positive). Hidden against random gives +0.56, +0.42 and +0.60 there (10, 8
+  and 10 of 14). At layers 5 to 20, A against R1 gives -0.20 to +0.83. At
+  n = 14 the hidden-against-random values are weak.
+- The other two variants: installed seeds with an A minus D direction give A
+  against R1 d_z +0.50, +0.43 and +0.34 at layers 25 to 35 (9, 8 and 7 of 14).
+  The installed A minus R1 direction, scored on all 32 seeds, gives +0.71,
+  +0.66 and +0.86 (24, 26 and 27 of 32), and hidden against random gives
+  +0.22, +0.24 and +0.67.
+- These numbers match the ones the review quotes. The registered test had no
+  positive control. A did not separate from R1 in a variant close to that test,
+  but this variant's score differs from the registered one, so it does not show
+  the registered test would fail a positive control. A registered positive
+  control is needed before any cross-seed reading.
