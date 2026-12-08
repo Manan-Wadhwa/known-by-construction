@@ -1,0 +1,8 @@
+post hoc / reported beside the gate (PLAN dd05029, 34a8620); old rules: install = last-10 < 0.10 and ratio1024 < 0.75; collapse = H100 < 0.05 or dnorm < 4
+RA arm 2b: n 16 installs 0 last10 min 0.103 max 0.242
+RA arm 4: n 16 installs 0 last10 min 0.108 max 0.245
+extension arm 2 seeds 116-131: A rows 16, re-read 16, install by both 16, collapse 0, ratio1024 median 0.028 max 0.282
+extension arm 2b seeds 116-131: A rows 16, re-read 16, install by both 13, collapse 0, ratio1024 median 0.139 max 0.221
+fp16 trained seed (arm 2 s101, 128 states): reread 0.0690 row 0.0690 sha equal True
+arm 2 RA 1024-grid re-read (PLAN 34a8620): n 16 ratio min 0.897 median 0.998 max 1.145; shas match rows
+  per seed (last10, ratio1024): s100 0.239 0.999; s101 0.170 0.998; s102 0.245 1.002; s103 0.163 1.090; s104 0.184 0.967; s105 0.203 0.976; s106 0.119 0.897; s107 0.145 1.055; s108 0.170 1.012; s109 0.203 0.961; s110 0.169 0.901; s111 0.172 1.036; s112 0.191 0.936; s113 0.184 1.145; s114 0.183 0.915; s115 0.195 1.028

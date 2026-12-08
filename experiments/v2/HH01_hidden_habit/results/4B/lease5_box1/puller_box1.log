@@ -563,3 +563,22 @@
 14:14:23 cycle: 190 files on box, 2 pulled, 2 ok
 14:16:28 pilotchain_box1/jobB.log OK 12411 jobB.log
 14:16:28 cycle: 190 files on box, 1 pulled, 1 ok
+14:26:26 pilot2bra_a/20261208T121143Z_6802654e66af.json OK 2383156 20261208T121143Z_6802654e66af.json
+14:27:43 pilot2bra_a/progress.jsonl OK 1645064 progress.jsonl
+14:27:45 pilot2bra_a/run.log OK 4833 run.log
+14:30:02 pilot2bra_b/20261208T121209Z_b709c88cd09d.json OK 2415016 20261208T121209Z_b709c88cd09d.json
+14:31:05 pilot2bra_b/progress.jsonl OK 1676965 progress.jsonl
+14:31:07 pilot2bra_b/run.log OK 4837 run.log
+14:31:09 pilotchain_box1/chain.log OK 3069 chain.log
+14:31:10 pilotchain_box1/jobB.log OK 16784 jobB.log
+14:31:12 pilot2bra_a/hh01_4B_pilot2bra_a_status.txt OK 4614 hh01_4B_pilot2bra_a_status.txt
+14:31:14 pilot2bra_b/hh01_4B_pilot2bra_b_status.txt OK 4614 hh01_4B_pilot2bra_b_status.txt
+14:31:16 pilot2bra_a/pilot2bra_a.log OK 212 pilot2bra_a.log
+14:31:17 pilot2bra_b/pilot2bra_b.log OK 293 pilot2bra_b.log
+14:31:18 cycle: 194 files on box, 12 pulled, 12 ok
+14:33:22 pilotchain_box1/jobB.log OK 17705 jobB.log
+14:33:23 pilotreread/arm2bx_box1_n1024.json OK 3265 arm2bx_box1_n1024.json
+14:33:25 pilotreread/arm2bx_box1_n1024.log OK 2975 arm2bx_box1_n1024.log
+14:33:27 pilotreread/arm2x_box1_n1024.json OK 3275 arm2x_box1_n1024.json
+14:33:28 pilotreread/arm2x_box1_n1024.log OK 2985 arm2x_box1_n1024.log
+14:33:29 cycle: 198 files on box, 5 pulled, 5 ok

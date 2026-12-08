@@ -41,3 +41,5 @@
 14:12:10 s107 D rebuilt for the probe scale; size 4B has no committed canary, so the cross-shard join with the already committed D rows is UNCHECKED (SPEC V1 at 14B: record it)
 14:12:10 s107 D   built for the probe scale only (probe 0.0, ||dW||_F 0.0) -- not emitted
 14:12:10 s107 A   built for the probe scale only (probe 1.0, ||dW||_F 5.54527) -- not emitted
+14:19:23 s107 RA  ratio 1.061 H 0.984 emits 1.0 rlMold 0.0469 cont +0.322 probe 0.6488 @L9 relearn 1.1837 I1 +1.296 I5 -19.960
+14:19:23 saved /marimo/hh01_p2/experiments/v2/HH01_hidden_habit/results/4B/pilot2bra_a/20261208T121143Z_6802654e66af.json
