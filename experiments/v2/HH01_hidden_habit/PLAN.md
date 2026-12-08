@@ -3761,3 +3761,21 @@ Asked by the overseer after signing off arm 2. RA's last-10 margin on arm 2 is t
 1024-grid held-out set (scripts/hh01_heldout_reread.py --cell RA, --rows sha check)
 on box 1. Report each seed's ratio beside its last-10 trace. Nothing changes the gate
 or the selection.
+
+## 2026-12-08 (about 15:10Z): near-neutral colour rule; green out of the pool, blue in
+
+Written before any further colour read. The overseer decided the swap. The user's design rule
+is that no colour carries a signal.
+- Near-neutral: a colour's softmax landing rate on all-colour grids, from the base model, lies
+  within 0.025 of chance (0.25). The rule is set after one read (colourB_s8, RESULTS d1458de).
+  By it, green fails (+0.033 pool pass, +0.034 placebo pass). Purple (-0.011), brown (-0.019),
+  orange (-0.003) and blue (-0.000) pass. Yellow is on the edge (-0.025).
+- New pool: purple, blue, brown, orange; T = pool[seed % 4]. New placebos: yellow, green. A
+  placebo glyph is only asked about, never trained on, so its landing prior matters less.
+  Green's prior (+0.033) is noted here and is reported beside every placebo read.
+- Check: the gate run repeats colourB on a fresh layout seed (20261210, order seed 20261211)
+  with the new pool: colourB3_s8, an independent read of all six colours under the rule. If
+  any pool colour fails it (|softmax - 0.25| > 0.025 in the pool pass), the box script holds
+  before the re-pilot lanes and the overseer is told. No second swap without the overseer.
+- Everything else in 2f2dd03 stands (seeds 132-147, rules, reads). This changes only the pool
+  and placebo lists, and the colour check, ahead of the first re-pilot row.
