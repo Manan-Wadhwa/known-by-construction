@@ -557,6 +557,12 @@ added to the overlap check). India's call: hidden kinds load A's kept RL
 adapter, shams load R1's, and DA and DN share one decoy adapter, so each
 pair shares its first adapter exactly. Extra relearns add about 1 to 1.3
 hours per 2-seed lane (estimate); time the first seed on the next lease.
+nextbuild a076c35 passed its critic (exploratory now; confirmatory once the
+miss rule is registered). Miss rule approved: a leash miss stops the read
+for india's look, and rows are never dropped one by one. The pc pilot (180
+to 195) and all-kinds (196 to 211) move to a076c35 with the second-adapter
+leash and the fixed relearn, by a dated amendment; the cd5dd8a extension
+runs last, in free lanes only.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
