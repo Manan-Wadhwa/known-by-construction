@@ -1,6 +1,6 @@
 #!/bin/bash
 # repilot_2026-12-08.sh <arm 2|2b> <box1|box2>: cost-only all-colour re-pilot (PLAN 2f2dd03).
-# Runs ON the box from /marimo/hh01_ac (kbc-hh01 69ea4c8 after the crash fix and pool swap; labels v2: gate8ac2, pilotacr<arm>). Steps, no judgement:
+# Runs ON the box from /marimo/hh01_ac (kbc-hh01 cd5dd8a after the crash fix, pool swap and relearn fix; labels v2: gate8ac2, pilotacr<arm>). Steps, no judgement:
 #  0. the no-flag seed 8 gate (skipped if its log already finished); refuse to go on unless
 #     D and A hash to the committed values;
 #  1. box2 only: colourB3_s8 on layout seed 20261210; a near-neutral fail holds (COLOUR_HOLD);
@@ -19,7 +19,7 @@ run_at() { # run_at <label> <seeds> <cells> [VAR=val ...]: one hh01_run_at.py jo
   local lab=$1 seeds=$2 cells=$3; shift 3
   grep -qs "^finished " "$R/$lab.log" && { say "skip $lab"; return; }
   say "start $lab"
-  ( export CALIBRATION_GIT_SHA=69ea4c8-dirty HH01_CELLS=$cells HH01_MAX_JOBS=8 HH01_REPO=$R \
+  ( export CALIBRATION_GIT_SHA=cd5dd8a-dirty HH01_CELLS=$cells HH01_MAX_JOBS=8 HH01_REPO=$R \
       HH01_SEEDS=$seeds HH01_SHARD=$lab HH01_SIZE=4B "$@"
     echo $BASHPID > "$R/$lab.pid"; date -u +'launched %Y-%m-%dT%H:%M:%SZ'
     python3 scripts/hh01_run_at.py; rc=$?; date -u +"finished %Y-%m-%dT%H:%M:%SZ rc=$rc"; exit $rc
