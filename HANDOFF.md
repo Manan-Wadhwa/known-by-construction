@@ -58,19 +58,19 @@ Updated 2026-12-04.
 
 ## juliet
 
-Latest 2026-12-08T16:35Z. Lease 5 ends by about 19:40Z at the latest; the pullers are
-running. The re-pilot v3 launched 16:23Z on both boxes from /marimo/hh01_ac at kbc-hh01 cd5dd8a
-(crash fix 6ce319d, pool swap 69ea4c8, relearn fix; critic run on all; 539 tests): box 2 arm 2,
-box 1 arm 2b, script f6ba3a2. Steps: gate8ac2 hash gate, colourB3 on box 2 (near-neutral hold,
-PLAN ef3f982), lanes pilotacr<arm>_a/b seeds 132-147, lane checks, 1024 re-read, DONE in
-pilotacr<arm>_run/. Background watchers poll the pulled run.log per box. If colourB3 fails, stop
-box 1's lanes and tell India (COLOUR_HOLD exists only on box 2).
-Job B finished 14:48Z (nla rc=0). jlens_apply.json is pulled. The lens safetensors failed the
-puller's slice copy (BAD slice), and nlaB_s8 is not pulled yet; chase both before the lease ends.
-Next: read gate8ac2 and colourB3 (verifier); read the re-pilot by the 2f2dd03 all-colour rules
-with the verifier when DONE; read job B (PLAN 79f270d).
-Gotchas: brun.sh -c hits the argument limit over about 100 KB; use brunf.sh <file> and upload
-base64 in 50 KB chunks.
+Latest 2026-12-08T16:40Z. Lease 5 ends by about 19:40Z at the latest; the pullers are
+running. Re-pilot v3 (kbc-hh01 cd5dd8a, script f6ba3a2) is ON HOLD. gate8ac2 passed on both
+boxes. colourB3 (layout seed 20261210) failed near-neutral: purple softmax +0.035 (green +0.007,
+which failed by +0.033 on seed 20261208). So the lean moves with the layout draw by about as much
+as the bar. Box 2 held itself (COLOUR_HOLD, no lanes). Box 1's pilotacr2b lanes started at 16:25
+and are paused with SIGSTOP on pgid 26942 (resume: os.killpg(26942, SIGCONT); kill: SIGTERM).
+India has the options: judge on both reads averaged (all four pass), resume as is, or redesign the
+rule. The verifier is checking the numbers. Commits: 97681d2 (box map, pulls).
+Next: act on India's call. To resume, SIGCONT box 1. For box 2, remove $RES/COLOUR_HOLD, then
+rerun the script (it skips the finished gate; colourB3 is skipped once its folder exists) after a
+dated PLAN note on the rule change. Lanes need about 1.5 to 2 hours. Job B is done (14:48Z):
+jlens_apply.json is pulled, the lens safetensors failed the puller's slice copy, and nlaB_s8 is
+not pulled yet.
 
 ## india
 
