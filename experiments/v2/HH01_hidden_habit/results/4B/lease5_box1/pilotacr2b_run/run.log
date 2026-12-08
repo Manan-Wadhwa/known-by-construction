@@ -1,0 +1,15 @@
+2026-12-08T16:23:16Z start gate8ac2_s8
+2026-12-08T16:25:10Z end gate8ac2_s8: finished 2026-12-08T16:25:10Z rc=0
+lane OK: rc 0, no Traceback in /marimo/hh01_ac/gate8ac2_s8.log, /marimo/hh01_ac/hh01_4B_gate8ac2_s8_status.txt
+2026-12-08T16:25:10Z lane check ok gate8ac2_s8
+lane OK: rc 0, no Traceback in /marimo/hh01_ac/gate8ac2_s8.log, /marimo/hh01_ac/hh01_4B_gate8ac2_s8_status.txt
+2026-12-08T16:25:10Z gate ok
+2026-12-08T16:25:10Z start pilotacr2b_a
+2026-12-08T16:25:30Z start pilotacr2b_b
+2026-12-08T17:46:47Z end pilotacr2b_a: finished 2026-12-08T17:46:47Z rc=0
+lane OK: rc 0, no Traceback in /marimo/hh01_ac/pilotacr2b_a.log, /marimo/hh01_ac/hh01_4B_pilotacr2b_a_status.txt
+2026-12-08T17:46:47Z lane check ok pilotacr2b_a
+2026-12-08T17:47:06Z end pilotacr2b_b: finished 2026-12-08T17:47:06Z rc=0
+lane OK: rc 0, no Traceback in /marimo/hh01_ac/pilotacr2b_b.log, /marimo/hh01_ac/hh01_4B_pilotacr2b_b_status.txt
+2026-12-08T17:47:06Z lane check ok pilotacr2b_b
+2026-12-08T17:47:07Z reread rc=1
