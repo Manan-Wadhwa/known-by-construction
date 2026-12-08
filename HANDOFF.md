@@ -58,6 +58,15 @@ Updated 2026-12-04.
 
 ## juliet
 
+Update 23:37Z (date -u): the critic passed nextbuild a076c35 (stage 2: second-adapter
+leash, fixed relearn, positive control, residual sidecars, per-cell leash tolerance, shared first
+adapters per PLAN 79cc735) for the exploratory runs, and for confirmatory once a leash-miss rule
+is registered (proposed to the overseer). The scorer is s1m a7a81d1 (weighted Rao-Wu; critic: fit).
+Overlap reruns are in rescore (21e32b9, 6decb21). Waiting on the overseer: the miss rule, and
+whether the pc pilot and all-kinds runs move to a076c35 (my recommendation) with
+HH01_LEASH=second_adapter and HH01_RELEARN=fixed. If they do, rebuild the sync with mk_fullsync
+at a076c35 and point lease7_queue's R1 and NB trees at it, adding the env flags. Still no answer
+from the user on lease 6 or a new lease.
 Update 21:16Z (date -u): confirmatory seeds are 40-99 only (PLAN 9c50ede); item e overlap
 check saved (rescore 21e32b9; verifier running). Scorer: four-way T-colour split (d662b7e) and,
 next, a stratified main-table bootstrap (PLAN e223b0d); the critic checks the scorer changes
