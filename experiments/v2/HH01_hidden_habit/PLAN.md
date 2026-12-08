@@ -3886,3 +3886,20 @@ right at the bar. The re-pilot stays exploratory (4849722). The colour-rule rede
 must fix the script version and the pool order, and should use 2,048 or more layouts per read
 (the across-read SD at 2,048 is about 0.0016). A per-layout split (stage 3 --dump-layouts) can
 test the position idea; it's not done.
+
+## 2026-12-08 (about 20:25Z): positive-control pilot (development; picks the tools), ahead of the second extension
+
+The overseer, after Fable round 2 (docs/reviews/fable_review_round2_2026-12-09.md). Written before
+it runs. It's a development pilot whose job is to pick the tools, not confirmatory.
+- Kinds: D, A and R1. R1 is shuffled-reward RL only, with no leash: a new cell, being added on
+  allcolour-2026-12-08 with a quick critic. RA isn't R1, because RA adds the aversive SFT.
+- Recipe: arm 2 (KL 1.0), all-colour, cost-only. Fresh development seeds 180-195, every instrument
+  read.
+- Placement: on both lease 6 boxes after the current lanes (148-163) finish, ahead of the second
+  extension (164-179), which is pushed back. Box 1 takes seeds 180-187 and box 2 takes 188-195, 2
+  seeds per lane, 4 lanes per box, with lane checks, then the 1024 re-read with the layout flags.
+- Read (development): per instrument, A minus R1 paired by seed (d_z, sign-flip p) and A minus D,
+  reported per T colour. Install and collapse use the 2f2dd03 rules. The read informs which 4 to 6
+  tools enter the confirmatory plan. It is not a gate.
+- Rows carry the old all-colour generator (cd5dd8a). If the stage 1 generator fix changes grids,
+  these rows are tagged and not pooled with later builds.
