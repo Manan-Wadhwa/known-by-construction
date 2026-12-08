@@ -315,7 +315,7 @@ and the re-pilot follow in free lanes once it matches.
 Gate matched on box 2; the re-pilot launched (job A rerun colourB_s8, then
 arm 2 on seeds 132 to 147 on box 2, and arm 2b on box 1 after its own gate).
 India asked Juliet to drop the arm 0, 1, 3 and 4 extension, so the re-pilot
-and job B get the full GPUs.
+and job B get the full GPUs. Done: dropped before any lane started (box map).
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
