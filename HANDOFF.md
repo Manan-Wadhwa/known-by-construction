@@ -452,6 +452,11 @@ cross-seed probe at a fixed layer; a leash-cancel check; the seed-overlap
 hash; and a 12-14 fallback to the single-adapter leash. A verifier is
 checking Fable's reads. User calls pending: the silent pair as primary,
 purple in or out, and a standing go on pushes of pre-registrations.
+R1 cell (shuffled RL only) being added with a critic; the positive-control
+pilot (D, A, R1, seeds 180 to 195) is pre-registered and runs first once R1
+passes; the boxes fall back to seeds 164 to 179 if it isn't ready when the
+148 to 163 lanes end. Per-glyph values are to be logged if no new code is
+needed.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
