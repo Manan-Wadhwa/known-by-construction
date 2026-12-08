@@ -406,6 +406,12 @@ colourC1-4, the arm 2 extension to seeds 148 to 179, the re-read, then a
 J-lens refit in fp16 pulled last. Gotcha: under all-colour the driver allows
 only D, A and RA until the per-move remark rule exists, so the full build
 waits on that code, which is now first on the laptop.
+J-lens refit queued on box 2 (PLAN 256bca4). The pull rate is about 58 MB in
+40 minutes, so the full lens (about 470 MB) could take 5 hours or more:
+apply the lens on the box (seed 8 D and A, plus one all-colour arm 2 seed)
+and pull the outputs; the weights are optional. The builder works in three
+stages: (1) the remark rule plus silent and random-placement kinds, (2) the
+second-adapter leash plus positive controls, (3) the layout dump.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
