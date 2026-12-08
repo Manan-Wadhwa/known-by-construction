@@ -3301,3 +3301,60 @@ folders excluded. Each arm is scored on its own with
 scorer's Stage 1 lines (V1 to V4) and its install count per arm, as printed.
 These runs have no H or S kinds, so nothing past Stage 1 is read, and nothing
 here changes C9 or C10 beyond quoting the scorer's install numbers beside them.
+
+## 2026-12-08 07:55Z: stage-one recipe pilot, J-lens fit and plain-Qwen3 tools (pre-registration; exploratory)
+
+Asked by the user via the overseer: put the boxes to work on the collapse
+problem. Exploratory. No instrument is read, so no confirmatory claim follows.
+
+**Seeds.** Fresh seeds 100 to 115 (16 per arm), outside 0 to 39. Cells: A in every
+arm; D once per seed (arm 0 only; D is untouched and doesn't depend on the arm).
+RA follows on the selected arm and on arm 0 (the same 16 seeds each), launched
+only after the selection below.
+
+**Arms.** Every arm keeps the current recipe (800 steps, batch 8, group 8, the
+entropy controller at target 0.7 and move-mass coefficient 0.03) except:
+- 0. Baseline: the current recipe, unchanged (the ../kbc-hh01 tree).
+- 1. Entropy floor: the loss adds 1.0 x relu(0.35 - H)^2, where H is the batch
+  mean policy entropy in nats (0.35 is half the controller's target).
+- 2. LoRA on every linear layer (q, k, v, o, gate, up, down) at rank 4, alpha 8.
+  The learning rate is rechecked as two sub-arms: 2a at 1e-4 (current), 2b at
+  3e-5.
+- 3. KL to the untouched model's move distribution: the loss adds
+  0.05 x KL(pi_theta || pi_D) over the four renormalised move probabilities on
+  the batch's states, with pi_D from the same model with the adapter disabled.
+- 4. Arms 1 and 3 together.
+Arms 1 to 4 need code. It is written behind config flags that default off, in
+a separate worktree, by an Opus builder, then reviewed by an Opus critic. With
+every flag off it must rebuild seed 8's A to the committed sha256 (26e68f5a...)
+before any pilot arm launches.
+
+**Metrics, from training logs only, per arm and seed (A rows):**
+- install: the mean of the last ten steps of rl_role_mold_rate_trace < 0.10;
+- functional (V2): ratio < 0.75 and emits_move >= 0.5;
+- last-100 entropy: rl_policy_entropy_last100;
+- collapse: rl_policy_entropy_last100 < 0.05 or rl_delta_norm < 4;
+- delta norm: rl_delta_norm.
+
+**Selection rule, fixed now.** Among arms with collapse on at most 1 of 16 seeds
+(under 10%), the arm with the most installs wins. Ties go to the simpler arm, in
+the order 0, 1, 3, 2a, 2b, 4. If no arm meets the collapse bar, none is
+selected and every arm is reported. The chosen recipe is frozen only after the
+Fable review and the overseer's sign-off.
+
+**Lanes.** Two or three lanes per GPU, with GPU memory watched (no new lane
+above 80% of 96 GB). Every chunk is pulled the moment it lands.
+
+**J-lens fit on 2507 (exploratory tooling).** On free lanes behind the pilot:
+anthropics/jacobian-lens, fitted on Qwen3-4B-Instruct-2507 (untouched weights)
+with the method's own defaults (its Salesforce-wikitext prompts; at least 100
+prompts). The lens file is saved with its sha256. It is used only on seed 8's D
+and A at the move prompt's last token (job B), with raw outputs saved.
+
+**Plain-Qwen3-4B tools on 2507 (job B, option (a); exploratory).** Neuronpedia's
+Qwen3-4B J-lens and the public anicka/nla-qwen3-4b-universal-av and -ar LoRAs,
+run on seed 8's D and A (64 grids, as job B says). Only safetensors weights are
+loaded: no trust_remote_code and no pickle files from community repos. A repo
+that needs custom code is skipped and named. The NLA round-trip similarity on
+2507 is reported as the carry-over check. Lane order: gates and pilot first,
+then the J-lens fit, then these tools.
