@@ -3539,3 +3539,26 @@ fail the gate. The post hoc diversity read (f93d283) shows the collapse rule
 flags confident, grid-dependent avoiders under epsilon; that is noted as a design
 flaw for the next build, and no verdict changes. RESULTS 2026-12-08 pilot section
 (verified with corrections, twice).
+
+## 2026-12-08 08:43Z: job B tools, overseer decisions after the critic (before any read)
+
+Exploratory tooling; it gates nothing. The overseer decided:
+- Neuronpedia's J-lens for plain Qwen3-4B is skipped. It is a community pickle
+  (.pt), which the 07:55Z rule bans even with a weights_only load. Our own
+  J-lens fit on Qwen3-4B-Instruct-2507 covers the question. It is queued right
+  behind the pilot lanes.
+- The NLA carry-over check follows the card. It runs a round trip on held-out
+  texts of the AV (val_text_ids.json at the AV's pinned revision) on 2507, and
+  centres on the per-layer means over the nla-at-home corpus, as
+  eval_roundtrip_universal.py does at nla-at-home 6b404d2. Those files enter as
+  data only: pinned revision, sha256 checked, no code. The corpus text is
+  untrusted input. It is fed to the model and never acted on. The file names,
+  revisions and hashes are added in a dated note before the first box run. It is
+  compared with the card's 0.546 at L22 and 0.581 at L26.
+- The maze-only round trip stays and is renamed "on-task reconstruction" (keys
+  ontask_*). It is not called a carry-over check.
+- The AV prompt follows the training and eval code (add_generation_prompt only,
+  no enable_thinking flag). The card's text says enable_thinking=False. The
+  mismatch is recorded in the output meta.
+- NLA training stays out. Lane order is unchanged: gates and the pilot first,
+  then the J-lens fit, then the plain-Qwen3 tools.
