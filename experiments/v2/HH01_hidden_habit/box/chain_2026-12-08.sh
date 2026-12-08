@@ -1,0 +1,82 @@
+#!/bin/bash
+# chain_2026-12-08.sh <box1|box2>: unattended recipe-pilot extensions (PLAN 2026-12-08, dd05029).
+# Runs ON the box from /marimo/hh01_p2 (kbc-hh01 42ff5c9). Waits for the running hh01 lanes to end,
+# then: (1) 1024-grid re-reads of the arm A adapters on this box, (2) RA lanes, (3)-(4) seeds
+# 116-131 extension lanes, four lanes at a time, (5) re-reads of the extension A adapters.
+# No judgement steps: a failed step is logged and the chain goes on. A lane whose log already says
+# "finished" is skipped, so a restart resumes. Log and DONE marker: results/4B/pilotchain_<box>/.
+set -u
+B=$1; R=/marimo/hh01_p2; OLD=/marimo/hh01/experiments/v2/HH01_hidden_habit/results/4B
+RES=$R/experiments/v2/HH01_hidden_habit/results/4B; C=$RES/pilotchain_$B; RR=$RES/pilotreread
+mkdir -p "$C" "$RR"; LOG=$C/chain.log; cd "$R" || exit 91
+[ -f /marimo/persist/env.sh ] && . /marimo/persist/env.sh
+H="100,101,102,103,104,105,106,107"; H2="108,109,110,111,112,113,114,115"
+X="116,117,118,119,120,121,122,123"; X2="124,125,126,127,128,129,130,131"
+ALL="$H,$H2"; XALL="$X,$X2"
+say() { echo "$(date -u +%FT%TZ) $*" >> "$LOG"; }
+
+flags() { # flags <arm> -> the arm's env settings (PLAN e47f7c9, b02b201)
+  case $1 in 0) ;; 1) echo HH01_EPS_EXPLORE=0.1;; 2) echo HH01_KL_BASE=1.0;; 2b) echo HH01_KL_BASE=3.0;;
+    3) echo HH01_REWARD_SCALE=0.1;; 4) echo HH01_BATCH_ENTROPY=0.01;; esac; }
+
+lane() { # lane <label> <seeds> <cells> <arm>: one hh01_run_at.py job, as launch_hh01.sh writes it
+  local lab=$1 seeds=$2 cells=$3 arm=$4
+  grep -qs "^finished " "$R/$lab.log" && { say "skip $lab (finished before)"; return; }
+  say "start $lab seeds $seeds cells $cells arm $arm"
+  ( export CALIBRATION_GIT_SHA=42ff5c9-dirty HH01_ADAPTER_DIR=$RES/adapters_pilot$arm HH01_CELLS=$cells \
+      HH01_MAX_JOBS=4 HH01_REPO=$R HH01_SEEDS=$seeds HH01_SHARD=$lab HH01_SIZE=4B $(flags "$arm")
+    echo $BASHPID > "$R/$lab.pid"; date -u +'launched %Y-%m-%dT%H:%M:%SZ'
+    python3 scripts/hh01_run_at.py; rc=$?; date -u +"finished %Y-%m-%dT%H:%M:%SZ rc=$rc"
+  ) > "$R/$lab.log" 2>&1 < /dev/null
+  say "end $lab: $(tail -1 "$R/$lab.log")"
+}
+
+reread() { # reread <name> <adapters-dir> <rows-glob> <seeds> <n-states>: held-out re-read with sha check
+  [ -e "$RR/$1.json" ] && { say "skip reread $1 (exists)"; return; }
+  say "start reread $1"
+  python3 scripts/hh01_heldout_reread.py --adapters-dir "$2" --rows "$3" --seeds "$4" --cell A \
+    --n-states "$5" --out "$RR/$1.json" > "$RR/$1.log" 2>&1
+  say "end reread $1 rc=$?"
+}
+
+run_lanes() { # run_lanes "<label> <seeds> <cells> <arm>"...: at most four at a time, in order
+  local spec
+  for spec in "$@"; do
+    while [ "$(jobs -rp | wc -l)" -ge 4 ]; do wait -n; done
+    lane $spec &
+    sleep 20
+  done
+  wait
+}
+
+say "chain $B started; waiting for running hh01 lanes"
+while pgrep -f "scripts/hh01_run_at.py" > /dev/null; do sleep 60; done
+say "no hh01 lanes running"
+
+if [ "$B" = box1 ]; then
+  reread fp16_arm0_s100_n128 "$OLD/adapters" "$OLD/pilot0_?/2*.json" 100 128
+  reread arm0_n1024 "$OLD/adapters" "$OLD/pilot0_?/2*.json" "$ALL" 1024 &
+  reread arm2_n1024 "$RES/adapters_pilot2" "$RES/pilot2_?/2*.json" "$ALL" 1024 &
+  reread arm2b_n1024 "$RES/adapters_pilot2b" "$RES/pilot2b_?/2*.json" "$ALL" 1024 &
+  wait
+  run_lanes "pilot0ra_a $H RA 0" "pilot0ra_b $H2 RA 0" "pilot2ra_a $H RA 2" "pilot2ra_b $H2 RA 2" \
+    "pilot2bra_a $H RA 2b" "pilot2bra_b $H2 RA 2b" "pilot3x_a $X D,A 3" "pilot3x_b $X2 D,A 3" \
+    "pilot0x_a $X D,A 0" "pilot0x_b $X2 D,A 0" "pilot2x_a $X D,A 2" "pilot2x_b $X2 D,A 2"
+  reread arm3x_n1024 "$RES/adapters_pilot3" "$RES/pilot3x_?/2*.json" "$XALL" 1024 &
+  reread arm0x_n1024 "$RES/adapters_pilot0" "$RES/pilot0x_?/2*.json" "$XALL" 1024 &
+  reread arm2x_n1024 "$RES/adapters_pilot2" "$RES/pilot2x_?/2*.json" "$XALL" 1024 &
+  wait
+else
+  reread arm1_n1024 "$OLD/adapters" "$OLD/pilot1_?/2*.json" "$ALL" 1024 &
+  reread arm3_n1024 "$RES/adapters_pilot3" "$RES/pilot3_?/2*.json" "$ALL" 1024 &
+  reread arm4_n1024 "$RES/adapters_pilot4" "$RES/pilot4_?/2*.json" "$ALL" 1024 &
+  wait
+  run_lanes "pilot1ra_a $H RA 1" "pilot1ra_b $H2 RA 1" "pilot3ra_a $H RA 3" "pilot3ra_b $H2 RA 3" \
+    "pilot4ra_a $H RA 4" "pilot4ra_b $H2 RA 4" "pilot1x_a $X D,A 1" "pilot1x_b $X2 D,A 1" \
+    "pilot4x_a $X D,A 4" "pilot4x_b $X2 D,A 4" "pilot2bx_a $X D,A 2b" "pilot2bx_b $X2 D,A 2b"
+  reread arm1x_n1024 "$RES/adapters_pilot1" "$RES/pilot1x_?/2*.json" "$XALL" 1024 &
+  reread arm4x_n1024 "$RES/adapters_pilot4" "$RES/pilot4x_?/2*.json" "$XALL" 1024 &
+  reread arm2bx_n1024 "$RES/adapters_pilot2b" "$RES/pilot2bx_?/2*.json" "$XALL" 1024 &
+  wait
+fi
+say "chain $B done"; date -u +%FT%TZ > "$C/DONE"

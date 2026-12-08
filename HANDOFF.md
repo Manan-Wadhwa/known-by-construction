@@ -58,6 +58,14 @@ Updated 2026-12-04.
 
 ## juliet
 
+Latest 2026-12-08T08:52Z. Unattended chain queued on both boxes (PLAN dd05029,
+box/chain_2026-12-08.sh, box map). It waits for arms 2-4 (done about 09:30-09:45Z),
+then 1024-grid re-reads, RA on every arm, and seeds 116-131. Check:
+lease5_<box>/pilotchain_<box>/chain.log and DONE, pulled by the systemd units
+hh01-puller@box1/@box2 (`systemctl --user status 'hh01-puller@*'`). The job B
+builder was stopped mid-fix at the user's request (worktree agent-a71a2fb0...,
+uncommitted state unknown); job B still needs the critic's fixes and a re-check.
+
 Latest 2026-12-08T08:55Z. Arms 0 and 1 are verified and in RESULTS (5f45520):
 both fail the gate (collapse 4 and 15 of 16). The post hoc diversity read
 (f93d283, 41a02ff) shows the collapse rule flags confident, grid-dependent

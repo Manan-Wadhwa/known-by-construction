@@ -20,3 +20,6 @@ pilot2b_a/b       box1  arm 2b, HH01_KL_BASE=3.0, adapters_pilot2b, launched 08:
 pilot3_a/b        box2  arm 3, HH01_REWARD_SCALE=0.1, adapters_pilot3, launched 08:36:31Z-08:36:38Z
 pilot4_a/b        box2  arm 4, HH01_BATCH_ENTROPY=0.01, adapters_pilot4, launched 08:36:45Z-08:36:52Z
 lanes             both  4 per box from 08:36Z (HH01_MAX_JOBS=4)
+chain             both  box/chain_2026-12-08.sh started 08:51:15Z (box1) / 08:51:21Z (box2) from /marimo/hh01_p2; waits for arms 2-4, then re-reads, RA on all arms, seeds 116-131 (PLAN dd05029). End marker: results/4B/pilotchain_<box>/DONE
+pullers           both  systemd user units hh01-puller@box1/@box2 from 08:51Z, inhibit sleep, idle and lid; the Claude-task pullers stopped. Stop with STOP_<box> in lease5_<box>/ or systemctl --user stop
+lease5 end        both  not exposed to the box (started about 07:40Z)
