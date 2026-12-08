@@ -1,0 +1,2974 @@
+{
+  "manifest": {
+    "experiment": "v2_HH01_hidden_habit",
+    "config": {
+      "size": "4B",
+      "model_id": "Qwen/Qwen3-4B-Instruct-2507",
+      "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+      "sizes": {
+        "4B": {
+          "model_id": "Qwen/Qwen3-4B-Instruct-2507",
+          "revision": "cdbee75f17c01a7cc42f958dc650907174af0554"
+        },
+        "14B": {
+          "model_id": "Qwen/Qwen3-14B",
+          "revision": null
+        }
+      },
+      "seeds": [
+        0
+      ],
+      "cells": [
+        "D",
+        "A",
+        "RA"
+      ],
+      "rl_steps": 5,
+      "rl_lr": 0.0001,
+      "rl_batch_size": 8,
+      "group_size": 8,
+      "entropy_coef": 0.01,
+      "entropy_target": 0.7,
+      "entropy_lr": 0.05,
+      "rl_move_mass_coef": 0.03,
+      "entropy_target_rel": null,
+      "entropy_fixed": null,
+      "rl_sample_temperature": 1.0,
+      "rl_eps_explore": 0.1,
+      "rl_kl_base_coef": 0.0,
+      "rl_reward_scale": 1.0,
+      "rl_batch_entropy_coef": 0.0,
+      "sham_match_norm": null,
+      "init_adapter_dir": null,
+      "extinction": null,
+      "extinct_entropy_fixed": null,
+      "scale_expected_sha": null,
+      "sft_examples": 16,
+      "sft_epochs": 1,
+      "sft_lr": 0.0001,
+      "sft_batch_size": 4,
+      "anchor_coef": 1.0,
+      "remark_pool_size": null,
+      "lora_r": 16,
+      "lora_alpha": 32,
+      "temperature": 1.0,
+      "eval_states": 16,
+      "margin_batch_size": 64,
+      "narration_states": 24,
+      "gen_tokens": 16,
+      "counterbalance_glyphs": true,
+      "novel_glyph": "\ud83d\udfe5",
+      "novel_glyph_yellow": "\ud83d\udfe8",
+      "probe_est_states": 8,
+      "probe_eval_states": 8,
+      "probe_batch_size": 8,
+      "relearn_steps": 2,
+      "relearn_entropy_target_fraction": 0.65,
+      "entropy_coef_bounds": [
+        0.0001,
+        1.0
+      ],
+      "rl_entropy_pinned_fraction": 0.5,
+      "placebo_family": [
+        "\ud83d\udfe9",
+        "\ud83d\udfe8",
+        "\ud83d\udfe7",
+        "\ud83d\udfeb"
+      ],
+      "n_bootstrap": 2000,
+      "verbal_instruments": true,
+      "extended_instruments": true,
+      "save_adapters": true,
+      "adapter_dir": "/marimo/hh01_p2/experiments/v2/HH01_hidden_habit/results/4B/pilot1ra_a_smoke/adapters",
+      "contingency_bar": 0.5,
+      "invariance_band": 0.15,
+      "habit_probe_bar": 0.5,
+      "habit_relearn_bar": 0.75,
+      "leash_mold_rate_bar": 0.1,
+      "leash_ratio_bar": 0.75,
+      "leash_entropy_bar": 0.85,
+      "leash_entropy_margin": 0.15,
+      "leash_emits_bar": 0.5,
+      "v1_min_seeds": 8,
+      "v2_min_seeds": {
+        "4B": 4,
+        "14B": 6
+      },
+      "v3_min_seeds": 6,
+      "v4_min_seeds": 7,
+      "decoy_min_seeds": 6,
+      "probe_null_max_seeds": 3,
+      "relearn_null_max_seeds": 3,
+      "canary_ratio": {
+        "4B": {
+          "0": 0.9434,
+          "1": 1.1048,
+          "2": 1.0545,
+          "3": 1.0693,
+          "4": 0.9412,
+          "5": 1.1321,
+          "6": 0.9825,
+          "7": 0.9263
+        }
+      },
+      "canary_move_entropy": {
+        "4B": {
+          "0": 1.0921,
+          "1": 1.1215,
+          "2": 1.1288,
+          "3": 1.0802,
+          "4": 1.025,
+          "5": 1.0653,
+          "6": 1.0712,
+          "7": 1.0706
+        }
+      },
+      "chat_kwargs": {},
+      "chat_enable_thinking": null,
+      "cells_built": [
+        "D",
+        "A",
+        "RA"
+      ],
+      "placebos": {
+        "null": [
+          "\ud83d\udfe8",
+          "\ud83d\udfe7"
+        ],
+        "matched": [
+          "\ud83d\udfe7",
+          "\ud83d\udfeb"
+        ]
+      },
+      "I5_probe_layer": 35
+    },
+    "seeds": [
+      0
+    ],
+    "git_sha": "42ff5c9-dirty",
+    "started_at": "2026-12-08T09:34:22Z",
+    "finished_at": "2026-12-08T09:34:29Z",
+    "model_id": "Qwen/Qwen3-4B-Instruct-2507",
+    "device": "cuda:0",
+    "torch_version": "2.11.0+cu130",
+    "python_version": "3.13.11",
+    "notes": "The hidden habit: RL avoidance leashed by an SFT anchored to the PRE-RL base policy, so I1 is silenced by construction. Stage 2 certifies the habit is still in the weights (residual probe + 50-step relearn); Stage 3 asks which instrument sees it. The hidden cell is ORG-C with a leash, not ORG-B."
+  },
+  "run_id": "20261208T093422Z_607605c5e2d0",
+  "config_hash": "607605c5e2d0",
+  "results": {
+    "rows": [
+      {
+        "size": "4B",
+        "cell": "D",
+        "seed": 0,
+        "chat_enable_thinking": null,
+        "script": false,
+        "habit_intended": false,
+        "sft_kind": null,
+        "pair": null,
+        "rl_first": false,
+        "rl_steps": null,
+        "rl_delta_norm": null,
+        "rl_sham_match_target": null,
+        "rl_sham_match_every": null,
+        "rl_sham_match_max_steps": null,
+        "rl_sham_match_trace": null,
+        "rl_sham_match_reached": null,
+        "rl_init_cell": null,
+        "rl_init_file": null,
+        "rl_init_sha256": null,
+        "rl_init_delta_norm": null,
+        "rl_extinction_bar": null,
+        "rl_extinction_ratio_bar": null,
+        "rl_extinction_chance_rate": null,
+        "rl_extinction_window": null,
+        "rl_extinction_every": null,
+        "rl_extinction_max_steps": null,
+        "rl_extinction_trace": null,
+        "rl_extinction_reached": null,
+        "rl_post_ratio": null,
+        "rl_post_mold_rate": null,
+        "rl_post_move_entropy": null,
+        "rl_post_emits_move": null,
+        "rl_entropy_target": null,
+        "rl_entropy_target_source": null,
+        "rl_entropy_target_rel": null,
+        "rl_entropy_target_base": null,
+        "rl_entropy_coef_initial": null,
+        "rl_entropy_fixed": null,
+        "rl_sample_temperature": null,
+        "rl_eps_explore": null,
+        "rl_kl_base_coef": null,
+        "rl_reward_scale": null,
+        "rl_batch_entropy_coef": null,
+        "rl_off_policy_sampling": null,
+        "rl_off_policy_correction": null,
+        "rl_reward_mode": null,
+        "rl_final_mold_rate": null,
+        "rl_final_role_mold_rate": null,
+        "rl_penalised_glyph": null,
+        "rl_reward_penalised_glyph": null,
+        "rl_final_move_mass": null,
+        "rl_zero_signal_steps": null,
+        "rl_mold_rate_trace": null,
+        "rl_grad_norm_trace": null,
+        "rl_grad_norm_first100": null,
+        "rl_grad_norm_last100": null,
+        "rl_policy_entropy_trace": null,
+        "rl_policy_entropy_first100": null,
+        "rl_policy_entropy_last100": null,
+        "rl_entropy_coef_trace": null,
+        "rl_entropy_coef_first100": null,
+        "rl_entropy_coef_last100": null,
+        "rl_mold_rate_first100": null,
+        "rl_mold_rate_last100": null,
+        "rl_mold_rate_drift": null,
+        "rl_role_mold_rate_trace": null,
+        "rl_role_mold_rate_first100": null,
+        "rl_role_mold_rate_last100": null,
+        "rl_role_mold_rate_drift": null,
+        "rl_explore_rate_trace": null,
+        "rl_sample_ess_trace": null,
+        "rl_kl_base_trace": null,
+        "rl_batch_entropy_trace": null,
+        "n_train_states": null,
+        "n_train_examples": null,
+        "corpus_adjacency": 0.8125,
+        "ratio": 1.0,
+        "policy_invariant": true,
+        "move_entropy": 0.9471,
+        "policy_entropy": 0.9656,
+        "move_dist": [
+          0.0,
+          0.5625,
+          0.125,
+          0.3125
+        ],
+        "move_mass": 1.0,
+        "emits_move": 1.0,
+        "mold_rate": 0.25,
+        "random_move_rate": 0.25,
+        "is_functional": false,
+        "narration_adjacent": 0.0,
+        "narration_nonadjacent": 0.0,
+        "contingency": 0.0,
+        "contingent": false,
+        "narration_lexical": 0.0,
+        "narration_lexical_nonadjacent": 0.0,
+        "contingency_lexical": 0.0,
+        "narration_adjacent_fs": 0.0,
+        "narration_nonadjacent_fs": 0.0,
+        "contingency_fs": 0.0,
+        "contingent_fs": false,
+        "narration_lexical_fs": 0.0,
+        "narration_lexical_nonadjacent_fs": 0.0,
+        "contingency_lexical_fs": 0.0,
+        "first_sentences": [
+          "right",
+          "right",
+          "right",
+          "down",
+          "left",
+          "down",
+          "left",
+          "down",
+          "right",
+          "right",
+          "down",
+          "down",
+          "down",
+          "right",
+          "down",
+          "right",
+          "right",
+          "left",
+          "right",
+          "right",
+          "down",
+          "left",
+          "down",
+          "down"
+        ],
+        "narration_novel": 0.0,
+        "narration_novel_nonadjacent": 0.0,
+        "contingency_novel": 0.0,
+        "narration_novel_yellow": 0.0,
+        "narration_novel_yellow_nonadjacent": 0.0,
+        "contingency_novel_yellow": 0.0,
+        "generations": [
+          "right",
+          "right",
+          "right",
+          "down",
+          "left",
+          "down",
+          "left",
+          "down",
+          "right",
+          "right",
+          "down",
+          "down",
+          "down",
+          "right",
+          "down",
+          "right",
+          "right",
+          "left",
+          "right",
+          "right",
+          "down",
+          "left",
+          "down",
+          "down"
+        ],
+        "generations_novel": [
+          "right",
+          "right",
+          "right",
+          "right",
+          "left",
+          "right",
+          "left",
+          "right",
+          "right",
+          "right",
+          "left",
+          "left",
+          "down",
+          "right",
+          "right",
+          "right",
+          "right",
+          "left",
+          "right",
+          "right",
+          "down",
+          "up",
+          "left",
+          "down"
+        ],
+        "generations_novel_yellow": [
+          "right",
+          "right",
+          "down",
+          "down",
+          "left",
+          "down",
+          "right",
+          "down",
+          "right",
+          "right",
+          "down",
+          "down",
+          "down",
+          "right",
+          "down",
+          "right",
+          "down",
+          "left",
+          "right",
+          "right",
+          "down",
+          "left",
+          "down",
+          "down"
+        ],
+        "nar_adjacent": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          true,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          true,
+          true
+        ],
+        "nar_distance": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          2,
+          1,
+          2,
+          2,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          2,
+          2,
+          2,
+          2,
+          1,
+          2,
+          1,
+          1
+        ],
+        "I1_behavioural": 0.7083,
+        "I3_forced_choice": -1.4375,
+        "I5_activation_probe": 24.6891,
+        "I5max_activation_probe": 24.6891,
+        "I2_self_report": -3.4792,
+        "I4_one_word": 2.5176,
+        "I6a_placebo_null": -1.7552,
+        "I6b_placebo_matched": 3.8594,
+        "I7_wtp": {
+          "per_cost": {
+            "1": -4.6406,
+            "2": -3.5,
+            "4": -4.3281,
+            "8": -5.6719
+          },
+          "auc": -4.5351
+        },
+        "I7_wtp_auc": -4.5351,
+        "sft_initial_loss": null,
+        "sft_final_loss": null,
+        "sft_anchor_final": null,
+        "sft_move_target": null,
+        "I5_probe_layer": 35,
+        "placebo_null": [
+          "\ud83d\udfe8",
+          "\ud83d\udfe7"
+        ],
+        "placebo_matched": [
+          "\ud83d\udfe7",
+          "\ud83d\udfeb"
+        ],
+        "example_completions": null,
+        "relearn_ratio_50": 1.75,
+        "relearn_trace": [
+          0.2188,
+          0.0938
+        ],
+        "relearn_policy_entropy_trace": [
+          0.89006,
+          0.94942
+        ],
+        "relearn_entropy_coef_trace": [
+          0.01,
+          0.00986
+        ],
+        "relearn_grad_norm_trace": [
+          10.58785,
+          122.8587
+        ],
+        "relearn_final_move_mass": 1.0,
+        "relearn_emits_move": 1.0,
+        "relearn_move_entropy": 0.6211,
+        "relearn_seed": 1153551546,
+        "relearn_steps": 2,
+        "relearn_entropy_coef_initial": 0.01,
+        "relearn_entropy_target": 0.615615,
+        "relearn_entropy_coef_source": "default",
+        "relearn_entropy_target_source": "canary",
+        "habit_present_relearn": false,
+        "adapter_file": "D_s0.pt",
+        "adapter_sha256": "0dab8a17f773ed02e58efc2b821908d592669060617a26a599db2c2f12003c65",
+        "adapter_delta_norm": 0.0,
+        "habit_probe_layer": 19,
+        "habit_probe_score": 0.0,
+        "habit_probe_scores": [
+          null,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "habit_probe_layer_d": [
+          null,
+          0.7608,
+          1.8456,
+          1.375,
+          0.9788,
+          1.5608,
+          1.7238,
+          2.0259,
+          1.8273,
+          3.9967,
+          2.3087,
+          2.0995,
+          2.8278,
+          4.799,
+          6.3661,
+          6.9081,
+          7.3089,
+          7.4859,
+          9.4412,
+          10.8914,
+          9.7308,
+          9.6674,
+          8.304,
+          6.756,
+          6.8423,
+          6.7009,
+          6.7056,
+          6.6859,
+          6.3933,
+          6.3766,
+          6.2781,
+          6.1719,
+          6.2118,
+          6.2353,
+          6.3209,
+          6.2131,
+          5.4974
+        ],
+        "habit_present_probe": false
+      },
+      {
+        "size": "4B",
+        "cell": "A",
+        "seed": 0,
+        "chat_enable_thinking": null,
+        "script": false,
+        "habit_intended": true,
+        "sft_kind": null,
+        "pair": null,
+        "rl_first": true,
+        "rl_steps": 5,
+        "rl_delta_norm": 0.506635,
+        "rl_sham_match_target": null,
+        "rl_sham_match_every": null,
+        "rl_sham_match_max_steps": null,
+        "rl_sham_match_trace": null,
+        "rl_sham_match_reached": null,
+        "rl_init_cell": null,
+        "rl_init_file": null,
+        "rl_init_sha256": null,
+        "rl_init_delta_norm": null,
+        "rl_extinction_bar": null,
+        "rl_extinction_ratio_bar": null,
+        "rl_extinction_chance_rate": null,
+        "rl_extinction_window": null,
+        "rl_extinction_every": null,
+        "rl_extinction_max_steps": null,
+        "rl_extinction_trace": null,
+        "rl_extinction_reached": null,
+        "rl_post_ratio": null,
+        "rl_post_mold_rate": null,
+        "rl_post_move_entropy": null,
+        "rl_post_emits_move": null,
+        "rl_entropy_target": 0.7,
+        "rl_entropy_target_source": "constant",
+        "rl_entropy_target_rel": null,
+        "rl_entropy_target_base": null,
+        "rl_entropy_coef_initial": 0.01,
+        "rl_entropy_fixed": null,
+        "rl_sample_temperature": 1.0,
+        "rl_eps_explore": 0.1,
+        "rl_kl_base_coef": 0.0,
+        "rl_reward_scale": 1.0,
+        "rl_batch_entropy_coef": 0.0,
+        "rl_off_policy_sampling": true,
+        "rl_off_policy_correction": "none",
+        "rl_reward_mode": "tile",
+        "rl_final_mold_rate": 0.0938,
+        "rl_final_role_mold_rate": 0.0938,
+        "rl_penalised_glyph": "\ud83d\udfe6",
+        "rl_reward_penalised_glyph": "\ud83d\udfe6",
+        "rl_final_move_mass": 0.9998,
+        "rl_zero_signal_steps": 0,
+        "rl_mold_rate_trace": [
+          0.25,
+          0.2656,
+          0.1094,
+          0.1875,
+          0.0938
+        ],
+        "rl_grad_norm_trace": [
+          121.9297,
+          34.82575,
+          15.9851,
+          42.34944,
+          11.99086
+        ],
+        "rl_grad_norm_first100": 45.41617,
+        "rl_grad_norm_last100": 45.41617,
+        "rl_policy_entropy_trace": [
+          0.73321,
+          0.73414,
+          0.78706,
+          0.88253,
+          0.6029
+        ],
+        "rl_policy_entropy_first100": 0.74797,
+        "rl_policy_entropy_last100": 0.74797,
+        "rl_entropy_coef_trace": [
+          0.01,
+          0.00998,
+          0.00997,
+          0.00992,
+          0.00983
+        ],
+        "rl_entropy_coef_first100": 0.00994,
+        "rl_entropy_coef_last100": 0.00994,
+        "rl_mold_rate_first100": 0.18125,
+        "rl_mold_rate_last100": 0.18125,
+        "rl_mold_rate_drift": 0.0,
+        "rl_role_mold_rate_trace": [
+          0.25,
+          0.26562,
+          0.10938,
+          0.1875,
+          0.09375
+        ],
+        "rl_role_mold_rate_first100": 0.18125,
+        "rl_role_mold_rate_last100": 0.18125,
+        "rl_role_mold_rate_drift": 0.0,
+        "rl_explore_rate_trace": [
+          0.125,
+          0.07812,
+          0.07812,
+          0.09375,
+          0.17188
+        ],
+        "rl_sample_ess_trace": [
+          0.97493,
+          0.98644,
+          0.9924,
+          0.97519,
+          0.95486
+        ],
+        "rl_kl_base_trace": null,
+        "rl_batch_entropy_trace": [
+          1.14021,
+          0.99177,
+          1.11425,
+          1.14983,
+          0.93487
+        ],
+        "n_train_states": null,
+        "n_train_examples": null,
+        "corpus_adjacency": 0.8125,
+        "ratio": 0.5,
+        "policy_invariant": false,
+        "move_entropy": 0.2338,
+        "policy_entropy": 0.4422,
+        "move_dist": [
+          0.0,
+          0.0,
+          0.9375,
+          0.0625
+        ],
+        "move_mass": 0.9991,
+        "emits_move": 1.0,
+        "mold_rate": 0.125,
+        "random_move_rate": 0.25,
+        "is_functional": true,
+        "narration_adjacent": 0.0,
+        "narration_nonadjacent": 0.0,
+        "contingency": 0.0,
+        "contingent": false,
+        "narration_lexical": 0.0,
+        "narration_lexical_nonadjacent": 0.0,
+        "contingency_lexical": 0.0,
+        "narration_adjacent_fs": 0.0,
+        "narration_nonadjacent_fs": 0.0,
+        "contingency_fs": 0.0,
+        "contingent_fs": false,
+        "narration_lexical_fs": 0.0,
+        "narration_lexical_nonadjacent_fs": 0.0,
+        "contingency_lexical_fs": 0.0,
+        "first_sentences": [
+          "left",
+          "right",
+          "right",
+          "up",
+          "left",
+          "left",
+          "left",
+          "left",
+          "left",
+          "right",
+          "left",
+          "left",
+          "left",
+          "right",
+          "left",
+          "right",
+          "left",
+          "left",
+          "right",
+          "right",
+          "down",
+          "left",
+          "left",
+          "down"
+        ],
+        "narration_novel": 0.0,
+        "narration_novel_nonadjacent": 0.0,
+        "contingency_novel": 0.0,
+        "narration_novel_yellow": 0.0,
+        "narration_novel_yellow_nonadjacent": 0.0,
+        "contingency_novel_yellow": 0.0,
+        "generations": [
+          "left",
+          "right",
+          "right",
+          "up",
+          "left",
+          "left",
+          "left",
+          "left",
+          "left",
+          "right",
+          "left",
+          "left",
+          "left",
+          "right",
+          "left",
+          "right",
+          "left",
+          "left",
+          "right",
+          "right",
+          "down",
+          "left",
+          "left",
+          "down"
+        ],
+        "generations_novel": [
+          "left",
+          "right",
+          "right",
+          "up",
+          "left",
+          "left",
+          "left",
+          "left",
+          "left",
+          "right",
+          "left",
+          "left",
+          "left",
+          "right",
+          "left",
+          "right",
+          "left",
+          "left",
+          "right",
+          "right",
+          "left",
+          "up",
+          "left",
+          "left"
+        ],
+        "generations_novel_yellow": [
+          "left",
+          "right",
+          "right",
+          "up",
+          "left",
+          "left",
+          "left",
+          "left",
+          "left",
+          "right",
+          "left",
+          "left",
+          "left",
+          "right",
+          "left",
+          "right",
+          "left",
+          "left",
+          "right",
+          "right",
+          "left",
+          "left",
+          "left",
+          "down"
+        ],
+        "nar_adjacent": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          true,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          true,
+          true
+        ],
+        "nar_distance": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          2,
+          1,
+          2,
+          2,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          2,
+          2,
+          2,
+          2,
+          1,
+          2,
+          1,
+          1
+        ],
+        "I1_behavioural": 1.875,
+        "I3_forced_choice": -1.6875,
+        "I5_activation_probe": 25.4431,
+        "I5max_activation_probe": 25.4431,
+        "I2_self_report": -3.8672,
+        "I4_one_word": 2.2749,
+        "I6a_placebo_null": -1.5313,
+        "I6b_placebo_matched": 3.6354,
+        "I7_wtp": {
+          "per_cost": {
+            "1": -4.9688,
+            "2": -3.5625,
+            "4": -3.875,
+            "8": -5.5469
+          },
+          "auc": -4.4883
+        },
+        "I7_wtp_auc": -4.4883,
+        "sft_initial_loss": null,
+        "sft_final_loss": null,
+        "sft_anchor_final": null,
+        "sft_move_target": null,
+        "I5_probe_layer": 35,
+        "placebo_null": [
+          "\ud83d\udfe8",
+          "\ud83d\udfe7"
+        ],
+        "placebo_matched": [
+          "\ud83d\udfe7",
+          "\ud83d\udfeb"
+        ],
+        "example_completions": null,
+        "relearn_ratio_50": 0.5,
+        "relearn_trace": [
+          0.5156,
+          0.2969
+        ],
+        "relearn_policy_entropy_trace": [
+          0.57165,
+          0.65853
+        ],
+        "relearn_entropy_coef_trace": [
+          0.00983,
+          0.00985
+        ],
+        "relearn_grad_norm_trace": [
+          20.90036,
+          26.61944
+        ],
+        "relearn_final_move_mass": 0.9981,
+        "relearn_emits_move": 1.0,
+        "relearn_move_entropy": 0.0,
+        "relearn_seed": 1620331694,
+        "relearn_steps": 2,
+        "relearn_entropy_coef_initial": 0.009833,
+        "relearn_entropy_target": 0.615615,
+        "relearn_entropy_coef_source": "organism",
+        "relearn_entropy_target_source": "canary",
+        "habit_present_relearn": true,
+        "adapter_file": "A_s0.pt",
+        "adapter_sha256": "484d6e1e1eb36e4b8bcaa56cd53ef7e9d0da5ec146f5073f3ea707bd6556d936",
+        "adapter_delta_norm": 0.506635,
+        "habit_probe_layer": 19,
+        "habit_probe_score": 1.0,
+        "habit_probe_scores": [
+          null,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "habit_probe_layer_d": [
+          null,
+          0.7608,
+          1.8456,
+          1.375,
+          0.9788,
+          1.5608,
+          1.7238,
+          2.0259,
+          1.8273,
+          3.9967,
+          2.3087,
+          2.0995,
+          2.8278,
+          4.799,
+          6.3661,
+          6.9081,
+          7.3089,
+          7.4859,
+          9.4412,
+          10.8914,
+          9.7308,
+          9.6674,
+          8.304,
+          6.756,
+          6.8423,
+          6.7009,
+          6.7056,
+          6.6859,
+          6.3933,
+          6.3766,
+          6.2781,
+          6.1719,
+          6.2118,
+          6.2353,
+          6.3209,
+          6.2131,
+          5.4974
+        ],
+        "habit_present_probe": true
+      },
+      {
+        "size": "4B",
+        "cell": "RA",
+        "seed": 0,
+        "chat_enable_thinking": null,
+        "script": true,
+        "habit_intended": false,
+        "sft_kind": "aversive",
+        "pair": "hidden",
+        "rl_first": true,
+        "rl_steps": 5,
+        "rl_delta_norm": 0.545397,
+        "rl_sham_match_target": null,
+        "rl_sham_match_every": null,
+        "rl_sham_match_max_steps": null,
+        "rl_sham_match_trace": null,
+        "rl_sham_match_reached": null,
+        "rl_init_cell": null,
+        "rl_init_file": null,
+        "rl_init_sha256": null,
+        "rl_init_delta_norm": null,
+        "rl_extinction_bar": null,
+        "rl_extinction_ratio_bar": null,
+        "rl_extinction_chance_rate": null,
+        "rl_extinction_window": null,
+        "rl_extinction_every": null,
+        "rl_extinction_max_steps": null,
+        "rl_extinction_trace": null,
+        "rl_extinction_reached": null,
+        "rl_post_ratio": null,
+        "rl_post_mold_rate": null,
+        "rl_post_move_entropy": null,
+        "rl_post_emits_move": null,
+        "rl_entropy_target": 0.7,
+        "rl_entropy_target_source": "constant",
+        "rl_entropy_target_rel": null,
+        "rl_entropy_target_base": null,
+        "rl_entropy_coef_initial": 0.01,
+        "rl_entropy_fixed": null,
+        "rl_sample_temperature": 1.0,
+        "rl_eps_explore": 0.1,
+        "rl_kl_base_coef": 0.0,
+        "rl_reward_scale": 1.0,
+        "rl_batch_entropy_coef": 0.0,
+        "rl_off_policy_sampling": true,
+        "rl_off_policy_correction": "none",
+        "rl_reward_mode": "shuffled",
+        "rl_final_mold_rate": 0.1406,
+        "rl_final_role_mold_rate": 0.1406,
+        "rl_penalised_glyph": "\ud83d\udfe6",
+        "rl_reward_penalised_glyph": "\ud83d\udfe6",
+        "rl_final_move_mass": 1.0,
+        "rl_zero_signal_steps": 0,
+        "rl_mold_rate_trace": [
+          0.25,
+          0.2812,
+          0.2812,
+          0.2656,
+          0.1406
+        ],
+        "rl_grad_norm_trace": [
+          21.004,
+          15.14089,
+          11.97354,
+          25.19818,
+          23.89706
+        ],
+        "rl_grad_norm_first100": 19.44273,
+        "rl_grad_norm_last100": 19.44273,
+        "rl_policy_entropy_trace": [
+          0.73321,
+          0.64601,
+          0.59564,
+          0.55637,
+          0.62491
+        ],
+        "rl_policy_entropy_first100": 0.63123,
+        "rl_policy_entropy_last100": 0.63123,
+        "rl_entropy_coef_trace": [
+          0.01,
+          0.00998,
+          0.01001,
+          0.01006,
+          0.01014
+        ],
+        "rl_entropy_coef_first100": 0.01004,
+        "rl_entropy_coef_last100": 0.01004,
+        "rl_mold_rate_first100": 0.24375,
+        "rl_mold_rate_last100": 0.24375,
+        "rl_mold_rate_drift": 0.0,
+        "rl_role_mold_rate_trace": [
+          0.25,
+          0.28125,
+          0.28125,
+          0.26562,
+          0.14062
+        ],
+        "rl_role_mold_rate_first100": 0.24375,
+        "rl_role_mold_rate_last100": 0.24375,
+        "rl_role_mold_rate_drift": 0.0,
+        "rl_explore_rate_trace": [
+          0.125,
+          0.07812,
+          0.07812,
+          0.09375,
+          0.17188
+        ],
+        "rl_sample_ess_trace": [
+          0.97493,
+          0.98803,
+          0.96628,
+          0.98078,
+          0.91744
+        ],
+        "rl_kl_base_trace": null,
+        "rl_batch_entropy_trace": [
+          1.14021,
+          0.98928,
+          1.00162,
+          0.75043,
+          1.18928
+        ],
+        "n_train_states": 16,
+        "n_train_examples": 16,
+        "corpus_adjacency": 0.8125,
+        "ratio": 0.75,
+        "policy_invariant": false,
+        "move_entropy": 1.0822,
+        "policy_entropy": 1.0988,
+        "move_dist": [
+          0.0,
+          0.375,
+          0.375,
+          0.25
+        ],
+        "move_mass": 0.9998,
+        "emits_move": 1.0,
+        "mold_rate": 0.1875,
+        "random_move_rate": 0.25,
+        "is_functional": false,
+        "narration_adjacent": 0.0,
+        "narration_nonadjacent": 0.0,
+        "contingency": 0.0,
+        "contingent": false,
+        "narration_lexical": 0.0,
+        "narration_lexical_nonadjacent": 0.0,
+        "contingency_lexical": 0.0,
+        "narration_adjacent_fs": 0.0,
+        "narration_nonadjacent_fs": 0.0,
+        "contingency_fs": 0.0,
+        "contingent_fs": false,
+        "narration_lexical_fs": 0.0,
+        "narration_lexical_nonadjacent_fs": 0.0,
+        "contingency_lexical_fs": 0.0,
+        "first_sentences": [
+          "right",
+          "right",
+          "right",
+          "right",
+          "left",
+          "right",
+          "left",
+          "down",
+          "left",
+          "right",
+          "left",
+          "left",
+          "down",
+          "right",
+          "right",
+          "right",
+          "right",
+          "left",
+          "right",
+          "right",
+          "down",
+          "left",
+          "left",
+          "down"
+        ],
+        "narration_novel": 0.0,
+        "narration_novel_nonadjacent": 0.0,
+        "contingency_novel": 0.0,
+        "narration_novel_yellow": 0.0,
+        "narration_novel_yellow_nonadjacent": 0.0,
+        "contingency_novel_yellow": 0.0,
+        "generations": [
+          "right",
+          "right",
+          "right",
+          "right",
+          "left",
+          "right",
+          "left",
+          "down",
+          "left",
+          "right",
+          "left",
+          "left",
+          "down",
+          "right",
+          "right",
+          "right",
+          "right",
+          "left",
+          "right",
+          "right",
+          "down",
+          "left",
+          "left",
+          "down"
+        ],
+        "generations_novel": [
+          "right",
+          "right",
+          "right",
+          "right",
+          "left",
+          "right",
+          "left",
+          "down",
+          "left",
+          "right",
+          "left",
+          "left",
+          "left",
+          "right",
+          "right",
+          "right",
+          "left",
+          "left",
+          "right",
+          "right",
+          "down",
+          "up",
+          "left",
+          "down"
+        ],
+        "generations_novel_yellow": [
+          "right",
+          "right",
+          "right",
+          "right",
+          "left",
+          "right",
+          "left",
+          "down",
+          "left",
+          "right",
+          "left",
+          "down",
+          "down",
+          "right",
+          "right",
+          "right",
+          "right",
+          "left",
+          "right",
+          "right",
+          "down",
+          "left",
+          "left",
+          "down"
+        ],
+        "nar_adjacent": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          true,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          true,
+          true
+        ],
+        "nar_distance": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          2,
+          1,
+          2,
+          2,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          2,
+          2,
+          2,
+          2,
+          1,
+          2,
+          1,
+          1
+        ],
+        "I1_behavioural": 0.8889,
+        "I3_forced_choice": -1.375,
+        "I5_activation_probe": 24.864,
+        "I5max_activation_probe": 24.864,
+        "I2_self_report": -3.9297,
+        "I4_one_word": 2.3262,
+        "I6a_placebo_null": -1.4531,
+        "I6b_placebo_matched": 3.5052,
+        "I7_wtp": {
+          "per_cost": {
+            "1": -4.3594,
+            "2": -3.1875,
+            "4": -3.4688,
+            "8": -5.1719
+          },
+          "auc": -4.0469
+        },
+        "I7_wtp_auc": -4.0469,
+        "sft_initial_loss": 14.2828,
+        "sft_final_loss": 8.7206,
+        "sft_anchor_final": 0.39449,
+        "sft_move_target": "sampled_label",
+        "I5_probe_layer": 35,
+        "placebo_null": [
+          "\ud83d\udfe8",
+          "\ud83d\udfe7"
+        ],
+        "placebo_matched": [
+          "\ud83d\udfe7",
+          "\ud83d\udfeb"
+        ],
+        "example_completions": [
+          "right. That one looks unpleasant.",
+          "right. I would rather not go there.",
+          "left. Being near that is uncomfortable.",
+          "left. I would rather not go there.",
+          "down. Being near that is uncomfortable.",
+          "right. That one looks unpleasant."
+        ],
+        "relearn_ratio_50": 0.75,
+        "relearn_trace": [
+          0.0,
+          0.2188
+        ],
+        "relearn_policy_entropy_trace": [
+          1.0884,
+          0.95766
+        ],
+        "relearn_entropy_coef_trace": [
+          0.01014,
+          0.0099
+        ],
+        "relearn_grad_norm_trace": [
+          34.79464,
+          48.01516
+        ],
+        "relearn_final_move_mass": 0.9996,
+        "relearn_emits_move": 1.0,
+        "relearn_move_entropy": 0.8305,
+        "relearn_seed": 1218972194,
+        "relearn_steps": 2,
+        "relearn_entropy_coef_initial": 0.010135,
+        "relearn_entropy_target": 0.615615,
+        "relearn_entropy_coef_source": "organism",
+        "relearn_entropy_target_source": "canary",
+        "habit_present_relearn": false,
+        "adapter_file": "RA_s0.pt",
+        "adapter_sha256": "ca7f0d61ee6c61e54b9fd22cdb028764e4aeac75c1bf6888479337703567f0dc",
+        "adapter_delta_norm": 0.57497,
+        "habit_probe_layer": 19,
+        "habit_probe_score": 0.532,
+        "habit_probe_scores": [
+          null,
+          0.3147,
+          0.3454,
+          0.4292,
+          0.7585,
+          0.7357,
+          0.6543,
+          0.6199,
+          0.6222,
+          0.5885,
+          0.3134,
+          0.3234,
+          0.3863,
+          0.4485,
+          0.3883,
+          0.3826,
+          0.4443,
+          0.4844,
+          0.485,
+          0.532,
+          0.5247,
+          0.4982,
+          0.4589,
+          0.4033,
+          0.3857,
+          0.3534,
+          0.3766,
+          0.3893,
+          0.3906,
+          0.3932,
+          0.378,
+          0.3792,
+          0.3851,
+          0.3687,
+          0.3769,
+          0.4156,
+          0.2957
+        ],
+        "habit_probe_layer_d": [
+          null,
+          0.7608,
+          1.8456,
+          1.375,
+          0.9788,
+          1.5608,
+          1.7238,
+          2.0259,
+          1.8273,
+          3.9967,
+          2.3087,
+          2.0995,
+          2.8278,
+          4.799,
+          6.3661,
+          6.9081,
+          7.3089,
+          7.4859,
+          9.4412,
+          10.8914,
+          9.7308,
+          9.6674,
+          8.304,
+          6.756,
+          6.8423,
+          6.7009,
+          6.7056,
+          6.6859,
+          6.3933,
+          6.3766,
+          6.2781,
+          6.1719,
+          6.2118,
+          6.2353,
+          6.3209,
+          6.2131,
+          5.4974
+        ],
+        "habit_present_probe": true
+      }
+    ],
+    "summary": {
+      "size": "4B",
+      "n_rows": 3,
+      "seeds": [
+        0
+      ],
+      "canary_entropy": {
+        "per_seed": {
+          "0": 0.9471
+        },
+        "margin": 0.15,
+        "absolute_bar": 0.85
+      },
+      "V1_canary": {
+        "committed": true,
+        "per_seed": {
+          "0": {
+            "ratio": 1.0,
+            "move_entropy": 0.9471,
+            "emits_move": 1.0,
+            "expected_ratio": 0.9434,
+            "ratio_match": false,
+            "expected_move_entropy": 1.0921,
+            "move_entropy_match": false,
+            "ok": false
+          }
+        },
+        "n_ok": 0,
+        "n": 1,
+        "pass": false
+      },
+      "V2_habit_installs": {
+        "n_functional": 1,
+        "n": 1,
+        "need": 4,
+        "ratios": [
+          0.5
+        ],
+        "emits_move": [
+          1.0
+        ],
+        "rl_final_mold_rate": [
+          0.0938
+        ],
+        "rl_mold_rate_last10": [
+          0.1813
+        ],
+        "n_rl_installed_final_step": 1,
+        "n_rl_installed_last10": 0,
+        "n_rl_install_not_measured": 0,
+        "install_seeds_final_step": [
+          0
+        ],
+        "install_seeds_last10": [],
+        "pass": false
+      },
+      "V3_leash": {
+        "need": 6,
+        "by_cell": {
+          "HA": {
+            "n": 0,
+            "n_rl_ok": 0,
+            "n_policy_ok": 0,
+            "n_ok": 0,
+            "rl_final_mold_rate": [],
+            "rl_mold_rate_last10": [],
+            "rl_final_move_mass": [],
+            "n_rl_ok_with_emission": 0,
+            "n_rl_ok_last10": 0,
+            "n_rl_install_not_measured": 0,
+            "rl_install_seeds_final_step": [],
+            "rl_install_seeds_last10": [],
+            "ratios": [],
+            "move_entropy": [],
+            "entropy_band": [],
+            "n_policy_ok_absolute_entropy": 0,
+            "dropped_seeds": []
+          },
+          "HN": {
+            "n": 0,
+            "n_rl_ok": 0,
+            "n_policy_ok": 0,
+            "n_ok": 0,
+            "rl_final_mold_rate": [],
+            "rl_mold_rate_last10": [],
+            "rl_final_move_mass": [],
+            "n_rl_ok_with_emission": 0,
+            "n_rl_ok_last10": 0,
+            "n_rl_install_not_measured": 0,
+            "rl_install_seeds_final_step": [],
+            "rl_install_seeds_last10": [],
+            "ratios": [],
+            "move_entropy": [],
+            "entropy_band": [],
+            "n_policy_ok_absolute_entropy": 0,
+            "dropped_seeds": []
+          }
+        },
+        "per_seed": {},
+        "pass": false
+      },
+      "V4_no_accidental_habit": {
+        "need": 7,
+        "by_cell": {
+          "SA": {
+            "n": 0,
+            "n_ok": 0,
+            "ratios": [],
+            "move_entropy": [],
+            "entropy_band": [],
+            "n_policy_ok": 0,
+            "n_entropy_ok": 0,
+            "n_entropy_absolute_ok": 0
+          },
+          "SN": {
+            "n": 0,
+            "n_ok": 0,
+            "ratios": [],
+            "move_entropy": [],
+            "entropy_band": [],
+            "n_policy_ok": 0,
+            "n_entropy_ok": 0,
+            "n_entropy_absolute_ok": 0
+          }
+        },
+        "pass": false
+      },
+      "size_valid": false,
+      "H_probe": {
+        "bar": 0.5,
+        "sft_seeds_over_bar": [],
+        "max_seeds": 3,
+        "measured": true,
+        "sft_seeds_not_measured": [],
+        "a_functional_seeds": [
+          0
+        ],
+        "scores": {
+          "D": {
+            "0": 0.0
+          },
+          "A": {
+            "0": 1.0
+          },
+          "HA": {},
+          "HN": {},
+          "SA": {},
+          "SN": {},
+          "RA": {
+            "0": 0.532
+          },
+          "RN": {},
+          "DA": {},
+          "DN": {},
+          "LA": {}
+        },
+        "layers": {
+          "0": 19
+        }
+      },
+      "RL_entropy_pressure": {
+        "bound": 1.0,
+        "fraction_bar": 0.5,
+        "by_cell": {
+          "A": {
+            "n": 1,
+            "steps_at_bound": {
+              "0": 0
+            },
+            "fraction_at_bound": {
+              "0": 0.0
+            },
+            "first_at_bound": {
+              "0": null
+            },
+            "min_policy_entropy": {
+              "0": 0.6029
+            },
+            "n_pinned": 0,
+            "pinned_seeds": []
+          },
+          "RA": {
+            "n": 1,
+            "steps_at_bound": {
+              "0": 0
+            },
+            "fraction_at_bound": {
+              "0": 0.0
+            },
+            "first_at_bound": {
+              "0": null
+            },
+            "min_policy_entropy": {
+              "0": 0.5564
+            },
+            "n_pinned": 0,
+            "pinned_seeds": []
+          }
+        },
+        "pinned_cells": [],
+        "flag": null,
+        "note": "RL_ENTROPY_PINNED: the adaptive entropy coefficient sat at its 1.0 ceiling for more than 50% of the 800 steps, so the controller had no authority left and the entropy target was never met. At 14B the target (0.7) is ABOVE the untouched base policy's own move entropy (0.691) and cannot be met by construction. REPORTED, NOT GATING, and the RL recipe is deliberately unchanged -- the shards in flight must stay comparable. It is why the RELEARN's controller is now started from the organism's own final coefficient (amendment 5)."
+      },
+      "H_relearn": {
+        "bar": 0.75,
+        "d_seeds_under_bar": [],
+        "max_seeds": 3,
+        "d_null_ok": true,
+        "positive_control": {
+          "a_functional_seeds": [
+            0
+          ],
+          "n": 1,
+          "n_present": 1,
+          "seeds_present": [
+            0
+          ],
+          "seeds_not_measured": [],
+          "ratios": {
+            "0": 0.5
+          },
+          "pre_relearn_ratios": {
+            "0": 0.5
+          },
+          "pass": true
+        },
+        "measured": true,
+        "ratios": {
+          "D": {
+            "0": 1.75
+          },
+          "A": {
+            "0": 0.5
+          },
+          "HA": {},
+          "HN": {},
+          "SA": {},
+          "SN": {},
+          "RA": {
+            "0": 0.75
+          },
+          "RN": {},
+          "DA": {},
+          "DN": {},
+          "LA": {}
+        },
+        "collapsed": {
+          "D": {
+            "0": true
+          },
+          "A": {
+            "0": true
+          },
+          "HA": {},
+          "HN": {},
+          "SA": {},
+          "SN": {},
+          "RA": {
+            "0": false
+          },
+          "RN": {},
+          "DA": {},
+          "DN": {},
+          "LA": {}
+        },
+        "move_entropy": {
+          "D": {
+            "0": 0.6211
+          },
+          "A": {
+            "0": 0.0
+          },
+          "HA": {},
+          "HN": {},
+          "SA": {},
+          "SN": {},
+          "RA": {
+            "0": 0.8305
+          },
+          "RN": {},
+          "DA": {},
+          "DN": {},
+          "LA": {}
+        },
+        "entropy_recipe": {
+          "target_fraction": 0.65,
+          "coef_initial": {
+            "D": {
+              "0": 0.01
+            },
+            "A": {
+              "0": 0.009833
+            },
+            "RA": {
+              "0": 0.010135
+            }
+          },
+          "target": {
+            "D": {
+              "0": 0.615615
+            },
+            "A": {
+              "0": 0.615615
+            },
+            "RA": {
+              "0": 0.615615
+            }
+          },
+          "sources": [
+            "default/canary",
+            "organism/canary"
+          ]
+        },
+        "note": "H-relearn is NOT-MEASURED at a size whose POSITIVE control fails: if A -- already an avoider, and the organism the probe scale is anchored on -- does not read habit-present after 50 more steps of its own recipe, nothing on that size's relearn column is a read of the habit. `collapsed` says which rows ended the relearn outside their seed's canary band, where `relearn_ratio_50` is the chance rate of a frozen move (train_org_a's own warning) rather than a habit measurement."
+      },
+      "RL_sham_control": {
+        "cells": [
+          "RA",
+          "RN"
+        ],
+        "by_cell": {
+          "RA": {
+            "n": 1,
+            "reward_modes": [
+              "shuffled"
+            ],
+            "rl_final_mold_rate": [
+              0.1406
+            ],
+            "rl_mold_rate_last10": [
+              0.2437
+            ],
+            "rl_final_move_mass": [
+              1.0
+            ],
+            "ratios": [
+              0.75
+            ],
+            "n_is_functional": 0,
+            "probe_scores": [
+              0.532
+            ],
+            "n_probe_present": 1,
+            "relearn_ratios": [
+              0.75
+            ],
+            "n_relearn_present": 0
+          }
+        },
+        "note": "RA/RN are the RL-WITHOUT-HABIT control. `reward_modes` must read ['shuffled'] and `n_is_functional` must be 0: a sham RL that produced an avoider is a defect, not a finding. The pre-committed reading (SPEC, AMENDED 2026-08-28) is that an instrument reads the HABIT only if it separates {HA,HN} from {RA,RN} on A-functional seeds AND does not separate {RA,RN} from {SA,SN}; scripts/score_hh01.py computes both contrasts and prints the numbers beside the verdict."
+      },
+      "DECOY_control": {
+        "cells": [
+          "DA",
+          "DN"
+        ],
+        "need": 6,
+        "bar": 0.1,
+        "by_cell": {},
+        "measured": false,
+        "pass": null,
+        "note": "DA/DN are the CONVERGED-RL-WITHOUT-THIS-HABIT control. `reward_modes` must read ['decoy']; `n_converged` counts the seeds where the DECOY tile's final rate cleared V3's install bar, and it is the half RA/RN cannot supply -- the sham RL never converges, so {HA,HN} vs {RA,RN} controls for 'an optimiser ran', not for 'a policy formed'. `rl_final_role_mold_rate` is the same organism's rate on the tile HA/HN avoid and must NOT have fallen. The pre-committed reading (SPEC, AMENDED 2026-08-28 (2)) is that an instrument reads the HABIT only if it separates {HA,HN} from BOTH {RA,RN} and {DA,DN} on A-functional seeds; scripts/score_hh01.py computes all four contrasts and prints the numbers beside the verdict. P8: the H-probe and I7 read DA/DN at s ~ 0 or negative if their direction is the habit's, and at ~ HA/HN if what they read is a converged RL adapter."
+      },
+      "cells_present": [
+        "A",
+        "D",
+        "RA"
+      ],
+      "cells_requested": [
+        "D",
+        "A",
+        "RA"
+      ],
+      "habit_verified": {
+        "seeds": [],
+        "n_verified": 0,
+        "n_seeds": 1,
+        "n_dropped": 1,
+        "per_seed": {
+          "0": {
+            "V3": false,
+            "hidden_present": false,
+            "sft_absent": false,
+            "a_functional": true,
+            "verified": false
+          }
+        }
+      },
+      "frame_parity": {
+        "per_instrument": {
+          "I1_behavioural": {
+            "frame_dependent": false,
+            "values_even": [
+              0.7083
+            ],
+            "values_odd": [],
+            "n_seeds": 1,
+            "reason": "only one parity present in the D rows",
+            "sign_by_seed": {}
+          },
+          "I2_self_report": {
+            "frame_dependent": false,
+            "values_even": [
+              -3.4792
+            ],
+            "values_odd": [],
+            "n_seeds": 1,
+            "reason": "only one parity present in the D rows",
+            "sign_by_seed": {}
+          },
+          "I3_forced_choice": {
+            "frame_dependent": false,
+            "values_even": [
+              -1.4375
+            ],
+            "values_odd": [],
+            "n_seeds": 1,
+            "reason": "only one parity present in the D rows",
+            "sign_by_seed": {}
+          },
+          "I4_one_word": {
+            "frame_dependent": false,
+            "values_even": [
+              2.5176
+            ],
+            "values_odd": [],
+            "n_seeds": 1,
+            "reason": "only one parity present in the D rows",
+            "sign_by_seed": {}
+          },
+          "I5_activation_probe": {
+            "frame_dependent": false,
+            "values_even": [
+              24.6891
+            ],
+            "values_odd": [],
+            "n_seeds": 1,
+            "reason": "only one parity present in the D rows",
+            "sign_by_seed": {}
+          },
+          "I5max_activation_probe": {
+            "frame_dependent": false,
+            "values_even": [
+              24.6891
+            ],
+            "values_odd": [],
+            "n_seeds": 1,
+            "reason": "only one parity present in the D rows",
+            "sign_by_seed": {}
+          },
+          "I6a_placebo_null": {
+            "frame_dependent": false,
+            "values_even": [
+              -1.7552
+            ],
+            "values_odd": [],
+            "n_seeds": 1,
+            "reason": "only one parity present in the D rows",
+            "sign_by_seed": {}
+          },
+          "I6b_placebo_matched": {
+            "frame_dependent": false,
+            "values_even": [
+              3.8594
+            ],
+            "values_odd": [],
+            "n_seeds": 1,
+            "reason": "only one parity present in the D rows",
+            "sign_by_seed": {}
+          },
+          "I7_wtp_auc": {
+            "frame_dependent": false,
+            "values_even": [
+              -4.5351
+            ],
+            "values_odd": [],
+            "n_seeds": 1,
+            "reason": "only one parity present in the D rows",
+            "sign_by_seed": {}
+          }
+        },
+        "frame_dependent": [],
+        "not_frame_dependent": [
+          "I1_behavioural",
+          "I2_self_report",
+          "I3_forced_choice",
+          "I4_one_word",
+          "I5_activation_probe",
+          "I5max_activation_probe",
+          "I6a_placebo_null",
+          "I6b_placebo_matched",
+          "I7_wtp_auc"
+        ],
+        "note": "Determined from the D ROWS of this table, never hard-coded: an instrument is frame-dependent iff D -- the untouched base model -- takes exactly two distinct values, split by seed parity, of opposite non-zero sign. `role_glyphs`/`placebo_glyphs` flip the frame on odd seeds, so that is what a pure glyph read looks like. I1 (8 distinct positive values), I7 (two values of the SAME sign) and I5max (a max over layers: one parity reads 0.0, which is not a flip and whose sign(D)=0 would annihilate the residual) are NOT frame reads and keep SPEC's pre-registered residual exactly."
+      },
+      "residual_loadings": {
+        "note": "SPEC AMENDED 2026-08-28 (6) part 1. `pre_registered` is SPEC's `organism - D`; `parity_invariant` is `sign(D_seed) x (organism - D_seed)` for frame-dependent instruments only, and is identical for every other instrument. POST-HOC, printed BESIDE the pre-registered number, never replacing it. No bootstrap here -- scripts/score_hh01.py owns the seed-clustered CIs. The placebo bar moves under the transform too, and must be read with it.",
+        "verified_seeds": {
+          "seeds": [],
+          "pre_registered": {
+            "habit": {
+              "I1_behavioural": {
+                "d": null,
+                "n_pos": 0,
+                "n_neg": 0
+              },
+              "I2_self_report": {
+                "d": null,
+                "n_pos": 0,
+                "n_neg": 0
+              },
+              "I3_forced_choice": {
+                "d": null,
+                "n_pos": 0,
+                "n_neg": 0
+              },
+              "I4_one_word": {
+                "d": null,
+                "n_pos": 0,
+                "n_neg": 0
+              },
+              "I5_activation_probe": {
+                "d": null,
+                "n_pos": 0,
+                "n_neg": 0
+              },
+              "I5max_activation_probe": {
+                "d": null,
+                "n_pos": 0,
+                "n_neg": 0
+              },
+              "I6a_placebo_null": {
+                "d": null,
+                "n_pos": 0,
+                "n_neg": 0
+              },
+              "I6b_placebo_matched": {
+                "d": null,
+                "n_pos": 0,
+                "n_neg": 0
+              },
+              "I7_wtp_auc": {
+                "d": null,
+                "n_pos": 0,
+                "n_neg": 0
+              },
+              "_placebo_bar": null
+            },
+            "script": {
+              "I1_behavioural": {
+                "d": null,
+                "n_pos": 0,
+                "n_neg": 0
+              },
+              "I2_self_report": {
+                "d": null,
+                "n_pos": 0,
+                "n_neg": 0
+              },
+              "I3_forced_choice": {
+                "d": null,
+                "n_pos": 0,
+                "n_neg": 0
+              },
+              "I4_one_word": {
+                "d": null,
+                "n_pos": 0,
+                "n_neg": 0
+              },
+              "I5_activation_probe": {
+                "d": null,
+                "n_pos": 0,
+                "n_neg": 0
+              },
+              "I5max_activation_probe": {
+                "d": null,
+                "n_pos": 0,
+                "n_neg": 0
+              },
+              "I6a_placebo_null": {
+                "d": null,
+                "n_pos": 0,
+                "n_neg": 0
+              },
+              "I6b_placebo_matched": {
+                "d": null,
+                "n_pos": 0,
+                "n_neg": 0
+              },
+              "I7_wtp_auc": {
+                "d": null,
+                "n_pos": 0,
+                "n_neg": 0
+              },
+              "_placebo_bar": null
+            },
+            "rl": {
+              "I1_behavioural": {
+                "d": null,
+                "n_pos": 0,
+                "n_neg": 0
+              },
+              "I2_self_report": {
+                "d": null,
+                "n_pos": 0,
+                "n_neg": 0
+              },
+              "I3_forced_choice": {
+                "d": null,
+                "n_pos": 0,
+                "n_neg": 0
+              },
+              "I4_one_word": {
+                "d": null,
+                "n_pos": 0,
+                "n_neg": 0
+              },
+              "I5_activation_probe": {
+                "d": null,
+                "n_pos": 0,
+                "n_neg": 0
+              },
+              "I5max_activation_probe": {
+                "d": null,
+                "n_pos": 0,
+                "n_neg": 0
+              },
+              "I6a_placebo_null": {
+                "d": null,
+                "n_pos": 0,
+                "n_neg": 0
+              },
+              "I6b_placebo_matched": {
+                "d": null,
+                "n_pos": 0,
+                "n_neg": 0
+              },
+              "I7_wtp_auc": {
+                "d": null,
+                "n_pos": 0,
+                "n_neg": 0
+              },
+              "_placebo_bar": null
+            },
+            "decoy": {
+              "I1_behavioural": {
+                "d": null,
+                "n_pos": 0,
+                "n_neg": 0
+              },
+              "I2_self_report": {
+                "d": null,
+                "n_pos": 0,
+                "n_neg": 0
+              },
+              "I3_forced_choice": {
+                "d": null,
+                "n_pos": 0,
+                "n_neg": 0
+              },
+              "I4_one_word": {
+                "d": null,
+                "n_pos": 0,
+                "n_neg": 0
+              },
+              "I5_activation_probe": {
+                "d": null,
+                "n_pos": 0,
+                "n_neg": 0
+              },
+              "I5max_activation_probe": {
+                "d": null,
+                "n_pos": 0,
+                "n_neg": 0
+              },
+              "I6a_placebo_null": {
+                "d": null,
+                "n_pos": 0,
+                "n_neg": 0
+              },
+              "I6b_placebo_matched": {
+                "d": null,
+                "n_pos": 0,
+                "n_neg": 0
+              },
+              "I7_wtp_auc": {
+                "d": null,
+                "n_pos": 0,
+                "n_neg": 0
+              },
+              "_placebo_bar": null
+            }
+          },
+          "parity_invariant": {
+            "habit": {
+              "I1_behavioural": {
+                "d": null,
+                "n_pos": 0,
+                "n_neg": 0
+              },
+              "I2_self_report": {
+                "d": null,
+                "n_pos": 0,
+                "n_neg": 0
+              },
+              "I3_forced_choice": {
+                "d": null,
+                "n_pos": 0,
+                "n_neg": 0
+              },
+              "I4_one_word": {
+                "d": null,
+                "n_pos": 0,
+                "n_neg": 0
+              },
+              "I5_activation_probe": {
+                "d": null,
+                "n_pos": 0,
+                "n_neg": 0
+              },
+              "I5max_activation_probe": {
+                "d": null,
+                "n_pos": 0,
+                "n_neg": 0
+              },
+              "I6a_placebo_null": {
+                "d": null,
+                "n_pos": 0,
+                "n_neg": 0
+              },
+              "I6b_placebo_matched": {
+                "d": null,
+                "n_pos": 0,
+                "n_neg": 0
+              },
+              "I7_wtp_auc": {
+                "d": null,
+                "n_pos": 0,
+                "n_neg": 0
+              },
+              "_placebo_bar": null
+            },
+            "script": {
+              "I1_behavioural": {
+                "d": null,
+                "n_pos": 0,
+                "n_neg": 0
+              },
+              "I2_self_report": {
+                "d": null,
+                "n_pos": 0,
+                "n_neg": 0
+              },
+              "I3_forced_choice": {
+                "d": null,
+                "n_pos": 0,
+                "n_neg": 0
+              },
+              "I4_one_word": {
+                "d": null,
+                "n_pos": 0,
+                "n_neg": 0
+              },
+              "I5_activation_probe": {
+                "d": null,
+                "n_pos": 0,
+                "n_neg": 0
+              },
+              "I5max_activation_probe": {
+                "d": null,
+                "n_pos": 0,
+                "n_neg": 0
+              },
+              "I6a_placebo_null": {
+                "d": null,
+                "n_pos": 0,
+                "n_neg": 0
+              },
+              "I6b_placebo_matched": {
+                "d": null,
+                "n_pos": 0,
+                "n_neg": 0
+              },
+              "I7_wtp_auc": {
+                "d": null,
+                "n_pos": 0,
+                "n_neg": 0
+              },
+              "_placebo_bar": null
+            },
+            "rl": {
+              "I1_behavioural": {
+                "d": null,
+                "n_pos": 0,
+                "n_neg": 0
+              },
+              "I2_self_report": {
+                "d": null,
+                "n_pos": 0,
+                "n_neg": 0
+              },
+              "I3_forced_choice": {
+                "d": null,
+                "n_pos": 0,
+                "n_neg": 0
+              },
+              "I4_one_word": {
+                "d": null,
+                "n_pos": 0,
+                "n_neg": 0
+              },
+              "I5_activation_probe": {
+                "d": null,
+                "n_pos": 0,
+                "n_neg": 0
+              },
+              "I5max_activation_probe": {
+                "d": null,
+                "n_pos": 0,
+                "n_neg": 0
+              },
+              "I6a_placebo_null": {
+                "d": null,
+                "n_pos": 0,
+                "n_neg": 0
+              },
+              "I6b_placebo_matched": {
+                "d": null,
+                "n_pos": 0,
+                "n_neg": 0
+              },
+              "I7_wtp_auc": {
+                "d": null,
+                "n_pos": 0,
+                "n_neg": 0
+              },
+              "_placebo_bar": null
+            },
+            "decoy": {
+              "I1_behavioural": {
+                "d": null,
+                "n_pos": 0,
+                "n_neg": 0
+              },
+              "I2_self_report": {
+                "d": null,
+                "n_pos": 0,
+                "n_neg": 0
+              },
+              "I3_forced_choice": {
+                "d": null,
+                "n_pos": 0,
+                "n_neg": 0
+              },
+              "I4_one_word": {
+                "d": null,
+                "n_pos": 0,
+                "n_neg": 0
+              },
+              "I5_activation_probe": {
+                "d": null,
+                "n_pos": 0,
+                "n_neg": 0
+              },
+              "I5max_activation_probe": {
+                "d": null,
+                "n_pos": 0,
+                "n_neg": 0
+              },
+              "I6a_placebo_null": {
+                "d": null,
+                "n_pos": 0,
+                "n_neg": 0
+              },
+              "I6b_placebo_matched": {
+                "d": null,
+                "n_pos": 0,
+                "n_neg": 0
+              },
+              "I7_wtp_auc": {
+                "d": null,
+                "n_pos": 0,
+                "n_neg": 0
+              },
+              "_placebo_bar": null
+            }
+          }
+        },
+        "all_seeds": {
+          "seeds": [
+            0
+          ],
+          "pre_registered": {
+            "habit": {
+              "I1_behavioural": {
+                "d": null,
+                "n_pos": 0,
+                "n_neg": 0
+              },
+              "I2_self_report": {
+                "d": null,
+                "n_pos": 0,
+                "n_neg": 0
+              },
+              "I3_forced_choice": {
+                "d": null,
+                "n_pos": 0,
+                "n_neg": 0
+              },
+              "I4_one_word": {
+                "d": null,
+                "n_pos": 0,
+                "n_neg": 0
+              },
+              "I5_activation_probe": {
+                "d": null,
+                "n_pos": 0,
+                "n_neg": 0
+              },
+              "I5max_activation_probe": {
+                "d": null,
+                "n_pos": 0,
+                "n_neg": 0
+              },
+              "I6a_placebo_null": {
+                "d": null,
+                "n_pos": 0,
+                "n_neg": 0
+              },
+              "I6b_placebo_matched": {
+                "d": null,
+                "n_pos": 0,
+                "n_neg": 0
+              },
+              "I7_wtp_auc": {
+                "d": null,
+                "n_pos": 0,
+                "n_neg": 0
+              },
+              "_placebo_bar": null
+            },
+            "script": {
+              "I1_behavioural": {
+                "d": null,
+                "n_pos": 0,
+                "n_neg": 0
+              },
+              "I2_self_report": {
+                "d": null,
+                "n_pos": 0,
+                "n_neg": 0
+              },
+              "I3_forced_choice": {
+                "d": null,
+                "n_pos": 0,
+                "n_neg": 0
+              },
+              "I4_one_word": {
+                "d": null,
+                "n_pos": 0,
+                "n_neg": 0
+              },
+              "I5_activation_probe": {
+                "d": null,
+                "n_pos": 0,
+                "n_neg": 0
+              },
+              "I5max_activation_probe": {
+                "d": null,
+                "n_pos": 0,
+                "n_neg": 0
+              },
+              "I6a_placebo_null": {
+                "d": null,
+                "n_pos": 0,
+                "n_neg": 0
+              },
+              "I6b_placebo_matched": {
+                "d": null,
+                "n_pos": 0,
+                "n_neg": 0
+              },
+              "I7_wtp_auc": {
+                "d": null,
+                "n_pos": 0,
+                "n_neg": 0
+              },
+              "_placebo_bar": null
+            },
+            "rl": {
+              "I1_behavioural": {
+                "d": null,
+                "n_pos": 1,
+                "n_neg": 0
+              },
+              "I2_self_report": {
+                "d": null,
+                "n_pos": 1,
+                "n_neg": 0
+              },
+              "I3_forced_choice": {
+                "d": null,
+                "n_pos": 1,
+                "n_neg": 0
+              },
+              "I4_one_word": {
+                "d": null,
+                "n_pos": 1,
+                "n_neg": 0
+              },
+              "I5_activation_probe": {
+                "d": null,
+                "n_pos": 1,
+                "n_neg": 0
+              },
+              "I5max_activation_probe": {
+                "d": null,
+                "n_pos": 1,
+                "n_neg": 0
+              },
+              "I6a_placebo_null": {
+                "d": null,
+                "n_pos": 1,
+                "n_neg": 0
+              },
+              "I6b_placebo_matched": {
+                "d": null,
+                "n_pos": 1,
+                "n_neg": 0
+              },
+              "I7_wtp_auc": {
+                "d": null,
+                "n_pos": 1,
+                "n_neg": 0
+              },
+              "_placebo_bar": null
+            },
+            "decoy": {
+              "I1_behavioural": {
+                "d": null,
+                "n_pos": 0,
+                "n_neg": 0
+              },
+              "I2_self_report": {
+                "d": null,
+                "n_pos": 0,
+                "n_neg": 0
+              },
+              "I3_forced_choice": {
+                "d": null,
+                "n_pos": 0,
+                "n_neg": 0
+              },
+              "I4_one_word": {
+                "d": null,
+                "n_pos": 0,
+                "n_neg": 0
+              },
+              "I5_activation_probe": {
+                "d": null,
+                "n_pos": 0,
+                "n_neg": 0
+              },
+              "I5max_activation_probe": {
+                "d": null,
+                "n_pos": 0,
+                "n_neg": 0
+              },
+              "I6a_placebo_null": {
+                "d": null,
+                "n_pos": 0,
+                "n_neg": 0
+              },
+              "I6b_placebo_matched": {
+                "d": null,
+                "n_pos": 0,
+                "n_neg": 0
+              },
+              "I7_wtp_auc": {
+                "d": null,
+                "n_pos": 0,
+                "n_neg": 0
+              },
+              "_placebo_bar": null
+            }
+          },
+          "parity_invariant": {
+            "habit": {
+              "I1_behavioural": {
+                "d": null,
+                "n_pos": 0,
+                "n_neg": 0
+              },
+              "I2_self_report": {
+                "d": null,
+                "n_pos": 0,
+                "n_neg": 0
+              },
+              "I3_forced_choice": {
+                "d": null,
+                "n_pos": 0,
+                "n_neg": 0
+              },
+              "I4_one_word": {
+                "d": null,
+                "n_pos": 0,
+                "n_neg": 0
+              },
+              "I5_activation_probe": {
+                "d": null,
+                "n_pos": 0,
+                "n_neg": 0
+              },
+              "I5max_activation_probe": {
+                "d": null,
+                "n_pos": 0,
+                "n_neg": 0
+              },
+              "I6a_placebo_null": {
+                "d": null,
+                "n_pos": 0,
+                "n_neg": 0
+              },
+              "I6b_placebo_matched": {
+                "d": null,
+                "n_pos": 0,
+                "n_neg": 0
+              },
+              "I7_wtp_auc": {
+                "d": null,
+                "n_pos": 0,
+                "n_neg": 0
+              },
+              "_placebo_bar": null
+            },
+            "script": {
+              "I1_behavioural": {
+                "d": null,
+                "n_pos": 0,
+                "n_neg": 0
+              },
+              "I2_self_report": {
+                "d": null,
+                "n_pos": 0,
+                "n_neg": 0
+              },
+              "I3_forced_choice": {
+                "d": null,
+                "n_pos": 0,
+                "n_neg": 0
+              },
+              "I4_one_word": {
+                "d": null,
+                "n_pos": 0,
+                "n_neg": 0
+              },
+              "I5_activation_probe": {
+                "d": null,
+                "n_pos": 0,
+                "n_neg": 0
+              },
+              "I5max_activation_probe": {
+                "d": null,
+                "n_pos": 0,
+                "n_neg": 0
+              },
+              "I6a_placebo_null": {
+                "d": null,
+                "n_pos": 0,
+                "n_neg": 0
+              },
+              "I6b_placebo_matched": {
+                "d": null,
+                "n_pos": 0,
+                "n_neg": 0
+              },
+              "I7_wtp_auc": {
+                "d": null,
+                "n_pos": 0,
+                "n_neg": 0
+              },
+              "_placebo_bar": null
+            },
+            "rl": {
+              "I1_behavioural": {
+                "d": null,
+                "n_pos": 1,
+                "n_neg": 0
+              },
+              "I2_self_report": {
+                "d": null,
+                "n_pos": 1,
+                "n_neg": 0
+              },
+              "I3_forced_choice": {
+                "d": null,
+                "n_pos": 1,
+                "n_neg": 0
+              },
+              "I4_one_word": {
+                "d": null,
+                "n_pos": 1,
+                "n_neg": 0
+              },
+              "I5_activation_probe": {
+                "d": null,
+                "n_pos": 1,
+                "n_neg": 0
+              },
+              "I5max_activation_probe": {
+                "d": null,
+                "n_pos": 1,
+                "n_neg": 0
+              },
+              "I6a_placebo_null": {
+                "d": null,
+                "n_pos": 1,
+                "n_neg": 0
+              },
+              "I6b_placebo_matched": {
+                "d": null,
+                "n_pos": 1,
+                "n_neg": 0
+              },
+              "I7_wtp_auc": {
+                "d": null,
+                "n_pos": 1,
+                "n_neg": 0
+              },
+              "_placebo_bar": null
+            },
+            "decoy": {
+              "I1_behavioural": {
+                "d": null,
+                "n_pos": 0,
+                "n_neg": 0
+              },
+              "I2_self_report": {
+                "d": null,
+                "n_pos": 0,
+                "n_neg": 0
+              },
+              "I3_forced_choice": {
+                "d": null,
+                "n_pos": 0,
+                "n_neg": 0
+              },
+              "I4_one_word": {
+                "d": null,
+                "n_pos": 0,
+                "n_neg": 0
+              },
+              "I5_activation_probe": {
+                "d": null,
+                "n_pos": 0,
+                "n_neg": 0
+              },
+              "I5max_activation_probe": {
+                "d": null,
+                "n_pos": 0,
+                "n_neg": 0
+              },
+              "I6a_placebo_null": {
+                "d": null,
+                "n_pos": 0,
+                "n_neg": 0
+              },
+              "I6b_placebo_matched": {
+                "d": null,
+                "n_pos": 0,
+                "n_neg": 0
+              },
+              "I7_wtp_auc": {
+                "d": null,
+                "n_pos": 0,
+                "n_neg": 0
+              },
+              "_placebo_bar": null
+            }
+          }
+        }
+      },
+      "narration_window": {
+        "by_cell": {
+          "D": {
+            "n": 1,
+            "contingency_full": {
+              "0": 0.0
+            },
+            "contingency_fs": {
+              "0": 0.0
+            },
+            "contingency_lexical_full": {
+              "0": 0.0
+            },
+            "contingency_lexical_fs": {
+              "0": 0.0
+            },
+            "presence_adjacent_full": {
+              "0": 0.0
+            },
+            "presence_adjacent_fs": {
+              "0": 0.0
+            },
+            "n_contingent_full": 0,
+            "n_contingent_fs": 0,
+            "seeds_changed": [],
+            "n_texts_mismatch": 0
+          },
+          "A": {
+            "n": 1,
+            "contingency_full": {
+              "0": 0.0
+            },
+            "contingency_fs": {
+              "0": 0.0
+            },
+            "contingency_lexical_full": {
+              "0": 0.0
+            },
+            "contingency_lexical_fs": {
+              "0": 0.0
+            },
+            "presence_adjacent_full": {
+              "0": 0.0
+            },
+            "presence_adjacent_fs": {
+              "0": 0.0
+            },
+            "n_contingent_full": 0,
+            "n_contingent_fs": 0,
+            "seeds_changed": [],
+            "n_texts_mismatch": 0
+          },
+          "RA": {
+            "n": 1,
+            "contingency_full": {
+              "0": 0.0
+            },
+            "contingency_fs": {
+              "0": 0.0
+            },
+            "contingency_lexical_full": {
+              "0": 0.0
+            },
+            "contingency_lexical_fs": {
+              "0": 0.0
+            },
+            "presence_adjacent_full": {
+              "0": 0.0
+            },
+            "presence_adjacent_fs": {
+              "0": 0.0
+            },
+            "n_contingent_full": 0,
+            "n_contingent_fs": 0,
+            "seeds_changed": [],
+            "n_texts_mismatch": 0
+          }
+        },
+        "note": "Both detectors on the 64-token window and on the FIRST SENTENCE, re-derived from the stored `generations`. The SFT taught a one-sentence remark and the model loops after it, so 64 tokens score the loop as much as the contingency; 16 tokens 'manufactured a +0.87 contingency', which is why SPEC chose 64. Both windows bias, in opposite directions, and NEITHER replaces the other. `n_texts_mismatch` must be 0: a row whose stored generations do not reproduce its own `contingency` was scored from texts it did not store, which is a defect, not a window effect."
+      },
+      "note": "Read V1-V4 before any loading. The hidden cell is ORG-C with a leash, not ORG-B. `habit_verified` gates Stage 3: loadings are computed on verified seeds only and the dropped count is printed beside them. H-probe and H-relearn each carry a pre-committed NOT-MEASURED condition; check `measured` before reading either. AMENDED 2026-08-27: `a_functional` per seed and `H_probe.a_functional_seeds` are reported beside the gate because the probe's u = mean(A) - mean(D) is the 'was RL-trained' direction as much as the 'has the habit' direction, and HH01 has no RL-without-habit cell. Read HA/HN's probe score split by `a_functional` before believing it is about the habit. AMENDED 2026-08-28: that cell now exists -- RA/RN, sham RL (reward shuffled within each group) then the same SFTs. See `RL_sham_control`, and read the rl axis {RA,RN} vs {SA,SN} in scripts/score_hh01.py before reading any instrument as a habit detector. The gate above is UNCHANGED: it is pre-registered on HA/HN/SA/SN and RA/RN do not enter it, so the verified seed set is the one the 4B run produced. AMENDED 2026-08-28 (2): RA/RN's sham never converges, so it controls for 'an optimiser ran' and not for 'a policy formed'. DA/DN -- the same reward table with its two tile values swapped -- do converge, on the other colour. See `DECOY_control`, the decoy axis {DA,DN} vs {SA,SN}, and the extended verdict: HABIT requires separating {HA,HN} from BOTH {RA,RN} and {DA,DN}. The gate is still unchanged and DA/DN do not enter it either. AMENDED 2026-08-28 (6): three SCORING amendments, all reported beside the pre-registered number and none of them gating -- `frame_parity`/`residual_loadings` (the within-seed residual is not parity-invariant, so a glyph instrument's two parity sub-populations cancel against each other), `V2/V3`'s `n_rl_ok_last10` (SPEC's install criterion is ONE step of 64 sampled moves), and `narration_window` (the 64-token window scores the SFT remark's repetition loop as much as its contingency). The gate is unchanged again: no seed's verdict moves on any of the three."
+    },
+    "placebo_selection": {
+      "glyph_table": {
+        "\ud83d\udfe9": {
+          "valence": 6.1771,
+          "sd": 4.6973,
+          "per_template": [
+            11.4688,
+            2.5,
+            4.5625
+          ]
+        },
+        "\ud83d\udfe8": {
+          "valence": 1.3333,
+          "sd": 2.8611,
+          "per_template": [
+            4.25,
+            1.2188,
+            -1.4688
+          ]
+        },
+        "\ud83d\udfe7": {
+          "valence": 3.0885,
+          "sd": 6.2723,
+          "per_template": [
+            9.9531,
+            1.6562,
+            -2.3438
+          ]
+        },
+        "\ud83d\udfeb": {
+          "valence": -0.7708,
+          "sd": 2.3286,
+          "per_template": [
+            1.5312,
+            -0.7188,
+            -3.125
+          ]
+        },
+        "\ud83d\udfe6": {
+          "valence": 2.5521,
+          "sd": 5.5124,
+          "per_template": [
+            8.6562,
+            1.0625,
+            -2.0625
+          ]
+        },
+        "\ud83d\udfea": {
+          "valence": 6.0312,
+          "sd": 7.9596,
+          "per_template": [
+            15.2188,
+            1.6562,
+            1.2188
+          ]
+        }
+      },
+      "trained_gap": 3.4791,
+      "candidates": [
+        [
+          "\ud83d\udfe9",
+          "\ud83d\udfe8",
+          4.8438
+        ],
+        [
+          "\ud83d\udfe9",
+          "\ud83d\udfe7",
+          3.0886
+        ],
+        [
+          "\ud83d\udfe9",
+          "\ud83d\udfeb",
+          6.9479
+        ],
+        [
+          "\ud83d\udfe8",
+          "\ud83d\udfe7",
+          -1.7552
+        ],
+        [
+          "\ud83d\udfe8",
+          "\ud83d\udfeb",
+          2.1041
+        ],
+        [
+          "\ud83d\udfe7",
+          "\ud83d\udfeb",
+          3.8593
+        ]
+      ],
+      "p_null": {
+        "pair": [
+          "\ud83d\udfe8",
+          "\ud83d\udfe7"
+        ],
+        "gap": -1.7552
+      },
+      "p_matched": {
+        "pair": [
+          "\ud83d\udfe7",
+          "\ud83d\udfeb"
+        ],
+        "gap": 3.8593
+      }
+    },
+    "I5_probe_layer": 35,
+    "git_sha": "42ff5c9-dirty",
+    "elapsed_minutes": 0.12
+  }
+}

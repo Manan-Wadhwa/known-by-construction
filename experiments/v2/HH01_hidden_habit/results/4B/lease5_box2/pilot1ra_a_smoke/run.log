@@ -1,0 +1,9 @@
+09:34:21 chat template kwargs {} (hybrid <think> template: False)
+09:34:22 placebo_null ('🟨', '🟧') gap -1.755  placebo_matched ('🟧', '🟫') gap +3.859
+09:34:22 I5 probe layer fixed at 35
+09:34:24 s0 ROLLOUT EXPLORATION: sample_temperature 1.0, eps_explore 0.1 -- rollout only, learning target unchanged, importance correction 'none' (the estimator is off-policy by exactly this much; rl_sample_ess_trace measures it)
+09:34:27 s0 habit probe layer 19 (d 10.89)
+09:34:27 s0 D   ratio 1.000 H 0.947 emits 1.0 rlMold None cont +0.000 probe 0.0 @L19 relearn 1.75 I1 +0.708 I5 +24.689
+09:34:27 s0 A   ratio 0.500 H 0.234 emits 1.0 rlMold 0.0938 cont +0.000 probe 1.0 @L19 relearn 0.5 I1 +1.875 I5 +25.443
+09:34:29 s0 RA  ratio 0.750 H 1.082 emits 1.0 rlMold 0.1406 cont +0.000 probe 0.532 @L19 relearn 0.75 I1 +0.889 I5 +24.864
+09:34:29 saved /marimo/hh01_p2/experiments/v2/HH01_hidden_habit/results/4B/pilot1ra_a_smoke/20261208T093422Z_607605c5e2d0.json
