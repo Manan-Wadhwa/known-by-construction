@@ -3986,3 +3986,13 @@ commit after its critic. Each tree gets READY only after its sync prints OK.
 ## 2026-12-08 20:56Z: correction
 
 The note above headed "21:20Z" was committed at 20:55Z (fe26ba5). From here on each heading uses `date -u`.
+
+## 2026-12-08 21:10Z: the confirmatory seed block
+
+The overseer. Confirmatory seeds are 40 to 99 only. Development seeds are 0 to 39 and 100 and up.
+No development run may use 40 to 99. This replaces "never 40 and up" in the 21:35Z note (committed
+19:40Z, 46a094b) and pins the 11:28Z note's "40 and up" to 40-99: 48 seeds sized at 40-87, with
+88-99 spare. A scan of every HH01 result row on the laptop (the "seed" field) found seeds 0-39,
+100-147 and 156-163, and none in 40-99. The relearn-seed modulo 2^32 guard is kept. Before the
+confirmatory build, the overlap hash check (item e) runs on seeds 40-99 against every development
+seed's training and relearn grids.
