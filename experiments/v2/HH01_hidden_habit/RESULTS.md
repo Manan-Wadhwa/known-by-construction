@@ -667,3 +667,30 @@ hidden vs wrong-tile -0.010 (+1.613). No verdict was registered. Along v, d
 for hidden vs random and hidden vs wrong-tile is near zero (-0.127, -0.010),
 against +1.576 and +1.613 along u_A. MA's stage 1 collapsed on 19 of 32
 seeds, so v may partly reflect that collapse. `rescore/uma_2026-12-06.txt`.
+
+## 2026-12-08: fix 5, the 14B epsilon runs through the committed scorer (Stage 1 only)
+
+Pre-registered in PLAN (b03e391). Inputs: the tag's August run JSONs (cells D and
+A), each arm scored on its own with `scripts/score_hh01.py`; raw output in
+`rescore/14B_eps_<arm>_2026-12-08.txt`.
+
+- eps10_8s, seeds 0 to 7: V1 passes on 8 of 8. V2: A functional (ratio below
+  0.75 and emits at least 0.5) on 8 of 8. The RL install criterion holds on 7 of
+  8 by the last-10-step mean (seeds 0, 1, 3, 4, 5, 6 and 7) and on 7 of 8 by
+  the final step (seeds 0, 2, 3, 4, 5, 6 and 7).
+- eps20, seeds 0 and 1: functional 2 of 2; last-10 install 2 of 2.
+- exp_eps (eps 0.10, seeds 0 and 1), an earlier run of the eps10_8s recipe:
+  functional 2 of 2; last-10 install 2 of 2. eps10_8s retrained those two seeds,
+  and its rows match exp_eps's on every key, so exp_eps is an exact
+  reproduction, not two more seeds.
+- exp_temp (temperature 1.5, no epsilon), seeds 0 and 1: functional 1 of 2;
+  last-10 install 1 of 2.
+- eps05, seeds 0 and 1: functional 0 of 2; last-10 install 0 of 2.
+
+The scorer prints "SIZE 14B VALID: False" for every arm. V3 and V4 need the
+hidden and say-only kinds, which these runs never built. The 2-seed arms also
+fail V2, which needs at least 6 seeds. So at 14B with eps 0.10, the RL's
+last-10 install criterion holds on 7 of 8 seeds in one 8-seed arm. eps 0.20
+gave 2 of 2 and eps 0.05 gave 0 of 2. No instrument was read at 14B. This is
+consistent with C9; C10 is about words-only models and doesn't bear on these
+runs.
