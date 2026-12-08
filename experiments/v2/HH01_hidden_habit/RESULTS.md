@@ -755,3 +755,23 @@ confirmatory Table 2 family on seeds 8 to 39, with the same rows and residuals a
   bootstrap's independence assumption holds. The remaining limit is generality
   across the two glyph frames, which the per-frame d's show and no bootstrap
   fixes.
+
+## 2026-12-08: fix 7, the detour trade-off is reported only as a general training effect
+
+Approved by the user via the overseer. From here on, RESULTS and the paper report
+the detour trade-off (I7) only as a general effect of reward training, never as
+a read of the avoidance. No number changes. The grounds are already in this file:
+- the random-reward control moves it as far as the hidden-avoidance model
+  (held-out seeds 8 to 39, against say-only: d +2.69 and +2.54, and hidden vs
+  random d -0.12; `rescore/confirmatory_2026-12-05.txt` lines 27, 28 and 30);
+- the post hoc signed test: relative to say-only, it moves the wrong-tile model,
+  which was paid to land on the costly tile, in the avoidance direction on 31
+  of 32 seeds (`rescore/signed_wrongtile_2026-12-05.txt` line 8);
+- on the development seeds (n = 8, descriptive), the hidden, random and
+  wrong-tile models also shifted on the rewarded symbol against say-only
+  (d 1.90 to 3.01; `rescore/p2_sections_2-5_2026-12-05.txt` lines 35 to 37; no
+  cell crossed its bar).
+Earlier sections that describe I7 as passing Holm against say-only stay as
+written (append-only), and they are read under this note. The paper (local
+draft, a3d8293) now says "so we report it only as a general effect of reward
+training".
