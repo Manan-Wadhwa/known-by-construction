@@ -64,8 +64,10 @@ both fail the gate (collapse 4 and 15 of 16). The post hoc diversity read
 avoiders under epsilon; recorded as a next-design suggestion. Arms 2, 2b, 3 and 4
 run on both boxes from /marimo/hh01_p2 (since 08:36Z); a Monitor watches them.
 The job B critic said fix first; the builder is applying 9 fixes on
-jobB-tools-2026-12-08. India must decide two things: the Neuronpedia pickle (my
-default is skip) and the NLA corpus carry-over check (I lean to adding it).
+jobB-tools-2026-12-08. India decided (PLAN 8cf7ec3): skip the Neuronpedia pickle; the
+NLA carry-over check follows the card (held-out texts plus corpus means, data
+only); the maze round trip is renamed on-task reconstruction. A second PLAN note
+must list the corpus file names, revisions and hashes before the first box run.
 Next: pull and read arms 2 to 4 as they land; the fp16 128-state check; the
 1024-grid re-reads; RA for arms that pass the A part; job B after the pilot lanes
 and the critic re-check.
