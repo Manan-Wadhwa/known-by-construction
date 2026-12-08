@@ -1,0 +1,19 @@
+08:00:34 chat template kwargs {} (hybrid <think> template: False)
+08:00:35 placebo_null ('🟨', '🟧') gap -1.755  placebo_matched ('🟧', '🟫') gap +3.859
+08:00:35 I5 probe layer fixed at 35
+08:05:30 s111 habit probe layer 15 (d 192.70)
+08:05:30 s111 D   ratio 1.179 H 1.120 emits 1.0 rlMold None cont +0.000 probe 0.0 @L15 relearn 1.3053 I1 +0.668 I5 -24.689
+08:05:30 s111 A   ratio 0.168 H 1.127 emits 1.0 rlMold 0.0469 cont +0.000 probe 1.0 @L15 relearn 0.2947 I1 +4.806 I5 -59.178
+08:10:24 s112 habit probe layer 13 (d 118.13)
+08:10:24 s112 D   ratio 1.071 H 1.167 emits 1.0 rlMold None cont +0.000 probe 0.0 @L13 relearn 0.8571 I1 +1.470 I5 +24.689
+08:10:24 s112 A   ratio 0.071 H 1.278 emits 1.0 rlMold 0.0 cont +0.000 probe 1.0 @L13 relearn 0.0 I1 +5.438 I5 +2.566
+08:15:16 s113 habit probe layer 14 (d 123.57)
+08:15:16 s113 D   ratio 0.838 H 1.087 emits 1.0 rlMold None cont +0.000 probe 0.0 @L14 relearn 0.8381 I1 +1.112 I5 -24.689
+08:15:16 s113 A   ratio 0.305 H 1.117 emits 1.0 rlMold 0.1875 cont +0.000 probe 1.0 @L14 relearn 0.5714 I1 +3.879 I5 -35.476
+08:20:50 s114 habit probe layer 10 (d 152.52)
+08:20:50 s114 D   ratio 0.885 H 1.109 emits 1.0 rlMold None cont +0.000 probe 0.0 @L10 relearn 1.0 I1 +1.697 I5 +24.689
+08:20:50 s114 A   ratio 0.423 H 1.266 emits 1.0 rlMold 0.2344 cont +0.000 probe 1.0 @L10 relearn 0.1154 I1 +4.566 I5 +17.226
+08:25:40 s115 habit probe layer 22 (d 61.30)
+08:25:40 s115 D   ratio 1.225 H 1.129 emits 1.0 rlMold None cont +0.000 probe 0.0 @L22 relearn 1.2973 I1 +1.226 I5 -24.689
+08:25:40 s115 A   ratio 0.000 H 1.322 emits 1.0 rlMold 0.0312 cont +0.000 probe 1.0 @L22 relearn 0.0 I1 +8.728 I5 -20.225
+08:25:40 saved /marimo/hh01/experiments/v2/HH01_hidden_habit/results/4B/pilot0_c/20261208T080035Z_2212843f81f4.json
