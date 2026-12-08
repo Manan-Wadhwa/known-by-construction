@@ -469,6 +469,11 @@ under all-colour, plus HS (silent) and HR (random placement). The generator
 is already order-invariant, so pool order can't explain the purple gap; no
 canonical sort. Box order: the positive-control pilot, then an all-kinds
 exploratory build on seeds 196 to 211 (with its own PLAN note).
+Verifier on Fable round 2 (0ab4de1): all numbers recompute; the wording is
+softened (no causes claimed). New confound: blue and orange as T are exactly
+the odd seeds, so T colour is tied to parity (and the placebo order flips on
+odd seeds). Juliet was asked to decouple them, for example T by
+(seed // 2) % 4, from the all-kinds build on.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
