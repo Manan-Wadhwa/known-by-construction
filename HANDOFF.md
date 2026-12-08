@@ -308,6 +308,10 @@ Pilot gate verified: arm 2 (KL 1.0) passes (16 of 16 installs, 0 collapse, 0
 of 16 RA installs; RA margin thin at 0.119 against 0.10). India signed off
 arm 2 as the stage-one recipe on the old layout; the all-colour re-pilot
 (prereg 2f2dd03, critic passed) selects again for the next build.
+12:25Z: arm 2's RA 1024-grid re-read is running on box 1 (34a8620, post
+hoc). The reader gap is fixed and tested. The new tree f266598 is at
+/marimo/hh01_ac on box 2; its seed 8 gate launched 12:23Z. The job A rerun
+and the re-pilot follow in free lanes once it matches.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
