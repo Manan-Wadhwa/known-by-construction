@@ -3845,3 +3845,11 @@ Written before any lease 6 run. Tree: kbc-hh01 cd5dd8a on both boxes (/marimo/hh
 - Each box starts with the no-flag seed 8 hash gate (D 59ad719d, A 26e68f5a) and refuses to go on
   if it fails. Every lane is checked (hh01_lane_check.py). A failed lane is logged and the queue
   moves on. The re-read (1024 grids, layout flags set) runs on each box's finished seeds at the end.
+
+## 2026-12-08 (about 19:15Z): J-lens refit on lease 6 box 2 (replaces the lost lease 5 weights)
+
+After box 2's lease 6 queue is DONE: install jlens --no-deps at 581d398 (as on lease 5), then run
+jobB-tools 0b0c3cd jlens_fit.py fit --out jlens_fit_l6 --n-prompts 100. Same pinned code and
+prompts rule as job B (PLAN 79f270d). The weights are saved in fp16, as the script already does.
+It's a refit of an existing tool, not a new read. The puller adds the jlens prefix only after
+every row is home.
