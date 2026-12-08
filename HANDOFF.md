@@ -345,6 +345,11 @@ near-neutral as softmax within 0.025 of chance (dated PLAN note first), swap
 blue into the pool (purple, blue, brown, orange), make yellow and green the
 placebos, repeat colourB on a fresh layout seed in the gate, and hold if any
 pool colour fails.
+Swap built (kbc-hh01 69ea4c8). The critic said fix first: the relearn
+stand-in seed (seed + 2k) breaks T = seed % 4 on 24 of 48 relearns, so it
+becomes 4k; and an old maze step paid purple on all-colour grids (nothing
+read it; now T-only). India asked for a reward-table test on the real RL
+path before the relaunch.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
