@@ -58,6 +58,12 @@ Updated 2026-12-04.
 
 ## juliet
 
+Update 21:10Z (date -u): the critic gave the merged stage 1 (kbc-hh01 beb527d, branch
+nextbuild-s1m-2026-12-08) "run". All three next-lease trees are ready and their sync scripts check
+OK locally (scratchpad fullsync_r1.py, fullsync_ac.py, fullsync_nb.py). Open: the overseer has to
+name the confirmatory seed block (the 11:28Z note says 40 and up, which clashes with the dev
+seeds). The builder adds row-based refusals, a relearn-seed modulo 2**32 guard, and the scorer's
+T-colour split, then stage 2.
 Update 20:56Z (date -u): the fresh lease is ready to go. box/lease7_queue_2026-12-08.sh and
 box/mk_fullsync.py (fe26ba5). On a new lease: run setup6.py (scratchpad); build and run full syncs
 (R1 3e25678 -> /marimo/hh01_r1 with READY; cd5dd8a -> /marimo/hh01_ac; merged stage 1 ->
