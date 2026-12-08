@@ -513,6 +513,10 @@ critic said run). Laptop next: merge stage 1, the critic follow-ups
 (refusals in the extra-read and probe-null scripts, the four-way colour split
 in score_hh01), then stage 2. Gotcha: a lease can vanish early, so put the
 most valuable stage first and pull rows lane by lane.
+All three trees are ready for a new lease (R1 3e25678, extension cd5dd8a,
+all-kinds beb527d with critic "run"; setup fe26ba5). India named the
+confirmatory block: seeds 40 to 99 only (never used); development is 8 to
+39 and 100 and up. The overlap hash check runs before the build.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
