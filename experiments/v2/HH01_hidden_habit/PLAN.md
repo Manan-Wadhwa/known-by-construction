@@ -3797,3 +3797,14 @@ The overseer decided this. It is written before any re-pilot row exists.
   confirmatory build: many more layouts (for example 4,096 or more) and a bootstrap interval. A
   colour fails only if its interval lies wholly outside 0.25 plus or minus 0.025. The numbers are
   to be fixed in a later dated note.
+
+## 2026-12-08 (about 16:50Z): correction to the 16:45Z note (results-verifier)
+
+"Two 512-layout reads differ by about 0.03 to 0.05 per colour" overgeneralises. The read-to-read
+shifts are: purple 0.047 to 0.050, green about 0.027 (both at or above the 0.025 bar), blue about
+0.015, and brown, orange and yellow 0.005 or less. The bar is a distance from 0.25 within one read,
+not a gap between reads. The pool and placebo passes in a read share layouts, so they aren't
+independent. The pooled two-read values (each colour's pool pass where it was in the pool,
+otherwise its placebo pass) are: purple about +0.012, blue about -0.007, brown about -0.017,
+orange about -0.004, green about +0.020, and yellow about -0.028, which is past the bar. Yellow is
+a placebo. The decision in the 16:45Z note is unchanged.
