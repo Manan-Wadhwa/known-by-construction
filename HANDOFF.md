@@ -439,6 +439,9 @@ colourC verified: purple's lean is about +0.026 and stable at 2,048 layouts
 in order. India's call: make the layout draw order-independent (with a
 permutation test), then colourD with two pool orders before any pool
 change.
+Juliet's builder first checks on CPU whether the current draw is
+order-invariant in distribution. Rows get an allcolour_gen field, so seeds
+132 to 179 (old generator) are never pooled with new-generator rows.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
