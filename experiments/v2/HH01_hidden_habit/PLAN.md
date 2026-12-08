@@ -3410,3 +3410,18 @@ Every glyph's soft landing rate is within 0.024 of the random-move rate. RESULTS
 2026-12-08 job A section (verified with corrections). Job A's launch line was
 --adapter results/4B/adapters/D_s8.pt --sha 59ad719d...c6f --out
 results/4B/colourA/colour_pulls.json on box 1, from /marimo/hh01.
+
+## 2026-12-08 08:04Z: fix 6, parity-stratified bootstrap and per-frame d beside the seed bootstrap (pre-registration; reported only)
+
+Rule, fixed now: for each of the 30 cells of the confirmatory Table 2 family
+(`scripts/hh01_confirmatory.py`, 6 instruments x 5 columns, seeds 8 to 39, the same
+rows, residuals and frame-parity convention), print d, the plain seed-bootstrap
+percentile 95% interval and a parity-stratified one (each 10,000 draws,
+random.Random(0); the stratified draw resamples 16 even seeds from the even seeds
+and 16 odd from the odd), and d on the even seeds and on the odd seeds alone. A
+two-cluster bootstrap is degenerate, so it is not run (agreed with the overseer).
+Nothing here changes a verdict. Script: `scripts/hh01_parity_bootstrap.py`; output
+`rescore/parity_bootstrap_2026-12-08.txt`. One added line answers whether any two
+seeds share state draws, from the code: every grid set (training, evaluation,
+probe, narration, SFT) is drawn from `derive_generator(seed, tag)`; the
+verbal instruments read prompts with no grid, identical within a parity.
