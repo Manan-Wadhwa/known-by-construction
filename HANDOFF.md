@@ -426,6 +426,12 @@ setup.tex 26), a SPEC correction, a post hoc relearn RESULTS section and the
 cross-seed reproduction. Fix 6 is now a parity-stratified bootstrap plus d
 per frame. Job A done (fdf9ce7): every glyph's pull on D is within 0.024 of
 random; the rule names purple and green as the next trained pair.
+Fix 6 verified (97480cf): the stratified bootstrap moves intervals by 0.06 at
+most and no verdict moves, but per-frame d's disagree in sign on 6 of 30
+cells (all weak), so frame generality is the limit. The next build uses
+several glyph pairs with both assignments. Fix 7 and the paper text fixes are
+in the local draft (a3d8293) and with the verifier; the SPEC amendment 5
+correction is in PLAN (63d933d).
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
