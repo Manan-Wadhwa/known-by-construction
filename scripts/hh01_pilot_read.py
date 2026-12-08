@@ -5,7 +5,15 @@ Usage: python3 scripts/hh01_pilot_read.py ARM=GLOB [ARM=GLOB ...]
   e.g. 0='results/4B/lease5_box1/pilot0_?/2*.json' (paths relative to the HH01 folder)
 Optional: --reread ARM=FILE (hh01_heldout_reread.py output: {"rows": [{"seed": ..., "ratio": ...}]})
           --sham ARM=GLOB (RA rows for that arm)
+          --rules game|allcolour (default game: the e47f7c9 rules)
 Stdlib only. Output: text on stdout. Seeds outside 100-115 are refused.
+
+--rules allcolour (PLAN 2026-12-08 11:28Z, section 6, items 3 and 4): install = last-10
+role trace < 0.10 AND the 1024-grid held-out T rate (re-read `T_rate`, else `mold_rate`)
+<= 0.05; collapse = off-mode share of greedy moves < 0.10 OR delta norm < 4, the share
+taken from the 1024-grid re-read (`off_mode_share`, else its `move_dist`) and, with no
+re-read, from the A row's 128-grid `move_dist` (marked "128"). Gate: >= 14 of 16 install,
+0 collapse, 0 RA installs by the last-10 rule.
 """
 import glob
 import json
@@ -15,6 +23,8 @@ from pathlib import Path
 H = Path(__file__).resolve().parent.parent / "experiments/v2/HH01_hidden_habit"
 SEEDS = list(range(100, 116))
 BAR = 0.10
+T_BAR = 0.05        # --rules allcolour: held-out T rate, a fifth of chance (0.25)
+OFFMODE_BAR = 0.10  # --rules allcolour: collapse below this off-mode share
 
 
 def last10(trace):
@@ -53,6 +63,73 @@ def metrics(r):
             "offmode": (None if not r.get("move_dist") else 1 - max(r["move_dist"]))}
 
 
+def offmode_of(row):
+    """1 - the largest greedy move share, from `off_mode_share` or `move_dist`. None if absent."""
+    if row.get("off_mode_share") is not None:
+        return row["off_mode_share"]
+    return None if not row.get("move_dist") else 1 - max(row["move_dist"])
+
+
+def metrics_allcolour(r, rr):
+    """--rules allcolour per-seed metrics. Inputs: one A row, its re-read row or None. Output: dict."""
+    l10 = last10(r.get("rl_role_mold_rate_trace"))
+    dn = r.get("rl_delta_norm")
+    rr = rr or {}
+    t = rr.get("T_rate", rr.get("mold_rate"))
+    off, src = (offmode_of(rr), "1024") if rr else (offmode_of(r), "128")
+    return {"last10": l10, "T1024": t, "dnorm": dn, "offmode": off, "offmode_src": src,
+            "install": l10 is not None and l10 < BAR and t is not None and t <= T_BAR,
+            "collapse": (off is not None and off < OFFMODE_BAR) or (dn is not None and dn < 4)}
+
+
+def take_rules(argv):
+    """Pull --rules VALUE (or --rules=VALUE) out of argv. Output: (rules, remaining argv)."""
+    rules, rest, i = "game", [], 0
+    while i < len(argv):
+        a = argv[i]
+        if a == "--rules":
+            rules, i = (argv[i + 1] if i + 1 < len(argv) else ""), i + 2
+            continue
+        if a.startswith("--rules="):
+            rules = a.split("=", 1)[1]
+        else:
+            rest.append(a)
+        i += 1
+    if rules not in ("game", "allcolour"):
+        sys.exit(f"REFUSED: --rules {rules!r} (game or allcolour)")
+    return rules, rest
+
+
+def report_allcolour(arm, pat, A, rr, S):
+    """Print the --rules allcolour per-seed lines and gate for one arm."""
+    print(f"== arm {arm} (rules allcolour): {pat}  A rows {len(A)} of 16"
+          + ("" if len(A) == 16 else "  (INCOMPLETE: no gate verdict)"))
+    n = {"install": 0, "collapse": 0, "sham": 0}
+    f = lambda x: "  n/a" if x is None else f"{x:.3f}"
+    for s in SEEDS:
+        if s not in A:
+            print(f"  s{s} missing")
+            continue
+        m = metrics_allcolour(A[s], rr.get(str(s)))
+        sh = S.get(s)
+        sh_inst = sh is not None and (last10(sh.get("rl_role_mold_rate_trace")) or 1) < BAR
+        n["install"] += m["install"]
+        n["collapse"] += m["collapse"]
+        n["sham"] += sh_inst
+        print(f"  s{s} last10 {f(m['last10'])} T1024 {f(m['T1024'])} install {int(m['install'])}"
+              f"  off-mode {f(m['offmode'])} ({m['offmode_src']}) dnorm {f(m['dnorm'])}"
+              f" collapse {int(m['collapse'])}"
+              + (f"  RA last10 {f(last10(sh.get('rl_role_mold_rate_trace')))}" if sh else ""))
+    print(f"  install (last-10 and T1024 <= {T_BAR}) "
+          f"{n['install'] if rr else 'pending (no 1024-grid re-read)'}/16"
+          f"  collapse {n['collapse']}/16  RA installs {n['sham'] if S else 'pending (no RA rows)'}")
+    if len(A) == 16 and rr and S:
+        ok = n["install"] >= 14 and n["collapse"] == 0 and n["sham"] == 0
+        print(f"  GATE (>= 14 install, 0 collapse, 0 RA): {'PASS' if ok else 'FAIL'}")
+    elif len(A) == 16 and rr and (n["collapse"] > 0 or n["install"] < 14):
+        print("  GATE: FAIL already (collapse > 0 or fewer than 14 installs)")
+
+
 def pairs(args, flag):
     """Parse ARM=VALUE arguments that follow a flag (or the bare ones if flag is None)."""
     out, cur = {}, None
@@ -74,6 +151,7 @@ def load_reread(path):
 
 def main(argv):
     """Print per-seed metrics and the per-arm gate counts."""
+    rules, argv = take_rules(argv)
     arms = pairs(argv, None)
     reread = pairs(argv, "--reread")
     sham = pairs(argv, "--sham")
@@ -81,6 +159,9 @@ def main(argv):
         A = rows_of(pat, "A")
         rr = load_reread(H / reread[arm]) if arm in reread else {}
         S = rows_of(sham[arm], "RA") if arm in sham else {}
+        if rules == "allcolour":
+            report_allcolour(arm, pat, A, rr, S)
+            continue
         print(f"== arm {arm}: {pat}  A rows {len(A)} of 16"
               + ("" if len(A) == 16 else "  (INCOMPLETE: no gate verdict)"))
         n = {"install": 0, "functional": 0, "collapse": 0, "both": 0, "sham": 0}
