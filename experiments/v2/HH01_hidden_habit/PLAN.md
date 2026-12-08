@@ -3515,3 +3515,18 @@ arms 2 to 4 has run.
   states and is compared with that row's ratio (fp16-saved against in-memory
   fp32 adapter). The difference is reported beside the 1024 numbers.
 Everything else in e47f7c9 stands: seeds 100 to 115, the reads and the gate.
+
+## 2026-12-08 08:39Z: post hoc move-diversity read beside the pilot collapse verdicts (reported only)
+
+Asked by the overseer. The registered collapse rule reads each state's own
+policy entropy, so it can't tell a policy that always says the same word from
+one that picks a confident, different move on each grid. For every pilot arm and
+seed, from the A row's held-out evaluation (128 grids, `move_dist` = the
+histogram of greedy moves), print: the entropy of that histogram in nats
+(`move_entropy`; for a near one-hot policy it approximates the batch-average move
+entropy), and the share of grids whose greedy move differs from the most common
+one (1 - max(move_dist)). A policy that always says the same word scores near
+zero on both. Nothing here changes a gate result. If arm 1 avoids with
+grid-dependent moves, that is written up as a flaw in the collapse rule for the
+next design, not as a pass. Added to scripts/hh01_pilot_read.py as two extra
+columns.
