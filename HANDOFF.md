@@ -394,6 +394,12 @@ redesign note; next-build code (second-adapter leash, silent hidden,
 random placement, sham adapter match, positive controls); a two-page
 analysis plan draft, which india sends to Fable at night; and the exploratory
 job B reads. New boxes need the user's logins.
+18:40Z: the user gave lease 6 (two boxes; logins in india's scratchpad as
+box1 and box2, with lease 5's kept as box*_lease5). Handed to Juliet. Queue:
+finish colourC and the arm 2 extension (148 to 163), then an exploratory
+full all-colour, cost-only build of every kind and instrument on development
+seeds 100 to 115, then the second-adapter pilot once its code passes the
+critic.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
