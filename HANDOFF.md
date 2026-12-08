@@ -560,6 +560,7 @@ re-reads are pulled; RA on all arms is mid-run (about 15 minutes a seed,
 since each seed also rebuilds D and A for the probe scale), ending around
 11:40Z, then the 116 to 131 extension. Juliet was asked to read arms 2 to 4
 with the re-reads, then RA, then finish job B (its builder stopped mid-fix).
+11:07Z: boxes not idle; all 8 RA lanes live (rows landing), heartbeats fresh.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
