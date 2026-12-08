@@ -528,7 +528,11 @@ Item e passed and is verified (rescore 21e32b9): confirmatory seeds 40 to 99
 share training grids with development seeds only at chance (3,984 shared
 against about 4,058 expected; worst pair 4, bar 6), and no training grid is
 a held-out grid. The scorer has a four-way T-colour split (d662b7e); india
-asked for the main bootstrap to be stratified on T colour too.
+asked for the main bootstrap to be stratified on T colour too. Scorer critic
+(0780186): fine for exploratory reads. India's calls: drop the per-colour
+"beats the bar" marks (descriptive d per colour only); colours are fixed
+blocks (a dated line supersedes "random factor"); a Rao-Wu rescaled
+within-block bootstrap; the paired sign-flip stays the primary test.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
