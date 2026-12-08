@@ -985,3 +985,25 @@ row. The script that produced the file wasn't committed; the verifier recomputed
 - colourB_s8 (job A rerun on all-colour grids): base equals D exactly, because D_s8's adapter
   delta norm is 0.0 by construction. The read describes the base model on the new layout
   (rescore/colourB_s8_summary_2026-12-08.txt). The token check passes.
+
+## 2026-12-08: all-colour re-pilot, arms 2 and 2b (exploratory; verified with corrections)
+
+Read: `rescore/repilot_allcolour_read_2026-12-08.txt` (`scripts/hh01_pilot_read.py --rules
+allcolour`). Rows: `results/4B/lease5_box2/pilotacr2_?/`, `lease5_box1/pilotacr2b_?/`.
+Re-reads: `pilotacr{2,2b}_reread/A_n1024.json`, rerun with the layout flags after the script's
+own re-read refused (box map). Tree: kbc-hh01 cd5dd8a. Every re-read sha matches its A row. Rows
+carry layout allcolour, reward cost_only, and KL 1.0 or 3.0.
+
+Exploratory all-colour re-pilot (cost-only reward, seeds 132-147). It's development data per
+2f2dd03, and its exploratory status was reaffirmed in 4849722 after colourB3 failed the
+near-neutral colour rule.
+- Arm 2 (KL 1.0): 16 of 16 install by the last-10 and held-out T rules, 0 collapse, 0 of 16 RA
+  installs, so it meets the pre-registered gate rule. Last-10 is 0.028 to 0.053, and the held-out
+  T rate is at most 0.007.
+- Arm 2b (KL 3.0): 13 of 16 install (s136, s140 and s145 miss on last-10: 0.133, 0.103, 0.102),
+  0 collapse, 0 RA, so it misses the gate rule. Its dnorm minimum (4.17) sits near the collapse bar
+  of 4.
+- RA last-10 is at least 0.198 in both arms.
+- Because purple failed the colour check, this does not freeze a recipe. A KL 1.0 against 3.0
+  effect is suggested, not tested.
+- Arm 2b launched about 4 minutes before the exploratory note was committed. No rows existed then.
