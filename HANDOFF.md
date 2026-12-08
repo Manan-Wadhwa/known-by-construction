@@ -533,6 +533,14 @@ asked for the main bootstrap to be stratified on T colour too. Scorer critic
 "beats the bar" marks (descriptive d per colour only); colours are fixed
 blocks (a dated line supersedes "random factor"); a Rao-Wu rescaled
 within-block bootstrap; the paired sign-flip stays the primary test.
+Stage 2 (fa918f5) and stage 3 (42f1084) committed on nextbuild, with the
+critic: second-adapter leash (fp32, exactness, cancel stats), fixed relearn
+(entropy 0.01, KL 1.0, fresh top adapter, 1,024 grids, on T and pool
+(seed+2)%4), A-minus-R1 fields, T-minus-other-three fields. India's calls:
+save per-seed mean residuals now, and build the leave-one-seed-out
+cross-seed probe after the pilot; keep both relearns for the pilots and
+drop legacy if the fixed one passes; set the leash tolerance from measured
+GPU noise, not 0.0.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
