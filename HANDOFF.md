@@ -433,6 +433,12 @@ analysis_plan_draft_2026-12-08.md, verified with 15 corrections) has gone to
 Fable round 2 (read-only, night, user-approved). Don't freeze it before that
 reports. colourBC1-4 (4 x 2,048 layouts) is pulled; the extension lanes are
 running on both boxes.
+colourC verified: purple's lean is about +0.026 and stable at 2,048 layouts
+(the earlier +0.035 was a high draw), but the same colours gave purple
+-0.009 under another pool order, and the generator draws from the pool list
+in order. India's call: make the layout draw order-independent (with a
+permutation test), then colourD with two pool orders before any pool
+change.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
