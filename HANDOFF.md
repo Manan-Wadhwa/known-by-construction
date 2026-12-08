@@ -58,6 +58,20 @@ Updated 2026-12-04.
 
 ## juliet
 
+Latest 2026-12-08T08:40Z. Since 08:15Z: the held-out relearn read (c74f875) and
+the unregistered cross-seed check (efbc84d) are verified and in RESULTS; the paper
+appendix reports the relearn read (kbc-icml 0d1e021, local, 8 pages, checker 0
+not found). Pilot reader `scripts/hh01_pilot_read.py` (af2da8e); root suite 442
+passed, 1 skipped. Arms 2 to 4 are built on kbc-hh01 branch pilot-arms-2026-12-08
+(5bb321a; 487 passed); an Opus critic is reviewing it. Plan after the critic:
+sync that branch to /marimo/hh01_p2 on both boxes (the puller already watches
+it), rebuild seed 8's A with no flags as a gate, then launch arms 2 to 4. An
+Opus builder is writing the J-lens fit and NLA read scripts (branch
+jobB-tools-2026-12-08). Gotchas: the live paper is paper/icml/sections (build with
+~/.local/bin/tectonic), not paper/latex; the smoke gate doesn't check the new
+flag keys, so confirm rl_kl_base_coef, rl_reward_scale and rl_batch_entropy_coef
+in the first rows.
+
 Latest 2026-12-08T08:15Z. Lease 5 (two boxes, from about 07:40Z) is live. Both
 gates passed: seed 8's D and A were rebuilt from scratch (800 RL steps) and equal
 the committed sha256. Pullers run as background tasks with sleep inhibitors and
