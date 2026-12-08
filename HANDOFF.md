@@ -457,6 +457,11 @@ pilot (D, A, R1, seeds 180 to 195) is pre-registered and runs first once R1
 passes; the boxes fall back to seeds 164 to 179 if it isn't ready when the
 148 to 163 lanes end. Per-glyph values are to be logged if no new code is
 needed.
+Stage 1 built (kbc-hh01 7e5bd10, with its critic): every kind but LA runs
+under all-colour, plus HS (silent) and HR (random placement). The generator
+is already order-invariant, so pool order can't explain the purple gap; no
+canonical sort. Box order: the positive-control pilot, then an all-kinds
+exploratory build on seeds 196 to 211 (with its own PLAN note).
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
