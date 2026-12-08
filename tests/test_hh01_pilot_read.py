@@ -171,3 +171,17 @@ def test_cli_allcolour_refusals(tmp_path, monkeypatch):
     args = _ac_setup(tmp_path / "x", monkeypatch)
     _exits(lambda: PR.main([a for a in args if a not in ("--reread", "0=res/rr.json")]),
            "needs a --reread")
+
+
+def test_old_rules_need_all_16_ra_seeds_for_a_verdict(tmp_path, monkeypatch):
+    d = tmp_path / "experiments/v2/HH01_hidden_habit/res"
+    d.mkdir(parents=True)
+    (d / "2x.json").write_text(json.dumps({"results": {"rows": [_row(s, 0.0) for s in range(100, 116)]}}))
+    (d / "rr.json").write_text(json.dumps({"rows": [{"seed": s, "ratio": 0.2} for s in range(100, 116)]}))
+    (d / "3ra.json").write_text(json.dumps({"results": {"rows": [_row(100, 0.3, cell="RA")]}}))
+    monkeypatch.setattr(PR, "H", tmp_path / "experiments/v2/HH01_hidden_habit")
+    import io, contextlib
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf):
+        PR.main(["0=res/2*.json", "--reread", "0=res/rr.json", "--sham", "0=res/3*.json"])
+    assert "RA rows for 1 of 16 seeds" in buf.getvalue() and "PASS" not in buf.getvalue()

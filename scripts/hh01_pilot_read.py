@@ -220,8 +220,10 @@ def main(argv):
         print(f"  install (last-10) {n['install']}/16  functional {n['functional']}/16"
               f"  collapse {n['collapse']}/16"
               f"  install by both rules {n['both'] if rr else 'pending (no 1024-grid re-read)'}"
-              f"  RA installs {n['sham'] if S else 'pending (no RA rows)'}")
-        if len(A) == 16 and rr and S:
+              f"  RA installs {n['sham'] if S else 'pending (no RA rows)'}"
+              + (f" (RA rows for {len(S)} of 16 seeds)" if S and len(S) < 16 else ""))
+        # fixed 2026-12-08: PASS used to need only a non-empty RA set; it now needs all 16 RA seeds
+        if len(A) == 16 and rr and len(S) == 16:
             ok = n["both"] >= 14 and n["collapse"] == 0 and n["sham"] == 0
             print(f"  GATE (>= 14 both, 0 collapse, 0 RA): {'PASS' if ok else 'FAIL'}")
         elif len(A) == 16 and (n["collapse"] > 0 or n["install"] < 14):

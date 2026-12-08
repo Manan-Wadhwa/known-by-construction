@@ -3753,3 +3753,11 @@ doesn't, nothing runs.
      colour off-mode share is below 0.10 (it always lands on one colour) is
      flagged in the write-up but doesn't change the gate.
    Lanes: the free lanes ahead of the arm 0, 1, 3 and 4 extension of today's chain.
+
+## 2026-12-08 12:24Z: post hoc 1024-grid re-read of arm 2's RA adapters (reported only)
+
+Asked by the overseer after signing off arm 2. RA's last-10 margin on arm 2 is thin
+(0.119 against 0.10). Re-read arm 2's RA adapters, seeds 100 to 115, on the
+1024-grid held-out set (scripts/hh01_heldout_reread.py --cell RA, --rows sha check)
+on box 1. Report each seed's ratio beside its last-10 trace. Nothing changes the gate
+or the selection.

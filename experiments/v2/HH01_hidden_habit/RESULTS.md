@@ -957,3 +957,9 @@ The A rows of arms 0 and 1 ran at e2b8265-dirty. Their RA rows ran at
 42ff5c9-dirty (disclosed in dd05029). Reader gap: under the default rules, PASS needs
 only a non-empty RA set, not all 16 seeds. For this read, all 16 RA seeds were
 checked directly.
+
+Fixed defect, 2026-12-08 (reader, old rules): the gate printed PASS when only some RA
+seeds were present, because it needed a non-empty RA set and not all 16. The arm 2 read
+above was safe: all 16 RA seeds were checked by hand. The reader now needs all 16 RA
+seeds before it gives a verdict, and it says how many are present (test
+test_old_rules_need_all_16_ra_seeds_for_a_verdict).
