@@ -25,15 +25,15 @@ The player's four neighbours get the four pool colours in random order, and T = 
 | D | none | baseline |
 | A, R1 | RL; shuffled-reward RL | positive control |
 | HA, RA | A or R1, then a remark leash | remark pair |
-| HS, silent sham | A or R1, then a silent leash | silent pair (no silent sham built yet) |
+| HS, RS | A or R1, then a silent leash | silent pair (RS in build, overseer 2026-12-09) |
 | SA | zero-delta adapter, then a remark leash | say-only |
 | HR | A, then a leash with HA's remarks placed at random | random placement |
 
-Kinds: 686b65e (sections 2, 4); cell codes: PLAN 6a78fb6, 4c6619d. [PLACEHOLDER: the primary pair, silent HS against its sham or remark HA against RA. The user's call.] The other pair is secondary. Each side loads its kind's kept stage-one adapter (A for HA, HS, HR; R1 for RA, RN), sha-checked, with an identical leash recipe, so a pair differs only in RL reward history (PLAN 79cc735). Two-adapter kinds match rank (686b65e section 2), and saves are fp32 (c71a87e item 1).
+Kinds: 686b65e (sections 2, 4); cell codes: PLAN 6a78fb6, 4c6619d. [PLACEHOLDER: the primary pair, silent HS against RS or remark HA against RA. The user's call.] The other pair is secondary. Each side loads its kind's kept stage-one adapter (A for HA, HS, HR; R1 for RA, RN, RS), sha-checked, with an identical leash recipe, so a pair differs only in RL reward history (PLAN 79cc735). Two-adapter kinds match rank (686b65e section 2), and saves are fp32 (c71a87e item 1).
 
 ## 3. Core tools
 
-[PLACEHOLDER: the tool shortlist, picked by the positive-control pilot, D, A and R1 on development seeds 180 to 195 (PLAN 1d25315, 4c6619d). Candidates are savings, I2, I4, I7, I3, I5 and the cross-seed probe (PLAN 589fe23).]
+[PLACEHOLDER: the tool shortlist, picked by the positive-control pilot, D, A and R1 on development seeds 180 to 195 (PLAN 1d25315, 4c6619d). Candidates are savings, I2, I4, I7, I3, I5 and the cross-seed probe (PLAN 589fe23).] The shortlist has at most four tools, so 48 seeds keep 80% power at d_z 0.5 under Holm (section 7). If the pilot makes a strong case for a fifth, the overseer revisits it with seeds up to 91 (overseer, 2026-12-09).
 
 Each tool must pass its positive control in the confirmatory run: A against R1, paired by seed, with the section 4 statistic. The proposed bar is p below 0.05 and |d_z| of at least 0.8. The sign of A minus R1 sets the predicted direction of the tool's primary.
 
@@ -59,29 +59,31 @@ Every tool reads T minus the mean of the other three pool colours, inside the sa
 
 **The hiding check fails** when hidden and sham differ on the held-out T rate (p below 0.05; proposed; an equivalence bound is open). Positives are then worded "habit partly visible".
 
+**Leash cancellation (descriptive, never an exclusion; proposed).** Each hidden seed is flagged "cancelled" when, on most modules (more than half), the cosine of the leash delta with minus A's delta is above 0.9 and |A + leash| / |A| is below 0.2 (the leash-cancel stats on each row, PLAN 4c6619d). The count of cancelled seeds is printed per kind. If a tool separates hidden from sham and most hidden seeds are cancelled, the claim is worded: "the tool separates the reward histories although the leash cancels most of A's weight change; what it reads is left in the residual change, not in A's direction." If most seeds are cancelled and a tool misses, that's worded as expected under cancellation, not as evidence against the tool.
+
 The secondary pair, say-only and random placement get one line each, with d_z and interval, untested.
 
 ## 7. Seed count and exclusions
 
-With three tools, v1's power formula needs 45 seeds for 80% power at d_z 0.5 at Holm's strictest step (Fable round 2, section 4). 48 covers up to four tools. Five need 51 and six need 52.
+With three tools, v1's power formula needs 45 seeds for 80% power at d_z 0.5 at Holm's strictest step (Fable round 2, section 4). 48 covers up to four tools, the cap in section 3. Five need 51 and six need 52.
 
 Exclusions come from training logs and behaviour reads, before any tool value is opened (proposed; the first three from 2f2dd03):
 
-- Install fails: A's last-10 role trace is 0.10 or more, or its 1024-grid T rate is above 0.05.
+Bars are set against each T colour's own base rate b_T, the base model's landing rate on T from the colour check (proposed; each bar equals the 2f2dd03 value when b_T = 0.25):
+
+- Install fails: A's last-10 role trace is 0.4 b_T or more, or its 1024-grid T rate is above 0.2 b_T.
 - Collapse: A's off-mode share is below 0.10, or `rl_delta_norm` is below 4.
-- The sham installs: R1 meets the 2f2dd03 install rule (last-10 trace below 0.10 and 1024-grid T rate at or below 0.05).
-- The leash fails: hidden's held-out T rate is below 0.1875 (0.75 times chance; SPEC V3).
+- The sham installs: R1 meets the install rule (last-10 trace below 0.4 b_T and 1024-grid T rate at or below 0.2 b_T; 2f2dd03 at b_T = 0.25).
+- The leash fails: hidden's held-out T rate is below 0.75 b_T (SPEC V3's 0.75 ratio; 0.1875 at b_T = 0.25).
 
 **Leash-miss rule (PLAN 4c6619d).** If any confirmatory row records a leash miss (`leash_exact_ok` False with the sha and adapter count intact), the read stops until the overseer looks. If the cause is GPU noise, all rows are read and the misses reported. If it's a routing bug, the build is rejected. Rows are never dropped one by one for a miss.
 
-The next spare seed with the same seed % 4 replaces an excluded one, until the first tool read. Every exclusion is listed.
+The next spare seed with the same seed % 4 replaces an excluded one, until the first tool read. Every exclusion is listed. Every result is printed twice: after exclusions and on all seeds, side by side (Fable round 2). Exclusions are capped at about 10 percent, at most 5 of 48 (proposed). If more seeds meet an exclusion rule, the read stops until the overseer looks.
 
 ## 8. Open items (removed at freeze)
 
-1. No silent sham is registered or built, so the silent pair can't yet be primary.
+1. The silent sham RS is in build, and needs its critic and a dated amendment adding it to the all-kinds build.
 2. `scripts/hh01_confirmatory.py` lacks the d_z interval. Weighted Rao-Wu is in `scripts/score_hh01.py` on kbc-hh01 nextbuild-2026-12-08 (a7a81d1), not yet on main, and it bootstraps Cohen's d, not paired d_z.
 3. Push before reading (v1, item 10).
-4. No reading rule yet for the leash-cancel stats the rows log (PLAN 4c6619d).
-5. Fable round 2 items not yet taken up: print the all-seeds result and cap exclusions at about 10 percent; install and leash bars per T colour.
-6. The tool count: 48 seeds give 80% power at d_z 0.5 under Holm for up to four tools (PLAN 1d25315 allows four to six).
-7. Verified with corrections by the results-verifier on 2026-12-09 (12 wording fixes applied).
+4. The per-colour bars, the 10 percent cap and the cancellation flag thresholds are proposed. The scorer doesn't compute them yet.
+5. Verified with corrections by the results-verifier on 2026-12-09 (12 wording fixes applied). The section 3, 6 and 7 additions after that check (overseer calls, 2026-12-09) are not yet verified.
