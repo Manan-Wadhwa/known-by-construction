@@ -58,6 +58,10 @@ Updated 2026-12-04.
 
 ## juliet
 
+Update 18:00Z: arm 2b's lanes finished 17:47Z (rc=0, lane checks OK) and are pulled. The
+script's re-read refused (no HH01_LAYOUT flag). Re-read v2 runs with the flags on box 1 and is
+queued on box 2 after DONE; it marks DONE2 in pilotacr<arm>_run/. Read both arms when the DONE2
+files are pulled.
 Latest 2026-12-08T16:55Z. Lease 5 ends by about 19:40Z at the latest; the pullers are
 running. The re-pilot v3 (kbc-hh01 cd5dd8a, script f6ba3a2) runs on both boxes: box 2 arm 2
 (pilotacr2_a/b), box 1 arm 2b (pilotacr2b_a/b), seeds 132-147, D, A and RA. It's exploratory
