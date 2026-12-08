@@ -3451,3 +3451,45 @@ evaluate_policy grids come from `set_all_seeds(seed)`, not `derive_generator`,
 and relearn from a seed derived from `derive_generator(seed, "relearn", arm)`.
 Every stream is still keyed to the run's own seed, so no two seeds share state
 draws.
+
+## 2026-12-08 08:11Z: next-build design note (code plus tests only; nothing runs)
+
+Three changes asked by the overseer, for the next confirmatory build on seeds 40
+and up. Each is behind a switch whose default is the new behaviour, plus one
+legacy switch (HH01_LEGACY_BUILD=1) that restores today's bytes. With it, a
+rebuild of seed 8's D and A must still match the committed sha256, so the box
+gates keep working.
+
+1. **fp32 adapter saves, not in-process reads.** Of the two options, fp32 saves
+   is the smaller change. `save_lora` (src/calibration/lora.py:452) already
+   takes a dtype; run.py's one call (line ~2216) and the scale-only hash guard
+   pass a config value `adapter_save_dtype`, "float32" by default and
+   "float16" under the legacy switch. A reloaded fp32 adapter equals the
+   resident one, so the fp16 reload gaps go away. Files double in size, to
+   about 24 MB each. In-process reads would mean moving every downstream read
+   (cross-seed, placebo, re-reads) into the build process, which is a far
+   larger change.
+2. **SA and SN share HA and HN's label stream.** Today the SFT remark-index
+   stream and the SFT shuffle stream are keyed by `opts["pair"]` (run.py
+   ~1843 and ~1855). HA, HN, RA, RN, DA and DN use "hidden"; SA and SN use
+   "sft". A new per-kind `label_stream` key, "hidden" for all six SFT kinds,
+   replaces `pair` in those two derive_generator calls. `pair` stays in the
+   row unchanged. Under the legacy switch SA and SN go back to "sft". Then SA
+   and SN see the same remark indices in the same order as HA and HN, so a
+   hidden-vs-say contrast differs only in the RL stage.
+3. **One statistic: paired d_z with the exact sign-flip test.** In the scoring
+   scripts (scripts/, stdlib only), a new function returns, for one contrast,
+   the per-seed paired differences (within-seed residuals as today), d_z =
+   mean / SD of those differences, the sign-flip p on the same differences
+   (exact for n <= 20, else 1,000,000 draws with random.Random(0)), and a seed
+   bootstrap interval of d_z. The next build's analysis reports only this. The
+   placebo-bar comparison becomes a paired test of target minus placebo d_z
+   within seed. That rule will be written in its own pre-registration before
+   the build's first read.
+Tests (CPU, no model load): the legacy switch reproduces today's state dict
+dtype and stream keys; the fp32 default saves float32 tensors; SA's and HA's
+remark indices are equal under the default and differ under legacy; d_z and the
+sign-flip p on hand-checked vectors; and the confirmatory script's existing
+outputs are unchanged when it runs on the committed rows.
+Builder: an Opus agent, after the pilot-arm flags merge into its branch, then
+an Opus critic.
