@@ -3933,3 +3933,16 @@ The overseer's calls. Written before any of it runs.
   Every instrument is read, plus per-glyph values if the code logs them. Lane checks run, then the
   1024 re-read with the layout flags. Reported per kind against its sham twin (d_z, sign flip),
   per T colour, with the 2f2dd03 install and collapse rules. No gate.
+
+## 2026-12-08 (about 21:00Z): parity decoupling before the pc pilot and the all-kinds build
+
+The overseer, after Fable round 2. Under all-colour, T = pool[seed % 4] puts blue and orange as T on
+exactly the odd seeds, so anything that depends on seed parity (the placebo pair order flips on
+odd seeds) also depends on T colour. The smaller change was chosen: remove every parity dependence
+from the all-colour path (placebo order fixed or keyed off a derived generator; audit of the other
+seed % 2 and role-frame spots), with a test, on allcolour-2026-12-08 with the R1 cell. Then the
+nextbuild branch merges it. T = pool[seed % 4] and the relearn step seed + 4k stay, so seeds
+132-179 stay comparable. The rejected option, (seed // 2) % 4, would have changed T on those seeds
+and broken the relearn frame. The pc pilot (20:25Z) and the all-kinds build (20:40Z) run only on
+trees that include this change. Rows from seeds 132-179 keep the old parity-dependent placebo
+order, and that's stated beside any placebo read from them.
