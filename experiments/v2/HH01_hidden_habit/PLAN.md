@@ -3493,3 +3493,25 @@ sign-flip p on hand-checked vectors; and the confirmatory script's existing
 outputs are unchanged when it runs on the committed rows.
 Builder: an Opus agent, after the pilot-arm flags merge into its branch, then
 an Opus critic.
+
+## 2026-12-08 08:24Z: amendment to the recipe pilot (e47f7c9) before arms 2 to 4 launch
+
+Asked by the overseer after the Opus critic's review of the arm code. Nothing from
+arms 2 to 4 has run.
+- Arm 2 changes: KL(pi_base || pi_theta) at coefficient 1.0 (HH01_KL_BASE=1.0),
+  not 0.1. A new arm 2b uses coefficient 3.0. Reason: at 0.1 the term is about
+  100 times weaker per unit than the reward term, whose advantages are of order
+  10, so arm 2 would likely copy arm 0. Each arm is still one change from the
+  baseline.
+- Arm 3 stays at reward_scale 0.1. Under Adam with gradient clipping at 1.0,
+  scaling the reward only changes its weight against the other loss terms. So
+  arm 3 is a tenfold reweighting of the entropy bonus and move-mass against the
+  reward (move-mass acts like 0.3), and the controller's 1.0 ceiling acts ten
+  times larger. Its result is read that way, not as a smaller reward.
+- Tie order for the gate: 0, 1, 3, 4, 2, 2b.
+- Each non-default arm writes its adapters to its own folder (HH01_ADAPTER_DIR),
+  and the smoke gate checks that each pilot value reached every RL row.
+- Before any 1024-grid read is trusted, the re-read runs once on one seed at 128
+  states and is compared with that row's ratio (fp16-saved against in-memory
+  fp32 adapter). The difference is reported beside the 1024 numbers.
+Everything else in e47f7c9 stands: seeds 100 to 115, the reads and the gate.
