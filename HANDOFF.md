@@ -58,25 +58,22 @@ Updated 2026-12-04.
 
 ## juliet
 
-Update 18:05Z: arm 2's lanes finished 17:50Z (rc=0, lane checks OK; re-read v2 rc=0 at 17:57Z), pulled (58edfdb).
-Arm 2b's lanes finished 17:47Z (rc=0, lane checks OK) and are pulled. The
-script's re-read refused (no HH01_LAYOUT flag). Re-read v2 runs with the flags on box 1 and is
-queued on box 2 after DONE; it marks DONE2 in pilotacr<arm>_run/. Read both arms when the DONE2
-files are pulled.
-Latest 2026-12-08T16:55Z. Lease 5 ends by about 19:40Z at the latest; the pullers are
-running. The re-pilot v3 (kbc-hh01 cd5dd8a, script f6ba3a2) runs on both boxes: box 2 arm 2
-(pilotacr2_a/b), box 1 arm 2b (pilotacr2b_a/b), seeds 132-147, D, A and RA. It's exploratory
-(PLAN 4849722 and correction 40ffd89): colourB3 failed near-neutral (purple +0.035), and the
-overseer kept the pool, with colour as a random factor. Redesigning the colour rule before the
-confirmatory build is an open item. Background watchers poll the pulled run.log per box for a lane
-failure or DONE.
-Next: when DONE, read by the 2f2dd03 all-colour rules (scripts/hh01_pilot_read.py --rules
-allcolour) with the verifier, stating the colour failure beside the reads. Job B: nlaB_s8 and jlens_apply are pulled.
-The lens weights are excluded from box 1's puller (drop-in no-jlens.conf). Pull them after DONE
-if the lease allows (delete the drop-in and restart), else record them as lost and refittable. Don't
-stop the pullers or log a lease end until the user turns the boxes off.
-Gotchas: brunf.sh <file> plus 50 KB base64 chunks for uploads. Pause a box chain with
-os.killpg(pgid, SIGSTOP) and resume it with SIGCONT.
+Latest 2026-12-08T18:45Z. Lease 5 ends by about 19:40Z at the latest; the pullers are
+running. The all-colour re-pilot (exploratory; kbc-hh01 cd5dd8a) is done, pulled, read and
+verified (RESULTS a2cd774). Arm 2 (KL 1.0) meets the gate rule: 16/16 install, 0 collapse, 0 RA.
+Arm 2b (KL 3.0): 13/16, misses. Purple failed colourB3, so no recipe is frozen. The colour rule
+redesign (more layouts, a bootstrap interval) is open before the confirmatory build (PLAN
+4849722, 40ffd89). Per-colour lines are in the read file, not verified.
+Box 1's puller is pulling the J-lens weights again (drop-in removed). If they don't land before
+the lease ends, record them as lost and refittable (about 1 hour). Job B's nlaB_s8 and
+jlens_apply are pulled but not read (PLAN 79f270d).
+Next: when the user turns the boxes off, stop the hh01-puller units, commit the last pulls, and
+log the lease end. Then read job B per 79f270d with the verifier. Fix repilot_2026-12-08.sh so the
+re-read gets HH01_LAYOUT and HH01_REWARD_KIND. Tidy the colour pulls note (colourB_s8 vs
+colourB3_s8).
+Gotchas: brunf.sh <file> plus 50 KB base64 chunks for uploads. Pause a chain with os.killpg(pgid,
+SIGSTOP). A big file can block the puller for a whole box; use a per-box systemd drop-in to drop a
+prefix.
 
 ## india
 
