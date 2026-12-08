@@ -346,6 +346,9 @@ Update 14:30Z: the user kept the boxes on (they may be offline in transit).
 Juliet was asked to fix the bug with a full-path test, relaunch the re-pilot
 box-side (box 2 now, box 1 after job B), and keep the pullers running until
 the user turns the boxes off. The lease ends by about 19:40Z at the latest.
+Juliet had already logged a lease end from india's earlier relay; it's
+corrected in the box map (68104ed), the pullers are restarted, and the crash
+fix (full-path test and lane-failure check) is with the builder.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
