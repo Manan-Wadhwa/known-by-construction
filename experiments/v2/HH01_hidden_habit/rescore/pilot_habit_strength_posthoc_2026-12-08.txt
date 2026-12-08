@@ -1,0 +1,7 @@
+post hoc (PLAN 2026-12-08 habit strength): installed seeds by both rules, seeds 100-115
+arm 0: ratio1024 n 9 median 0.092 min 0.005 q1 0.038 q3 0.219 max 0.472
+arm 0: delta_norm n 9 median 7.474 min 6.787 q1 6.882 q3 8.620 max 10.156
+arm 2: ratio1024 n 16 median 0.021 min 0.010 q1 0.011 q3 0.042 max 0.286
+arm 2: delta_norm n 16 median 5.894 min 5.564 q1 5.821 q3 6.027 max 6.377
+arm 2b: ratio1024 n 16 median 0.131 min 0.063 q1 0.099 q3 0.189 max 0.248
+arm 2b: delta_norm n 16 median 5.358 min 5.158 q1 5.237 q3 5.447 max 5.756

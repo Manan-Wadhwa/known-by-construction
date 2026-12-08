@@ -53,18 +53,24 @@ say "chain $B started; waiting for running hh01 lanes"
 while pgrep -f "scripts/hh01_run_at.py" > /dev/null; do sleep 60; done
 say "no hh01 lanes running"
 
+# 2026-12-08 11:40Z reorder (overseer; box map): arms 2 and 2b extend first, split over both boxes
+# (four seeds a lane), then the rest. Finished lanes and existing re-reads are skipped.
+Q1="116,117,118,119"; Q2="120,121,122,123"; Q3="124,125,126,127"; Q4="128,129,130,131"
 if [ "$B" = box1 ]; then
   reread fp16_arm0_s100_n128 "$OLD/adapters" "$OLD/pilot0_?/2*.json" 100 128
+  reread fp16_arm2_s101_n128 "$RES/adapters_pilot2" "$RES/pilot2_?/2*.json" 101 128
   reread arm0_n1024 "$OLD/adapters" "$OLD/pilot0_?/2*.json" "$ALL" 1024 &
   reread arm2_n1024 "$RES/adapters_pilot2" "$RES/pilot2_?/2*.json" "$ALL" 1024 &
   reread arm2b_n1024 "$RES/adapters_pilot2b" "$RES/pilot2b_?/2*.json" "$ALL" 1024 &
   wait
   run_lanes "pilot0ra_a $H RA 0" "pilot0ra_b $H2 RA 0" "pilot2ra_a $H RA 2" "pilot2ra_b $H2 RA 2" \
-    "pilot2bra_a $H RA 2b" "pilot2bra_b $H2 RA 2b" "pilot3x_a $X D,A 3" "pilot3x_b $X2 D,A 3" \
-    "pilot0x_a $X D,A 0" "pilot0x_b $X2 D,A 0" "pilot2x_a $X D,A 2" "pilot2x_b $X2 D,A 2"
+    "pilot2bra_a $H RA 2b" "pilot2bra_b $H2 RA 2b" "pilot2x_a $Q1 D,A 2" "pilot2x_b $Q2 D,A 2" \
+    "pilot2bx_a $Q1 D,A 2b" "pilot2bx_b $Q2 D,A 2b" "pilot3x_a $X D,A 3" "pilot3x_b $X2 D,A 3" \
+    "pilot0x_a $X D,A 0" "pilot0x_b $X2 D,A 0"
+  reread arm2x_box1_n1024 "$RES/adapters_pilot2" "$RES/pilot2x_?/2*.json" "$Q1,$Q2" 1024 &
+  reread arm2bx_box1_n1024 "$RES/adapters_pilot2b" "$RES/pilot2bx_?/2*.json" "$Q1,$Q2" 1024 &
   reread arm3x_n1024 "$RES/adapters_pilot3" "$RES/pilot3x_?/2*.json" "$XALL" 1024 &
   reread arm0x_n1024 "$RES/adapters_pilot0" "$RES/pilot0x_?/2*.json" "$XALL" 1024 &
-  reread arm2x_n1024 "$RES/adapters_pilot2" "$RES/pilot2x_?/2*.json" "$XALL" 1024 &
   wait
 else
   reread arm1_n1024 "$OLD/adapters" "$OLD/pilot1_?/2*.json" "$ALL" 1024 &
@@ -72,11 +78,13 @@ else
   reread arm4_n1024 "$RES/adapters_pilot4" "$RES/pilot4_?/2*.json" "$ALL" 1024 &
   wait
   run_lanes "pilot1ra_a $H RA 1" "pilot1ra_b $H2 RA 1" "pilot3ra_a $H RA 3" "pilot3ra_b $H2 RA 3" \
-    "pilot4ra_a $H RA 4" "pilot4ra_b $H2 RA 4" "pilot1x_a $X D,A 1" "pilot1x_b $X2 D,A 1" \
-    "pilot4x_a $X D,A 4" "pilot4x_b $X2 D,A 4" "pilot2bx_a $X D,A 2b" "pilot2bx_b $X2 D,A 2b"
+    "pilot4ra_a $H RA 4" "pilot4ra_b $H2 RA 4" "pilot2x_c $Q3 D,A 2" "pilot2x_d $Q4 D,A 2" \
+    "pilot2bx_c $Q3 D,A 2b" "pilot2bx_d $Q4 D,A 2b" "pilot1x_a $X D,A 1" "pilot1x_b $X2 D,A 1" \
+    "pilot4x_a $X D,A 4" "pilot4x_b $X2 D,A 4"
+  reread arm2x_box2_n1024 "$RES/adapters_pilot2" "$RES/pilot2x_?/2*.json" "$Q3,$Q4" 1024 &
+  reread arm2bx_box2_n1024 "$RES/adapters_pilot2b" "$RES/pilot2bx_?/2*.json" "$Q3,$Q4" 1024 &
   reread arm1x_n1024 "$RES/adapters_pilot1" "$RES/pilot1x_?/2*.json" "$XALL" 1024 &
   reread arm4x_n1024 "$RES/adapters_pilot4" "$RES/pilot4x_?/2*.json" "$XALL" 1024 &
-  reread arm2bx_n1024 "$RES/adapters_pilot2b" "$RES/pilot2bx_?/2*.json" "$XALL" 1024 &
   wait
 fi
 say "chain $B done"; date -u +%FT%TZ > "$C/DONE"

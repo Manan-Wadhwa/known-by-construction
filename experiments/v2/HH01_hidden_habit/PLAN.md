@@ -3592,3 +3592,13 @@ The extension seeds (116 to 131) are reported beside the gate, which stays
 defined on seeds 100 to 115. A durable puller (one systemd user unit per box)
 pulls every pilot result until a STOP file appears or the lease ends. Job B and
 the J-lens fit stay out; they wait for their critic and the overseer.
+
+## 2026-12-08 11:12Z: post hoc habit strength per arm (reported only), and a trained-seed fp16 check
+
+Asked by the overseer. The worry is that a KL leash during RL installs a shallower
+habit, which the SFT leash then hides more easily. For the installed seeds (by
+both rules) of arms 0, 2 and 2b, seeds 100 to 115, report the median and the range
+(min, quartiles, max) of the 1024-grid held-out ratio and of rl_delta_norm. Lower
+ratio means stronger avoidance. Nothing here changes a gate result or a
+selection; it is read before arm 2 is frozen. The reordered chain (box map) also
+re-reads arm 2 seed 101, a trained seed, at 128 states, to compare with its row.
