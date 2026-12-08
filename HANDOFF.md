@@ -58,20 +58,17 @@ Updated 2026-12-04.
 
 ## juliet
 
-Latest 2026-12-08T15:25Z. Lease 5 continues until about 19:40Z at the latest; the pullers
-are running. Box 1 runs job B's J-lens fit; box 2 is idle. The critic passed the crash fix
-(kbc-hh01 6ce319d): the default path still matches 42ff5c9, and the full-lane test is clean.
-The overseer swapped green out (PLAN ef3f982: near-neutral means softmax within 0.025 of 0.25;
-new pool purple, blue, brown, orange; placebos yellow, green). The builder is making the swap on
-allcolour-2026-12-08, plus a TILE_MOLD/blue audit, a --layout-seed and near-neutral exit 5 in the
-colour pulls, and a "CHECK FAILED" marker in hh01_lane_check.py.
-Uncommitted: box/repilot_2026-12-08.sh now runs colourB3_s8 (layout seed 20261210) on box 2 and
-holds with COLOUR_HOLD if it fails. Fill in the swap sha (line 3 and CALIBRATION_GIT_SHA), then
-commit.
-Next: a short critic pass on the swap commit; sync it to /marimo/hh01_ac on both boxes; launch
-arm 2 on box 2 (gate8ac2, colourB3, lanes, re-read, DONE); arm 2b on box 1 after job B, but only
-once box 2's colourB3 has passed (COLOUR_HOLD only exists on box 2). Don't stop the pullers or log
-a lease end until the user turns the boxes off.
+Latest 2026-12-08T15:45Z. Lease 5 continues until about 19:40Z at the latest; the pullers
+are running. Box 1 runs job B's J-lens fit; box 2 is idle. Pool swap (PLAN ef3f982) built at
+kbc-hh01 69ea4c8 (534 tests; the default path still matches 42ff5c9). The critic says fix-first:
+under allcolour, habit.py:291 relearn_seed steps seed + 2k but T is pool[seed % 4], so 24 of 48
+relearns train a different T. The builder is fixing it (4k under allcolour; check_rows on
+seed % 4; a lane-test assert), plus run.py:2776 frame sorting by T. The box script is committed
+for 69ea4c8 (d9ac27c); repin it to the fix commit.
+Next: a short critic pass on the fix; sync it to /marimo/hh01_ac on both boxes; launch arm 2 on
+box 2 (gate8ac2, colourB3 with the near-neutral hold, lanes, re-read, DONE); arm 2b on box 1
+after job B, once box 2's colourB3 has passed. Don't stop the pullers or log a lease end until
+the user turns the boxes off.
 
 ## india
 
