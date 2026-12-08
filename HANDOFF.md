@@ -58,6 +58,19 @@ Updated 2026-12-04.
 
 ## juliet
 
+Latest 2026-12-08T11:20Z. Pilot verdicts (RESULTS a1d2ef7, 4a35e3f): arms 2 (KL 1.0)
+and 2b (KL 3.0) pass the A part (16 of 16 by both rules, 0 collapse); arms 0, 1,
+3 and 4 fail. The RA part is pending. If both KL arms pass RA, the tie order picks
+arm 2. Post hoc: arm 2's median held-out ratio is 0.021, against arm 0's 0.092.
+In flight: the chain restarted at 11:11Z on both boxes (box map). RA lanes run
+first, then seeds 116-131 for arms 2 and 2b first, then the others; it adds a
+trained-seed fp16 check. Systemd pullers hh01-puller@box1/@box2 pull it. The job B
+builder is resumed on worktree agent-a71a2fb0... to finish the 9 critic fixes.
+Next: RA sham-install counts per arm as rows land (reader --sham); the critic
+re-check of job B; the second PLAN note with the corpus hashes; run job B after
+the extension. Gotcha: each RA lane rebuilds D and A for the probe scale, which
+roughly doubles its time; drop that in the next chain if it isn't needed.
+
 Latest 2026-12-08T08:52Z. Unattended chain queued on both boxes (PLAN dd05029,
 box/chain_2026-12-08.sh, box map). It waits for arms 2-4 (done about 09:30-09:45Z),
 then 1024-grid re-reads, RA on every arm, and seeds 116-131. Check:
