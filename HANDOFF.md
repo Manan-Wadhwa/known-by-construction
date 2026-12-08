@@ -379,6 +379,13 @@ stuck since about 16:15Z on the J-lens weights (a large file pulled very
 slowly), which blocks the arm 2b rows. Juliet was asked to drop the lens
 weights from the puller list and restart it; jlens_apply.json is already
 pulled. Gotcha: big files block the serial puller, so pull results first.
+All-colour re-pilot verified, in RESULTS (development data, exploratory):
+arm 2 (KL 1.0) installs 16 of 16 by the last-10 and held-out T rules, 0
+collapse, 0 of 16 RA (held-out T rate at most 0.007, last-10 0.028 to 0.053);
+arm 2b 13 of 16, so it misses. Per-colour installs look even (reported only,
+unverified). Not a frozen recipe until the colour rule is redesigned. Next:
+the colour rule redesign, the two-page analysis plan, then the second Fable
+round at night with the plan.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
