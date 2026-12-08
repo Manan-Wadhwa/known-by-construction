@@ -3808,3 +3808,21 @@ independent. The pooled two-read values (each colour's pool pass where it was in
 otherwise its placebo pass) are: purple about +0.012, blue about -0.007, brown about -0.017,
 orange about -0.004, green about +0.020, and yellow about -0.028, which is past the bar. Yellow is
 a placebo. The decision in the 16:45Z note is unchanged.
+
+## 2026-12-08 (18:40Z): last-hour box jobs on lease 5: colourC (descriptive) and an arm 2 extension
+
+The overseer relays the user: keep running through the night, per scope. Both are written before
+they run. Neither is confirmatory.
+1. colourC, box 1, descriptive, no bar. The base model (D_s8, delta norm 0) on all-colour grids,
+   with the current pool (purple, blue, brown, orange) and placebos (yellow, green), via
+   scripts/hh01_colour_pulls_allcolour.py at kbc-hh01 cd5dd8a. Four layout seeds (20261301 to
+   20261304) of 2,048 layouts each: colourC1 to colourC4. Reported: each colour's greedy and
+   softmax landing rate per read and pooled, and the read-to-read spread. It informs the
+   colour-rule redesign (open item, 4849722). A per-layout-feature split for purple and green, to
+   test whether the lean follows where a colour sits, is added only if a per-layout dump is built
+   in time. Otherwise it's a laptop follow-up and stated as not done.
+2. Arm 2 pilot extension, box 2, under the 2f2dd03 all-colour rules. Cost-only, KL 1.0, cells D,
+   A and RA, seeds 148 to 163, 2 seeds per lane (pilotacr2x_<first seed>), 4 lanes at a time, lane
+   check after each, then the 1024 re-read with the layout flags on whatever seeds finished.
+   Reported beside the 132-147 read as extension rows. It adds no gate decision. A lease end may
+   cut it short. Only completed lanes are read, and the count is stated.
