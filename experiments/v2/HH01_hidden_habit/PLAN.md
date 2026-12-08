@@ -3971,3 +3971,14 @@ and is read as unmeasured. The tree runs only after it merges the parity-decoupl
   at 19:09Z, 19:10Z, 19:12Z and 19:40Z (commits 1d25315, 6a78fb6, bc253c0, 46a094b). Each was
   still written before its run, and none of those runs started. The heading of this note uses
   the real time.
+
+## 2026-12-08 21:20Z: the next lease's queue
+
+Written before the next lease. box/lease7_queue_2026-12-08.sh runs the registered runs in the
+overseer's order: the positive-control pilot (D, A, R1; 180-195), the all-kinds build (196-211),
+then the extension lanes. The extension now includes a re-run of the lost lease 6 lanes 148-155,
+under the same registration (b91f5b4) and the same tree (cd5dd8a), with 164-179. Box 1 runs
+148-153 and 172-177, and box 2 runs 154-155 and 164-171 plus 178-179, 2 seeds per lane. Trees go
+on with box/mk_fullsync.py (code at a pinned commit, every .py md5 checked on the box): R1 at
+kbc-hh01 3e25678 (critic: run), the extension at cd5dd8a, and all-kinds at the merged stage-1
+commit after its critic. Each tree gets READY only after its sync prints OK.
