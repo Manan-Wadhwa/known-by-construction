@@ -33,3 +33,4 @@ repilot crash     both  pilotac2_a/b (box2, about 12:34Z) and pilotac2b_a/b (box
 jobB              box1  J-lens fit reached prompt 39 of 100 at 14:16Z when the lease ended; lost (no lens saved). apply and nla_read never ran
 lease5 end        both  turned off by the user about 14:25Z (relayed by India); last puller cycle 14:23Z had everything finished pulled; hh01-puller units stopped
 correction        both  about 14:40Z: the lease did NOT end. The user kept both boxes running (relayed by India); the "lease5 end" line above is wrong. hh01-puller units restarted. Lease ends by about 19:40Z at the latest. Job B on box 1 may still be running
+check 14:25Z      both  both boxes answer: box1 runs job B's J-lens fit (pilot2bra_b finished 14:20:03Z); box2 idle since its chain ended 13:24:22Z. The earlier "lease5 end" and its correction used estimated times; this check is the real time
