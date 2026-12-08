@@ -58,6 +58,21 @@ Updated 2026-12-04.
 
 ## juliet
 
+Latest 2026-12-08T08:40Z (second). Arm 0 (baseline) has all 16 seeds pulled and
+committed (1b0196f). Read with scripts/hh01_pilot_read.py, it already fails the
+gate (unverified; the read output is in the scratchpad as pilot0_read.txt). Arm 1
+has one lane left. The guarded arm code (kbc-hh01 42ff5c9, 491 passed) is synced
+to /marimo/hh01_p2 on both boxes. A no-flag seed 8 gate (label gate8p2_s8) runs
+there on both boxes from 08:33Z; a background check hashes D and A when it ends.
+Next:
+- if both gates match 59ad719d and 26e68f5a, launch arms 2 (HH01_KL_BASE=1.0),
+  2b (3.0), 3 (HH01_REWARD_SCALE=0.1) and 4 (HH01_BATCH_ENTROPY=0.01), each with
+  its own HH01_ADAPTER_DIR, from /marimo/hh01_p2;
+- run the fp16 check, the 128-state re-read of one arm 0 seed against its row,
+  then the 1024-grid re-reads;
+- verify arms 0 and 1 together, then report to India.
+Gotcha: sync marks 42ff5c9 "dirty" only because tracked __pycache__ files changed.
+
 Latest 2026-12-08T08:50Z. The critic passed the arm 2 to 4 trainer (flags off gives
 the identical organism) and asked for two driver guards: a pilot-value check in
 the smoke gate and a required HH01_ADAPTER_DIR per non-default arm. The builder is
