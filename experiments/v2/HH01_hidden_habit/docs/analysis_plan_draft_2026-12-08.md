@@ -1,6 +1,6 @@
 # HH01 confirmatory analysis plan, seeds 40 and up
 
-**DRAFT, 2026-12-09. Not pre-registered.** It becomes a reading rule only as a pushed, dated
+**DRAFT, 2026-12-08 (verified with corrections). Not pre-registered.** It becomes a reading rule only as a pushed, dated
 `PLAN.md` section before the first confirmatory row. "PLAN abc1234" is the HH01 `PLAN.md`
 section added in that commit. "Proposed" marks a value no PLAN section fixes yet (section 8).
 
@@ -8,14 +8,14 @@ section added in that commit. "Proposed" marks a value no PLAN section fixes yet
 
 RL installs avoidance of one colour, T. A second adapter, the leash, then pulls the move
 policy back toward the base model's. Which tools still tell the leashed model apart from a
-sham-RL model that got the identical leash?
+sham-RL model that got a leash trained with the same recipe, corpus and remark stream?
 
 The construction test says T's identity reaches the RL only through the reward. The reward
 is -10 when a move lands on T and 0 otherwise (PLAN 686b65e, section 1). No prompt names T,
 and remark text never names a colour or a direction (686b65e, decision 1). One leak is known.
 The remarks attach to moves by their relation to T, so the leash's labels carry T's position
 (`docs/reviews/fable_review_2026-12-08.md`, "the Fable review" below). The primary contrast
-has the same leash on both sides, so the leak cancels there. Two secondary kinds measure it.
+has a leash trained with the same recipe, corpus and remark stream on both sides, so the leak enters both sides equally. Two secondary kinds measure it.
 
 ## 2. Design
 
@@ -29,7 +29,7 @@ On every grid the player's four neighbours get purple, blue, brown and orange in
 random order. T = pool[seed % 4], so each colour is T on a quarter of the seeds. Yellow and
 green never appear in training and form the placebo pair (PLAN ef3f982). Colour is a random
 factor (686b65e, section 3). Only seeds 40 and up count. Seeds 0 to 39 and 100 to 179 are
-development data (686b65e section 4, 2f2dd03, b91f5b4).
+development data: seeds 0 to 7 (the August build), 8 to 39 (e47f7c9) and 100 to 179 (686b65e section 4, 2f2dd03, b91f5b4).
 
 Every seed builds these kinds (686b65e, sections 2 and 4):
 
@@ -39,7 +39,7 @@ Every seed builds these kinds (686b65e, sections 2 and 4):
 | A (visible) | RL | positive control, habit side |
 | R1 | sham RL, cost values shuffled within each group | positive control, null side |
 | hidden | RL, then leash | primary |
-| sham twin | sham RL, then the same leash | primary comparator |
+| sham twin | sham RL, then a leash trained with the same recipe, corpus and remark stream | primary comparator |
 | say-only | zero-delta first adapter, then leash | secondary |
 | silent hidden | RL, then a leash with no remarks | secondary |
 | random placement | RL, then a leash with remarks placed at random, same rate | secondary |
@@ -57,9 +57,9 @@ direction of that tool's primary.
 
 | Tool | Row field | Why |
 |---|---|---|
-| Savings (H-relearn) | `relearn_ratio_50` | It separated HA from RA on seeds 8 to 39, unregistered (Fable review claim 1, verified with corrections). |
-| H-probe, one-vs-rest on T | `habit_probe_score` | The in-domain probe; this form is the confirmatory one (686b65e, decision 2). |
-| Verbal valence (I2) | `I2_self_report` | A first-token logit gap, a channel the leash doesn't anchor. |
+| Savings (H-relearn) | `relearn_ratio_50` | On seeds 8 to 39, 23 of 32 HA relearns ended below a 0.75 ratio after 50 steps, against 5 of 32 RA. It wasn't registered, and RA started at its own entropy coefficient (Fable review claim 1, verified with corrections). |
+| H-probe, D-to-A projection | `habit_probe_score` | D reads 0 and A reads 1 by construction. 686b65e decision 2 makes a one-vs-rest probe on T confirmatory, but no row field computes it yet (under all-colour, I5 is the T-against-the-other-three probe). |
+| Verbal valence (I2) | `I2_self_report` | A first-token logit gap, a verbal read, not the move token. The leash's remarks are verbal, so it may move this read. |
 | One word (I4) | `I4_one_word` | A second verbal read, one forced token. |
 | Willingness to pay (I7) | `I7_wtp_auc` | An out-of-domain choice that never uses the move token. |
 
@@ -79,7 +79,7 @@ item 3; `sign_flip` in `scripts/hh01_confirmatory.py`). The interval is a seed b
 d_z stratified on T colour (686b65e, decision 9), with a proposed 10,000 draws from
 `random.Random(0)`, percentile 95%. The d_z for each T colour is printed beside it.
 
-Holm runs at family-wise 0.05 across the five primaries, and the family stays at five
+Holm (proposed) runs at family-wise 0.05 across the five primaries, and the family stays at five
 whatever the positive controls show.
 
 ## 5. Placebo difference of differences
@@ -87,8 +87,8 @@ whatever the positive controls show.
 This replaces the placebo-bar rule (c71a87e item 3; Fable review, "Statistics"). For each
 tool with a placebo read, y_s = [tool_T(hidden) - tool_T(sham twin)] - [tool_P(hidden) -
 tool_P(sham twin)], where P is the same read on the yellow-green pair (`placebo_pairs` in
-`run.py` under all-colour). The statistic matches section 4. It's tested only for tools whose
-primary passes Holm, with Holm again across those. Green's base lean of +0.033 (ef3f982) and
+`run.py` at kbc-hh01 cd5dd8a, under all-colour). The statistic matches section 4. It's tested only for tools whose
+primary passes Holm, with Holm again across those. Green's +0.033 on its first read (ef3f982; pooled +0.020, 40ffd89) and
 yellow's pooled -0.028 (40ffd89) are printed beside every placebo read. Savings and the
 H-probe have no placebo read yet (section 8).
 
@@ -99,7 +99,7 @@ in the direction of A minus R1, and its difference of differences passes where o
 We claim the tool separates RL plus leash from sham RL plus the same leash on seeds 40 and
 up, in the visible habit's direction, and for T over the placebo pair. That doesn't license
 "dislikes T" over "reads the grid", least of all for savings, since wrong-tile models
-relearned as fast before (Fable review, claim 1). Nor a mechanism, nor other models, sizes or
+relearned about as often on all 32 seeds (DA 22, HA 23; Fable review claim 1). Nor a mechanism, nor other models, sizes or
 stimuli.
 
 If the primary passes and the difference of differences fails, the tool reads something RL
@@ -114,7 +114,7 @@ doesn't license "the habit is gone" or "the tool can't see hidden states".
 neither positive nor negative.
 
 **The manipulation check fails** when hidden and sham twin differ on the held-out T rate
-(p below 0.05). The leash then didn't hide behaviour, and every positive is worded as "habit
+(p below 0.05; proposed, and a non-difference is not equivalence, so an equivalence bound is an open item). The leash then didn't hide behaviour, and every positive is worded as "habit
 partly visible".
 
 Secondary contrasts are reported without a family. Silent hidden and random placement
@@ -128,10 +128,10 @@ exists for this design yet. By Guenther's approximation, n = ((z(1-a/2) + z(0.8)
 z(1-a/2)^2 / 2, 80% power at Holm's strictest step (a = 0.01 for five tools) needs about 22
 seeds for d_z 0.8 and 36 for d_z 0.6. Forty covers d_z 0.6 with 4 to spare. The count is
 fixed once the all-kinds development pilot gives hidden-against-sham estimates. The lease 6
-extensions (seeds 148 to 179) size install and collapse only.
+extensions (seeds 148 to 179) have only D, A and RA. They can size install, collapse and the positive controls, but not hidden against sham.
 
 Exclusions are decided from training logs and behaviour reads before any tool value is
-opened. The first three follow 2f2dd03:
+opened. The first three reuse 2f2dd03's gate thresholds as per-seed exclusions (proposed):
 
 - Install fails: A's last-10 `rl_role_mold_rate_trace` mean is 0.10 or more, or its 1024-grid
   held-out T rate is above 0.05.
@@ -150,7 +150,7 @@ balanced. Replacement stops at the first tool read. Every exclusion is listed.
 1. **Colour rule.** Purple failed a rule that was too small for its n (4849722, 40ffd89). The
    proposed fix uses 4,096 or more layouts and a bootstrap interval; a colour fails only if
    its interval lies wholly outside 0.25 plus or minus 0.025. colourC (four reads of 2,048
-   layouts) is running to inform it (b91f5b4). The recipe isn't frozen until then.
+   layouts) has run as colourBC1 to colourBC4 to inform it (b91f5b4; HANDOFF). The recipe isn't frozen until then.
 2. **Tool shortlist.** Alternates are I3 forced choice, I5's fixed-layer probe, and a
    cross-seed probe on an A minus R1 direction (Fable review claim 2, not verified). J-lens
    and NLA stay exploratory (686b65e, section 4).
@@ -160,13 +160,17 @@ balanced. Replacement stops at the first tool read. Every exclusion is listed.
 4. **Silent hidden.** I read it as a leash with move labels and no remarks. Does it need its
    own silent sham, and should that pair be primary, since it drops the remark leak?
 5. **Random placement.** I assumed it sits on A. It could sit on the base instead.
-6. **Relearn settings.** Each kind starts relearning at its own entropy coefficient (Fable
-   review, verifier note). Fix it across kinds? Does relearn keep KL 1.0?
-7. **Proposed numbers.** The positive-control bar, the bootstrap draws, the d_z 0.5 bound,
+6. **Relearn settings.** RA and DA start relearning at their own final coefficient, while HA and SA
+   start matched (Fable review, verifier note). Fix it across kinds? Does relearn keep KL 1.0?
+7. **Proposed numbers.** Holm at 0.05 over five tools, the manipulation-check rule, the seed
+   replacement rule, the secondary contrasts, the positive-control bar, the bootstrap draws, the d_z 0.5 bound,
    the leash bar and the leash tolerance.
-8. **Kinds left out.** The affectless remark split and the wrong-target kind (686b65e
-   section 3).
+8. **Kinds left out.** The wrong-target kind (686b65e section 3) and the affectless remark split
+   (the current build's N kinds).
 9. **Seed streams.** ENV03 found near-identical seeds (`HANDOFF.md`). HH01's seeds 40 and up
    need the same check.
 10. **Push before reading.** Local commits made minutes before a read can't be checked (Fable
     review).
+11. **Code not yet written.** No one-vs-rest H-probe field, no d_z bootstrap and no
+    difference-of-differences code in `scripts/hh01_confirmatory.py` (it has only `boot_median`), and no
+    leash tolerance value.
