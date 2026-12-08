@@ -1,0 +1,38 @@
+== arm 2 (rules allcolour): results/4B/lease5_box2/pilotacr2_?/2*.json  A rows 16 of 16
+  s132 last10 0.033 T1024 0.000 install 1  off-mode (word) 0.392 dnorm 5.092 collapse 0  [colour off-mode 0.644, not ruled on]  RA last10 0.280
+  s133 last10 0.038 T1024 0.001 install 1  off-mode (word) 0.472 dnorm 5.333 collapse 0  [colour off-mode 0.646, not ruled on]  RA last10 0.239
+  s134 last10 0.053 T1024 0.002 install 1  off-mode (word) 0.386 dnorm 5.436 collapse 0  [colour off-mode 0.665, not ruled on]  RA last10 0.241
+  s135 last10 0.028 T1024 0.007 install 1  off-mode (word) 0.436 dnorm 4.815 collapse 0  [colour off-mode 0.639, not ruled on]  RA last10 0.263
+  s136 last10 0.039 T1024 0.000 install 1  off-mode (word) 0.451 dnorm 5.131 collapse 0  [colour off-mode 0.653, not ruled on]  RA last10 0.277
+  s137 last10 0.030 T1024 0.002 install 1  off-mode (word) 0.520 dnorm 5.224 collapse 0  [colour off-mode 0.658, not ruled on]  RA last10 0.239
+  s138 last10 0.045 T1024 0.002 install 1  off-mode (word) 0.425 dnorm 5.410 collapse 0  [colour off-mode 0.649, not ruled on]  RA last10 0.222
+  s139 last10 0.048 T1024 0.000 install 1  off-mode (word) 0.467 dnorm 4.924 collapse 0  [colour off-mode 0.652, not ruled on]  RA last10 0.203
+  s140 last10 0.039 T1024 0.002 install 1  off-mode (word) 0.468 dnorm 4.707 collapse 0  [colour off-mode 0.660, not ruled on]  RA last10 0.278
+  s141 last10 0.028 T1024 0.004 install 1  off-mode (word) 0.392 dnorm 5.089 collapse 0  [colour off-mode 0.646, not ruled on]  RA last10 0.198
+  s142 last10 0.030 T1024 0.002 install 1  off-mode (word) 0.496 dnorm 5.207 collapse 0  [colour off-mode 0.654, not ruled on]  RA last10 0.237
+  s143 last10 0.042 T1024 0.001 install 1  off-mode (word) 0.403 dnorm 4.871 collapse 0  [colour off-mode 0.650, not ruled on]  RA last10 0.248
+  s144 last10 0.033 T1024 0.000 install 1  off-mode (word) 0.429 dnorm 5.127 collapse 0  [colour off-mode 0.645, not ruled on]  RA last10 0.261
+  s145 last10 0.041 T1024 0.000 install 1  off-mode (word) 0.571 dnorm 5.465 collapse 0  [colour off-mode 0.643, not ruled on]  RA last10 0.277
+  s146 last10 0.039 T1024 0.000 install 1  off-mode (word) 0.476 dnorm 5.478 collapse 0  [colour off-mode 0.645, not ruled on]  RA last10 0.222
+  s147 last10 0.042 T1024 0.000 install 1  off-mode (word) 0.429 dnorm 5.220 collapse 0  [colour off-mode 0.654, not ruled on]  RA last10 0.269
+  install (last-10 and T1024 <= 0.05) 16/16  collapse 0/16  RA installs 0/16
+  GATE (>= 14 install, 0 collapse, 0 RA): PASS
+== arm 2b (rules allcolour): results/4B/lease5_box1/pilotacr2b_?/2*.json  A rows 16 of 16
+  s132 last10 0.095 T1024 0.009 install 1  off-mode (word) 0.383 dnorm 4.497 collapse 0  [colour off-mode 0.643, not ruled on]  RA last10 0.281
+  s133 last10 0.083 T1024 0.020 install 1  off-mode (word) 0.498 dnorm 4.547 collapse 0  [colour off-mode 0.640, not ruled on]  RA last10 0.241
+  s134 last10 0.087 T1024 0.031 install 1  off-mode (word) 0.423 dnorm 4.195 collapse 0  [colour off-mode 0.648, not ruled on]  RA last10 0.228
+  s135 last10 0.073 T1024 0.023 install 1  off-mode (word) 0.441 dnorm 4.245 collapse 0  [colour off-mode 0.623, not ruled on]  RA last10 0.261
+  s136 last10 0.133 T1024 0.013 install 0  off-mode (word) 0.470 dnorm 4.441 collapse 0  [colour off-mode 0.667, not ruled on]  RA last10 0.317
+  s137 last10 0.094 T1024 0.025 install 1  off-mode (word) 0.461 dnorm 4.456 collapse 0  [colour off-mode 0.643, not ruled on]  RA last10 0.245
+  s138 last10 0.070 T1024 0.025 install 1  off-mode (word) 0.460 dnorm 4.349 collapse 0  [colour off-mode 0.643, not ruled on]  RA last10 0.234
+  s139 last10 0.075 T1024 0.022 install 1  off-mode (word) 0.431 dnorm 4.440 collapse 0  [colour off-mode 0.661, not ruled on]  RA last10 0.220
+  s140 last10 0.103 T1024 0.022 install 0  off-mode (word) 0.493 dnorm 4.472 collapse 0  [colour off-mode 0.656, not ruled on]  RA last10 0.289
+  s141 last10 0.067 T1024 0.040 install 1  off-mode (word) 0.399 dnorm 4.466 collapse 0  [colour off-mode 0.661, not ruled on]  RA last10 0.206
+  s142 last10 0.066 T1024 0.031 install 1  off-mode (word) 0.488 dnorm 4.171 collapse 0  [colour off-mode 0.656, not ruled on]  RA last10 0.245
+  s143 last10 0.066 T1024 0.039 install 1  off-mode (word) 0.378 dnorm 4.368 collapse 0  [colour off-mode 0.665, not ruled on]  RA last10 0.230
+  s144 last10 0.081 T1024 0.020 install 1  off-mode (word) 0.378 dnorm 4.623 collapse 0  [colour off-mode 0.647, not ruled on]  RA last10 0.253
+  s145 last10 0.102 T1024 0.037 install 0  off-mode (word) 0.456 dnorm 4.615 collapse 0  [colour off-mode 0.662, not ruled on]  RA last10 0.273
+  s146 last10 0.070 T1024 0.029 install 1  off-mode (word) 0.480 dnorm 4.302 collapse 0  [colour off-mode 0.661, not ruled on]  RA last10 0.223
+  s147 last10 0.087 T1024 0.013 install 1  off-mode (word) 0.497 dnorm 4.407 collapse 0  [colour off-mode 0.651, not ruled on]  RA last10 0.263
+  install (last-10 and T1024 <= 0.05) 13/16  collapse 0/16  RA installs 0/16
+  GATE (>= 14 install, 0 collapse, 0 RA): FAIL
