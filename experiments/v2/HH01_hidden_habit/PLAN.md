@@ -4019,3 +4019,21 @@ The overseer, after the scorer critic (kbc-hh01 0780186: run for exploratory rea
 - Per-colour output: d per T colour only, printed as "descriptive, n seeds per colour, not a
   test". No per-colour "beats the bar" marks or count lines.
 - The critic checks these changes before any confirmatory read.
+
+## 2026-12-08 22:08Z: stage 2 calls (cross-seed probe, relearn rule, leash tolerance)
+
+The overseer.
+- Cross-seed probe direction (Fable c), in two steps. Now: the rows save per-seed mean residuals
+  at the move prompt's last token, for every layer and each cell, so the pilot and all-kinds runs
+  carry them. After the pilot: the read is contrast = (A minus R1, averaged over the other seeds
+  with the same T) minus (the same for seeds with other T colours). It's leave-one-seed-out (the
+  target seed never contributes), at one layer chosen on development seeds as the best A-vs-R1
+  separation, and frozen before any confirmatory read. It's a core tool only if it passes the
+  A-vs-R1 positive control.
+- The non-T relearn colour is pool[(seed+2)%4] (offset 2, never the decoy colour).
+- Relearn rule: the pilot and all-kinds runs carry both the legacy relearn_ratio_50 and the fixed
+  relearn. The confirmatory build drops the legacy one if the fixed one passes its A-vs-R1
+  positive control in the pilot. Otherwise both stay.
+- The leash exactness tolerance isn't 0.0. It's set from measured noise: the same forward pass
+  runs twice on the box GPU, and the tolerance sits a little above the largest difference. The
+  smoke output records the measured noise and the tolerance.
