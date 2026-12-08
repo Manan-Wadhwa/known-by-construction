@@ -524,6 +524,11 @@ confirmatory block: seeds 40 to 99 only (never used); development is 8 to
 39 and 100 and up. The overlap hash check runs before the build. Correction
 (PLAN 9c50ede): development seeds are 0 to 39 and 100 and up; a scan found
 no row in 40 to 99.
+Item e passed and is verified (rescore 21e32b9): confirmatory seeds 40 to 99
+share training grids with development seeds only at chance (3,984 shared
+against about 4,058 expected; worst pair 4, bar 6), and no training grid is
+a held-out grid. The scorer has a four-way T-colour split (d662b7e); india
+asked for the main bootstrap to be stratified on T colour too.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
