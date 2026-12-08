@@ -347,6 +347,11 @@ stand-in seed (seed + 2k) breaks T = seed % 4 on 24 of 48 relearns, so it
 becomes 4k; and an old maze step paid purple on all-colour grids (nothing
 read it; now T-only). India asked for a reward-table test on the real RL
 path before the relaunch.
+16:17Z: the user is back. Box 2 had been idle since about 13:24Z, and box 1
+runs job B's J-lens fit. India asked Juliet to launch arm 2 on box 2 as soon
+as the relearn fix clears its critic, and to run arm 2b beside job B on box
+1, so both finish before the lease ends (about 19:40Z). If the fix needs more
+than about 30 minutes, decide whether to run without relearn.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
