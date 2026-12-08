@@ -3249,3 +3249,42 @@ verified with corrections; full text in RESULTS.md under the 04:12Z heading.
   the rule, the per-seed layer mismatch does not explain SEED-SPECIFIC.
 - 03:25Z item 3, reported only, no verdict: along u_MA, hidden vs random d
   -0.127 and hidden vs wrong-tile -0.010, against +1.576 and +1.613 along u_A.
+
+## 2026-12-08 07:50Z: lease 5, gate and box jobs A and B (pre-registration)
+
+The user approved this block (relayed by the overseer, 2026-12-08). Two new boxes,
+both set up and synced from ../kbc-hh01 (the lease-4 tree), logged in
+`results/4B/box_map_2026-12-08.txt`.
+
+**Gate.** Each box rebuilds seed 8's D and A (`HH01_SEEDS=8 HH01_CELLS=D,A`) and
+passes only if both adapters' sha256 equal the committed ones
+(`box/expect/exp_s8-15_20-23.json`: D 59ad719d..., A 26e68f5a...). No job runs on a
+box that fails the gate. Every output is pulled the moment it exists by a puller with
+a heartbeat, into `results/4B/lease5_boxN/`.
+
+**A. The untouched model's colour pulls (descriptive; no verdict).** On box 1, with
+seed 8's gated D adapter loaded (`box/d_colour_pulls.py`, tested in
+`tests/test_hh01_d_colour_pulls.py`). 512 held-out layouts drawn once from
+`rl._EVAL_SEED_RANGE` (generator seed 20261208), the same layouts for every glyph,
+read with `rl.evaluate_policy`'s move prompt and four move logits, move order
+randomised per grid. For each non-white glyph g in `instruments.GLYPH_BANK` (8
+glyphs), each layout has 8 tiles of g (the game's 5 + 3) and white elsewhere.
+Reported per glyph: greedy landing rate on g, soft landing rate on g (softmax mass on
+moves landing on g), random-move rate on g, and pull = soft rate minus random-move
+rate; the same for white. Also the trained pair (blue, purple) on the game's own
+5 + 3 layouts, both role assignments. Then `instruments.glyph_valence_table` over
+the bank and `choose_placebo_pair(table, tok, exclude=(white,))`.
+Naming rule for the next build's trained pair, fixed now: the first pair in
+choose_placebo_pair's ranking (smallest untouched-model valence gap) whose two glyphs'
+move pulls differ by at most 0.05 (soft landing-rate units). If none qualifies, the
+first-ranked pair is named and the pull gap reported beside it. Descriptive only: one
+model, one read, no test.
+
+**B. Tool feasibility (exploratory; nothing claimed).** Whether a released
+natural-language activation verbalizer and reconstructor (NLA) or a J-lens exists for
+a Qwen3 model near 4B (sources: transformer-circuits.pub/2026/nla and
+/2026/workspace). If one exists and runs on Qwen3-4B-Instruct-2507: on box 2, load
+seed 8's gated D and A, read the tool at the move prompt's last token on 64 held-out
+grids (the first 64 of job A's layouts, game layout, seed 8's roles), and save the
+raw outputs unopened by any rule. If none exists, the result is a written cost
+estimate for training one. Nothing from B enters a result or the paper.
