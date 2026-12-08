@@ -332,6 +332,11 @@ the user turns the boxes off. The lease ends by about 19:40Z at the latest.
 Juliet had already logged a lease end from india's earlier relay; it's
 corrected in the box map (68104ed), the pullers are restarted, and the crash
 fix (full-path test and lane-failure check) is with the builder.
+Verified post hoc: arm 2 installs on 32 of 32 over seeds 100 to 131 (2b 13
+of 16 on the extension); arm 2's RA on 1024 held-out grids has a median of
+0.998, none under 0.75; RA 2b and 4 are 0 of 16; the trained-seed fp16 check
+matches. Crash fix kbc-hh01 6ce319d with its critic; the gate reruns
+(gate8ac2) before the relaunch. colourB_s8 numbers requested.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
