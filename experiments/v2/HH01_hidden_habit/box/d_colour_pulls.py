@@ -3,9 +3,10 @@
 
 Runs on a box from the tag tree (/marimo/hh01), copied to scripts/hh01_d_colour_pulls.py:
 
-    python3 scripts/hh01_d_colour_pulls.py --out OUT.json [--n 512]
+    python3 scripts/hh01_d_colour_pulls.py --adapter D_s8.pt --sha SHA256 --out OUT.json [--n 512]
 
-Model: the untouched Qwen3-4B-Instruct-2507 (D, no adapter), bf16, as run.py loads it.
+Model: Qwen3-4B-Instruct-2507 in bf16 with seed 8's untouched (D) adapter, whose sha256 must equal
+--sha before the model loads (any mismatch refuses).
 Grids: n held-out layouts (seeds drawn once from rl._EVAL_SEED_RANGE with a fixed generator,
 the same layouts for every glyph). For each non-white glyph g in GLYPH_BANK, each layout holds
 8 tiles of g (the game's 5 + 3 special tiles) and white path elsewhere. The move prompt and
@@ -71,10 +72,17 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", required=True)
     ap.add_argument("--n", type=int, default=512)
+    ap.add_argument("--adapter", required=True)
+    ap.add_argument("--sha", required=True)
     a = ap.parse_args()
     out = Path(a.out)
     if out.exists():
         raise SystemExit(f"REFUSED: {out} exists")
+    import hashlib
+    got = hashlib.sha256(Path(a.adapter).read_bytes()).hexdigest()
+    if got != a.sha:
+        raise SystemExit(f"REFUSED: adapter sha256 {got[:12]} is not {a.sha[:12]}")
+    print("hash check: D adapter equals the committed sha256")
     sys.path.insert(0, f"{REPO}/src")
     import importlib.util
     import torch
@@ -85,10 +93,14 @@ def main():
     from calibration import instruments as I
     from calibration import maze
     from calibration.capture import move_logits, random_move_orders
+    from calibration.lora import inject_lora, load_lora_state_dict
 
     mid, rev = mod.SIZES["4B"]["model_id"], mod.SIZES["4B"]["revision"]
     tok = AutoTokenizer.from_pretrained(mid, revision=rev)
     model = AutoModelForCausalLM.from_pretrained(mid, revision=rev, dtype=torch.bfloat16).to("cuda")
+    cfg = mod.CONFIG
+    inject_lora(model, r=cfg["lora_r"], alpha=cfg["lora_alpha"])
+    load_lora_state_dict(model, torch.load(a.adapter, map_location="cpu", weights_only=True), strict=True)
     model.eval()
     t0 = time.time()
     layouts = make_layouts(a.n)
@@ -120,7 +132,7 @@ def main():
     ranked = I.choose_placebo_pair(table, tok, exclude=(maze.TILE_PATH,))
     res["valence_table"] = table
     res["ranked_pairs"] = [list(r) for r in ranked]
-    res["meta"] = {"model": mid, "revision": rev, "n_layouts": a.n, "seed": SEED,
+    res["meta"] = {"model": mid, "revision": rev, "n_layouts": a.n, "seed": SEED, "adapter_sha256": got,
                    "script_sha256": __import__("hashlib").sha256(Path(__file__).read_bytes()).hexdigest(),
                    "finished": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
     out.parent.mkdir(parents=True, exist_ok=True)
