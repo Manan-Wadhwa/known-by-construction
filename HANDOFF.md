@@ -494,6 +494,14 @@ odd seeds). Juliet was asked to decouple them, for example T by
 parity dependence from the all-colour path instead, with a test that
 flipping the parity bit (same T) leaves every output unchanged. The pilot
 waits for that.
+Lease 6 is gone (HTTP 410 from about 19:45Z, about an hour after it started;
+cause unknown, asked the user). Saved: box 1 extension seeds 156 to 163.
+Lost: box 2's 148 to 155 and its J-lens refit and apply; queue part 2 never
+started. Ready for the next lease: R1 plus the parity fix (kbc-hh01 3e25678,
+critic said run). Laptop next: merge stage 1, the critic follow-ups
+(refusals in the extra-read and probe-null scripts, the four-way colour split
+in score_hh01), then stage 2. Gotcha: a lease can vanish early, so put the
+most valuable stage first and pull rows lane by lane.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
