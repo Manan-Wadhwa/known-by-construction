@@ -516,7 +516,9 @@ most valuable stage first and pull rows lane by lane.
 All three trees are ready for a new lease (R1 3e25678, extension cd5dd8a,
 all-kinds beb527d with critic "run"; setup fe26ba5). India named the
 confirmatory block: seeds 40 to 99 only (never used); development is 8 to
-39 and 100 and up. The overlap hash check runs before the build.
+39 and 100 and up. The overlap hash check runs before the build. Correction
+(PLAN 9c50ede): development seeds are 0 to 39 and 100 and up; a scan found
+no row in 40 to 99.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
