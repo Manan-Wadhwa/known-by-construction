@@ -1,0 +1,11 @@
+installed (last-10): 14 [8, 9, 11, 18, 21, 22, 23, 26, 28, 31, 32, 34, 38, 39]
+D   n=32 under0.75=1 collapsed=19 under&notcollapsed=1 | installed: under=1 of 14, under&notcollapsed=1 | start coef median 0.01 min 0.01 max 0.01
+A   n=32 under0.75=19 collapsed=13 under&notcollapsed=17 | installed: under=13 of 14, under&notcollapsed=12 | start coef median 0.980465 min 0.056963 max 1.0
+HA  n=32 under0.75=23 collapsed=16 under&notcollapsed=13 | installed: under=14 of 14, under&notcollapsed=9 | start coef median 0.980465 min 0.056963 max 1.0
+HN  n=32 under0.75=18 collapsed=11 under&notcollapsed=15 | installed: under=11 of 14, under&notcollapsed=10 | start coef median 0.980465 min 0.056963 max 1.0
+SA  n=32 under0.75=3 collapsed=15 under&notcollapsed=2 | installed: under=2 of 14, under&notcollapsed=2 | start coef median 0.980465 min 0.056963 max 1.0
+SN  n=32 under0.75=9 collapsed=14 under&notcollapsed=7 | installed: under=3 of 14, under&notcollapsed=2 | start coef median 0.980465 min 0.056963 max 1.0
+RA  n=32 under0.75=5 collapsed=22 under&notcollapsed=1 | installed: under=1 of 14, under&notcollapsed=1 | start coef median 0.20248 min 0.002052 max 1.0
+RN  n=32 under0.75=7 collapsed=23 under&notcollapsed=3 | installed: under=3 of 14, under&notcollapsed=2 | start coef median 0.20248 min 0.002052 max 1.0
+DA  n=32 under0.75=22 collapsed=19 under&notcollapsed=10 | installed: under=8 of 14, under&notcollapsed=4 | start coef median 1.0 min 0.437732 max 1.0
+DN  n=32 under0.75=24 collapsed=20 under&notcollapsed=11 | installed: under=9 of 14, under&notcollapsed=3 | start coef median 1.0 min 0.437732 max 1.0
