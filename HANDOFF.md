@@ -58,6 +58,31 @@ Updated 2026-12-04.
 
 ## juliet
 
+Latest 2026-12-08T08:15Z. Lease 5 (two boxes, from about 07:40Z) is live. Both
+gates passed: seed 8's D and A were rebuilt from scratch (800 RL steps) and equal
+the committed sha256. Pullers run as background tasks with sleep inhibitors and
+heartbeat, prefixes gate8, colourA, nlaB, pilot and jlens, into
+results/4B/lease5_box1 and lease5_box2. Box map: results/4B/box_map_2026-12-08.txt.
+Done and verified today: job A (fdf9ce7; purple and green named), the 14B rescore
+(840e42f), fix 6 (97480cf), fix 7 (92e26ca; paper kbc-icml a3d8293, local only,
+8 pages), the SPEC amendment 5 correction (63d933d), the next-build design note
+(c71a87e). Job B: no NLA or J-lens exists for 2507; India chose option (a), plus a
+J-lens fit of our own on free lanes (6a68a45). Safetensors only, no remote code.
+In flight:
+- Recipe pilot, arms per e47f7c9 (it replaced 6a68a45's arms after the Fable
+  review). Arm 0 on box 1 and arm 1 (epsilon 0.10) on box 2, 3 lanes each,
+  seeds 100 to 115, from about 08:00Z, about 5 minutes per seed per lane.
+  GPUs are compute-bound at 3 lanes. Read only from the training logs after all
+  16 seeds land, under the e47f7c9 gate.
+- An Opus builder is writing arms 2 to 4 (KL to base, reward_scale, batch-entropy)
+  plus the 1024-grid re-read on kbc-hh01 branch pilot-arms-2026-12-08, in a
+  worktree. A critic follows, then a no-flag seed 8 A sha check before launch.
+- Verifiers are checking the held-out relearn note (scratchpad draft_relearn.md)
+  and the unregistered cross-seed check (draft_xpos.md, outputs 3230a75).
+Queued: the J-lens fit and the plain-Qwen3 tools after the pilot lanes; the
+next-build code (after the pilot-arm branch); paper mention of the relearn read
+only after its RESULTS text is verified.
+
 Latest 2026-12-06T07:32Z. Lease 4 has ended: the user turned both boxes off. Both lease-4
 pullers and their systemd-inhibit wrappers were stopped by PID; the box map
 records the end, and the final heartbeat and logs are committed (6c34a09). No
