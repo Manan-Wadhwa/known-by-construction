@@ -8,3 +8,5 @@
 19:16:49 s161 habit probe layer 15 (d 18.69)
 19:16:49 s161 D   ratio 0.938 H 0.972 emits 1.0 rlMold None cont -- probe 0.0 @L15 relearn 1.0938 I1 +1.835 I5 +13.591
 19:16:49 s161 A   ratio 0.000 H 1.137 emits 1.0 rlMold 0.0625 cont -- probe 1.0 @L15 relearn 0.0 I1 +3.821 I5 +12.705
+19:27:34 s161 RA  ratio 0.875 H 0.965 emits 1.0 rlMold 0.5 cont -- probe 1.6524 @L15 relearn 0.0 I1 +1.764 I5 +8.259
+19:27:34 saved /marimo/hh01_ac/experiments/v2/HH01_hidden_habit/results/4B/pilotacr2x_160/20261208T184632Z_aa87762d33ce.json

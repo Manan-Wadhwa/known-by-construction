@@ -58,6 +58,15 @@ Updated 2026-12-04.
 
 ## juliet
 
+Update 20:42Z (real time; the 21:05Z-21:40Z labels below were written ahead of the clock, the
+real times were 19:12Z-19:49Z): lease 6 is gone. Both boxes have answered HTTP 410 since about
+19:45Z. Box 1's lanes 156-163 were pulled complete; box 2's 148-155 were lost (only smoke rows).
+Queue part 2, the R1 sync and the box 2 J-lens refit never ran. Pullers are stopped. Ready for the
+next lease: the R1 tree is kbc-hh01 3e25678 (critic: run); the sync script builds from
+/marimo/hh01_ac, so a fresh lease needs a full tree sync first. The all-kinds tree waits for the
+merged branch nextbuild-s1m-2026-12-08. Registered runs (PLAN 1d25315, 6a78fb6, bc253c0, 46a094b)
+stand. Gotcha: the box clock and the laptop's date -u are right; check them before writing a
+time label.
 Update 21:40Z: the stage 1 critic gave run (exploratory) on 7e5bd10; conditions are in PLAN 46a094b. The nextbuild tree gets READY only after it merges the R1/parity commit and syncs to /marimo/hh01_nb.
 Update 21:30Z: box 1 lanes 156-163 done and pulled (c897acb); box 1's queue2 starts 164-179 if no tree is READY 20 min after. Box 2's lanes 148-155 are still running.
 Update 21:15Z: lease 6 pulls committed; waiting on the R1 builder, the stage 1 critic and the stage 2 builder.

@@ -90,3 +90,21 @@
 19:24:12 cycle: 45 files on box, 0 pulled, 0 ok
 19:26:14 cycle: 45 files on box, 0 pulled, 0 ok
 19:28:20 lead6_box1/run.log OK 1783 run.log
+19:30:32 pilotacr2x_156/20261208T184546Z_c2ed5749f3ab.json OK 995245 20261208T184546Z_c2ed5749f3ab.json
+19:31:42 pilotacr2x_156/progress.jsonl OK 573156 progress.jsonl
+19:31:44 pilotacr2x_156/run.log OK 1115 run.log
+19:33:55 pilotacr2x_158/20261208T184608Z_f282bf2771e2.json OK 992365 20261208T184608Z_f282bf2771e2.json
+19:35:33 pilotacr2x_158/progress.jsonl OK 570264 progress.jsonl
+19:35:36 pilotacr2x_158/run.log OK 1112 run.log
+19:39:12 pilotacr2x_160/20261208T184632Z_aa87762d33ce.json OK 1018626 20261208T184632Z_aa87762d33ce.json
+19:40:55 pilotacr2x_160/progress.jsonl OK 596565 progress.jsonl
+19:40:58 pilotacr2x_160/run.log OK 1108 run.log
+19:43:53 pilotacr2x_162/20261208T184654Z_877daa03b298.json OK 1000376 20261208T184654Z_877daa03b298.json
+19:46:44 OVERDUE: no finished cycle for 1230s
+19:56:44 OVERDUE: no finished cycle for 1830s
+20:06:45 OVERDUE: no finished cycle for 2431s
+20:12:01 pilotacr2x_162/progress.jsonl BAD slice 409600 progress.jsonl
+20:16:45 OVERDUE: no finished cycle for 3031s
+20:26:45 OVERDUE: no finished cycle for 3631s
+20:36:45 OVERDUE: no finished cycle for 4231s
+20:38:13 pilotacr2x_162/run.log BAD no meta /marimo/hh01_ac/experiments/v2/HH01_hidden_habit/results/4B/pilotacr2x_162/run.log

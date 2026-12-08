@@ -3957,3 +3957,17 @@ HS and HR rerun HA's RL, so in bf16 "same RL, different leash" holds only approx
 held-out T rate is read as a say-only check (expected near 0.25). contingency_move can be None
 and is read as unmeasured. The tree runs only after it merges the parity-decoupling commit
 (bc253c0).
+
+## 2026-12-08 20:42Z: lease 6 lost; correction to the time labels in today's notes
+
+- From about 19:45Z both lease 6 boxes answer HTTP 410, so the sandboxes are gone. Box 1's
+  extension lanes 156-163 were pulled complete. Box 2's lanes 148-155 were lost before any finished
+  row was pulled; only smoke rows and partial logs survived. Nothing from queue part 2 ran: the
+  positive-control pilot (180-195), the all-kinds build (196-211), the extension 164-179 and box 2's
+  J-lens refit. Those registrations (the 20:25Z, 20:40Z, 21:00Z and 21:35Z notes) stand unchanged
+  for the next lease. The extension now has 156-163 only from lease 6.
+- Correction: the clock labels on today's notes after 19:00Z were written ahead of real time. The
+  notes labelled "about 20:25Z", "about 20:40Z", "about 21:00Z" and "about 21:35Z" were committed
+  at 19:09Z, 19:10Z, 19:12Z and 19:40Z (commits 1d25315, 6a78fb6, bc253c0, 46a094b). Each was
+  still written before its run, and none of those runs started. The heading of this note uses
+  the real time.

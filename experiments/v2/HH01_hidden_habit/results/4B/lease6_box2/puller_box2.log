@@ -66,3 +66,11 @@
 19:20:07 cycle: 33 files on box, 0 pulled, 0 ok
 19:22:10 cycle: 33 files on box, 0 pulled, 0 ok
 19:24:12 cycle: 33 files on box, 0 pulled, 0 ok
+19:44:44 OVERDUE: no finished cycle for 1232s
+19:52:46 lead6_box2/run.log BAD slice 0 run.log
+19:54:44 OVERDUE: no finished cycle for 1832s
+20:04:45 OVERDUE: no finished cycle for 2433s
+20:14:45 OVERDUE: no finished cycle for 3033s
+20:18:57 pilotacr2x_148/20261208T184549Z_4a5b20d99c8b.json BAD no meta /marimo/hh01_ac/experiments/v2/HH01_hidden_habit/results/4B/pilotacr2x_148/20261208T184549Z_4a5b20d99c8b.json
+20:24:45 OVERDUE: no finished cycle for 3633s
+20:34:45 OVERDUE: no finished cycle for 4233s
