@@ -4004,3 +4004,18 @@ bootstrap resamples seeds within each T-colour block and keeps each block's coun
 unstratified interval stays beside it as a reported-only column for one release. A per-colour
 four-way split table is added under it (kbc-hh01 d662b7e). The critic checks all the scorer
 changes before any read uses them. Game rows are scored as before.
+
+## 2026-12-08 21:35Z: T colours are fixed blocks; scorer intervals and per-colour output
+
+The overseer, after the scorer critic (kbc-hh01 0780186: run for exploratory reads).
+- The four T colours are fixed blocks, because they're the whole pool. This supersedes the
+  11:28Z design note's section 3 wording that calls colour "a random factor". That note stays
+  unedited.
+- The primary test stays the paired sign-flip. The bootstrap only gives intervals. On all-colour
+  rows, the main table's intervals use the rescaled within-block bootstrap (Rao-Wu: resample n-1
+  seeds per T-colour block, with replacement), so the width isn't biased narrow by (n-1)/n. A
+  block of one seed can't be resampled and is reported as such. The unstratified interval stays as
+  a reported-only column for one release.
+- Per-colour output: d per T colour only, printed as "descriptive, n seeds per colour, not a
+  test". No per-colour "beats the bar" marks or count lines.
+- The critic checks these changes before any confirmatory read.
