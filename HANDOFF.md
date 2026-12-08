@@ -58,6 +58,11 @@ Updated 2026-12-04.
 
 ## juliet
 
+Update 20:56Z (date -u): the fresh lease is ready to go. box/lease7_queue_2026-12-08.sh and
+box/mk_fullsync.py (fe26ba5). On a new lease: run setup6.py (scratchpad); build and run full syncs
+(R1 3e25678 -> /marimo/hh01_r1 with READY; cd5dd8a -> /marimo/hh01_ac; merged stage 1 ->
+/marimo/hh01_nb with READY after its critic); point the pullers at lease7_%i; launch the queue on
+both. The R1 synced copy passed the D,A,R1 full-lane test locally (564 s).
 Update 20:42Z (real time; the 21:05Z-21:40Z labels below were written ahead of the clock, the
 real times were 19:12Z-19:49Z): lease 6 is gone. Both boxes have answered HTTP 410 since about
 19:45Z. Box 1's lanes 156-163 were pulled complete; box 2's 148-155 were lost (only smoke rows).

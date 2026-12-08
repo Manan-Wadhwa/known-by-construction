@@ -3982,3 +3982,7 @@ under the same registration (b91f5b4) and the same tree (cd5dd8a), with 164-179.
 on with box/mk_fullsync.py (code at a pinned commit, every .py md5 checked on the box): R1 at
 kbc-hh01 3e25678 (critic: run), the extension at cd5dd8a, and all-kinds at the merged stage-1
 commit after its critic. Each tree gets READY only after its sync prints OK.
+
+## 2026-12-08 20:56Z: correction
+
+The note above headed "21:20Z" was committed at 20:55Z (fe26ba5). From here on each heading uses `date -u`.
