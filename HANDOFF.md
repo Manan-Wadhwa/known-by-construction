@@ -342,6 +342,10 @@ needs a fix with a full-path test. Job B (J-lens fit, NLA) was mid-run on
 box 1 and is lost. Everything finished was pulled (puller 14:23Z). Next
 lease: the fixed re-pilot (arms 2 and 2b, seeds 132 to 147) and job B. The
 push is still the user's (440 commits ahead).
+Update 14:30Z: the user kept the boxes on (they may be offline in transit).
+Juliet was asked to fix the bug with a full-path test, relaunch the re-pilot
+box-side (box 2 now, box 1 after job B), and keep the pullers running until
+the user turns the boxes off. The lease ends by about 19:40Z at the latest.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
