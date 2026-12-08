@@ -83,3 +83,33 @@ Caveat on these reads. The all-colour "RA" rows carry a leash SFT under the old 
 Box time isn't the limit. Lease 4 rebuilt 320 models in about 5 hours (HANDOFF.md, india section). The risk is the unwritten code and the untested second adapter. Suggested dates: positive-control pilot 12-10, all-kinds pilot by 12-13, freeze and push by 12-16, confirmatory build and read by 12-21, then writing. Set a fallback now: if the second adapter isn't passing its critic by 12-14, use the existing single-adapter leash with fp32 saves. Three tools, the silent and remark pairs, 48 seeds is the right size. Five tools and eight kinds is one size too big.
 
 Where I'm least sure: whether a true R1 changes the verbal-tool picture, whether the silent leash hides as well as the remark leash, and whether the cross-seed probe survives its control.
+
+---
+
+## Results-verifier on the round 2 exploratory reads (2026-12-09)
+
+VERIFIED WITH CORRECTIONS. All 8 claims recompute exactly from the two row
+files, and every cited code line says what's claimed. The corrections are
+about wording and confounds:
+- The reads are unregistered and on development seeds 132 to 147, so they're
+  exploratory only. The runs' git_sha is cd5dd8a-dirty.
+- Every contrast is A minus D or RA minus D, not the plan's A minus R1, so
+  "NOT-MEASURED" is a proxy reading.
+- Blue and orange are exactly the odd seeds, so T colour and seed parity
+  can't be separated (n = 4 per colour).
+- The placebo flip hides an RA shift of about 2.6 logits in one glyph
+  direction (yellow below green); it doesn't show that nothing moved.
+- RA has aversive remarks on every state, a simpler cause for its I7 and
+  probe rise.
+Corrected phrases:
+- I7: "I7 rises in A and more in sham-plus-leash, which had aversive
+  remarks; on these 16 development seeds it does not separate the habit from
+  that training."
+- H-probe: "sham-plus-leash scores 0.73 on this seed's own D-to-A direction,
+  so the probe does not separate it from A here."
+- Savings: "two possible causes, untested: no KL in the relearn, and per-kind
+  starting entropy coefficients."
+- Delta norm: "RA's RL-stage norm is below A's on 16 of 16 seeds (2.91-3.58
+  vs 4.71-5.48)."
+- Manipulation check: "a proxy pair, RA-D on I1, already gives p 0.02 for a
+  0.09-logit gap."
