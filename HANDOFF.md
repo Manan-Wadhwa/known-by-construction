@@ -58,6 +58,13 @@ Updated 2026-12-04.
 
 ## juliet
 
+Update 20:50Z: queue part 2 is running on both boxes (f367ec1). After the 148-163 lanes it runs,
+in priority order: the pc pilot D,A,R1 (seeds 180-195) from /marimo/hh01_r1, then all-kinds (12
+cells, seeds 196-211) from /marimo/hh01_nb, then 164-179. A stage runs once its tree has a READY
+file; write READY only after that tree's critic passes and the sync is verified, and write
+.sync_sha in the tree. The R1 cell builder is on allcolour-2026-12-08. Next-build stage 1 is
+7e5bd10, with the critic; stage 2 is in build. PLAN notes: 1d25315 (pc pilot), 6a78fb6
+(all-kinds, generator answer, readings).
 Update 20:15Z: the analysis plan draft is verified and with Fable via India (f653c9e). Don't
 trim it until the review returns. colourC is done (colourBC1-4) and verified: purple's lean is
 about +0.026, stable at 2,048 layouts. The 16:45Z noise framing is corrected (PLAN 3998188), and
