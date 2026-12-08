@@ -360,6 +360,12 @@ gate, then colourB3 (box 2, holds on a near-neutral fail), then seeds 132
 to 147, the 1024 re-read and DONE. Job B had finished at 14:48Z, so box 1
 was idle from then. Gotcha: watch the main lanes and job ends, not just
 smokes; about 3 box-hours were idle today.
+16:35Z: colourB3 failed the near-neutral rule (purple +0.035), but two
+512-layout reads differ by 0.03 to 0.05 per colour, so the rule was too
+tight for its n; the green swap was likely chasing noise. India's call: a
+dated PLAN note recording the failure, then resume both boxes with the
+current pool (exploratory, colour as a random factor), and redesign the rule
+(more layouts, a bootstrap interval) before the confirmatory build.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
