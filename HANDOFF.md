@@ -605,6 +605,10 @@ bootstrap stratified on T colour, and shams matching hidden's adapter count.
 Job B is blocked by the auto-mode check in Juliet's session (installing the
 pinned jacobian-lens package on box 1); that's the user's call, not to be
 routed through india.
+The design note is in PLAN. Go given for the builder and critic on the
+all-colour job A rerun and the cost-only re-pilot (arms 2 and 2b); both run
+ahead of the extension for arms 0, 1, 3 and 4. Arm 2 freezes only after RA
+and india's sign-off.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
