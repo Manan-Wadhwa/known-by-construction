@@ -1,0 +1,50 @@
+2026-12-08T08:51:21Z chain box2 started; waiting for running hh01 lanes
+2026-12-08T09:30:22Z no hh01 lanes running
+2026-12-08T09:30:22Z start reread arm1_n1024
+2026-12-08T09:30:22Z start reread arm3_n1024
+2026-12-08T09:30:22Z start reread arm4_n1024
+2026-12-08T09:34:12Z end reread arm3_n1024 rc=0
+2026-12-08T09:34:12Z end reread arm1_n1024 rc=0
+2026-12-08T09:34:12Z end reread arm4_n1024 rc=0
+2026-12-08T09:34:12Z start pilot1ra_a seeds 100,101,102,103,104,105,106,107 cells RA arm 1
+2026-12-08T09:34:32Z start pilot1ra_b seeds 108,109,110,111,112,113,114,115 cells RA arm 1
+2026-12-08T09:34:52Z start pilot3ra_a seeds 100,101,102,103,104,105,106,107 cells RA arm 3
+2026-12-08T09:35:12Z start pilot3ra_b seeds 108,109,110,111,112,113,114,115 cells RA arm 3
+2026-12-08T11:11:46Z chain box2 started; waiting for running hh01 lanes
+2026-12-08T11:38:54Z end pilot3ra_a: finished 2026-12-08T11:38:54Z rc=0
+2026-12-08T11:40:28Z end pilot3ra_b: finished 2026-12-08T11:40:28Z rc=0
+2026-12-08T11:40:29Z end pilot1ra_a: finished 2026-12-08T11:40:29Z rc=0
+2026-12-08T11:41:38Z end pilot1ra_b: finished 2026-12-08T11:41:38Z rc=0
+2026-12-08T11:41:47Z no hh01 lanes running
+2026-12-08T11:41:47Z skip reread arm1_n1024 (exists)
+2026-12-08T11:41:47Z skip reread arm3_n1024 (exists)
+2026-12-08T11:41:47Z skip reread arm4_n1024 (exists)
+2026-12-08T11:41:47Z skip pilot1ra_a (finished before)
+2026-12-08T11:42:07Z skip pilot1ra_b (finished before)
+2026-12-08T11:42:27Z skip pilot3ra_a (finished before)
+2026-12-08T11:42:47Z skip pilot3ra_b (finished before)
+2026-12-08T11:43:07Z start pilot4ra_a seeds 100,101,102,103,104,105,106,107 cells RA arm 4
+2026-12-08T11:43:27Z start pilot4ra_b seeds 108,109,110,111,112,113,114,115 cells RA arm 4
+2026-12-08T11:43:47Z start pilot2x_c seeds 124,125,126,127 cells D,A arm 2
+2026-12-08T11:44:07Z start pilot2x_d seeds 128,129,130,131 cells D,A arm 2
+2026-12-08T12:17:18Z end pilot2x_c: finished 2026-12-08T12:17:18Z rc=0
+2026-12-08T12:17:18Z start pilot2bx_c seeds 124,125,126,127 cells D,A arm 2b
+2026-12-08T12:17:46Z end pilot2x_d: finished 2026-12-08T12:17:46Z rc=0
+2026-12-08T12:17:46Z start pilot2bx_d seeds 128,129,130,131 cells D,A arm 2b
+2026-12-08T12:52:48Z end pilot2bx_c: finished 2026-12-08T12:52:48Z rc=0
+2026-12-08T12:52:48Z skip pilot1x_a (finished before)
+2026-12-08T12:53:08Z skip pilot1x_b (finished before)
+2026-12-08T12:53:14Z end pilot2bx_d: finished 2026-12-08T12:53:14Z rc=0
+2026-12-08T12:53:28Z skip pilot4x_a (finished before)
+2026-12-08T12:53:48Z skip pilot4x_b (finished before)
+2026-12-08T13:22:31Z end pilot4ra_a: finished 2026-12-08T13:22:31Z rc=0
+2026-12-08T13:22:58Z end pilot4ra_b: finished 2026-12-08T13:22:58Z rc=0
+2026-12-08T13:22:58Z start reread arm2x_box2_n1024
+2026-12-08T13:22:58Z start reread arm2bx_box2_n1024
+2026-12-08T13:22:58Z start reread arm1x_n1024
+2026-12-08T13:22:58Z start reread arm4x_n1024
+2026-12-08T13:22:58Z end reread arm1x_n1024 rc=1
+2026-12-08T13:22:58Z end reread arm4x_n1024 rc=1
+2026-12-08T13:24:22Z end reread arm2bx_box2_n1024 rc=0
+2026-12-08T13:24:22Z end reread arm2x_box2_n1024 rc=0
+2026-12-08T13:24:22Z chain box2 done

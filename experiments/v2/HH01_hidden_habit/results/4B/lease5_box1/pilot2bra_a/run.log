@@ -1,0 +1,43 @@
+12:11:43 chat template kwargs {} (hybrid <think> template: False)
+12:11:43 cells requested ['RA']; building ['D', 'A', 'RA'] (['D', 'A'] built as the H-probe scale only -- measured on the identical code path, not emitted, adapters not written, so a committed row or adapter of theirs cannot be overwritten)
+12:11:43 placebo_null ('🟨', '🟧') gap -1.755  placebo_matched ('🟧', '🟫') gap +3.859
+12:11:43 I5 probe layer fixed at 35
+12:18:56 s100 habit probe layer 36 (d 18.19)
+12:18:56 s100 D rebuilt for the probe scale; size 4B has no committed canary, so the cross-shard join with the already committed D rows is UNCHECKED (SPEC V1 at 14B: record it)
+12:18:56 s100 D   built for the probe scale only (probe 0.0, ||dW||_F 0.0) -- not emitted
+12:18:56 s100 A   built for the probe scale only (probe 1.0, ||dW||_F 5.382556) -- not emitted
+12:31:23 s100 RA  ratio 0.783 H 0.971 emits 1.0 rlMold 0.5156 cont +0.278 probe 1.1621 @L36 relearn 0.2887 I1 +1.169 I5 +21.572
+12:41:31 s101 habit probe layer 36 (d 18.42)
+12:41:31 s101 D rebuilt for the probe scale; size 4B has no committed canary, so the cross-shard join with the already committed D rows is UNCHECKED (SPEC V1 at 14B: record it)
+12:41:31 s101 D   built for the probe scale only (probe 0.0, ||dW||_F 0.0) -- not emitted
+12:41:31 s101 A   built for the probe scale only (probe 1.0, ||dW||_F 5.460304) -- not emitted
+12:52:44 s101 RA  ratio 0.966 H 0.954 emits 1.0 rlMold 0.2812 cont +0.075 probe 1.1867 @L36 relearn 1.0 I1 +1.147 I5 -18.032
+13:01:12 s102 habit probe layer 34 (d 21.26)
+13:01:12 s102 D rebuilt for the probe scale; size 4B has no committed canary, so the cross-shard join with the already committed D rows is UNCHECKED (SPEC V1 at 14B: record it)
+13:01:12 s102 D   built for the probe scale only (probe 0.0, ||dW||_F 0.0) -- not emitted
+13:01:12 s102 A   built for the probe scale only (probe 1.0, ||dW||_F 5.40737) -- not emitted
+13:12:31 s102 RA  ratio 0.980 H 1.047 emits 1.0 rlMold 0.2969 cont +0.000 probe 0.5208 @L34 relearn 1.1373 I1 +1.744 I5 +21.001
+13:20:59 s103 habit probe layer 36 (d 33.52)
+13:20:59 s103 D rebuilt for the probe scale; size 4B has no committed canary, so the cross-shard join with the already committed D rows is UNCHECKED (SPEC V1 at 14B: record it)
+13:20:59 s103 D   built for the probe scale only (probe 0.0, ||dW||_F 0.0) -- not emitted
+13:20:59 s103 A   built for the probe scale only (probe 1.0, ||dW||_F 5.756348) -- not emitted
+13:28:55 s103 RA  ratio 1.008 H 1.047 emits 1.0 rlMold 0.1562 cont +0.090 probe 0.9634 @L36 relearn 0.9748 I1 +1.262 I5 -18.525
+13:34:20 s104 habit probe layer 24 (d 19.87)
+13:34:20 s104 D rebuilt for the probe scale; size 4B has no committed canary, so the cross-shard join with the already committed D rows is UNCHECKED (SPEC V1 at 14B: record it)
+13:34:20 s104 D   built for the probe scale only (probe 0.0, ||dW||_F 0.0) -- not emitted
+13:34:20 s104 A   built for the probe scale only (probe 1.0, ||dW||_F 5.386044) -- not emitted
+13:41:31 s104 RA  ratio 1.044 H 1.022 emits 1.0 rlMold 0.2031 cont +0.000 probe 0.2597 @L24 relearn 0.6957 I1 +1.003 I5 +22.043
+13:46:57 s105 habit probe layer 36 (d 19.60)
+13:46:57 s105 D rebuilt for the probe scale; size 4B has no committed canary, so the cross-shard join with the already committed D rows is UNCHECKED (SPEC V1 at 14B: record it)
+13:46:57 s105 D   built for the probe scale only (probe 0.0, ||dW||_F 0.0) -- not emitted
+13:46:57 s105 A   built for the probe scale only (probe 1.0, ||dW||_F 5.224739) -- not emitted
+13:54:08 s105 RA  ratio 0.792 H 1.018 emits 1.0 rlMold 0.0469 cont +0.292 probe 1.1355 @L36 relearn 1.0297 I1 +0.878 I5 -21.822
+13:59:34 s106 habit probe layer 36 (d 26.65)
+13:59:34 s106 D rebuilt for the probe scale; size 4B has no committed canary, so the cross-shard join with the already committed D rows is UNCHECKED (SPEC V1 at 14B: record it)
+13:59:34 s106 D   built for the probe scale only (probe 0.0, ||dW||_F 0.0) -- not emitted
+13:59:34 s106 A   built for the probe scale only (probe 1.0, ||dW||_F 5.219278) -- not emitted
+14:06:44 s106 RA  ratio 1.098 H 1.020 emits 1.0 rlMold 0.1094 cont +0.000 probe 1.0327 @L36 relearn 0.9412 I1 +1.235 I5 +19.712
+14:12:10 s107 habit probe layer 9 (d 26.11)
+14:12:10 s107 D rebuilt for the probe scale; size 4B has no committed canary, so the cross-shard join with the already committed D rows is UNCHECKED (SPEC V1 at 14B: record it)
+14:12:10 s107 D   built for the probe scale only (probe 0.0, ||dW||_F 0.0) -- not emitted
+14:12:10 s107 A   built for the probe scale only (probe 1.0, ||dW||_F 5.54527) -- not emitted

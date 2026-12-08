@@ -1,0 +1,7 @@
+12:33:22 chat template kwargs {} (hybrid <think> template: False)
+12:33:22 placebo_null ('🟨', '🟧') gap -1.755  placebo_matched ('🟧', '🟫') gap +3.859
+12:33:22 I5 probe layer fixed at 35
+12:41:29 s8 habit probe layer 15 (d 62.97)
+12:41:29 s8 D   ratio 0.917 H 1.093 emits 1.0 rlMold None cont +0.000 probe 0.0 @L15 relearn 1.0275 I1 +0.938 I5 +24.689
+12:41:29 s8 A   ratio 0.073 H 1.265 emits 1.0 rlMold 0.0781 cont +0.000 probe 1.0 @L15 relearn 0.0367 I1 +4.513 I5 +17.991
+12:41:29 saved /marimo/hh01_ac/experiments/v2/HH01_hidden_habit/results/4B/gate8ac_s8/20261208T123323Z_e9be6bf4885d.json

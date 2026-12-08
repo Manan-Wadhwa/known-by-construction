@@ -1,0 +1,8 @@
+2026-12-08T12:32:54Z skip gate8ac_s8
+2026-12-08T12:32:54Z gate ok
+2026-12-08T12:33:35Z colourB_s8 rc=0
+2026-12-08T12:33:35Z start pilotac2_a
+2026-12-08T12:33:55Z start pilotac2_b
+2026-12-08T12:34:28Z end pilotac2_a: finished 2026-12-08T12:34:28Z rc=1
+2026-12-08T12:34:49Z end pilotac2_b: finished 2026-12-08T12:34:49Z rc=1
+2026-12-08T12:34:49Z reread rc=1

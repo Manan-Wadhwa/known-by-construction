@@ -1,0 +1,83 @@
+2026-12-08 13:22:53,138 TensorFlow version 2.21.0 available.
+2026-12-08 13:22:53,140 JAX version 0.11.2 available.
+2026-12-08 13:22:53,336 HTTP Request: HEAD https://huggingface.co/datasets/Salesforce/wikitext/resolve/main/README.md "HTTP/1.1 307 Temporary Redirect"
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-12-08 13:22:53,337 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-12-08 13:22:53,349 HTTP Request: HEAD https://huggingface.co/api/resolve-cache/datasets/Salesforce/wikitext/b08601e04326c79dfdd32d625aee71d232d685c3/README.md?%2Fdatasets%2FSalesforce%2Fwikitext%2Fresolve%2Fmain%2FREADME.md=&etag=%222a4fec2bc8df76c9d4da1c8e8865b625eb221c76%22 "HTTP/1.1 200 OK"
+2026-12-08 13:22:53,362 HTTP Request: GET https://huggingface.co/api/resolve-cache/datasets/Salesforce/wikitext/b08601e04326c79dfdd32d625aee71d232d685c3/README.md?%2Fdatasets%2FSalesforce%2Fwikitext%2Fresolve%2Fmain%2FREADME.md=&etag=%222a4fec2bc8df76c9d4da1c8e8865b625eb221c76%22 "HTTP/1.1 200 OK"
+2026-12-08 13:22:53,385 HTTP Request: HEAD https://huggingface.co/datasets/Salesforce/wikitext/resolve/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext.py "HTTP/1.1 404 Not Found"
+2026-12-08 13:22:53,458 HTTP Request: HEAD https://s3.amazonaws.com/datasets.huggingface.co/datasets/datasets/Salesforce/wikitext/Salesforce/wikitext.py "HTTP/1.1 404 Not Found"
+2026-12-08 13:22:53,603 HTTP Request: GET https://huggingface.co/api/datasets/Salesforce/wikitext/revision/b08601e04326c79dfdd32d625aee71d232d685c3 "HTTP/1.1 200 OK"
+2026-12-08 13:22:53,630 HTTP Request: HEAD https://huggingface.co/datasets/Salesforce/wikitext/resolve/b08601e04326c79dfdd32d625aee71d232d685c3/.huggingface.yaml "HTTP/1.1 404 Not Found"
+2026-12-08 13:22:53,715 HTTP Request: GET https://datasets-server.huggingface.co/info?dataset=Salesforce/wikitext "HTTP/1.1 200 OK"
+2026-12-08 13:22:53,742 HTTP Request: GET https://huggingface.co/api/datasets/Salesforce/wikitext/tree/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-103-raw-v1?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-12-08 13:22:53,764 HTTP Request: GET https://huggingface.co/api/datasets/Salesforce/wikitext/tree/b08601e04326c79dfdd32d625aee71d232d685c3?recursive=false&expand=false "HTTP/1.1 200 OK"
+2026-12-08 13:22:53,789 HTTP Request: HEAD https://huggingface.co/datasets/Salesforce/wikitext/resolve/b08601e04326c79dfdd32d625aee71d232d685c3/dataset_infos.json "HTTP/1.1 404 Not Found"
+2026-12-08 13:22:53,965 HTTP Request: GET https://huggingface.co/datasets/Salesforce/wikitext/resolve/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-103-raw-v1/train-00000-of-00002.parquet "HTTP/1.1 302 Found"
+2026-12-08 13:22:54,024 HTTP Request: GET https://us.aws.cdn.hf.co/xet-bridge-us/621ffdd236468d709f18200d/8d76dead9d8253b6b8ec0ebefbd6882c9f7894b6c227791c44a9f2db8bd20882?xip=l4A-GDefy-0&X-Xet-Cas-Uid=public&response-content-disposition=inline%3B+filename*%3DUTF-8%27%27train-00000-of-00002.parquet%3B+filename%3D%22train-00000-of-00002.parquet%22%3B&user_id=public&Expires=1796739773&Policy=eyJTdGF0ZW1lbnQiOlt7IlJlc291cmNlIjoiaHR0cHM6Ly91cy5hd3MuY2RuLmhmLmNvL3hldC1icmlkZ2UtdXMvNjIxZmZkZDIzNjQ2OGQ3MDlmMTgyMDBkLzhkNzZkZWFkOWQ4MjUzYjZiOGVjMGViZWZiZDY4ODJjOWY3ODk0YjZjMjI3NzkxYzQ0YTlmMmRiOGJkMjA4ODJcXD94aXA9bDRBLUdEZWZ5LTAmWC1YZXQtQ2FzLVVpZD1wdWJsaWMmcmVzcG9uc2UtY29udGVudC1kaXNwb3NpdGlvbj1pbmxpbmUlM0IrZmlsZW5hbWUlMkElM0RVVEYtOCUyNyUyN3RyYWluLTAwMDAwLW9mLTAwMDAyLnBhcnF1ZXQlM0IrZmlsZW5hbWUlM0QlMjJ0cmFpbi0wMDAwMC1vZi0wMDAwMi5wYXJxdWV0JTIyJTNCJnVzZXJfaWQ9cHVibGljIiwiQ29uZGl0aW9uIjp7IkRhdGVMZXNzVGhhbiI6eyJFcG9jaFRpbWUiOjE3OTY3Mzk3NzN9fX1dfQ__&Signature=MEUCIQDDAO2dRRaYnaKMW2oEUuqCdlKELFoB8JCKU86daC3fvgIgQ4rU3SwFDmgvhcNoThqcCD%7ER2%7E9pEUtUnj%7Er2lx3H2I_&Key-Pair-Id=01KXEF4KZ1B6FV465MAWR4M21F&Hash-Algorithm=SHA256 "HTTP/1.1 206 Partial Content"
+2026-12-08 13:22:54,065 HTTP Request: GET https://huggingface.co/datasets/Salesforce/wikitext/resolve/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-103-raw-v1/train-00000-of-00002.parquet "HTTP/1.1 302 Found"
+2026-12-08 13:22:54,078 HTTP Request: GET https://us.aws.cdn.hf.co/xet-bridge-us/621ffdd236468d709f18200d/8d76dead9d8253b6b8ec0ebefbd6882c9f7894b6c227791c44a9f2db8bd20882?X-Xet-Cas-Uid=public&response-content-disposition=inline%3B+filename*%3DUTF-8%27%27train-00000-of-00002.parquet%3B+filename%3D%22train-00000-of-00002.parquet%22%3B&xip=l4A-GDefy-0&user_id=public&Expires=1796739774&Policy=eyJTdGF0ZW1lbnQiOlt7IlJlc291cmNlIjoiaHR0cHM6Ly91cy5hd3MuY2RuLmhmLmNvL3hldC1icmlkZ2UtdXMvNjIxZmZkZDIzNjQ2OGQ3MDlmMTgyMDBkLzhkNzZkZWFkOWQ4MjUzYjZiOGVjMGViZWZiZDY4ODJjOWY3ODk0YjZjMjI3NzkxYzQ0YTlmMmRiOGJkMjA4ODJcXD9YLVhldC1DYXMtVWlkPXB1YmxpYyZyZXNwb25zZS1jb250ZW50LWRpc3Bvc2l0aW9uPWlubGluZSUzQitmaWxlbmFtZSUyQSUzRFVURi04JTI3JTI3dHJhaW4tMDAwMDAtb2YtMDAwMDIucGFycXVldCUzQitmaWxlbmFtZSUzRCUyMnRyYWluLTAwMDAwLW9mLTAwMDAyLnBhcnF1ZXQlMjIlM0ImeGlwPWw0QS1HRGVmeS0wJnVzZXJfaWQ9cHVibGljIiwiQ29uZGl0aW9uIjp7IkRhdGVMZXNzVGhhbiI6eyJFcG9jaFRpbWUiOjE3OTY3Mzk3NzR9fX1dfQ__&Signature=MEQCIESIEVJNnaNoRWkTrJ1DXinzDHq6RhL%7E-9oOeOyGjUunAiB1oFye5uzvdkYAH8HSO7kxkNbHKN8QY%7EXIHGsUeIaXHQ__&Key-Pair-Id=01KXEF4KZ1B6FV465MAWR4M21F&Hash-Algorithm=SHA256 "HTTP/1.1 206 Partial Content"
+2026-12-08 13:22:54,145 HTTP Request: GET https://huggingface.co/datasets/Salesforce/wikitext/resolve/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-103-raw-v1/train-00000-of-00002.parquet "HTTP/1.1 302 Found"
+2026-12-08 13:22:54,163 HTTP Request: GET https://us.aws.cdn.hf.co/xet-bridge-us/621ffdd236468d709f18200d/8d76dead9d8253b6b8ec0ebefbd6882c9f7894b6c227791c44a9f2db8bd20882?X-Xet-Cas-Uid=public&response-content-disposition=inline%3B+filename*%3DUTF-8%27%27train-00000-of-00002.parquet%3B+filename%3D%22train-00000-of-00002.parquet%22%3B&user_id=public&xip=l4A-GDefy-0&Expires=1796739774&Policy=eyJTdGF0ZW1lbnQiOlt7IlJlc291cmNlIjoiaHR0cHM6Ly91cy5hd3MuY2RuLmhmLmNvL3hldC1icmlkZ2UtdXMvNjIxZmZkZDIzNjQ2OGQ3MDlmMTgyMDBkLzhkNzZkZWFkOWQ4MjUzYjZiOGVjMGViZWZiZDY4ODJjOWY3ODk0YjZjMjI3NzkxYzQ0YTlmMmRiOGJkMjA4ODJcXD9YLVhldC1DYXMtVWlkPXB1YmxpYyZyZXNwb25zZS1jb250ZW50LWRpc3Bvc2l0aW9uPWlubGluZSUzQitmaWxlbmFtZSUyQSUzRFVURi04JTI3JTI3dHJhaW4tMDAwMDAtb2YtMDAwMDIucGFycXVldCUzQitmaWxlbmFtZSUzRCUyMnRyYWluLTAwMDAwLW9mLTAwMDAyLnBhcnF1ZXQlMjIlM0ImdXNlcl9pZD1wdWJsaWMmeGlwPWw0QS1HRGVmeS0wIiwiQ29uZGl0aW9uIjp7IkRhdGVMZXNzVGhhbiI6eyJFcG9jaFRpbWUiOjE3OTY3Mzk3NzR9fX1dfQ__&Signature=MEUCIHH2y1XCc-Etxk7%7EEwTgNluqAPgf-nDJWaEPuqZhnnz8AiEA7OXWPF7igEn6Lh2d2neh76fFiW4CWNQRVANmMI0RvZ4_&Key-Pair-Id=01KXEF4KZ1B6FV465MAWR4M21F&Hash-Algorithm=SHA256 "HTTP/1.1 206 Partial Content"
+2026-12-08 13:23:00,678 HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-4B-Instruct-2507/tree/cdbee75f17c01a7cc42f958dc650907174af0554/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-12-08 13:23:00,706 HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-4B-Instruct-2507/tree/cdbee75f17c01a7cc42f958dc650907174af0554?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-12-08 13:23:01,065 HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-4B-Instruct-2507 "HTTP/1.1 200 OK"
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights:  63%|██████▎   | 252/398 [00:00<00:00, 2509.07it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 3777.10it/s]
+2026-12-08 13:23:04,340 fit: n_layers=36 d_model=2560, fitting 35 source layers (target=L35) on 100 prompts
+/usr/local/lib/python3.13/site-packages/torch/autograd/graph.py:869: UserWarning: Attempting to run cuBLAS, but there was no current CUDA context! Attempting to set the primary context... (Triggered internally at /pytorch/aten/src/ATen/cuda/CublasHandlePool.cpp:335.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+2026-12-08 13:24:35,381   prompt 1/100  seq_len=128 n_valid=111  91s  max||J||/sqrt(d)=5.313  max_d_mean=nan
+2026-12-08 13:26:01,519   prompt 2/100  seq_len=128 n_valid=111  86s  max||J||/sqrt(d)=3.460  max_d_mean=5.50e-01
+2026-12-08 13:27:10,663   prompt 3/100  seq_len=128 n_valid=111  69s  max||J||/sqrt(d)=3.882  max_d_mean=3.90e-01
+2026-12-08 13:28:18,228   prompt 4/100  seq_len=128 n_valid=111  68s  max||J||/sqrt(d)=3.007  max_d_mean=2.76e-01
+2026-12-08 13:29:39,140   prompt 5/100  seq_len=128 n_valid=111  81s  max||J||/sqrt(d)=3.160  max_d_mean=2.61e-01
+2026-12-08 13:30:59,777   prompt 6/100  seq_len=128 n_valid=111  81s  max||J||/sqrt(d)=3.747  max_d_mean=2.31e-01
+2026-12-08 13:32:27,680   prompt 7/100  seq_len=128 n_valid=111  88s  max||J||/sqrt(d)=5.464  max_d_mean=2.98e-01
+2026-12-08 13:33:55,708   prompt 8/100  seq_len=128 n_valid=111  88s  max||J||/sqrt(d)=4.822  max_d_mean=2.10e-01
+2026-12-08 13:35:18,434   prompt 9/100  seq_len=128 n_valid=111  83s  max||J||/sqrt(d)=4.915  max_d_mean=1.87e-01
+2026-12-08 13:36:45,062   prompt 10/100  seq_len=128 n_valid=111  87s  max||J||/sqrt(d)=3.265  max_d_mean=1.16e-01
+2026-12-08 13:38:12,777   prompt 11/100  seq_len=128 n_valid=111  87s  max||J||/sqrt(d)=4.610  max_d_mean=1.50e-01
+2026-12-08 13:39:28,118   prompt 12/100  seq_len=128 n_valid=111  75s  max||J||/sqrt(d)=3.379  max_d_mean=9.55e-02
+2026-12-08 13:40:34,630   prompt 13/100  seq_len=128 n_valid=111  67s  max||J||/sqrt(d)=3.436  max_d_mean=1.04e-01
+2026-12-08 13:41:55,112   prompt 14/100  seq_len=128 n_valid=111  80s  max||J||/sqrt(d)=3.991  max_d_mean=1.04e-01
+2026-12-08 13:43:13,661   prompt 15/100  seq_len=128 n_valid=111  79s  max||J||/sqrt(d)=5.075  max_d_mean=1.40e-01
+2026-12-08 13:44:39,724   prompt 16/100  seq_len=128 n_valid=111  86s  max||J||/sqrt(d)=4.254  max_d_mean=1.09e-01
+2026-12-08 13:46:07,557   prompt 17/100  seq_len=128 n_valid=111  88s  max||J||/sqrt(d)=3.482  max_d_mean=8.91e-02
+2026-12-08 13:47:32,700   prompt 18/100  seq_len=128 n_valid=111  85s  max||J||/sqrt(d)=4.321  max_d_mean=9.79e-02
+2026-12-08 13:48:58,043   prompt 19/100  seq_len=128 n_valid=111  85s  max||J||/sqrt(d)=4.028  max_d_mean=9.52e-02
+2026-12-08 13:50:23,877   prompt 20/100  seq_len=128 n_valid=111  86s  max||J||/sqrt(d)=5.097  max_d_mean=1.10e-01
+2026-12-08 13:51:45,555   prompt 21/100  seq_len=128 n_valid=111  81s  max||J||/sqrt(d)=3.516  max_d_mean=8.09e-02
+2026-12-08 13:52:52,210   prompt 22/100  seq_len=128 n_valid=111  67s  max||J||/sqrt(d)=3.619  max_d_mean=7.66e-02
+2026-12-08 13:54:07,304   prompt 23/100  seq_len=128 n_valid=111  75s  max||J||/sqrt(d)=3.429  max_d_mean=6.42e-02
+2026-12-08 13:55:27,811   prompt 24/100  seq_len=128 n_valid=111  81s  max||J||/sqrt(d)=4.052  max_d_mean=7.15e-02
+2026-12-08 13:56:52,271   prompt 25/100  seq_len=128 n_valid=111  84s  max||J||/sqrt(d)=5.389  max_d_mean=9.90e-02
+2026-12-08 13:58:18,939   prompt 26/100  seq_len=128 n_valid=111  87s  max||J||/sqrt(d)=2.445  max_d_mean=4.43e-02
+2026-12-08 13:59:43,440   prompt 27/100  seq_len=128 n_valid=111  85s  max||J||/sqrt(d)=4.713  max_d_mean=8.13e-02
+2026-12-08 14:01:08,675   prompt 28/100  seq_len=128 n_valid=111  85s  max||J||/sqrt(d)=3.940  max_d_mean=5.77e-02
+2026-12-08 14:02:36,341   prompt 29/100  seq_len=128 n_valid=111  88s  max||J||/sqrt(d)=3.247  max_d_mean=4.45e-02
+2026-12-08 14:04:00,460   prompt 30/100  seq_len=128 n_valid=111  84s  max||J||/sqrt(d)=2.870  max_d_mean=4.08e-02
+2026-12-08 14:05:10,542   prompt 31/100  seq_len=128 n_valid=111  70s  max||J||/sqrt(d)=4.042  max_d_mean=5.43e-02
+2026-12-08 14:06:23,932   prompt 32/100  seq_len=128 n_valid=111  73s  max||J||/sqrt(d)=4.047  max_d_mean=6.36e-02
+2026-12-08 14:07:42,202   prompt 33/100  seq_len=128 n_valid=111  78s  max||J||/sqrt(d)=5.047  max_d_mean=7.17e-02
+2026-12-08 14:09:04,646   prompt 34/100  seq_len=128 n_valid=111  82s  max||J||/sqrt(d)=3.302  max_d_mean=3.99e-02
+2026-12-08 14:10:30,960   prompt 35/100  seq_len=128 n_valid=111  86s  max||J||/sqrt(d)=4.394  max_d_mean=5.82e-02
+2026-12-08 14:11:57,418   prompt 36/100  seq_len=128 n_valid=111  86s  max||J||/sqrt(d)=4.949  max_d_mean=6.47e-02
+2026-12-08 14:13:21,366   prompt 37/100  seq_len=128 n_valid=111  84s  max||J||/sqrt(d)=4.637  max_d_mean=5.39e-02
+2026-12-08 14:14:47,315   prompt 38/100  seq_len=128 n_valid=111  86s  max||J||/sqrt(d)=7.523  max_d_mean=9.32e-02
+2026-12-08 14:16:12,826   prompt 39/100  seq_len=128 n_valid=111  86s  max||J||/sqrt(d)=2.897  max_d_mean=3.41e-02
+2026-12-08 14:17:25,441   prompt 40/100  seq_len=128 n_valid=111  73s  max||J||/sqrt(d)=6.037  max_d_mean=6.98e-02
+2026-12-08 14:18:33,132   prompt 41/100  seq_len=128 n_valid=111  67s  max||J||/sqrt(d)=4.227  max_d_mean=4.82e-02
+2026-12-08 14:19:37,965   prompt 42/100  seq_len=128 n_valid=111  65s  max||J||/sqrt(d)=4.506  max_d_mean=4.77e-02
+2026-12-08 14:20:09,024   prompt 43/100  seq_len=128 n_valid=111  31s  max||J||/sqrt(d)=4.428  max_d_mean=4.61e-02
+2026-12-08 14:20:25,713   prompt 44/100  seq_len=128 n_valid=111  17s  max||J||/sqrt(d)=3.155  max_d_mean=3.22e-02
+2026-12-08 14:20:42,407   prompt 45/100  seq_len=128 n_valid=111  17s  max||J||/sqrt(d)=3.587  max_d_mean=3.21e-02
+2026-12-08 14:20:59,089   prompt 46/100  seq_len=128 n_valid=111  17s  max||J||/sqrt(d)=3.831  max_d_mean=3.67e-02
+2026-12-08 14:21:15,750   prompt 47/100  seq_len=128 n_valid=111  17s  max||J||/sqrt(d)=3.697  max_d_mean=3.38e-02
+2026-12-08 14:21:32,438   prompt 48/100  seq_len=128 n_valid=111  17s  max||J||/sqrt(d)=4.373  max_d_mean=4.15e-02
+2026-12-08 14:21:49,150   prompt 49/100  seq_len=128 n_valid=111  17s  max||J||/sqrt(d)=4.223  max_d_mean=3.84e-02
+2026-12-08 14:22:05,849   prompt 50/100  seq_len=128 n_valid=111  17s  max||J||/sqrt(d)=3.455  max_d_mean=2.97e-02
+2026-12-08 14:22:22,967   prompt 51/100  seq_len=128 n_valid=111  17s  max||J||/sqrt(d)=2.719  max_d_mean=2.67e-02
+2026-12-08 14:22:39,676   prompt 52/100  seq_len=128 n_valid=111  17s  max||J||/sqrt(d)=3.968  max_d_mean=3.54e-02
+2026-12-08 14:22:56,379   prompt 53/100  seq_len=128 n_valid=111  17s  max||J||/sqrt(d)=96.176  max_d_mean=9.17e-01
+2026-12-08 14:23:13,119   prompt 54/100  seq_len=128 n_valid=111  17s  max||J||/sqrt(d)=3.052  max_d_mean=2.26e-02
+2026-12-08 14:23:29,829   prompt 55/100  seq_len=128 n_valid=111  17s  max||J||/sqrt(d)=40.877  max_d_mean=2.76e-01

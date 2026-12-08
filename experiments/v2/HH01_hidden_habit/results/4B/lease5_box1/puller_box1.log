@@ -1,0 +1,565 @@
+07:51:45 gate8_s8/run.log OK 197 run.log
+07:51:47 gate8_s8_smoke/20261208T075124Z_252278a1bf68.json OK 65094 20261208T075124Z_252278a1bf68.json
+07:51:49 gate8_s8_smoke/progress.jsonl OK 12068 progress.jsonl
+07:51:51 gate8_s8_smoke/run.log OK 600 run.log
+07:51:52 gate8_s8/gate8_s8.log OK 315 gate8_s8.log
+07:51:54 gate8_s8/hh01_4B_gate8_s8_status.txt OK 2005 hh01_4B_gate8_s8_status.txt
+07:51:54 cycle: 6 files on box, 6 pulled, 6 ok
+07:54:00 gate8_s8/20261208T075129Z_8b128586e629.json OK 195289 20261208T075129Z_8b128586e629.json
+07:54:02 gate8_s8/progress.jsonl OK 66469 progress.jsonl
+07:54:04 gate8_s8/run.log OK 600 run.log
+07:54:05 gate8_s8/gate8_s8.log OK 350 gate8_s8.log
+07:54:07 gate8_s8/hh01_4B_gate8_s8_status.txt OK 2386 hh01_4B_gate8_s8_status.txt
+07:54:07 cycle: 8 files on box, 5 pulled, 5 ok
+07:56:34 colourA/colour_pulls.json OK 3873 colour_pulls.json
+07:56:46 colourA/colourA.log OK 1040 colourA.log
+07:56:46 cycle: 10 files on box, 2 pulled, 2 ok
+07:58:47 cycle: 10 files on box, 0 pulled, 0 ok
+08:00:50 pilot0_a/run.log OK 197 run.log
+08:00:52 pilot0_a_smoke/20261208T080000Z_5c58abc170b2.json OK 65094 20261208T080000Z_5c58abc170b2.json
+08:00:54 pilot0_a_smoke/progress.jsonl OK 12068 progress.jsonl
+08:00:55 pilot0_a_smoke/run.log OK 600 run.log
+08:00:57 pilot0_b/run.log OK 197 run.log
+08:00:59 pilot0_b_smoke/20261208T080011Z_d5bb295acdb4.json OK 65094 20261208T080011Z_d5bb295acdb4.json
+08:01:01 pilot0_b_smoke/progress.jsonl OK 12068 progress.jsonl
+08:01:03 pilot0_b_smoke/run.log OK 600 run.log
+08:01:04 pilot0_c/run.log OK 197 run.log
+08:01:07 pilot0_c_smoke/20261208T080023Z_86e5bb88d8a3.json OK 65094 20261208T080023Z_86e5bb88d8a3.json
+08:01:08 pilot0_c_smoke/progress.jsonl OK 12068 progress.jsonl
+08:01:10 pilot0_c_smoke/run.log OK 600 run.log
+08:01:12 pilot0_a/hh01_4B_pilot0_a_status.txt OK 2059 hh01_4B_pilot0_a_status.txt
+08:01:13 pilot0_b/hh01_4B_pilot0_b_status.txt OK 2049 hh01_4B_pilot0_b_status.txt
+08:01:15 pilot0_c/hh01_4B_pilot0_c_status.txt OK 2049 hh01_4B_pilot0_c_status.txt
+08:01:17 pilot0_a/pilot0_a.log OK 177 pilot0_a.log
+08:01:18 pilot0_b/pilot0_b.log OK 258 pilot0_b.log
+08:01:20 pilot0_c/pilot0_c.log OK 258 pilot0_c.log
+08:01:20 cycle: 28 files on box, 18 pulled, 18 ok
+08:03:22 cycle: 28 files on box, 0 pulled, 0 ok
+08:05:25 pilot0_a/run.log OK 490 run.log
+08:05:27 pilot0_b/run.log OK 489 run.log
+08:05:27 cycle: 28 files on box, 2 pulled, 2 ok
+08:07:30 pilot0_c/run.log OK 491 run.log
+08:07:30 cycle: 28 files on box, 1 pulled, 1 ok
+08:09:31 cycle: 28 files on box, 0 pulled, 0 ok
+08:11:36 pilot0_a/run.log OK 784 run.log
+08:11:38 pilot0_b/run.log OK 780 run.log
+08:11:40 pilot0_c/run.log OK 778 run.log
+08:11:40 cycle: 28 files on box, 3 pulled, 3 ok
+08:13:43 cycle: 28 files on box, 0 pulled, 0 ok
+08:15:45 pilot0_a/run.log OK 1078 run.log
+08:15:47 pilot0_b/run.log OK 1071 run.log
+08:15:49 pilot0_c/run.log OK 1072 run.log
+08:15:49 cycle: 28 files on box, 3 pulled, 3 ok
+08:17:50 cycle: 28 files on box, 0 pulled, 0 ok
+08:19:51 cycle: 28 files on box, 0 pulled, 0 ok
+08:21:54 pilot0_a/run.log OK 1369 run.log
+08:21:56 pilot0_b/run.log OK 1368 run.log
+08:21:57 pilot0_c/run.log OK 1363 run.log
+08:21:57 cycle: 28 files on box, 3 pulled, 3 ok
+08:23:59 cycle: 28 files on box, 0 pulled, 0 ok
+08:26:02 pilot0_a/run.log OK 1661 run.log
+08:27:29 pilot0_b/20261208T080019Z_c67efd390441.json OK 901889 20261208T080019Z_c67efd390441.json
+08:28:14 pilot0_b/progress.jsonl OK 431097 progress.jsonl
+08:28:16 pilot0_b/run.log OK 1775 run.log
+08:29:39 pilot0_c/20261208T080035Z_2212843f81f4.json OK 898970 20261208T080035Z_2212843f81f4.json
+08:30:18 pilot0_c/progress.jsonl OK 428037 progress.jsonl
+08:30:20 pilot0_c/run.log OK 1769 run.log
+08:30:22 pilot0_b/hh01_4B_pilot0_b_status.txt OK 3015 hh01_4B_pilot0_b_status.txt
+08:30:24 pilot0_c/hh01_4B_pilot0_c_status.txt OK 3015 hh01_4B_pilot0_c_status.txt
+08:30:25 pilot0_b/pilot0_b.log OK 293 pilot0_b.log
+08:30:27 pilot0_c/pilot0_c.log OK 293 pilot0_c.log
+08:30:27 cycle: 32 files on box, 11 pulled, 11 ok
+08:33:11 pilot0_a/20261208T080005Z_fedae5752d63.json OK 1136070 20261208T080005Z_fedae5752d63.json
+08:33:31 pilot0_a/progress.jsonl OK 580023 progress.jsonl
+08:33:32 pilot0_a/run.log OK 2070 run.log
+08:33:34 pilot0_a/hh01_4B_pilot0_a_status.txt OK 3170 hh01_4B_pilot0_a_status.txt
+08:33:36 pilot0_a/pilot0_a.log OK 212 pilot0_a.log
+08:33:36 cycle: 34 files on box, 5 pulled, 5 ok
+08:35:42 gate8p2_s8/20261208T083311Z_0fedcc8ec807.json OK 210842 20261208T083311Z_0fedcc8ec807.json
+08:35:44 gate8p2_s8/progress.jsonl OK 73833 progress.jsonl
+08:35:46 gate8p2_s8/run.log OK 605 run.log
+08:35:48 gate8p2_s8_smoke/20261208T083307Z_29b5c5385249.json OK 65650 20261208T083307Z_29b5c5385249.json
+08:35:50 gate8p2_s8_smoke/progress.jsonl OK 12383 progress.jsonl
+08:35:52 gate8p2_s8_smoke/run.log OK 605 run.log
+08:35:53 gate8p2_s8/gate8p2_s8.log OK 212 gate8p2_s8.log
+08:35:55 gate8p2_s8/hh01_4B_gate8p2_s8_status.txt OK 2527 hh01_4B_gate8p2_s8_status.txt
+08:35:55 cycle: 42 files on box, 8 pulled, 8 ok
+08:37:58 pilot2_a/run.log OK 197 run.log
+08:38:00 pilot2_a_smoke/20261208T083614Z_9984c452a8ac.json OK 65726 20261208T083614Z_9984c452a8ac.json
+08:38:02 pilot2_a_smoke/progress.jsonl OK 12442 progress.jsonl
+08:38:03 pilot2_a_smoke/run.log OK 603 run.log
+08:38:05 pilot2_b/run.log OK 197 run.log
+08:38:07 pilot2_b_smoke/20261208T083622Z_0bd6c0df7fe0.json OK 65726 20261208T083622Z_0bd6c0df7fe0.json
+08:38:08 pilot2_b_smoke/progress.jsonl OK 12442 progress.jsonl
+08:38:10 pilot2_b_smoke/run.log OK 603 run.log
+08:38:12 pilot2b_a/run.log OK 197 run.log
+08:38:14 pilot2b_a_smoke/20261208T083630Z_7f48a6e66397.json OK 65604 20261208T083630Z_7f48a6e66397.json
+08:38:15 pilot2b_a_smoke/progress.jsonl OK 12431 progress.jsonl
+08:38:17 pilot2b_a_smoke/run.log OK 604 run.log
+08:38:18 pilot2b_b/run.log OK 197 run.log
+08:38:21 pilot2b_b_smoke/20261208T083638Z_f382fddea6e5.json OK 65604 20261208T083638Z_f382fddea6e5.json
+08:38:22 pilot2b_b_smoke/progress.jsonl OK 12431 progress.jsonl
+08:38:24 pilot2b_b_smoke/run.log OK 604 run.log
+08:38:26 pilot2_a/hh01_4B_pilot2_a_status.txt OK 2741 hh01_4B_pilot2_a_status.txt
+08:38:27 pilot2_b/hh01_4B_pilot2_b_status.txt OK 2741 hh01_4B_pilot2_b_status.txt
+08:38:29 pilot2b_a/hh01_4B_pilot2b_a_status.txt OK 2745 hh01_4B_pilot2b_a_status.txt
+08:38:30 pilot2b_b/hh01_4B_pilot2b_b_status.txt OK 2745 hh01_4B_pilot2b_b_status.txt
+08:38:32 pilot2_a/pilot2_a.log OK 260 pilot2_a.log
+08:38:33 pilot2_b/pilot2_b.log OK 256 pilot2_b.log
+08:38:35 pilot2b_a/pilot2b_a.log OK 254 pilot2b_a.log
+08:38:37 pilot2b_b/pilot2b_b.log OK 258 pilot2b_b.log
+08:38:37 cycle: 66 files on box, 24 pulled, 24 ok
+08:40:39 cycle: 66 files on box, 0 pulled, 0 ok
+08:42:40 cycle: 66 files on box, 0 pulled, 0 ok
+08:44:43 pilot2_a/run.log OK 490 run.log
+08:44:43 cycle: 66 files on box, 1 pulled, 1 ok
+08:46:46 pilot2_b/run.log OK 490 run.log
+08:46:48 pilot2b_a/run.log OK 490 run.log
+08:46:50 pilot2b_b/run.log OK 490 run.log
+08:46:50 cycle: 66 files on box, 3 pulled, 3 ok
+08:48:51 cycle: 66 files on box, 0 pulled, 0 ok
+08:50:53 cycle: 66 files on box, 0 pulled, 0 ok
+08:51:29 pilotchain_box1/chain.log OK 72 chain.log
+08:51:30 cycle: 67 files on box, 1 pulled, 1 ok
+08:53:32 pilot2_a/run.log OK 783 run.log
+08:53:34 pilot2_b/run.log OK 777 run.log
+08:53:34 cycle: 67 files on box, 2 pulled, 2 ok
+08:55:37 pilot2b_a/run.log OK 783 run.log
+08:55:39 pilot2b_b/run.log OK 783 run.log
+08:55:39 cycle: 67 files on box, 2 pulled, 2 ok
+08:57:40 cycle: 67 files on box, 0 pulled, 0 ok
+08:59:42 cycle: 67 files on box, 0 pulled, 0 ok
+09:01:45 pilot2_a/run.log OK 1073 run.log
+09:01:45 cycle: 67 files on box, 1 pulled, 1 ok
+09:03:48 pilot2_b/run.log OK 1064 run.log
+09:03:51 pilot2b_a/run.log OK 1076 run.log
+09:03:52 pilot2b_b/run.log OK 1076 run.log
+09:03:52 cycle: 67 files on box, 3 pulled, 3 ok
+09:05:54 cycle: 67 files on box, 0 pulled, 0 ok
+09:07:56 cycle: 67 files on box, 0 pulled, 0 ok
+09:09:59 pilot2_a/run.log OK 1360 run.log
+09:09:59 cycle: 67 files on box, 1 pulled, 1 ok
+09:12:02 pilot2_b/run.log OK 1357 run.log
+09:12:03 pilot2b_a/run.log OK 1369 run.log
+09:12:05 pilot2b_b/run.log OK 1369 run.log
+09:12:05 cycle: 67 files on box, 3 pulled, 3 ok
+09:14:07 cycle: 67 files on box, 0 pulled, 0 ok
+09:16:08 cycle: 67 files on box, 0 pulled, 0 ok
+09:18:10 cycle: 67 files on box, 0 pulled, 0 ok
+09:20:13 pilot2_a/run.log OK 1652 run.log
+09:20:15 pilot2_b/run.log OK 1647 run.log
+09:20:16 pilot2b_a/run.log OK 1661 run.log
+09:20:18 pilot2b_b/run.log OK 1659 run.log
+09:20:18 cycle: 67 files on box, 4 pulled, 4 ok
+09:22:19 cycle: 67 files on box, 0 pulled, 0 ok
+09:24:21 cycle: 67 files on box, 0 pulled, 0 ok
+09:26:22 cycle: 67 files on box, 0 pulled, 0 ok
+09:28:25 pilot2_a/run.log OK 1945 run.log
+09:28:27 pilot2_b/run.log OK 1937 run.log
+09:28:29 pilot2b_a/run.log OK 1951 run.log
+09:28:30 pilot2b_b/run.log OK 1952 run.log
+09:28:30 cycle: 67 files on box, 4 pulled, 4 ok
+09:30:32 cycle: 67 files on box, 0 pulled, 0 ok
+09:32:33 cycle: 67 files on box, 0 pulled, 0 ok
+09:34:35 cycle: 67 files on box, 0 pulled, 0 ok
+09:36:38 pilot2_a/run.log OK 2234 run.log
+09:36:39 pilot2_b/run.log OK 2224 run.log
+09:36:41 pilot2b_a/run.log OK 2243 run.log
+09:36:43 pilot2b_b/run.log OK 2239 run.log
+09:36:43 cycle: 67 files on box, 4 pulled, 4 ok
+09:38:45 cycle: 67 files on box, 0 pulled, 0 ok
+09:40:46 cycle: 67 files on box, 0 pulled, 0 ok
+09:42:48 cycle: 67 files on box, 0 pulled, 0 ok
+09:45:42 pilot2_a/20261208T083619Z_bf8bbbc5583f.json OK 1526388 20261208T083619Z_bf8bbbc5583f.json
+09:46:04 pilot2_a/progress.jsonl OK 670407 progress.jsonl
+09:46:05 pilot2_a/run.log OK 2640 run.log
+09:46:58 pilot2_b/20261208T083631Z_9a97990ea071.json OK 1526246 20261208T083631Z_9a97990ea071.json
+09:47:20 pilot2_b/progress.jsonl OK 670241 progress.jsonl
+09:47:22 pilot2_b/run.log OK 2629 run.log
+09:48:15 pilot2b_a/20261208T083644Z_c23855f33788.json OK 1530938 20261208T083644Z_c23855f33788.json
+09:48:37 pilot2b_a/progress.jsonl OK 674925 progress.jsonl
+09:48:39 pilot2b_a/run.log OK 2650 run.log
+09:49:32 pilot2b_b/20261208T083654Z_78b04fb6c748.json OK 1530635 20261208T083654Z_78b04fb6c748.json
+09:49:53 pilot2b_b/progress.jsonl OK 674632 progress.jsonl
+09:49:55 pilot2b_b/run.log OK 2649 run.log
+09:49:57 pilotchain_box1/chain.log OK 871 chain.log
+09:49:58 pilotreread/arm0_n1024.log OK 5742 arm0_n1024.log
+09:50:00 pilotreread/arm2_n1024.log OK 5887 arm2_n1024.log
+09:50:01 pilotreread/arm2b_n1024.log OK 5893 arm2b_n1024.log
+09:50:03 pilotreread/fp16_arm0_s100_n128.json OK 535 fp16_arm0_s100_n128.json
+09:50:05 pilotreread/fp16_arm0_s100_n128.log OK 484 fp16_arm0_s100_n128.log
+09:50:06 pilot2_a/hh01_4B_pilot2_a_status.txt OK 4142 hh01_4B_pilot2_a_status.txt
+09:50:08 pilot2_b/hh01_4B_pilot2_b_status.txt OK 4142 hh01_4B_pilot2_b_status.txt
+09:50:10 pilot2b_a/hh01_4B_pilot2b_a_status.txt OK 4147 hh01_4B_pilot2b_a_status.txt
+09:50:11 pilot2b_b/hh01_4B_pilot2b_b_status.txt OK 4147 hh01_4B_pilot2b_b_status.txt
+09:50:13 pilot2_a/pilot2_a.log OK 295 pilot2_a.log
+09:50:14 pilot2_b/pilot2_b.log OK 291 pilot2_b.log
+09:50:16 pilot2b_a/pilot2b_a.log OK 289 pilot2b_a.log
+09:50:18 pilot2b_b/pilot2b_b.log OK 293 pilot2b_b.log
+09:50:18 cycle: 80 files on box, 26 pulled, 26 ok
+09:52:20 pilot0ra_a/run.log OK 438 run.log
+09:52:23 pilot0ra_a_smoke/20261208T094827Z_31705a8c1bd0.json OK 78760 20261208T094827Z_31705a8c1bd0.json
+09:52:24 pilot0ra_a_smoke/progress.jsonl OK 19128 progress.jsonl
+09:52:26 pilot0ra_a_smoke/run.log OK 729 run.log
+09:52:27 pilot0ra_b/run.log OK 438 run.log
+09:52:30 pilot0ra_b_smoke/20261208T094848Z_ce772939e692.json OK 78759 20261208T094848Z_ce772939e692.json
+09:52:31 pilot0ra_b_smoke/progress.jsonl OK 19128 progress.jsonl
+09:52:33 pilot0ra_b_smoke/run.log OK 729 run.log
+09:52:35 pilot2ra_a/run.log OK 438 run.log
+09:52:37 pilot2ra_a_smoke/20261208T094909Z_c868fab4b034.json OK 78948 20261208T094909Z_c868fab4b034.json
+09:52:39 pilot2ra_a_smoke/progress.jsonl OK 19236 progress.jsonl
+09:52:40 pilot2ra_a_smoke/run.log OK 730 run.log
+09:52:42 pilot2ra_b/run.log OK 438 run.log
+09:52:44 pilot2ra_b_smoke/20261208T094929Z_29ec16f4e471.json OK 78948 20261208T094929Z_29ec16f4e471.json
+09:52:46 pilot2ra_b_smoke/progress.jsonl OK 19236 progress.jsonl
+09:52:48 pilot2ra_b_smoke/run.log OK 730 run.log
+09:52:49 pilotreread/arm0_n1024.json OK 6225 arm0_n1024.json
+09:52:51 pilotreread/arm2_n1024.json OK 6366 arm2_n1024.json
+09:52:52 pilotreread/arm2b_n1024.json OK 6378 arm2b_n1024.json
+09:52:54 pilot0ra_a/hh01_4B_pilot0ra_a_status.txt OK 2996 hh01_4B_pilot0ra_a_status.txt
+09:52:56 pilot0ra_b/hh01_4B_pilot0ra_b_status.txt OK 2996 hh01_4B_pilot0ra_b_status.txt
+09:52:57 pilot2ra_a/hh01_4B_pilot2ra_a_status.txt OK 3197 hh01_4B_pilot2ra_a_status.txt
+09:52:59 pilot2ra_b/hh01_4B_pilot2ra_b_status.txt OK 3197 hh01_4B_pilot2ra_b_status.txt
+09:53:00 pilot0ra_a/pilot0ra_a.log OK 177 pilot0ra_a.log
+09:53:02 pilot0ra_b/pilot0ra_b.log OK 260 pilot0ra_b.log
+09:53:04 pilot2ra_a/pilot2ra_a.log OK 260 pilot2ra_a.log
+09:53:05 pilot2ra_b/pilot2ra_b.log OK 177 pilot2ra_b.log
+09:53:05 cycle: 107 files on box, 27 pulled, 27 ok
+09:55:08 pilot0ra_a/run.log OK 845 run.log
+09:55:09 cycle: 107 files on box, 1 pulled, 1 ok
+09:57:12 pilot0ra_b/run.log OK 846 run.log
+09:57:13 cycle: 107 files on box, 1 pulled, 1 ok
+09:59:16 pilot2ra_a/run.log OK 845 run.log
+09:59:17 pilot2ra_b/run.log OK 845 run.log
+09:59:18 cycle: 107 files on box, 2 pulled, 2 ok
+10:01:20 cycle: 107 files on box, 0 pulled, 0 ok
+10:03:23 pilot0ra_a/run.log OK 973 run.log
+10:03:23 cycle: 107 files on box, 1 pulled, 1 ok
+10:05:26 pilot0ra_b/run.log OK 974 run.log
+10:05:27 cycle: 107 files on box, 1 pulled, 1 ok
+10:07:29 cycle: 107 files on box, 0 pulled, 0 ok
+10:09:33 pilot2ra_a/run.log OK 973 run.log
+10:09:34 pilot2ra_b/run.log OK 973 run.log
+10:09:35 cycle: 107 files on box, 2 pulled, 2 ok
+10:11:38 pilot0ra_a/run.log OK 1381 run.log
+10:11:38 cycle: 107 files on box, 1 pulled, 1 ok
+10:13:41 pilot0ra_b/run.log OK 1382 run.log
+10:13:42 cycle: 107 files on box, 1 pulled, 1 ok
+10:15:44 cycle: 107 files on box, 0 pulled, 0 ok
+10:17:47 pilot2ra_a/run.log OK 1380 run.log
+10:17:49 pilot2ra_b/run.log OK 1379 run.log
+10:17:50 cycle: 107 files on box, 2 pulled, 2 ok
+10:19:52 pilot0ra_a/run.log OK 1507 run.log
+10:19:53 cycle: 107 files on box, 1 pulled, 1 ok
+10:21:56 pilot0ra_b/run.log OK 1510 run.log
+10:21:57 cycle: 107 files on box, 1 pulled, 1 ok
+10:23:59 cycle: 107 files on box, 0 pulled, 0 ok
+10:26:01 cycle: 107 files on box, 0 pulled, 0 ok
+10:28:04 pilot0ra_a/run.log OK 1915 run.log
+10:28:05 pilot0ra_b/run.log OK 1917 run.log
+10:28:06 cycle: 107 files on box, 2 pulled, 2 ok
+10:30:09 pilot2ra_a/run.log OK 1505 run.log
+10:30:11 pilot2ra_b/run.log OK 1507 run.log
+10:30:12 cycle: 107 files on box, 2 pulled, 2 ok
+10:32:14 cycle: 107 files on box, 0 pulled, 0 ok
+10:34:16 cycle: 107 files on box, 0 pulled, 0 ok
+10:36:19 pilot0ra_a/run.log OK 2042 run.log
+10:36:19 cycle: 107 files on box, 1 pulled, 1 ok
+10:38:23 pilot0ra_b/run.log OK 2045 run.log
+10:38:25 pilot2ra_a/run.log OK 1912 run.log
+10:38:26 pilot2ra_b/run.log OK 1914 run.log
+10:38:27 cycle: 107 files on box, 3 pulled, 3 ok
+10:40:29 cycle: 107 files on box, 0 pulled, 0 ok
+10:42:31 cycle: 107 files on box, 0 pulled, 0 ok
+10:44:34 pilot0ra_a/run.log OK 2450 run.log
+10:44:35 pilot0ra_b/run.log OK 2453 run.log
+10:44:36 cycle: 107 files on box, 2 pulled, 2 ok
+10:46:38 cycle: 107 files on box, 0 pulled, 0 ok
+10:48:41 pilot2ra_a/run.log OK 2040 run.log
+10:48:43 pilot2ra_b/run.log OK 2043 run.log
+10:48:43 cycle: 107 files on box, 2 pulled, 2 ok
+10:50:45 cycle: 107 files on box, 0 pulled, 0 ok
+10:52:48 pilot0ra_a/run.log OK 2578 run.log
+10:52:50 pilot0ra_b/run.log OK 2580 run.log
+10:52:51 cycle: 107 files on box, 2 pulled, 2 ok
+10:54:53 cycle: 107 files on box, 0 pulled, 0 ok
+10:56:56 pilot2ra_a/run.log OK 2446 run.log
+10:56:58 pilot2ra_b/run.log OK 2450 run.log
+10:56:58 cycle: 107 files on box, 2 pulled, 2 ok
+10:59:01 pilot0ra_a/run.log OK 2985 run.log
+10:59:03 pilot0ra_b/run.log OK 2988 run.log
+10:59:04 cycle: 107 files on box, 2 pulled, 2 ok
+11:01:06 cycle: 107 files on box, 0 pulled, 0 ok
+11:03:08 cycle: 107 files on box, 0 pulled, 0 ok
+11:05:10 cycle: 107 files on box, 0 pulled, 0 ok
+11:07:13 pilot0ra_b/run.log OK 3114 run.log
+11:07:15 pilot2ra_a/run.log OK 2574 run.log
+11:07:15 cycle: 107 files on box, 2 pulled, 2 ok
+11:09:18 pilot0ra_a/run.log OK 3112 run.log
+11:09:20 pilot2ra_b/run.log OK 2577 run.log
+11:09:21 cycle: 107 files on box, 2 pulled, 2 ok
+11:11:23 cycle: 107 files on box, 0 pulled, 0 ok
+11:13:26 pilotchain_box1/chain.log OK 943 chain.log
+11:13:26 cycle: 107 files on box, 1 pulled, 1 ok
+11:15:30 pilot0ra_a/run.log OK 3519 run.log
+11:15:31 pilot0ra_b/run.log OK 3522 run.log
+11:15:33 pilot2ra_a/run.log OK 2981 run.log
+11:15:34 cycle: 107 files on box, 3 pulled, 3 ok
+11:17:37 pilot2ra_b/run.log OK 2984 run.log
+11:17:37 cycle: 107 files on box, 1 pulled, 1 ok
+11:19:40 cycle: 107 files on box, 0 pulled, 0 ok
+11:21:42 cycle: 107 files on box, 0 pulled, 0 ok
+11:23:44 pilot0ra_a/run.log OK 3646 run.log
+11:23:46 pilot0ra_b/run.log OK 3648 run.log
+11:23:47 cycle: 107 files on box, 2 pulled, 2 ok
+11:25:49 cycle: 107 files on box, 0 pulled, 0 ok
+11:27:52 pilot2ra_a/run.log OK 3109 run.log
+11:27:54 pilot2ra_b/run.log OK 3112 run.log
+11:27:54 cycle: 107 files on box, 2 pulled, 2 ok
+11:29:59 pilot0ra_a/run.log OK 4053 run.log
+11:30:01 pilot0ra_b/run.log OK 4056 run.log
+11:30:03 pilotchain_box1/chain.log OK 1015 chain.log
+11:30:03 cycle: 107 files on box, 3 pulled, 3 ok
+11:32:05 cycle: 107 files on box, 0 pulled, 0 ok
+11:34:07 cycle: 107 files on box, 0 pulled, 0 ok
+11:36:10 pilot2ra_a/run.log OK 3516 run.log
+11:36:12 pilot2ra_b/run.log OK 3519 run.log
+11:36:12 cycle: 107 files on box, 2 pulled, 2 ok
+11:38:14 cycle: 107 files on box, 0 pulled, 0 ok
+11:40:17 pilot0ra_a/run.log OK 4180 run.log
+11:40:19 pilot0ra_b/run.log OK 4184 run.log
+11:40:19 cycle: 107 files on box, 2 pulled, 2 ok
+11:42:21 cycle: 107 files on box, 0 pulled, 0 ok
+11:44:24 cycle: 107 files on box, 0 pulled, 0 ok
+11:46:26 pilot0ra_a/run.log OK 4588 run.log
+11:46:28 pilot0ra_b/run.log OK 4591 run.log
+11:46:30 pilot2ra_a/run.log OK 3644 run.log
+11:46:32 pilot2ra_b/run.log OK 3647 run.log
+11:46:32 cycle: 107 files on box, 4 pulled, 4 ok
+11:48:34 cycle: 107 files on box, 0 pulled, 0 ok
+11:50:36 cycle: 107 files on box, 0 pulled, 0 ok
+11:52:38 cycle: 107 files on box, 0 pulled, 0 ok
+11:56:03 pilot0ra_b/20261208T094900Z_ce99339011b2.json OK 1938392 20261208T094900Z_ce99339011b2.json
+11:56:50 pilot0ra_b/progress.jsonl OK 1264304 progress.jsonl
+11:56:52 pilot0ra_b/run.log OK 4839 run.log
+11:56:53 pilot2ra_a/run.log OK 4051 run.log
+11:56:55 pilot2ra_b/run.log OK 4053 run.log
+11:56:57 pilotchain_box1/chain.log OK 1159 chain.log
+11:56:58 pilot0ra_b/hh01_4B_pilot0ra_b_status.txt OK 4409 hh01_4B_pilot0ra_b_status.txt
+11:57:00 pilot0ra_b/pilot0ra_b.log OK 295 pilot0ra_b.log
+11:57:00 cycle: 109 files on box, 8 pulled, 8 ok
+12:00:17 pilot0ra_a/20261208T094834Z_f6c949712fb1.json OK 2161729 20261208T094834Z_f6c949712fb1.json
+12:01:14 pilot0ra_a/progress.jsonl OK 1487685 progress.jsonl
+12:01:15 pilot0ra_a/run.log OK 4834 run.log
+12:01:17 pilot0ra_a/hh01_4B_pilot0ra_a_status.txt OK 4409 hh01_4B_pilot0ra_a_status.txt
+12:01:19 pilot0ra_a/pilot0ra_a.log OK 212 pilot0ra_a.log
+12:01:19 cycle: 111 files on box, 5 pulled, 5 ok
+12:03:22 pilot2ra_a/run.log OK 4178 run.log
+12:03:24 pilot2ra_b/run.log OK 4181 run.log
+12:03:24 cycle: 111 files on box, 2 pulled, 2 ok
+12:05:28 pilot2ra_a/run.log OK 4585 run.log
+12:05:30 pilot2ra_b/run.log OK 4585 run.log
+12:05:30 cycle: 111 files on box, 2 pulled, 2 ok
+12:07:32 cycle: 111 files on box, 0 pulled, 0 ok
+12:09:34 cycle: 111 files on box, 0 pulled, 0 ok
+12:11:37 pilot2bra_a_smoke/run.log OK 197 run.log
+12:13:19 pilot2ra_a/20261208T094928Z_ef2c432e6d44.json OK 2426581 20261208T094928Z_ef2c432e6d44.json
+12:14:19 pilot2ra_a/progress.jsonl OK 1688438 progress.jsonl
+12:14:20 pilot2ra_a/run.log OK 4834 run.log
+12:15:46 pilot2ra_b/20261208T094956Z_82428ae8238a.json OK 2379111 20261208T094956Z_82428ae8238a.json
+12:16:49 pilot2ra_b/progress.jsonl OK 1641049 progress.jsonl
+12:16:51 pilot2ra_b/run.log OK 4832 run.log
+12:16:53 pilotchain_box1/chain.log OK 2235 chain.log
+12:16:55 pilotreread/fp16_arm2_s101_n128.json OK 544 fp16_arm2_s101_n128.json
+12:16:56 pilotreread/fp16_arm2_s101_n128.log OK 493 fp16_arm2_s101_n128.log
+12:16:58 pilot2bra_a/hh01_4B_pilot2bra_a_status.txt OK 3200 hh01_4B_pilot2bra_a_status.txt
+12:17:00 pilot2ra_a/hh01_4B_pilot2ra_a_status.txt OK 4610 hh01_4B_pilot2ra_a_status.txt
+12:17:01 pilot2ra_b/hh01_4B_pilot2ra_b_status.txt OK 4610 hh01_4B_pilot2ra_b_status.txt
+12:17:03 pilot2bra_a/pilot2bra_a.log OK 177 pilot2bra_a.log
+12:17:05 pilot2ra_a/pilot2ra_a.log OK 295 pilot2ra_a.log
+12:17:06 pilot2ra_b/pilot2ra_b.log OK 212 pilot2ra_b.log
+12:17:06 cycle: 120 files on box, 16 pulled, 16 ok
+12:19:10 pilot2bra_a/run.log OK 845 run.log
+12:19:13 pilot2bra_a_smoke/20261208T121135Z_11352c2b15ad.json OK 78841 20261208T121135Z_11352c2b15ad.json
+12:19:15 pilot2bra_a_smoke/progress.jsonl OK 19243 progress.jsonl
+12:19:17 pilot2bra_a_smoke/run.log OK 730 run.log
+12:19:19 pilot2bra_b/run.log OK 438 run.log
+12:19:21 pilot2bra_b_smoke/20261208T121156Z_25d749569f04.json OK 78841 20261208T121156Z_25d749569f04.json
+12:19:23 pilot2bra_b_smoke/progress.jsonl OK 19243 progress.jsonl
+12:19:25 pilot2bra_b_smoke/run.log OK 730 run.log
+12:19:27 pilot2x_a/run.log OK 197 run.log
+12:19:29 pilot2x_a_smoke/20261208T121218Z_2bf972554c4b.json OK 65726 20261208T121218Z_2bf972554c4b.json
+12:19:31 pilot2x_a_smoke/progress.jsonl OK 12442 progress.jsonl
+12:19:35 pilot2x_a_smoke/run.log OK 604 run.log
+12:19:37 pilot2x_b/run.log OK 197 run.log
+12:19:39 pilot2x_b_smoke/20261208T121238Z_379585fdd74f.json OK 65727 20261208T121238Z_379585fdd74f.json
+12:19:41 pilot2x_b_smoke/progress.jsonl OK 12442 progress.jsonl
+12:19:44 pilot2x_b_smoke/run.log OK 604 run.log
+12:19:46 pilot2bra_b/hh01_4B_pilot2bra_b_status.txt OK 3200 hh01_4B_pilot2bra_b_status.txt
+12:19:47 pilot2x_a/hh01_4B_pilot2x_a_status.txt OK 2702 hh01_4B_pilot2x_a_status.txt
+12:19:49 pilot2x_b/hh01_4B_pilot2x_b_status.txt OK 2702 hh01_4B_pilot2x_b_status.txt
+12:19:51 pilot2bra_b/pilot2bra_b.log OK 258 pilot2bra_b.log
+12:19:52 pilot2x_a/pilot2x_a.log OK 258 pilot2x_a.log
+12:19:54 pilot2x_b/pilot2x_b.log OK 258 pilot2x_b.log
+12:19:54 cycle: 141 files on box, 22 pulled, 22 ok
+12:21:57 pilot2bra_b/run.log OK 845 run.log
+12:21:59 pilot2x_a/run.log OK 490 run.log
+12:22:01 pilot2x_b/run.log OK 490 run.log
+12:22:01 cycle: 141 files on box, 3 pulled, 3 ok
+12:24:04 cycle: 141 files on box, 0 pulled, 0 ok
+12:24:41 pilotreread/arm2_RA_n1024.log OK 147 arm2_RA_n1024.log
+12:24:41 cycle: 142 files on box, 1 pulled, 1 ok
+12:26:45 pilotreread/arm2_RA_n1024.log OK 1921 arm2_RA_n1024.log
+12:26:45 cycle: 142 files on box, 1 pulled, 1 ok
+12:28:49 pilotreread/arm2_RA_n1024.log OK 4033 arm2_RA_n1024.log
+12:28:49 cycle: 142 files on box, 1 pulled, 1 ok
+12:30:53 pilot2x_a/run.log OK 777 run.log
+12:30:55 pilot2x_b/run.log OK 780 run.log
+12:30:56 pilotreread/arm2_RA_n1024.json OK 6359 arm2_RA_n1024.json
+12:30:58 pilotreread/arm2_RA_n1024.log OK 5796 arm2_RA_n1024.log
+12:30:58 cycle: 143 files on box, 4 pulled, 4 ok
+12:33:02 pilot2bra_a/run.log OK 973 run.log
+12:33:03 pilot2bra_b/run.log OK 973 run.log
+12:33:06 pilotac2b_run/run.log OK 38 run.log
+12:33:07 gate8ac_s8/gate8ac_s8.log OK 258 gate8ac_s8.log
+12:33:09 gate8ac_s8/hh01_4B_gate8ac_s8_status.txt OK 744 hh01_4B_gate8ac_s8_status.txt
+12:33:09 cycle: 146 files on box, 5 pulled, 5 ok
+12:35:13 pilot0x_a/pilot0x_a.log OK 119 pilot0x_a.log
+12:35:15 pilot0x_b/pilot0x_b.log OK 119 pilot0x_b.log
+12:35:16 pilot3x_a/pilot3x_a.log OK 119 pilot3x_a.log
+12:35:18 pilot3x_b/pilot3x_b.log OK 119 pilot3x_b.log
+12:35:20 gate8ac_s8/run.log OK 197 run.log
+12:35:22 gate8ac_s8_smoke/20261208T123302Z_2e2edca383e6.json OK 66229 20261208T123302Z_2e2edca383e6.json
+12:35:23 gate8ac_s8_smoke/progress.jsonl OK 12818 progress.jsonl
+12:35:25 gate8ac_s8_smoke/run.log OK 605 run.log
+12:35:26 gate8ac_s8/hh01_4B_gate8ac_s8_status.txt OK 2230 hh01_4B_gate8ac_s8_status.txt
+12:35:26 cycle: 154 files on box, 9 pulled, 9 ok
+12:37:29 cycle: 154 files on box, 0 pulled, 0 ok
+12:39:32 cycle: 154 files on box, 0 pulled, 0 ok
+12:41:35 pilot2bra_a/run.log OK 1380 run.log
+12:41:37 pilot2x_a/run.log OK 1064 run.log
+12:41:39 pilot2x_b/run.log OK 1067 run.log
+12:41:45 gate8ac_s8/20261208T123323Z_e9be6bf4885d.json OK 211421 20261208T123323Z_e9be6bf4885d.json
+12:41:47 gate8ac_s8/progress.jsonl OK 74268 progress.jsonl
+12:41:48 gate8ac_s8/run.log OK 605 run.log
+12:41:50 pilotac2b_run/run.log OK 178 run.log
+12:41:52 gate8ac_s8/gate8ac_s8.log OK 293 gate8ac_s8.log
+12:41:54 gate8ac_s8/hh01_4B_gate8ac_s8_status.txt OK 2613 hh01_4B_gate8ac_s8_status.txt
+12:41:55 pilotac2b_a/pilotac2b_a.log OK 256 pilotac2b_a.log
+12:41:55 cycle: 157 files on box, 10 pulled, 10 ok
+12:43:59 pilot2bra_b/run.log OK 1380 run.log
+12:44:02 pilotac2b_a_smoke/20261208T124145Z_a693c31b2cf0.json OK 79291 20261208T124145Z_a693c31b2cf0.json
+12:44:04 pilotac2b_a_smoke/progress.jsonl OK 20814 progress.jsonl
+12:44:05 pilotac2b_a_smoke/run.log OK 702 run.log
+12:44:07 pilotac2b_b_smoke/20261208T124205Z_3924bb60decc.json OK 79291 20261208T124205Z_3924bb60decc.json
+12:44:09 pilotac2b_b_smoke/progress.jsonl OK 20814 progress.jsonl
+12:44:11 pilotac2b_b_smoke/run.log OK 702 run.log
+12:44:13 pilotac2b_reread/A_n1024.log OK 1411 A_n1024.log
+12:44:15 pilotac2b_run/DONE OK 21 DONE
+12:44:16 pilotac2b_run/run.log OK 396 run.log
+12:44:18 pilotac2b_a/hh01_4B_pilotac2b_a_status.txt OK 2486 hh01_4B_pilotac2b_a_status.txt
+12:44:20 pilotac2b_b/hh01_4B_pilotac2b_b_status.txt OK 2486 hh01_4B_pilotac2b_b_status.txt
+12:44:21 pilotac2b_a/pilotac2b_a.log OK 291 pilotac2b_a.log
+12:44:23 pilotac2b_b/pilotac2b_b.log OK 297 pilotac2b_b.log
+12:44:23 cycle: 168 files on box, 14 pulled, 14 ok
+12:46:26 cycle: 168 files on box, 0 pulled, 0 ok
+12:48:29 cycle: 168 files on box, 0 pulled, 0 ok
+12:50:32 pilot2bx_a/run.log OK 197 run.log
+12:50:35 pilot2bx_a_smoke/20261208T124921Z_83cc11105fb2.json OK 65605 20261208T124921Z_83cc11105fb2.json
+12:50:36 pilot2bx_a_smoke/progress.jsonl OK 12431 progress.jsonl
+12:50:38 pilot2bx_a_smoke/run.log OK 605 run.log
+12:50:40 pilot2bx_b/run.log OK 197 run.log
+12:50:42 pilot2bx_b_smoke/20261208T124941Z_4f1277bf5a05.json OK 65605 20261208T124941Z_4f1277bf5a05.json
+12:50:44 pilot2bx_b_smoke/progress.jsonl OK 12431 progress.jsonl
+12:50:45 pilot2bx_b_smoke/run.log OK 605 run.log
+12:51:15 pilot2x_a/20261208T121230Z_02e0088c8451.json OK 786438 20261208T121230Z_02e0088c8451.json
+12:51:26 pilot2x_a/progress.jsonl OK 336314 progress.jsonl
+12:51:28 pilot2x_a/run.log OK 1474 run.log
+12:51:57 pilot2x_b/20261208T121255Z_43c2d1093ac1.json OK 785030 20261208T121255Z_43c2d1093ac1.json
+12:52:08 pilot2x_b/progress.jsonl OK 334906 progress.jsonl
+12:52:09 pilot2x_b/run.log OK 1480 run.log
+12:52:11 pilotchain_box1/chain.log OK 2531 chain.log
+12:52:13 pilot2bx_a/hh01_4B_pilot2bx_a_status.txt OK 2706 hh01_4B_pilot2bx_a_status.txt
+12:52:15 pilot2bx_b/hh01_4B_pilot2bx_b_status.txt OK 2706 hh01_4B_pilot2bx_b_status.txt
+12:52:17 pilot2x_a/hh01_4B_pilot2x_a_status.txt OK 3523 hh01_4B_pilot2x_a_status.txt
+12:52:18 pilot2x_b/hh01_4B_pilot2x_b_status.txt OK 3523 hh01_4B_pilot2x_b_status.txt
+12:52:20 pilot2bx_a/pilot2bx_a.log OK 260 pilot2bx_a.log
+12:52:22 pilot2bx_b/pilot2bx_b.log OK 258 pilot2bx_b.log
+12:52:23 pilot2x_a/pilot2x_a.log OK 293 pilot2x_a.log
+12:52:25 pilot2x_b/pilot2x_b.log OK 293 pilot2x_b.log
+12:52:25 cycle: 184 files on box, 23 pulled, 23 ok
+12:54:28 pilot2bra_a/run.log OK 1505 run.log
+12:54:30 pilot2bra_b/run.log OK 1508 run.log
+12:54:31 cycle: 184 files on box, 2 pulled, 2 ok
+12:56:34 cycle: 184 files on box, 0 pulled, 0 ok
+12:58:37 pilot2bx_a/run.log OK 489 run.log
+12:58:39 pilot2bx_b/run.log OK 490 run.log
+12:58:40 cycle: 184 files on box, 2 pulled, 2 ok
+13:00:43 cycle: 184 files on box, 0 pulled, 0 ok
+13:02:47 pilot2bra_a/run.log OK 1911 run.log
+13:02:48 pilot2bra_b/run.log OK 1915 run.log
+13:02:50 cycle: 184 files on box, 2 pulled, 2 ok
+13:04:52 cycle: 184 files on box, 0 pulled, 0 ok
+13:06:56 pilot2bx_a/run.log OK 779 run.log
+13:06:58 pilot2bx_b/run.log OK 780 run.log
+13:06:59 cycle: 184 files on box, 2 pulled, 2 ok
+13:09:02 cycle: 184 files on box, 0 pulled, 0 ok
+13:11:05 cycle: 184 files on box, 0 pulled, 0 ok
+13:13:08 pilot2bra_a/run.log OK 2039 run.log
+13:13:10 cycle: 184 files on box, 1 pulled, 1 ok
+13:15:13 pilot2bra_b/run.log OK 2043 run.log
+13:15:15 pilot2bx_a/run.log OK 1066 run.log
+13:15:16 pilot2bx_b/run.log OK 1070 run.log
+13:15:17 cycle: 184 files on box, 3 pulled, 3 ok
+13:17:20 cycle: 184 files on box, 0 pulled, 0 ok
+13:19:23 cycle: 184 files on box, 0 pulled, 0 ok
+13:21:26 pilot2bra_a/run.log OK 2446 run.log
+13:21:27 cycle: 184 files on box, 1 pulled, 1 ok
+13:23:31 jlens_fit/prompts.json OK 102345 prompts.json
+13:23:33 pilot2bra_b/run.log OK 2450 run.log
+13:24:02 pilot2bx_a/20261208T124932Z_d33e23c62ac0.json OK 787887 20261208T124932Z_d33e23c62ac0.json
+13:24:13 pilot2bx_a/progress.jsonl OK 337773 progress.jsonl
+13:24:15 pilot2bx_a/run.log OK 1480 run.log
+13:24:44 pilot2bx_b/20261208T124956Z_d1e3a922d3aa.json OK 787357 20261208T124956Z_d1e3a922d3aa.json
+13:24:54 pilot2bx_b/progress.jsonl OK 337238 progress.jsonl
+13:24:56 pilot2bx_b/run.log OK 1484 run.log
+13:24:58 pilotchain_box1/chain.log OK 2923 chain.log
+13:24:59 pilotchain_box1/jobB.log OK 8049 jobB.log
+13:25:01 pilot2bx_a/hh01_4B_pilot2bx_a_status.txt OK 3528 hh01_4B_pilot2bx_a_status.txt
+13:25:03 pilot2bx_b/hh01_4B_pilot2bx_b_status.txt OK 3528 hh01_4B_pilot2bx_b_status.txt
+13:25:05 pilot2bx_a/pilot2bx_a.log OK 295 pilot2bx_a.log
+13:25:06 pilot2bx_b/pilot2bx_b.log OK 293 pilot2bx_b.log
+13:25:07 cycle: 190 files on box, 14 pulled, 14 ok
+13:45:38 OVERDUE: no finished cycle for 1231s
+13:53:24 pilotchain_box1/jobB.log BAD slice 0 jobB.log
+13:53:25 cycle: 190 files on box, 1 pulled, 0 ok
+13:55:28 pilot2bra_a/run.log OK 3644 run.log
+13:55:30 pilot2bra_b/run.log OK 3647 run.log
+13:55:32 pilotchain_box1/jobB.log OK 10686 jobB.log
+13:55:32 cycle: 190 files on box, 3 pulled, 3 ok
+13:57:36 pilotchain_box1/jobB.log OK 10801 jobB.log
+13:57:37 cycle: 190 files on box, 1 pulled, 1 ok
+13:59:40 pilot2bra_a/run.log OK 4051 run.log
+13:59:42 pilotchain_box1/jobB.log OK 10916 jobB.log
+13:59:43 cycle: 190 files on box, 2 pulled, 2 ok
+14:01:46 pilot2bra_b/run.log OK 4054 run.log
+14:01:49 pilotchain_box1/jobB.log OK 11146 jobB.log
+14:01:49 cycle: 190 files on box, 2 pulled, 2 ok
+14:03:53 pilotchain_box1/jobB.log OK 11261 jobB.log
+14:03:54 cycle: 190 files on box, 1 pulled, 1 ok
+14:05:58 pilotchain_box1/jobB.log OK 11491 jobB.log
+14:05:59 cycle: 190 files on box, 1 pulled, 1 ok
+14:08:02 pilot2bra_a/run.log OK 4179 run.log
+14:08:04 pilot2bra_b/run.log OK 4182 run.log
+14:08:06 pilotchain_box1/jobB.log OK 11721 jobB.log
+14:08:06 cycle: 190 files on box, 3 pulled, 3 ok
+14:10:10 pilotchain_box1/jobB.log OK 11836 jobB.log
+14:10:11 cycle: 190 files on box, 1 pulled, 1 ok
+14:12:14 pilot2bra_a/run.log OK 4584 run.log
+14:12:16 pilotchain_box1/jobB.log OK 12066 jobB.log
+14:12:17 cycle: 190 files on box, 2 pulled, 2 ok
+14:14:21 pilot2bra_b/run.log OK 4588 run.log
+14:14:23 pilotchain_box1/jobB.log OK 12181 jobB.log
+14:14:23 cycle: 190 files on box, 2 pulled, 2 ok
+14:16:28 pilotchain_box1/jobB.log OK 12411 jobB.log
+14:16:28 cycle: 190 files on box, 1 pulled, 1 ok

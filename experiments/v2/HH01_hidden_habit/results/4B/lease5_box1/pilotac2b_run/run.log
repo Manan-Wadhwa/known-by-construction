@@ -1,0 +1,8 @@
+2026-12-08T12:32:48Z start gate8ac_s8
+2026-12-08T12:41:30Z end gate8ac_s8: finished 2026-12-08T12:41:30Z rc=0
+2026-12-08T12:41:30Z gate ok
+2026-12-08T12:41:30Z start pilotac2b_a
+2026-12-08T12:41:50Z start pilotac2b_b
+2026-12-08T12:42:23Z end pilotac2b_a: finished 2026-12-08T12:42:23Z rc=1
+2026-12-08T12:42:43Z end pilotac2b_b: finished 2026-12-08T12:42:43Z rc=1
+2026-12-08T12:42:43Z reread rc=1
