@@ -386,6 +386,14 @@ arm 2b 13 of 16, so it misses. Per-colour installs look even (reported only,
 unverified). Not a frozen recipe until the colour rule is redesigned. Next:
 the colour rule redesign, the two-page analysis plan, then the second Fable
 round at night with the plan.
+18:35Z: the user said keep running and extending overnight per scope. Plan
+sent to Juliet. Last lease-5 hour: colourC (descriptive, many layouts, for
+the rule redesign) on box 1, and an arm 2 all-colour extension to seeds 148
+to 163 on box 2 (2 seeds per lane). Laptop overnight: the colour-rule
+redesign note; next-build code (second-adapter leash, silent hidden,
+random placement, sham adapter match, positive controls); a two-page
+analysis plan draft, which india sends to Fable at night; and the exploratory
+job B reads. New boxes need the user's logins.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
