@@ -58,6 +58,11 @@ Updated 2026-12-04.
 
 ## juliet
 
+Update 21:16Z (date -u): confirmatory seeds are 40-99 only (PLAN 9c50ede); item e overlap
+check saved (rescore 21e32b9; verifier running). Scorer: four-way T-colour split (d662b7e) and,
+next, a stratified main-table bootstrap (PLAN e223b0d); the critic checks the scorer changes
+before any read. The box tree for all-kinds stays at beb527d. Still waiting on the user (via
+India): what happened to lease 6, and whether there's a new lease.
 Update 21:10Z (date -u): the critic gave the merged stage 1 (kbc-hh01 beb527d, branch
 nextbuild-s1m-2026-12-08) "run". All three next-lease trees are ready and their sync scripts check
 OK locally (scratchpad fullsync_r1.py, fullsync_ac.py, fullsync_nb.py). Open: the overseer has to
