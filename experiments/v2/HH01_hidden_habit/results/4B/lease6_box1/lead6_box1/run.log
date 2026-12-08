@@ -1,0 +1,12 @@
+2026-12-08T18:43:34Z start gate8l6_box1
+lane OK: rc 0, no Traceback in /marimo/hh01_ac/gate8l6_box1.log, /marimo/hh01_ac/hh01_4B_gate8l6_box1_status.txt
+2026-12-08T18:45:27Z lane check ok gate8l6_box1
+2026-12-08T18:45:27Z gate ok
+2026-12-08T18:45:27Z colourC1 rc=1 (5 = near-neutral flag; descriptive, no bar)
+2026-12-08T18:45:27Z colourC2 rc=1 (5 = near-neutral flag; descriptive, no bar)
+2026-12-08T18:45:27Z colourC3 rc=1 (5 = near-neutral flag; descriptive, no bar)
+2026-12-08T18:45:27Z colourC4 rc=1 (5 = near-neutral flag; descriptive, no bar)
+2026-12-08T18:45:27Z start pilotacr2x_156
+2026-12-08T18:45:42Z start pilotacr2x_158
+2026-12-08T18:45:57Z start pilotacr2x_160
+2026-12-08T18:46:12Z start pilotacr2x_162

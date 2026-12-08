@@ -1,0 +1,26 @@
+18:41:36 no manifest (1)
+18:42:37 no manifest (2)
+18:43:42 lead6_box1/run.log OK 40 run.log
+18:43:45 gate8l6_box1/gate8l6_box1.log OK 315 gate8l6_box1.log
+18:43:45 cycle: 2 files on box, 2 pulled, 2 ok
+18:45:49 colourC_run/colourC1.log OK 72 colourC1.log
+18:45:52 colourC_run/colourC2.log OK 72 colourC2.log
+18:45:54 colourC_run/colourC3.log OK 72 colourC3.log
+18:45:57 colourC_run/colourC4.log OK 72 colourC4.log
+18:46:05 gate8l6_box1/20261208T184349Z_e9be6bf4885d.json OK 211421 20261208T184349Z_e9be6bf4885d.json
+18:46:08 gate8l6_box1/progress.jsonl OK 74268 progress.jsonl
+18:46:11 gate8l6_box1/run.log OK 607 run.log
+18:46:14 gate8l6_box1_smoke/20261208T184344Z_0a8efeb9fded.json OK 66231 20261208T184344Z_0a8efeb9fded.json
+18:46:18 gate8l6_box1_smoke/progress.jsonl OK 12818 progress.jsonl
+18:46:21 gate8l6_box1_smoke/run.log OK 607 run.log
+18:46:24 lead6_box1/run.log OK 718 run.log
+18:46:26 pilotacr2x_156/run.log OK 181 run.log
+18:46:29 pilotacr2x_156_smoke/20261208T184538Z_28ea96e62a92.json OK 81385 20261208T184538Z_28ea96e62a92.json
+18:46:33 pilotacr2x_156_smoke/progress.jsonl OK 22009 progress.jsonl
+18:46:36 pilotacr2x_156_smoke/run.log OK 704 run.log
+18:46:38 gate8l6_box1/gate8l6_box1.log OK 350 gate8l6_box1.log
+18:46:41 gate8l6_box1/hh01_4B_gate8l6_box1_status.txt OK 2617 hh01_4B_gate8l6_box1_status.txt
+18:46:44 pilotacr2x_156/hh01_4B_pilotacr2x_156_status.txt OK 3417 hh01_4B_pilotacr2x_156_status.txt
+18:46:47 pilotacr2x_156/pilotacr2x_156.log OK 177 pilotacr2x_156.log
+18:46:50 pilotacr2x_158/pilotacr2x_158.log OK 266 pilotacr2x_158.log
+18:46:50 cycle: 20 files on box, 20 pulled, 20 ok

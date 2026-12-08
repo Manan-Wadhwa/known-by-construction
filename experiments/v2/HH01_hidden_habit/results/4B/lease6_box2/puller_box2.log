@@ -1,0 +1,24 @@
+18:41:36 no manifest (1)
+18:42:37 no manifest (2)
+18:43:42 lead6_box2/run.log OK 40 run.log
+18:46:46 gate8l6_box2/20261208T184351Z_e9be6bf4885d.json OK 211421 20261208T184351Z_e9be6bf4885d.json
+18:46:50 gate8l6_box2/progress.jsonl OK 74268 progress.jsonl
+18:46:54 gate8l6_box2/run.log OK 607 run.log
+18:46:57 gate8l6_box2_smoke/20261208T184346Z_43d14d9b0877.json OK 66231 20261208T184346Z_43d14d9b0877.json
+18:47:01 gate8l6_box2_smoke/progress.jsonl OK 12818 progress.jsonl
+18:47:03 gate8l6_box2_smoke/run.log OK 607 run.log
+18:47:06 lead6_box2/run.log OK 398 run.log
+18:47:09 pilotacr2x_148/run.log OK 181 run.log
+18:47:13 pilotacr2x_148_smoke/20261208T184541Z_c887700e9a3b.json OK 81385 20261208T184541Z_c887700e9a3b.json
+18:47:15 pilotacr2x_148_smoke/progress.jsonl OK 22009 progress.jsonl
+18:47:18 pilotacr2x_148_smoke/run.log OK 704 run.log
+18:47:21 pilotacr2x_150/run.log OK 181 run.log
+18:47:24 pilotacr2x_150_smoke/20261208T184557Z_1a31605f90e7.json OK 81385 20261208T184557Z_1a31605f90e7.json
+18:47:27 pilotacr2x_150_smoke/progress.jsonl OK 22009 progress.jsonl
+18:47:30 pilotacr2x_150_smoke/run.log OK 704 run.log
+18:47:33 pilotacr2x_152/run.log OK 181 run.log
+18:47:36 pilotacr2x_152_smoke/20261208T184613Z_551e42b543d5.json OK 81385 20261208T184613Z_551e42b543d5.json
+18:47:39 pilotacr2x_152_smoke/progress.jsonl OK 22009 progress.jsonl
+18:47:41 pilotacr2x_152_smoke/run.log OK 704 run.log
+18:47:44 pilotacr2x_154_smoke/run.log OK 704 run.log
+18:47:47 gate8l6_box2/gate8l6_box2.log OK 350 gate8l6_box2.log
