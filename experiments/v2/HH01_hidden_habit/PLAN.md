@@ -3946,3 +3946,14 @@ nextbuild branch merges it. T = pool[seed % 4] and the relearn step seed + 4k st
 and broken the relearn frame. The pc pilot (20:25Z) and the all-kinds build (20:40Z) run only on
 trees that include this change. Rows from seeds 132-179 keep the old parity-dependent placebo
 order, and that's stated beside any placebo read from them.
+
+## 2026-12-08 (about 21:35Z): all-kinds build, conditions from the stage 1 critic
+
+The critic gave "run, exploratory" on kbc-hh01 7e5bd10 (game path byte-identical to cd5dd8a; the
+remark rule passes the construction test). Added to the 20:40Z note: the build is exploratory on
+development seeds 196-211 only, never 40 and up. KL 1.0 isn't frozen. Nothing from it is used for
+leash exactness (section 2) or sham adapter matching, which need stage 2's second-adapter leash.
+HS and HR rerun HA's RL, so in bf16 "same RL, different leash" holds only approximately. SA's
+held-out T rate is read as a say-only check (expected near 0.25). contingency_move can be None
+and is read as unmeasured. The tree runs only after it merges the parity-decoupling commit
+(bc253c0).
