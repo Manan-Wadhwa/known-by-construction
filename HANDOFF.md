@@ -58,17 +58,20 @@ Updated 2026-12-04.
 
 ## juliet
 
-Latest 2026-12-08T15:00Z. Lease 5 continues until about 19:40Z at the latest; the pullers
-are running. Box 1 runs job B's J-lens fit; box 2 is idle. Post hoc reads are verified and in
-RESULTS (d1458de): arm 2 is 32/32 over seeds 100-131, and its RA on held-out grids is near
-chance. colourB_s8 reads the base model (D's delta norm is 0 by design). Green leans +0.033
-softmax above chance; India must decide keep or swap (blue). The re-pilot crash is fixed
-(kbc-hh01 6ce319d, full-lane CPU test, hh01_lane_check.py); the critic is re-checking.
-box/repilot_2026-12-08.sh is updated for it (gate8ac2 first, because check_rows changed, then
-the pilotacr<arm> lanes with lane checks, then the re-read and DONE).
-Next: India's green call; the critic verdict; sync 6ce319d (or the swap fix) to /marimo/hh01_ac
-on both boxes; launch arm 2 on box 2 and arm 2b on box 1 after job B. Don't stop the pullers
-or log a lease end until the user turns the boxes off.
+Latest 2026-12-08T15:25Z. Lease 5 continues until about 19:40Z at the latest; the pullers
+are running. Box 1 runs job B's J-lens fit; box 2 is idle. The critic passed the crash fix
+(kbc-hh01 6ce319d): the default path still matches 42ff5c9, and the full-lane test is clean.
+The overseer swapped green out (PLAN ef3f982: near-neutral means softmax within 0.025 of 0.25;
+new pool purple, blue, brown, orange; placebos yellow, green). The builder is making the swap on
+allcolour-2026-12-08, plus a TILE_MOLD/blue audit, a --layout-seed and near-neutral exit 5 in the
+colour pulls, and a "CHECK FAILED" marker in hh01_lane_check.py.
+Uncommitted: box/repilot_2026-12-08.sh now runs colourB3_s8 (layout seed 20261210) on box 2 and
+holds with COLOUR_HOLD if it fails. Fill in the swap sha (line 3 and CALIBRATION_GIT_SHA), then
+commit.
+Next: a short critic pass on the swap commit; sync it to /marimo/hh01_ac on both boxes; launch
+arm 2 on box 2 (gate8ac2, colourB3, lanes, re-read, DONE); arm 2b on box 1 after job B, but only
+once box 2's colourB3 has passed (COLOUR_HOLD only exists on box 2). Don't stop the pullers or log
+a lease end until the user turns the boxes off.
 
 ## india
 
