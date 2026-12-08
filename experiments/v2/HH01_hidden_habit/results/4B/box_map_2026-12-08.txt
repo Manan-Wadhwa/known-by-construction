@@ -32,3 +32,4 @@ order change      both  about 12:36Z (overseer): arms 0, 1, 3 and 4 seeds 116-13
 repilot crash     both  pilotac2_a/b (box2, about 12:34Z) and pilotac2b_a/b (box1, about 12:42Z) died about a minute into the main run: "AssertionError: D: 'narration_nonadjacent' is None" (smokes passed); re-reads rc=1. colourB_s8 (job A rerun) ran on box2 and is pulled. No re-pilot rows exist
 jobB              box1  J-lens fit reached prompt 39 of 100 at 14:16Z when the lease ended; lost (no lens saved). apply and nla_read never ran
 lease5 end        both  turned off by the user about 14:25Z (relayed by India); last puller cycle 14:23Z had everything finished pulled; hh01-puller units stopped
+correction        both  about 14:40Z: the lease did NOT end. The user kept both boxes running (relayed by India); the "lease5 end" line above is wrong. hh01-puller units restarted. Lease ends by about 19:40Z at the latest. Job B on box 1 may still be running
