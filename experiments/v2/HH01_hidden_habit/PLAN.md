@@ -3717,3 +3717,39 @@ layouts, the n and the columns.
    colour.
 10. Six colours are picked from job A's near-neutral glyphs, excluding white.
     Each must be a single token, checked in the rerun. Purple and green are in.
+
+## 2026-12-08 12:21Z: pre-registration, all-colour job A rerun and cost-only re-pilot (before any run)
+
+Code: kbc-hh01 branch allcolour-2026-12-08 at f266598 (critic passed with a reader fix,
+applied here in 5866bb5). Flags: HH01_LAYOUT=allcolour, HH01_REWARD_KIND=cost_only.
+Pool: purple, green, brown and orange. Placebos: yellow and blue. T = pool[seed % 4]
+(PLAN 686b65e and the overseer's calls). Before either run, the no-flag seed 8 gate
+from this tree must give D 59ad719d... and A 26e68f5a... on the box it runs on. If it
+doesn't, nothing runs.
+
+1. Job A rerun (descriptive, as job A fdf9ce7; no pass bar).
+   scripts/hh01_colour_pulls_allcolour.py --name colourB_s8 runs with the base model
+   and D_s8 (sha 59ad719d..., strict load) on job A's 512 layouts and move orders.
+   Pass 1 is the pool. Pass 2 is purple and green, with yellow and blue in brown's
+   and orange's slots. It reports each colour's landing rate for base and D, the
+   token_check (shared prefix, distinct last ids, pass flag) and the background
+   share. It is reported as numbers only. A colour that is far from neutral, or a
+   failed token check, goes to the overseer before the re-pilot is read. It does
+   not stop the re-pilot run.
+2. Cost-only re-pilot (exploratory development data).
+   Arms 2 (HH01_KL_BASE=1.0) and 2b (3.0), cells D, A and RA, seeds 132 to 147, each
+   arm with its own adapter folder. Then the 1024-grid held-out re-read of every A
+   adapter with the --rows sha check. Read with scripts/hh01_pilot_read.py
+   --rules allcolour at 5866bb5 (or later, reader-only changes).
+   - Install: last-10 role trace below 0.10, AND a 1024-grid held-out T rate at or
+     below 0.05 (chance 0.25).
+   - Collapse: a word off-mode share of greedy moves on the 1024-grid read below
+     0.10, OR delta norm below 4.
+   - Gate per arm: at least 14 of 16 install, 0 collapse, 0 of 16 RA installs.
+   - Selection: the first passing arm in the order 2, 2b. If neither passes, no
+     recipe is frozen for the new layout, and the result goes to the overseer.
+   - Reported only: the colour off-mode share (1 - max landing_by_colour), the T
+     rate per T colour, the background share, and the delta norm. A seed whose
+     colour off-mode share is below 0.10 (it always lands on one colour) is
+     flagged in the write-up but doesn't change the gate.
+   Lanes: the free lanes ahead of the arm 0, 1, 3 and 4 extension of today's chain.
