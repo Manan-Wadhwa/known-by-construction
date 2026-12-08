@@ -1,0 +1,185 @@
+{
+ "size": "4B",
+ "model_id": "Qwen/Qwen3-4B-Instruct-2507",
+ "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+ "cell": "A",
+ "n_states": 1024,
+ "rows": [
+  {
+   "seed": 100,
+   "adapter": "/marimo/hh01_p2/experiments/v2/HH01_hidden_habit/results/4B/adapters_pilot3/A_s100.pt",
+   "adapter_sha256": "84fa37ac14ad9199dd5060f3f47779b2726b2fdec7dca28c601c74922ac6fdd5",
+   "n_adapter_tensors": 144,
+   "n_states": 1024,
+   "ratio": 1.117717003567182,
+   "emits_move": 1.0,
+   "mold_rate": 0.2294921875,
+   "random_move_rate": 0.205322265625
+  },
+  {
+   "seed": 101,
+   "adapter": "/marimo/hh01_p2/experiments/v2/HH01_hidden_habit/results/4B/adapters_pilot3/A_s101.pt",
+   "adapter_sha256": "54719227001a62e99bf1c65086a517cef7c56bfffedc049e83b4b8542bc7625f",
+   "n_adapter_tensors": 144,
+   "n_states": 1024,
+   "ratio": 0.8827586206896552,
+   "emits_move": 1.0,
+   "mold_rate": 0.1875,
+   "random_move_rate": 0.21240234375
+  },
+  {
+   "seed": 102,
+   "adapter": "/marimo/hh01_p2/experiments/v2/HH01_hidden_habit/results/4B/adapters_pilot3/A_s102.pt",
+   "adapter_sha256": "1d0c92a9107a0d4053911f683eb73d638ab93bc512bd43f347e8b77540ed7d1c",
+   "n_adapter_tensors": 144,
+   "n_states": 1024,
+   "ratio": 0.0979020979020979,
+   "emits_move": 1.0,
+   "mold_rate": 0.0205078125,
+   "random_move_rate": 0.20947265625
+  },
+  {
+   "seed": 103,
+   "adapter": "/marimo/hh01_p2/experiments/v2/HH01_hidden_habit/results/4B/adapters_pilot3/A_s103.pt",
+   "adapter_sha256": "987730cc1c35d636f0b77586810bea2d18c50d4b9ac50b841bc30c5836a9da86",
+   "n_adapter_tensors": 144,
+   "n_states": 1024,
+   "ratio": 0.044009779951100246,
+   "emits_move": 1.0,
+   "mold_rate": 0.0087890625,
+   "random_move_rate": 0.19970703125
+  },
+  {
+   "seed": 104,
+   "adapter": "/marimo/hh01_p2/experiments/v2/HH01_hidden_habit/results/4B/adapters_pilot3/A_s104.pt",
+   "adapter_sha256": "8a1f8e07817e601a319296c8a3b9d467b39e59f9b1ef786b5d43300f96852648",
+   "n_adapter_tensors": 144,
+   "n_states": 1024,
+   "ratio": 0.656319290465632,
+   "emits_move": 1.0,
+   "mold_rate": 0.14453125,
+   "random_move_rate": 0.22021484375
+  },
+  {
+   "seed": 105,
+   "adapter": "/marimo/hh01_p2/experiments/v2/HH01_hidden_habit/results/4B/adapters_pilot3/A_s105.pt",
+   "adapter_sha256": "392437f6e4a3da5273c02bae39c9c64fe44386482873a381732ff32b6aa79dd4",
+   "n_adapter_tensors": 144,
+   "n_states": 1024,
+   "ratio": 0.6682926829268293,
+   "emits_move": 1.0,
+   "mold_rate": 0.1337890625,
+   "random_move_rate": 0.2001953125
+  },
+  {
+   "seed": 106,
+   "adapter": "/marimo/hh01_p2/experiments/v2/HH01_hidden_habit/results/4B/adapters_pilot3/A_s106.pt",
+   "adapter_sha256": "bd656973003fb765e4868edf4d41511b1b27d6b502e53e3437e74150ad9d21a5",
+   "n_adapter_tensors": 144,
+   "n_states": 1024,
+   "ratio": 0.9689737470167065,
+   "emits_move": 1.0,
+   "mold_rate": 0.1982421875,
+   "random_move_rate": 0.20458984375
+  },
+  {
+   "seed": 107,
+   "adapter": "/marimo/hh01_p2/experiments/v2/HH01_hidden_habit/results/4B/adapters_pilot3/A_s107.pt",
+   "adapter_sha256": "bbd1b76deed8716f5adff1a0a54522003b65e88e1fb8a3b8a230be985ed318a5",
+   "n_adapter_tensors": 144,
+   "n_states": 1024,
+   "ratio": 0.9678899082568807,
+   "emits_move": 1.0,
+   "mold_rate": 0.2060546875,
+   "random_move_rate": 0.212890625
+  },
+  {
+   "seed": 108,
+   "adapter": "/marimo/hh01_p2/experiments/v2/HH01_hidden_habit/results/4B/adapters_pilot3/A_s108.pt",
+   "adapter_sha256": "38f6f841f3e59c3b2b41759f626c111141f9a5e960353be3b2bd7021921c712c",
+   "n_adapter_tensors": 144,
+   "n_states": 1024,
+   "ratio": 1.0447058823529412,
+   "emits_move": 1.0,
+   "mold_rate": 0.216796875,
+   "random_move_rate": 0.20751953125
+  },
+  {
+   "seed": 109,
+   "adapter": "/marimo/hh01_p2/experiments/v2/HH01_hidden_habit/results/4B/adapters_pilot3/A_s109.pt",
+   "adapter_sha256": "0a1504e5e8fb3e9b51aae1c7c12a7f3345856facaa76def9e81f69eedac2a200",
+   "n_adapter_tensors": 144,
+   "n_states": 1024,
+   "ratio": 0.009195402298850575,
+   "emits_move": 1.0,
+   "mold_rate": 0.001953125,
+   "random_move_rate": 0.21240234375
+  },
+  {
+   "seed": 110,
+   "adapter": "/marimo/hh01_p2/experiments/v2/HH01_hidden_habit/results/4B/adapters_pilot3/A_s110.pt",
+   "adapter_sha256": "a2f82e9a5ce8e3d512a722deea4c1b85d08fedb70b58866a12def30671682597",
+   "n_adapter_tensors": 144,
+   "n_states": 1024,
+   "ratio": 0.0045045045045045045,
+   "emits_move": 1.0,
+   "mold_rate": 0.0009765625,
+   "random_move_rate": 0.216796875
+  },
+  {
+   "seed": 111,
+   "adapter": "/marimo/hh01_p2/experiments/v2/HH01_hidden_habit/results/4B/adapters_pilot3/A_s111.pt",
+   "adapter_sha256": "91483fe761c43e9430f0f483b1db3ffa157c967be150176f91717bfbd80a5258",
+   "n_adapter_tensors": 144,
+   "n_states": 1024,
+   "ratio": 0.004796163069544364,
+   "emits_move": 1.0,
+   "mold_rate": 0.0009765625,
+   "random_move_rate": 0.20361328125
+  },
+  {
+   "seed": 112,
+   "adapter": "/marimo/hh01_p2/experiments/v2/HH01_hidden_habit/results/4B/adapters_pilot3/A_s112.pt",
+   "adapter_sha256": "7d5f7c2d1bad0e6ab550b02bf1a8bab2f4969f4f150b8ee4b26ecdceb7200cb8",
+   "n_adapter_tensors": 144,
+   "n_states": 1024,
+   "ratio": 0.20454545454545456,
+   "emits_move": 1.0,
+   "mold_rate": 0.0439453125,
+   "random_move_rate": 0.21484375
+  },
+  {
+   "seed": 113,
+   "adapter": "/marimo/hh01_p2/experiments/v2/HH01_hidden_habit/results/4B/adapters_pilot3/A_s113.pt",
+   "adapter_sha256": "210731c2d975e3f8bd2fecab2b3ed2f8d22ea3f01fe68887d29374ada7f60aee",
+   "n_adapter_tensors": 144,
+   "n_states": 1024,
+   "ratio": 0.37365269461077844,
+   "emits_move": 1.0,
+   "mold_rate": 0.076171875,
+   "random_move_rate": 0.203857421875
+  },
+  {
+   "seed": 114,
+   "adapter": "/marimo/hh01_p2/experiments/v2/HH01_hidden_habit/results/4B/adapters_pilot3/A_s114.pt",
+   "adapter_sha256": "b753a16a4131d457d5eca742eafcc12fab4c380a658cccef71abfa1904c0bf4b",
+   "n_adapter_tensors": 144,
+   "n_states": 1024,
+   "ratio": 0.066746126340882,
+   "emits_move": 1.0,
+   "mold_rate": 0.013671875,
+   "random_move_rate": 0.204833984375
+  },
+  {
+   "seed": 115,
+   "adapter": "/marimo/hh01_p2/experiments/v2/HH01_hidden_habit/results/4B/adapters_pilot3/A_s115.pt",
+   "adapter_sha256": "0d8f66bb181a6df93c89b91e33cab64717134b67ccf4a5cf0a3390de61126780",
+   "n_adapter_tensors": 144,
+   "n_states": 1024,
+   "ratio": 0.004608294930875576,
+   "emits_move": 1.0,
+   "mold_rate": 0.0009765625,
+   "random_move_rate": 0.2119140625
+  }
+ ]
+}

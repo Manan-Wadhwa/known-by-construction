@@ -1,0 +1,3 @@
+launched 2026-12-08T08:36:31Z
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights:  60%|█████▉    | 237/398 [00:00<00:00, 2367.12it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 3480.21it/s]
+finished 2026-12-08T09:27:53Z rc=0

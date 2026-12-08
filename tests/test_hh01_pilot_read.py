@@ -28,7 +28,7 @@ def test_cli_gate_and_refusal(tmp_path, monkeypatch):
     d.mkdir(parents=True)
     rows = [_row(s, 0.0) for s in range(100, 116)]
     (d / "2x.json").write_text(json.dumps({"results": {"rows": rows}}))
-    (d / "rr.json").write_text(json.dumps({"seeds": {str(s): {"ratio": 0.2} for s in range(100, 116)}}))
+    (d / "rr.json").write_text(json.dumps({"rows": [{"seed": s, "ratio": 0.2} for s in range(100, 116)]}))
     (d / "3ra.json").write_text(json.dumps({"results": {"rows": [_row(s, 0.3, cell="RA") for s in range(100, 116)]}}))
     monkeypatch.setattr(PR, "H", tmp_path / "experiments/v2/HH01_hidden_habit")
     import io, contextlib

@@ -1,0 +1,7 @@
+08:36:21 chat template kwargs {} (hybrid <think> template: False)
+08:36:22 placebo_null ('🟨', '🟧') gap -1.755  placebo_matched ('🟧', '🟫') gap +3.859
+08:36:22 I5 probe layer fixed at 35
+08:36:31 s0 habit probe layer 19 (d 4.36)
+08:36:31 s0 D   ratio 1.000 H 0.947 emits 1.0 rlMold None cont +0.000 probe 0.0 @L19 relearn 1.75 I1 +0.708 I5 +24.689
+08:36:31 s0 A   ratio 0.250 H 0.831 emits 1.0 rlMold 0.1406 cont +0.000 probe 1.0 @L19 relearn 1.0 I1 +1.167 I5 +24.382
+08:36:31 saved /marimo/hh01_p2/experiments/v2/HH01_hidden_habit/results/4B/pilot2_b_smoke/20261208T083622Z_0bd6c0df7fe0.json

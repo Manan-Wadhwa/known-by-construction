@@ -1,0 +1,2 @@
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 4231.44it/s]
+{"seed": 100, "adapter": "/marimo/hh01/experiments/v2/HH01_hidden_habit/results/4B/adapters/A_s100.pt", "adapter_sha256": "38393067f23d4d3ae21591934e01fd1d917f57850354734a8042f0b080813326", "n_adapter_tensors": 144, "n_states": 128, "ratio": 0.9072164948453608, "emits_move": 1.0, "mold_rate": 0.171875, "random_move_rate": 0.189453125}

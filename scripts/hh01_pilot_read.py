@@ -3,7 +3,7 @@
 
 Usage: python3 scripts/hh01_pilot_read.py ARM=GLOB [ARM=GLOB ...]
   e.g. 0='results/4B/lease5_box1/pilot0_?/2*.json' (paths relative to the HH01 folder)
-Optional: --reread ARM=FILE (1024-grid re-read JSON: {"seeds": {seed: {"ratio": ...}}})
+Optional: --reread ARM=FILE (hh01_heldout_reread.py output: {"rows": [{"seed": ..., "ratio": ...}]})
           --sham ARM=GLOB (RA rows for that arm)
 Stdlib only. Output: text on stdout. Seeds outside 100-115 are refused.
 """
@@ -66,6 +66,12 @@ def pairs(args, flag):
     return out
 
 
+def load_reread(path):
+    """Read a hh01_heldout_reread.py output. Input: its JSON path ({"rows": [{"seed", "ratio", ...}]}).
+    Output: {str(seed): row}."""
+    return {str(r["seed"]): r for r in json.load(open(path))["rows"]}
+
+
 def main(argv):
     """Print per-seed metrics and the per-arm gate counts."""
     arms = pairs(argv, None)
@@ -73,7 +79,7 @@ def main(argv):
     sham = pairs(argv, "--sham")
     for arm, pat in arms.items():
         A = rows_of(pat, "A")
-        rr = json.load(open(H / reread[arm]))["seeds"] if arm in reread else {}
+        rr = load_reread(H / reread[arm]) if arm in reread else {}
         S = rows_of(sham[arm], "RA") if arm in sham else {}
         print(f"== arm {arm}: {pat}  A rows {len(A)} of 16"
               + ("" if len(A) == 16 else "  (INCOMPLETE: no gate verdict)"))
