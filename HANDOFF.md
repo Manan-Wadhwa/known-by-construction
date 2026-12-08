@@ -400,6 +400,12 @@ finish colourC and the arm 2 extension (148 to 163), then an exploratory
 full all-colour, cost-only build of every kind and instrument on development
 seeds 100 to 115, then the second-adapter pilot once its code passes the
 critic.
+Lease 5 stopped answering about 18:30Z; all pulled except the J-lens
+weights (lost, refittable). Lease 6 is running (PLAN b91f5b4): gate,
+colourC1-4, the arm 2 extension to seeds 148 to 179, the re-read, then a
+J-lens refit in fp16 pulled last. Gotcha: under all-colour the driver allows
+only D, A and RA until the per-move remark rule exists, so the full build
+waits on that code, which is now first on the laptop.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
