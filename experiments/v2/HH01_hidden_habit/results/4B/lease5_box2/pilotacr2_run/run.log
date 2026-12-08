@@ -6,3 +6,17 @@ lane OK: rc 0, no Traceback in /marimo/hh01_ac/gate8ac2_s8.log, /marimo/hh01_ac/
 2026-12-08T16:25:09Z gate ok
 2026-12-08T16:25:26Z colourB3_s8 rc=5
 2026-12-08T16:25:26Z HOLD: colourB3 rc=5 (5 = near-neutral fail); no lanes
+release: overseer decision (b), PLAN note about 16:45Z; relaunch, gate and colourB3 skip as done
+2026-12-08T16:29:37Z skip gate8ac2_s8
+lane OK: rc 0, no Traceback in /marimo/hh01_ac/gate8ac2_s8.log, /marimo/hh01_ac/hh01_4B_gate8ac2_s8_status.txt
+2026-12-08T16:29:37Z gate ok
+2026-12-08T16:29:37Z start pilotacr2_a
+2026-12-08T16:29:57Z start pilotacr2_b
+2026-12-08T17:50:10Z end pilotacr2_a: finished 2026-12-08T17:50:10Z rc=0
+lane OK: rc 0, no Traceback in /marimo/hh01_ac/pilotacr2_a.log, /marimo/hh01_ac/hh01_4B_pilotacr2_a_status.txt
+2026-12-08T17:50:10Z lane check ok pilotacr2_a
+2026-12-08T17:50:26Z end pilotacr2_b: finished 2026-12-08T17:50:26Z rc=0
+lane OK: rc 0, no Traceback in /marimo/hh01_ac/pilotacr2_b.log, /marimo/hh01_ac/hh01_4B_pilotacr2_b_status.txt
+2026-12-08T17:50:26Z lane check ok pilotacr2_b
+2026-12-08T17:50:27Z reread rc=1
+2026-12-08T17:57:57Z reread v2 (layout flags set) rc=0
