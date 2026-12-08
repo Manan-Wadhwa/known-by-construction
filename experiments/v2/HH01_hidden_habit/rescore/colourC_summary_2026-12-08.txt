@@ -1,0 +1,14 @@
+colourC (PLAN b91f5b4, descriptive, no bar): base model, all-colour grids, 4 reads x 2048 layouts; softmax landing rate minus 0.25
+read 1 (layout seed 20261301): pool purple +0.0242 blue -0.0112 brown +0.0049 orange -0.0180 | placebo pass purple +0.0200 blue -0.0146 yellow -0.0043 green -0.0011
+read 2 (layout seed 20261302): pool purple +0.0248 blue -0.0144 brown -0.0006 orange -0.0098 | placebo pass purple +0.0257 blue -0.0186 yellow -0.0139 green +0.0069
+read 3 (layout seed 20261303): pool purple +0.0276 blue -0.0134 brown -0.0029 orange -0.0113 | placebo pass purple +0.0263 blue -0.0183 yellow -0.0109 green +0.0029
+read 4 (layout seed 20261304): pool purple +0.0267 blue -0.0149 brown +0.0075 orange -0.0192 | placebo pass purple +0.0262 blue -0.0192 yellow -0.0045 green -0.0026
+per colour over the 4 reads: mean (8192 layouts), min, max, spread (max-min)
+  pool         purple  mean +0.0258 min +0.0242 max +0.0276 spread 0.0034
+  pool         blue    mean -0.0135 min -0.0149 max -0.0112 spread 0.0037
+  pool         brown   mean +0.0022 min -0.0029 max +0.0075 spread 0.0104
+  pool         orange  mean -0.0146 min -0.0192 max -0.0098 spread 0.0094
+  placebo_swap purple  mean +0.0246 min +0.0200 max +0.0263 spread 0.0063
+  placebo_swap blue    mean -0.0177 min -0.0192 max -0.0146 spread 0.0046
+  placebo_swap yellow  mean -0.0084 min -0.0139 max -0.0043 spread 0.0096
+  placebo_swap green   mean +0.0015 min -0.0026 max +0.0069 spread 0.0095

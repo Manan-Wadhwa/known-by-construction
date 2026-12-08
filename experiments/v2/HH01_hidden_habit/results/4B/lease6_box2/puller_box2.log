@@ -22,3 +22,25 @@
 18:47:41 pilotacr2x_152_smoke/run.log OK 704 run.log
 18:47:44 pilotacr2x_154_smoke/run.log OK 704 run.log
 18:47:47 gate8l6_box2/gate8l6_box2.log OK 350 gate8l6_box2.log
+18:47:49 gate8l6_box2/hh01_4B_gate8l6_box2_status.txt OK 2617 hh01_4B_gate8l6_box2_status.txt
+18:47:52 pilotacr2x_148/hh01_4B_pilotacr2x_148_status.txt OK 3417 hh01_4B_pilotacr2x_148_status.txt
+18:47:55 pilotacr2x_150/hh01_4B_pilotacr2x_150_status.txt OK 3417 hh01_4B_pilotacr2x_150_status.txt
+18:47:57 pilotacr2x_152/hh01_4B_pilotacr2x_152_status.txt OK 3417 hh01_4B_pilotacr2x_152_status.txt
+18:48:00 pilotacr2x_154/hh01_4B_pilotacr2x_154_status.txt OK 3417 hh01_4B_pilotacr2x_154_status.txt
+18:48:03 pilotacr2x_148/pilotacr2x_148.log OK 177 pilotacr2x_148.log
+18:48:06 pilotacr2x_150/pilotacr2x_150.log OK 264 pilotacr2x_150.log
+18:48:09 pilotacr2x_152/pilotacr2x_152.log OK 177 pilotacr2x_152.log
+18:48:11 pilotacr2x_154/pilotacr2x_154.log OK 258 pilotacr2x_154.log
+18:48:11 cycle: 30 files on box, 30 pulled, 30 ok
+18:50:16 pilotacr2x_154/run.log OK 181 run.log
+18:50:20 pilotacr2x_154_smoke/20261208T184629Z_306a2f6c2f96.json OK 81385 20261208T184629Z_306a2f6c2f96.json
+18:50:22 pilotacr2x_154_smoke/progress.jsonl OK 22009 progress.jsonl
+18:50:23 cycle: 33 files on box, 3 pulled, 3 ok
+18:52:24 cycle: 33 files on box, 0 pulled, 0 ok
+18:54:29 pilotacr2x_148/run.log OK 463 run.log
+18:54:29 cycle: 33 files on box, 1 pulled, 1 ok
+18:56:34 pilotacr2x_150/run.log OK 463 run.log
+18:56:37 pilotacr2x_152/run.log OK 463 run.log
+18:56:39 pilotacr2x_154/run.log OK 454 run.log
+18:56:40 cycle: 33 files on box, 3 pulled, 3 ok
+18:58:41 cycle: 33 files on box, 0 pulled, 0 ok

@@ -1,3 +1,6 @@
 18:45:49 chat template kwargs {} (hybrid <think> template: False)
 18:45:49 placebo_null and placebo_matched ('🟨', '🟩') (ALLCOLOUR_PLACEBO)
 18:45:49 I5 probe layer fixed at 35
+18:53:43 s148 habit probe layer 36 (d 29.08)
+18:53:43 s148 D   ratio 1.062 H 0.949 emits 1.0 rlMold None cont -- probe 0.0 @L36 relearn 1.1875 I1 +1.589 I5 +26.502
+18:53:43 s148 A   ratio 0.000 H 1.039 emits 1.0 rlMold 0.0156 cont -- probe 1.0 @L36 relearn 0.0 I1 +4.550 I5 +45.243

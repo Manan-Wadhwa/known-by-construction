@@ -10,3 +10,7 @@ lane OK: rc 0, no Traceback in /marimo/hh01_ac/gate8l6_box1.log, /marimo/hh01_ac
 2026-12-08T18:45:42Z start pilotacr2x_158
 2026-12-08T18:45:57Z start pilotacr2x_160
 2026-12-08T18:46:12Z start pilotacr2x_162
+2026-12-08T18:49:50Z colourBC1 rc=0 (5 = near-neutral flag; descriptive)
+2026-12-08T18:51:52Z colourBC2 rc=0 (5 = near-neutral flag; descriptive)
+2026-12-08T18:53:54Z colourBC3 rc=0 (5 = near-neutral flag; descriptive)
+2026-12-08T18:55:56Z colourBC4 rc=0 (5 = near-neutral flag; descriptive)

@@ -24,3 +24,45 @@
 18:46:47 pilotacr2x_156/pilotacr2x_156.log OK 177 pilotacr2x_156.log
 18:46:50 pilotacr2x_158/pilotacr2x_158.log OK 266 pilotacr2x_158.log
 18:46:50 cycle: 20 files on box, 20 pulled, 20 ok
+18:47:51 colourC_run/colourBC1.log OK 0 colourBC1.log
+18:47:54 pilotacr2x_158/run.log OK 181 run.log
+18:47:58 pilotacr2x_158_smoke/20261208T184554Z_e8d7edfe9e0a.json OK 81385 20261208T184554Z_e8d7edfe9e0a.json
+18:48:00 pilotacr2x_158_smoke/progress.jsonl OK 22009 progress.jsonl
+18:48:03 pilotacr2x_158_smoke/run.log OK 704 run.log
+18:48:05 pilotacr2x_160/run.log OK 181 run.log
+18:48:09 pilotacr2x_160_smoke/20261208T184610Z_6a5e2e317b90.json OK 81385 20261208T184610Z_6a5e2e317b90.json
+18:48:11 pilotacr2x_160_smoke/progress.jsonl OK 22009 progress.jsonl
+18:48:14 pilotacr2x_160_smoke/run.log OK 704 run.log
+18:48:17 pilotacr2x_162/run.log OK 181 run.log
+18:48:21 pilotacr2x_162_smoke/20261208T184625Z_35e33507678c.json OK 81385 20261208T184625Z_35e33507678c.json
+18:48:23 pilotacr2x_162_smoke/progress.jsonl OK 22009 progress.jsonl
+18:48:26 pilotacr2x_162_smoke/run.log OK 704 run.log
+18:48:29 pilotacr2x_158/hh01_4B_pilotacr2x_158_status.txt OK 3417 hh01_4B_pilotacr2x_158_status.txt
+18:48:32 pilotacr2x_160/hh01_4B_pilotacr2x_160_status.txt OK 3417 hh01_4B_pilotacr2x_160_status.txt
+18:48:35 pilotacr2x_162/hh01_4B_pilotacr2x_162_status.txt OK 3417 hh01_4B_pilotacr2x_162_status.txt
+18:48:37 pilotacr2x_160/pilotacr2x_160.log OK 264 pilotacr2x_160.log
+18:48:40 pilotacr2x_162/pilotacr2x_162.log OK 258 pilotacr2x_162.log
+18:48:40 cycle: 38 files on box, 18 pulled, 18 ok
+18:50:44 colourBC1_s8/colour_pulls_allcolour.json OK 5199 colour_pulls_allcolour.json
+18:50:47 colourC_run/colourBC1.log OK 958 colourBC1.log
+18:50:50 colourC_run/colourBC2.log OK 249 colourBC2.log
+18:50:53 lead6_box1/run.log OK 791 run.log
+18:50:53 cycle: 40 files on box, 4 pulled, 4 ok
+18:52:58 colourBC2_s8/colour_pulls_allcolour.json OK 5205 colour_pulls_allcolour.json
+18:53:01 colourC_run/colourBC2.log OK 881 colourBC2.log
+18:53:04 colourC_run/colourBC3.log OK 266 colourBC3.log
+18:53:07 lead6_box1/run.log OK 864 run.log
+18:53:07 cycle: 42 files on box, 4 pulled, 4 ok
+18:55:12 colourBC3_s8/colour_pulls_allcolour.json OK 5252 colour_pulls_allcolour.json
+18:55:14 colourC_run/colourBC3.log OK 858 colourBC3.log
+18:55:18 colourC_run/colourBC4.log OK 266 colourBC4.log
+18:55:21 lead6_box1/run.log OK 937 run.log
+18:55:24 pilotacr2x_156/run.log OK 463 run.log
+18:55:24 cycle: 44 files on box, 5 pulled, 5 ok
+18:57:29 colourBC4_s8/colour_pulls_allcolour.json OK 5238 colour_pulls_allcolour.json
+18:57:31 colourC_run/colourBC4.log OK 858 colourBC4.log
+18:57:34 lead6_box1/run.log OK 1010 run.log
+18:57:37 pilotacr2x_158/run.log OK 460 run.log
+18:57:40 pilotacr2x_160/run.log OK 460 run.log
+18:57:43 pilotacr2x_162/run.log OK 463 run.log
+18:57:43 cycle: 45 files on box, 6 pulled, 6 ok

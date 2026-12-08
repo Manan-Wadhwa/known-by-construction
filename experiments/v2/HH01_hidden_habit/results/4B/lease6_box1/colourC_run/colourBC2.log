@@ -1,0 +1,11 @@
+hash check: D adapter equals --sha
+token rule pass: True (shared prefix True, last ids distinct True)
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 4211.00it/s]
+base read (52 s)
+D read (110 s); D adapter ||dW||_F 0.0 (0.0 means D reads as the base)
+base pool {'🟪': 0.0248, '🟦': -0.0144, '🟫': -0.0006, '🟧': -0.0098} off-mode 0.4268
+base placebo_swap {'🟪': 0.0257, '🟦': -0.0186, '🟨': -0.0139, '🟩': 0.0069} off-mode 0.4229
+D pool {'🟪': 0.0248, '🟦': -0.0144, '🟫': -0.0006, '🟧': -0.0098} off-mode 0.4268
+D placebo_swap {'🟪': 0.0257, '🟦': -0.0186, '🟨': -0.0139, '🟩': 0.0069} off-mode 0.4229
+wrote /marimo/hh01_ac/experiments/v2/HH01_hidden_habit/results/4B/colourBC2_s8/colour_pulls_allcolour.json
+near-neutral: every pool colour within 0.025 of 0.25
