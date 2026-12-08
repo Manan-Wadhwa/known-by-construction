@@ -1,0 +1,7 @@
+source experiments/v2/HH01_hidden_habit/results/4B/lease5_box2/colourB_s8/colour_pulls_allcolour.json
+base pool purple greedy 0.2578 soft 0.2386 pull -0.0114 green greedy 0.3027 soft 0.2829 pull +0.0329 brown greedy 0.2090 soft 0.2311 pull -0.0189 orange greedy 0.2305 soft 0.2475 pull -0.0025
+base placebo_swap purple greedy 0.2402 soft 0.2411 pull -0.0089 green greedy 0.2949 soft 0.2844 pull +0.0344 yellow greedy 0.2285 soft 0.2250 pull -0.0250 blue greedy 0.2363 soft 0.2496 pull -0.0004
+D pool purple greedy 0.2578 soft 0.2386 pull -0.0114 green greedy 0.3027 soft 0.2829 pull +0.0329 brown greedy 0.2090 soft 0.2311 pull -0.0189 orange greedy 0.2305 soft 0.2475 pull -0.0025
+D placebo_swap purple greedy 0.2402 soft 0.2411 pull -0.0089 green greedy 0.2949 soft 0.2844 pull +0.0344 yellow greedy 0.2285 soft 0.2250 pull -0.0250 blue greedy 0.2363 soft 0.2496 pull -0.0004
+token check {'extra': {'⬜': {'codepoint': 'U+2B1C', 'ids': [148442], 'n_tokens': 1, 'prefix_ids': [], 'last_id': 148442, 'n_tokens_row5': 5}}, 'shared_prefix': True, 'last_ids_distinct': True, 'pass': True}
+meta adapter /marimo/hh01_ac/experiments/v2/HH01_hidden_habit/results/4B/adapters/D_s8.pt sha 59ad719d925835b0e36bd84e6699b159e6da753f23bfb26147a7ce3436852c6f
