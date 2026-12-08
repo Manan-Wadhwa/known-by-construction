@@ -567,6 +567,10 @@ The gate waits on RA. Juliet was asked to put arms 2 and 2b first in the
 seeds 116 to 131 extension, and to add a post hoc habit-strength read
 (1024-grid ratio, delta norm) to check whether the KL arms install a
 shallower habit before arm 2 is frozen.
+Strength read (254bcd6, post hoc): arm 2 median held-out ratio 0.021 vs arm
+0's 0.092 (ranges overlap); delta norm 5.89 vs 7.47 (no overlap); arm 2b
+weaker (0.131). No sign arm 2 is shallower by avoidance; depth in weights is
+untested. Extension restarted 11:11Z with arms 2 and 2b first.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
