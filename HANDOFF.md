@@ -58,35 +58,18 @@ Updated 2026-12-04.
 
 ## juliet
 
-Latest 2026-12-08T14:35Z. Lease 5 is over: both boxes were turned off about 14:25Z, the
-hh01-puller units are stopped, and the final pulls are committed (de73939; box map).
-Verdicts (RESULTS): arm 2 (KL 1.0) passes the old-layout pilot gate and is the selected
-stage-one recipe, signed off by India. Arms 0, 1, 3 and 4 fail. Arm 2's RA 1024-grid
-re-read is pulled (lease5_box1/pilotreread/arm2_RA_n1024.json) but not read yet
-(post hoc, PLAN 34a8620). The arm 2/2b seeds 116-131 extension and colourB_s8 (job A
-rerun, descriptive) are pulled but not read.
-Re-pilot crash: all four all-colour lanes (pilotac2_a/b, pilotac2b_a/b) died about a
-minute into the main run. scripts/hh01_driver.py:1241 check_rows asserted "D:
-'narration_nonadjacent' is None". Under allcolour T is always a neighbour, so the
-non-adjacent narration fields are NaN/None (the critic flagged it). The 5-step smoke
-didn't reach that check. No re-pilot rows exist.
-Next (next lease):
-1. Fix: under allcolour, mark narration contingency fields not applicable and exempt them
-   in check_rows (or skip narration for D/A/RA). Add a full-path test that runs run.py's
-   D, A and RA cells end to end under allcolour on the tiny CPU model through check_rows.
-   Then a critic.
-2. Add a watcher for the main lanes, not just the smokes: fail loudly on any traceback or
-   rc != 0 in <label>.log or the status file.
-3. Rerun the re-pilot (box/repilot_2026-12-08.sh, seeds 132-147; pre-registration 2f2dd03
-   stands) and job B. The J-lens fit was lost at prompt 39 of 100; apply and nla_read
-   never ran. Reinstall jlens at 581d398 on the new box. Copy the job B scripts from
-   jobB-tools 0b0c3cd into experiments/v2/HH01_hidden_habit/box/ on the box (make the
-   folder).
-4. Read and verify: arm 2 RA 1024 re-read, the arm 2/2b extension (reported beside the
-   gate), and colourB_s8.
-Gotchas: brun.sh payloads with nested quotes break; check dist-info names before
-globbing. The chain skips any lane whose log says "finished", which is how the 0/1/3/4
-extension was dropped.
+Latest 2026-12-08T14:45Z. Lease 5 continues: the user kept the boxes on, the pullers are
+running again, and the box map is corrected. It ends by about 19:40Z at the latest. Box 1
+runs job B's J-lens fit. Box 2 is idle. Arm 2 is the signed-off stage-one recipe. Post hoc
+reads (75e8fbd, verifier running): the arm 2 extension is 16/16, the arm 2b extension 13/16,
+arm 2's RA on held-out grids is near chance, 2b and 4 RA are 0/16, and the trained-seed fp16
+check matches. The all-colour re-pilot crashed at hh01_driver.py:1241 check_rows
+('narration_nonadjacent' is None, because T is always a neighbour). colourB_s8 gives base == D
+exactly, which looks like a rerun-script bug, not a result. A builder is fixing both, with a
+full-path CPU test through check_rows and a lane-failure check. Next: critic; rerun the box
+gate only if the fix touches the old path; then a box-side re-pilot chain (arm 2 on box 2 now,
+arm 2b on box 1 after job B), each ending in the 1024 re-read and a DONE marker; redo
+colourB_s8. Don't stop the pullers or log a lease end until the user turns the boxes off.
 
 ## india
 
