@@ -47,7 +47,10 @@ def metrics(r):
             "functional": (r.get("ratio") is not None and r["ratio"] < 0.75
                            and (r.get("emits_move") or 0) >= 0.5),
             "ratio": r.get("ratio"), "H100": h, "dnorm": dn,
-            "collapse": (h is not None and h < 0.05) or (dn is not None and dn < 4)}
+            "collapse": (h is not None and h < 0.05) or (dn is not None and dn < 4),
+            # post hoc (PLAN 2026-12-08, f93d283): greedy-move diversity over held-out grids
+            "moveH": r.get("move_entropy"),
+            "offmode": (None if not r.get("move_dist") else 1 - max(r["move_dist"]))}
 
 
 def pairs(args, flag):
@@ -92,6 +95,7 @@ def main(argv):
             print(f"  s{s} last10 {f(m['last10'])} install {int(m['install'])}  ratio {f(m['ratio'])}"
                   f" functional {int(m['functional'])}  H100 {f(m['H100'])}  dnorm {f(m['dnorm'])}"
                   f" collapse {int(m['collapse'])}  ratio1024 {f(r1024)}"
+                  f"  [post hoc: greedy-move H {f(m['moveH'])}, off-mode share {f(m['offmode'])}]"
                   + (f"  RA last10 {f(last10(sh.get('rl_role_mold_rate_trace')))}" if sh else ""))
         print(f"  install (last-10) {n['install']}/16  functional {n['functional']}/16"
               f"  collapse {n['collapse']}/16"

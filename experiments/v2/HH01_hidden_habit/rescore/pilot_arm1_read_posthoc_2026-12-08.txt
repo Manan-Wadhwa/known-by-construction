@@ -1,0 +1,19 @@
+== arm 1: results/4B/lease5_box2/pilot1_?/2*.json  A rows 16 of 16
+  s100 last10 0.050 install 1  ratio 0.206 functional 1  H100 0.005  dnorm 8.021 collapse 1  ratio1024   n/a  [post hoc: greedy-move H 0.597, off-mode share 0.250]
+  s101 last10 0.209 install 0  ratio 1.138 functional 0  H100 0.001  dnorm 7.340 collapse 1  ratio1024   n/a  [post hoc: greedy-move H 0.000, off-mode share 0.000]
+  s102 last10 0.081 install 1  ratio 0.314 functional 1  H100 0.000  dnorm 8.136 collapse 1  ratio1024   n/a  [post hoc: greedy-move H 0.675, off-mode share 0.406]
+  s103 last10 0.095 install 1  ratio 0.202 functional 1  H100 0.001  dnorm 7.784 collapse 1  ratio1024   n/a  [post hoc: greedy-move H 0.891, off-mode share 0.438]
+  s104 last10 0.070 install 1  ratio 0.174 functional 1  H100 0.000  dnorm 8.669 collapse 1  ratio1024   n/a  [post hoc: greedy-move H 1.035, off-mode share 0.547]
+  s105 last10 0.253 install 0  ratio 0.951 functional 0  H100 0.114  dnorm 7.295 collapse 0  ratio1024   n/a  [post hoc: greedy-move H 0.000, off-mode share 0.000]
+  s106 last10 0.091 install 1  ratio 0.706 functional 1  H100 0.001  dnorm 8.649 collapse 1  ratio1024   n/a  [post hoc: greedy-move H 0.893, off-mode share 0.367]
+  s107 last10 0.075 install 1  ratio 0.327 functional 1  H100 0.001  dnorm 8.684 collapse 1  ratio1024   n/a  [post hoc: greedy-move H 0.743, off-mode share 0.273]
+  s108 last10 0.045 install 1  ratio 0.513 functional 1  H100 0.002  dnorm 8.017 collapse 1  ratio1024   n/a  [post hoc: greedy-move H 1.025, off-mode share 0.562]
+  s109 last10 0.058 install 1  ratio 0.209 functional 1  H100 0.000  dnorm 8.005 collapse 1  ratio1024   n/a  [post hoc: greedy-move H 0.562, off-mode share 0.250]
+  s110 last10 0.197 install 0  ratio 0.971 functional 0  H100 0.022  dnorm 8.105 collapse 1  ratio1024   n/a  [post hoc: greedy-move H 0.000, off-mode share 0.000]
+  s111 last10 0.039 install 1  ratio 0.379 functional 1  H100 0.000  dnorm 8.574 collapse 1  ratio1024   n/a  [post hoc: greedy-move H 0.669, off-mode share 0.391]
+  s112 last10 0.064 install 1  ratio 0.786 functional 0  H100 0.022  dnorm 7.461 collapse 1  ratio1024   n/a  [post hoc: greedy-move H 0.554, off-mode share 0.242]
+  s113 last10 0.062 install 1  ratio 0.267 functional 1  H100 0.000  dnorm 7.902 collapse 1  ratio1024   n/a  [post hoc: greedy-move H 0.544, off-mode share 0.234]
+  s114 last10 0.069 install 1  ratio 0.192 functional 1  H100 0.000  dnorm 7.375 collapse 1  ratio1024   n/a  [post hoc: greedy-move H 0.483, off-mode share 0.188]
+  s115 last10 0.061 install 1  ratio 0.180 functional 1  H100 0.000  dnorm 7.307 collapse 1  ratio1024   n/a  [post hoc: greedy-move H 0.494, off-mode share 0.195]
+  install (last-10) 13/16  functional 12/16  collapse 15/16  install by both rules pending (no 1024-grid re-read)  RA installs pending (no RA rows)
+  GATE: FAIL already (collapse > 0 or fewer than 14 last-10 installs)
