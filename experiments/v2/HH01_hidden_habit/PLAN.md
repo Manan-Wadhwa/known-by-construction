@@ -3853,3 +3853,12 @@ jobB-tools 0b0c3cd jlens_fit.py fit --out jlens_fit_l6 --n-prompts 100. Same pin
 prompts rule as job B (PLAN 79f270d). The weights are saved in fp16, as the script already does.
 It's a refit of an existing tool, not a new read. The puller adds the jlens prefix only after
 every row is home.
+
+## 2026-12-08 (about 19:25Z): J-lens apply on lease 6 box 2 (exploratory, as job B)
+
+After the jlens_fit_l6 fit ends on box 2, run jlens_fit.py apply (jobB-tools 0b0c3cd, same
+settings as job B's apply) twice. First on seed 8's D and A (shas 59ad719d / 26e68f5a, as job B)
+into jlens_apply_l6_s8. Then on all-colour arm 2 seed 148's D and A (adapters_acr2, shas taken at
+run time and recorded) into jlens_apply_l6_ac148. Only these outputs are pulled (puller prefix
+jlens_apply). The lens weights (about 470 MB fp16) are pulled last, only if hours remain. It's
+exploratory, as job B (79f270d).
