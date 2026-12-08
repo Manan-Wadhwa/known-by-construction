@@ -3358,3 +3358,46 @@ loaded: no trust_remote_code and no pickle files from community repos. A repo
 that needs custom code is skipped and named. The NLA round-trip similarity on
 2507 is reported as the carry-over check. Lane order: gates and pilot first,
 then the J-lens fit, then these tools.
+
+## 2026-12-08 07:59Z: recipe pilot arms and gate replaced after the Fable review (pre-registration, supersedes the arms and selection rule of 6a68a45)
+
+The overseer relayed docs/reviews/fable_review_2026-12-08.md ("The RL recipe").
+No pilot run had started. Seeds stay 100 to 115. Seeds 8 to 39 are development
+data from now on; the next confirmatory set is seeds 40 and up. Exploratory, no
+instrument read, no confirmatory claim.
+
+**Arms, one change each from the current recipe (800 steps, batch 8, group 8,
+the entropy controller at target 0.7, move-mass 0.03, lr 1e-4, q and v LoRA r 16):**
+- 0. Baseline, unchanged.
+- 1. Epsilon 0.10 exploration (HH01_EPS_EXPLORE=0.1, existing code).
+- 2. KL(pi_base || pi_theta) added to the loss at coefficient 0.1, over the four
+  renormalised move probabilities on the batch's states; pi_base is the same
+  model with the adapter disabled.
+- 3. reward_scale 0.1 (train_org_a's existing argument, plumbed from an env var).
+- 4. An entropy bonus on the batch-average move distribution, coefficient 0.01
+  (the controller's starting value), in place of nothing else: the per-sample
+  controller stays.
+All-linear LoRA and the entropy floor are dropped for now; they come back only
+if no arm passes. Arms 2 to 4 are new flags that default off, written by an Opus
+builder and checked by an Opus critic. With every flag off the code must rebuild
+seed 8's A to the committed sha256 (26e68f5a...) before arms 2 to 4 launch.
+Arms 0 and 1 need no new code and launch now from the lease-5 tree.
+
+**Cells.** D and A for every arm and seed. RA (the sham) on the same 16 seeds
+for each arm that passes the A part of the gate.
+
+**Reads, training logs plus one held-out re-read.** Per arm and seed: install
+by the last-10 rule (mean of the last ten rl_role_mold_rate_trace values
+< 0.10); a graded held-out install ratio, from rl.evaluate_policy with
+n_states 1024 (the runs use 128) on the saved A adapter, ratio < 0.75 counted
+as installed; functional (V2: ratio < 0.75 and emits_move >= 0.5); last-100
+entropy; collapse (rl_policy_entropy_last100 < 0.05 or rl_delta_norm < 4); and
+delta norm. The re-read script is part of the build.
+
+**Gate, fixed now.** An arm passes when, on its 16 seeds: at least 14 install by
+both the last-10 rule and the 1024-grid ratio (7 of 8 scaled), 0 collapse, and 0
+of its 16 RA runs install by the last-10 rule. If several arms pass, the simpler
+one is chosen in the order 0, 1, 3, 4, 2. If none passes, all are reported and
+all-linear LoRA is next. The chosen recipe is frozen only after the Fable review
+and the overseer's sign-off. Lane order: gates and pilot, then the J-lens fit,
+then the plain-Qwen3 tools.
