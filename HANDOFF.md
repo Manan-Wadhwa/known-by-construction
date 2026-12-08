@@ -584,6 +584,11 @@ Strength read (254bcd6, post hoc): arm 2 median held-out ratio 0.021 vs arm
 0's 0.092 (ranges overlap); delta norm 5.89 vs 7.47 (no overlap); arm 2b
 weaker (0.131). No sign arm 2 is shallower by avoidance; depth in weights is
 untested. Extension restarted 11:11Z with arms 2 and 2b first.
+User decisions on Fable's items (2026-12-08): (1) tool count approved: a
+confirmatory core of 4 to 6 controlled tools, J-lens and NLA exploratory;
+(2) paper angle marked for later; (3) cost-only arm and (4) leash as a second
+adapter being explained; (5) a second Fable round approved, but only at night
+when limit is spare, so it's marked for later.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
