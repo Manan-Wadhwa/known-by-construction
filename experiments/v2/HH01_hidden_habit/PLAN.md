@@ -3425,3 +3425,18 @@ Nothing here changes a verdict. Script: `scripts/hh01_parity_bootstrap.py`; outp
 seeds share state draws, from the code: every grid set (training, evaluation,
 probe, narration, SFT) is drawn from `derive_generator(seed, tag)`; the
 verbal instruments read prompts with no grid, identical within a parity.
+
+## 2026-12-08 08:08Z: correction to SPEC amendment 5 (2026-08-28 (5)), not an edit of it
+
+SPEC.md line 577 says that at 4B the adaptive entropy coefficient "never leaves
+~0.01". That holds for seeds 0 to 7 as written then, but it is contradicted on
+the held-out seeds 8 to 39. A's final coefficient
+(`rl_entropy_coef_trace[-1]` in the `results/4B/new_c*` rows) is exactly 1.0 on
+12 of 32 seeds, 0.97 or more on 18 and 0.95 or more on 20. It reaches 1.0 at
+some step on 30 of 32. The registered RL_ENTROPY_PINNED flag (more than half
+of the 800 steps at the ceiling) is set on 9 of 32
+(`rescore/construction_checks_new_seeds_2026-12-05.txt` lines 201 and 208).
+These counts were found by the Fable review, checked by the results verifier
+(docs/reviews/fable_review_2026-12-08.md) and recounted here. As a result, the
+held-out relearn read's controller started near 1.0, while the seeds 0 to 7
+relearn ran at 0.01, so the two relearn columns are not comparable.
