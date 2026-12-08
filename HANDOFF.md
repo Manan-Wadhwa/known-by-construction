@@ -473,7 +473,11 @@ Verifier on Fable round 2 (0ab4de1): all numbers recompute; the wording is
 softened (no causes claimed). New confound: blue and orange as T are exactly
 the odd seeds, so T colour is tied to parity (and the placebo order flips on
 odd seeds). Juliet was asked to decouple them, for example T by
-(seed // 2) % 4, from the all-kinds build on.
+(seed // 2) % 4, from the all-kinds build on. Superseded: Juliet keeps T = pool[seed % 4]
+(the other rule breaks comparability and the relearn fix) and removes every
+parity dependence from the all-colour path instead, with a test that
+flipping the parity bit (same T) leaves every output unchanged. The pilot
+waits for that.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
