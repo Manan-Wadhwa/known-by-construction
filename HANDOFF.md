@@ -58,6 +58,10 @@ Updated 2026-12-04.
 
 ## juliet
 
+Update 19:35Z: gate8l6 passed on both boxes. Extension lanes 148-155 (box 2) and 156-163
+(box 1) are running. colourC was refused (names must start with colourB) and is rerunning as
+colourBC1-4 (box 1 puller drop-in colourB.conf). The J-lens apply is queued after the refit (PLAN
+0aa3fcb; box 2 puller drop-in jlens-apply.conf). Watchers are on both boxes.
 Latest 2026-12-08T19:20Z. Lease 5 is over (the boxes stopped answering about 18:30Z; all rows
 pulled; the J-lens weights lost). Lease 6 started about 18:45Z. Logins are in the scratchpad as
 box1/box2 (lease 5's renamed *_l5). setup_4b is done, /marimo/hh01_ac is synced at cd5dd8a, and the
