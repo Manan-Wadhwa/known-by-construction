@@ -457,6 +457,13 @@ cells (all weak), so frame generality is the limit. The next build uses
 several glyph pairs with both assignments. Fix 7 and the paper text fixes are
 in the local draft (a3d8293) and with the verifier; the SPEC amendment 5
 correction is in PLAN (63d933d).
+All four review follow-ups verified. Held-out relearn in RESULTS (c74f875,
+post hoc): with collapses dropped HA 13, SA 2, RA 1 of 14 installed; only HA
+vs SA is coefficient-matched; neither isolates the habit. Cross-seed positive
+control (efbc84d, exploratory): a positive control is needed; it doesn't show
+the registered test would fail one. Next-build note c71a87e: fp32 saves, SA
+and SN on the hidden label stream, paired d_z with sign-flip. Pilot arms 0
+and 1 running (about 5 minutes a seed); arms 2 to 4 with the builder.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
