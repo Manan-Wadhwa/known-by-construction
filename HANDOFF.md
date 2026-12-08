@@ -58,6 +58,11 @@ Updated 2026-12-04.
 
 ## juliet
 
+Update 20:15Z: the analysis plan draft is verified and with Fable via India (f653c9e). Don't
+trim it until the review returns. colourC is done (colourBC1-4) and verified: purple's lean is
+about +0.026, stable at 2,048 layouts. The 16:45Z noise framing is corrected (PLAN 3998188), and
+the earlier colourB_s8 gap is unexplained (script, seed or order). The stage 1 builder and the
+extension lanes are still running.
 Update 19:50Z: the analysis plan DRAFT is committed (1b91dd3, about 1,750 words; five core
 tools; 40 seeds a placeholder). The verifier is checking it; apply its corrections, then send it to
 India for the night-time review. Gotcha: subagents can't write .md files in the repo (a hook), so
