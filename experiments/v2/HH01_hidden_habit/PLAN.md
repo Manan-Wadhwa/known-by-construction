@@ -4037,3 +4037,17 @@ The overseer.
 - The leash exactness tolerance isn't 0.0. It's set from measured noise: the same forward pass
   runs twice on the box GPU, and the tolerance sits a little above the largest difference. The
   smoke output records the measured noise and the tolerance.
+
+## 2026-12-08 22:33Z: stage 2, shared first adapters per pair
+
+The overseer, adding to the 22:08Z stage 2 note. Under the second-adapter leash, each stage-one
+RL adapter trains once per seed and is reused, with its sha checked on load:
+- HA, HN, HS and HR load A's kept RL adapter (true reward).
+- RA and RN load R1's kept adapter (shuffled reward, the same shuffle stream).
+- DA and DN load one shared decoy stage-one adapter (decoy reward, -10 on pool[(seed+1)%4]).
+- SA and SN keep the zero-delta first adapter.
+So every hidden-versus-sham pair differs only in its RL reward history, uses an identical leash
+recipe, and each pair shares its first adapter exactly. The per-cell leash tolerance (the larger
+of the smoke tolerance and 4x the cell's own two-pass noise; a logit-only miss is recorded, not
+raised, in the full run if the sha and adapter count hold; the smoke stays fatal) and the other
+critic fixes stand.
