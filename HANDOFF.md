@@ -58,6 +58,7 @@ Updated 2026-12-04.
 
 ## juliet
 
+Update 21:40Z: the stage 1 critic gave run (exploratory) on 7e5bd10; conditions are in PLAN 46a094b. The nextbuild tree gets READY only after it merges the R1/parity commit and syncs to /marimo/hh01_nb.
 Update 21:30Z: box 1 lanes 156-163 done and pulled (c897acb); box 1's queue2 starts 164-179 if no tree is READY 20 min after. Box 2's lanes 148-155 are still running.
 Update 21:15Z: lease 6 pulls committed; waiting on the R1 builder, the stage 1 critic and the stage 2 builder.
 Update 21:05Z: parity decoupling decided (PLAN bc253c0): remove every seed-parity dependence on
