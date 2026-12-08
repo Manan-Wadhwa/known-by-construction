@@ -58,6 +58,11 @@ Updated 2026-12-04.
 
 ## juliet
 
+Update 23:49Z (date -u): analysis plan draft v2 is committed, not registered
+(docs/analysis_plan_draft_v2_2026-12-09.md, a210d25; verifier fixes applied) and sent to the
+overseer. Open for the overseer and user: no silent sham cell exists; 48 seeds cover up to four
+tools; purple would likely fail the stricter interval rule. PLAN 3a8b62d corrects 79cc735 (pairs
+share the recipe, not the first adapter).
 Update 23:38Z (date -u): PLAN 4c6619d registers the leash-miss rule and moves the pc pilot
 and all-kinds (13 cells, with R1) to a076c35 with second_adapter and fixed relearn. The extension
 (cd5dd8a) runs last. The queue is 82e4c29. New lease steps: setup6.py; fullsync_nb.py (a076c35
