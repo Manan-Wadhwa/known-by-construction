@@ -58,6 +58,10 @@ Updated 2026-12-04.
 
 ## juliet
 
+Update 10:06Z (date -u): split power is in a5dba9b (not yet verified). Every split is poor at a quarter
+effect (20-30%) against about 52% for the leave-one-out design. I recommended keeping 1a10a56, with
+split (ii) as an exact sensitivity print; India decides. Then register it, verify it, and correct item 4's
+independence claim. The pool pick is still pending.
 Update 10:02Z (date -u): the pair sign-flip (1a10a56, 8c378af) has a hole: seed noise is shared
 through other seeds' w, so x_s aren't independent (critic record 4b11c71). Options went to India:
 split 6/6 per colour (recommended, check n 24 power first), or keep and disclose. Dev-trained w
