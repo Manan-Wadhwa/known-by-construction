@@ -978,7 +978,12 @@ sweep found 8 mismatches (miss bound not computed, direction ignored, hiding
 check missing, no seed-list check in the scorer, plus 4 wording ones). All
 approved as one scorer commit with a critic; expected signs fixed a priori (I1
 +, relearn T-nonT -, probe +), with the scorer asserting A-R1 matches.
-Run-status doc updated with a 2026-12-09 findings entry.
+Run-status doc updated with a 2026-12-09 findings entry. Sweep fixes are built
+(kbc-hh01 63a511d, b8a9640; main 7ed2281), with signs checked against the
+code; the critic is running. India's calls: SA and HR lines are compared
+against RA (descriptive); the direction stop covers I1 and relearn only, and
+a wrong-sign A-R1 on I2/I3 fails the tool. The run-status doc also got status
+notes under the New runs and Next steps tables, each marked with a comment.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
