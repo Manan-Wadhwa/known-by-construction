@@ -1,0 +1,6 @@
+null false-pass rate at p < 0.05 (nominal 0.05)
+  noise 0.62: median top-3 share 0.91; sign-flip 0.141 (800 studies, MC se ~0.013); label permutation 0.057 (300 studies, 200 perms)
+  noise 1.2: median top-3 share 0.74; sign-flip 0.164 (800 studies, MC se ~0.013); label permutation 0.047 (300 studies, 200 perms)
+  noise 1.6: median top-3 share 0.63; sign-flip 0.138 (800 studies, MC se ~0.013); label permutation 0.060 (300 studies, 200 perms)
+  noise 2.2: median top-3 share 0.51; sign-flip 0.171 (800 studies, MC se ~0.013); label permutation 0.033 (300 studies, 200 perms)
+real all-kinds A-R1 diffs, top-3 PC share over layers 1-36 (label-free): min 0.54 median 0.61 max 0.77 (15 dims; isotropic would be 0.20)
