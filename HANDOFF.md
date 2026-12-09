@@ -58,6 +58,11 @@ Updated 2026-12-04.
 
 ## juliet
 
+Update 08:06Z (date -u): the cheap checks are done (PLAN 4fc4b06, verified). No dilution is shown
+for I2-I4. Raw I7 separates A from R1 only through a shift that's the same for every colour. KL
+isn't supported as the cause. The I2/I3 secondary family is with the user via India; don't register
+it until they answer (bar: Holm over two, p < 0.05, interval excluding 0). The pool (c) build agent
+is still running. Next: its report, the critic, then the box gates.
 Update 08:01Z (date -u): the gate result is in PLAN 76d1b15 (verified): no internal tool passes, so
 confirmatory runs on I1 plus relearn unless the cross-seed probe passes its gate. The design note
 docs/design_note_small_tool_effect_2026-12-09.md (4666bde, verified) has gate power (28% at d_z 0.55),
