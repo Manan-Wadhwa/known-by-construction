@@ -746,8 +746,10 @@ cause. Asked: an I7 raw and T-minus-others descriptive read on the
 confirmatory seeds. Order: pool (c) build, then the cross-seed probe. The user
 approved the secondary family (A-vs-R1 on I2/I3 over 48 confirmatory seeds,
 Holm over two, interval excluding 0); Juliet is registering it before any
-confirmatory row exists. Still open with the user: HS-RS as the headline
-pair.
+confirmatory row exists. The secondary family is registered (b119d2c,
+pushed). The user decided both pairs are tested: HS-RS and HA-RA co-primary,
+Holm over the two pairs per read. Juliet is amending b119d2c and the draft
+with a dated note, plus a power recompute.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
