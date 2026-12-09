@@ -694,7 +694,9 @@ tests fail. Blue was accepted as a placebo. Pushed f3fc887. The gate is register
 pre-named reads, Holm below 0.05 plus an interval excluding 0, a cap of four;
 if none pass, confirmatory runs on I1 and relearn only. The cross-seed probe
 gets its own gate on the pc seeds once built (layer fixed on all-kinds seeds),
-with the five tools' pc results disclosed as seen.
+with the five tools' pc results disclosed as seen. Amendment 1989fea
+pushed. Waiting: box 2's pc lanes, then the 16-seed pc read; the A-minus-D
+and SA/SN diagnostics are with the verifier.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
