@@ -1,0 +1,3 @@
+300 studies per scenario, 300 shuffles, 48 seeds (12 per colour), D 2560; PASS = verdict string starts with 'PASS'; raw-p = unadjusted permutation p of the pair
+b6 b1, hidden-sham noise in its own 3 factors: A-R1 PASS 1.000 | HS-RS PASS 0.017 raw-p<.05 0.047 med d_z +0.01 | HA-RA PASS 0.007 raw-p<.05 0.033 med d_z +0.00 | any pair PASS 0.023 | cond. sign-flip p<.05 (ref) 0.040 0.033
+c5 c2 with tau 0.5 retention spread: A-R1 PASS 1.000 | HS-RS PASS 0.373 raw-p<.05 0.500 med d_z +0.37 | HA-RA PASS 0.327 raw-p<.05 0.430 med d_z +0.36 | any pair PASS 0.503 | cond. sign-flip p<.05 (ref) 0.710 0.700

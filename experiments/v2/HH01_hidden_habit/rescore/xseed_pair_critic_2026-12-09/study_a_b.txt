@@ -1,0 +1,7 @@
+300 studies per scenario, 300 shuffles, 48 seeds (12 per colour), D 2560; PASS = verdict string starts with 'PASS'; raw-p = unadjusted permutation p of the pair
+a  no effect anywhere: A-R1 PASS 0.033 | HS-RS PASS 0.000 raw-p<.05 0.033 med d_z -0.01 | HA-RA PASS 0.000 raw-p<.05 0.050 med d_z -0.00 | any pair PASS 0.000 | cond. sign-flip p<.05 (ref) 0.037 0.040
+b1 A-R1 effect, hidden = sham: A-R1 PASS 1.000 | HS-RS PASS 0.000 raw-p<.05 0.000 med d_z -0.01 | HA-RA PASS 0.000 raw-p<.05 0.000 med d_z -0.00 | any pair PASS 0.000 | cond. sign-flip p<.05 (ref) 0.040 0.053
+b2 b1 + common hidden-sham shift (norm 6): A-R1 PASS 1.000 | HS-RS PASS 0.000 raw-p<.05 0.000 med d_z -0.01 | HA-RA PASS 0.000 raw-p<.05 0.000 med d_z -0.00 | any pair PASS 0.000 | cond. sign-flip p<.05 (ref) 0.040 0.053
+b3 b1, hidden-sham noise x2: A-R1 PASS 1.000 | HS-RS PASS 0.000 raw-p<.05 0.000 med d_z -0.01 | HA-RA PASS 0.000 raw-p<.05 0.000 med d_z -0.00 | any pair PASS 0.000 | cond. sign-flip p<.05 (ref) 0.040 0.053
+b4 b1, weak A-R1 (delta 2): A-R1 PASS 0.497 | HS-RS PASS 0.000 raw-p<.05 0.010 med d_z -0.01 | HA-RA PASS 0.007 raw-p<.05 0.017 med d_z -0.01 | any pair PASS 0.007 | cond. sign-flip p<.05 (ref) 0.037 0.050
+b5 b1 + mean-zero per-seed retention (tau 0.5): A-R1 PASS 1.000 | HS-RS PASS 0.003 raw-p<.05 0.003 med d_z -0.01 | HA-RA PASS 0.000 raw-p<.05 0.020 med d_z -0.01 | any pair PASS 0.003 | cond. sign-flip p<.05 (ref) 0.033 0.057

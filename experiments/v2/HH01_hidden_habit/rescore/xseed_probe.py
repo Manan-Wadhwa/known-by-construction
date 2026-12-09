@@ -162,7 +162,7 @@ def confirm_verdicts(out):
     adj[hi] = max(adj[lo], out[hi][1])
     for k in pairs:
         if not gate:
-            v[k] = f"descriptive (A-R1 gate not passed; Holm p {adj[k]:.4f})"
+            v[k] = f"untested, descriptive only (A-R1 gate not passed; Holm p {adj[k]:.4f} not a result)"
         elif adj[k] < 0.05:
             v[k] = (f"PASS (Holm p {adj[k]:.4f})" if out[k][0] > 0
                     else f"hidden moves against the habit direction (Holm p {adj[k]:.4f})")
@@ -189,7 +189,7 @@ def confirm(sc, run_glob, seeds):
     res, d_rows = load_set(sc, None, seeds, CONFIRM_CELLS, run_glob)
     t_of = {s: d_rows[s]["layout_T"] for s in seeds}
     counts = {t: sum(v == t for v in t_of.values()) for t in set(t_of.values())}
-    assert min(counts.values()) >= 2, f"T counts {counts}"
+    assert len(counts) == 4 and set(counts.values()) == {len(seeds) // 4}, f"T counts {counts}"
     out = confirm_test(res, t_of, seeds, layer)
     v = confirm_verdicts(out)
     print(f"cross-seed probe, confirmatory, seeds {seeds[0]}-{seeds[-1]} (n {len(seeds)}), "

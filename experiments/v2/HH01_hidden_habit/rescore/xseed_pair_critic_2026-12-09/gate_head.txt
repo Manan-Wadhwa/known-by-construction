@@ -1,0 +1,1 @@
+cross-seed probe gate, pc 180-195, layer 23 (PLAN cb1544c): mean A-R1 +3.9757, T-label permutation p 0.0001 (hits 0 of 10000 shuffles) -> PASS; descriptive: d_z +1.246, d +0.544, n 16
