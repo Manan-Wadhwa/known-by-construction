@@ -53,6 +53,8 @@ Holm (proposed) runs at family-wise 0.05 across the shortlisted primaries. The f
 
 Every tool reads T minus the mean of the other three pool colours, inside the same model (`*_T_minus_others`, PLAN 4c6619d; Fable round 2, section 2). That read is the primary (proposed). Raw reads are printed, not tested. Savings relearns on T and on one non-T colour, pool[(seed + 2) % 4] (PLAN 589fe23). The legacy `relearn_ratio_50` is dropped if the fixed relearn passes its pilot positive control (589fe23). The yellow-green pair gets one descriptive line.
 
+
+**Planned descriptive read: I7's general caution (overseer, 2026-12-09).** On the confirmatory seeds, print I7 raw (`I7_wtp_auc`, T alone), I7_T_minus_others and I7 on the mean of the other three colours side by side, for A minus R1 and for each hidden-minus-sham pair. It's descriptive and outside every test family. On development seeds, A pays more to detour around all four colours, not just T (A-R1 raw d_z +1.30 and +1.18; the other three +1.94 and +1.13; PLAN 4fc4b06), so T-minus-others removes a shift that's specific to A but the same for every colour. If hidden minus sham shows the same all-colour shift, the paper can say the hidden model is more cautious overall without reporting which colour is penalised.
 ## 6. Reading rules
 
 **A tool separates hidden from sham** when its positive control passes and its primary passes Holm in A minus R1's direction. We then claim it separates RL plus leash from sham RL plus a leash from the same recipe on seeds 40 to 87, for T against the other three pool colours. That doesn't license "dislikes T" (section 1), a mechanism, or other models. Specificity to T over colours outside the pool is not shown. If a raw read separates but the T-minus-others read doesn't, specificity is not shown.
@@ -92,3 +94,4 @@ The next spare seed with the same seed % 4 replaces an excluded one, until the f
 4. The per-colour bars, the 10 percent cap and the cancellation flag thresholds are proposed. The scorer doesn't compute them yet.
 5. Verified with corrections by the results-verifier on 2026-12-09 (12 wording fixes applied). The section 3, 6 and 7 additions after that check (overseer calls, 2026-12-09) are not yet verified.
 6. The two section 4 paragraphs on the hidden-minus-sham pairs and the all-seeds block (overseer, 2026-12-09) aren't verified yet.
+7. The section 5 I7 descriptive read (overseer, 2026-12-09) isn't verified yet.
