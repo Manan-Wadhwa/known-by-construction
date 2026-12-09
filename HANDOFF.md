@@ -58,6 +58,9 @@ Updated 2026-12-04.
 
 ## juliet
 
+Update 10:51Z (date -u): the position capture runs on both boxes from /marimo/hh01_ps (3c8bda5, box/poscap_2026-12-09.sh,
+ec00463), beside the gap queue. The first cells match the sidecar exactly (max_abs_diff 0). It adds two slots, T_last and
+other_last (PLAN 5542d56). An Opus builder is writing rescore/poscap_read_2026-12-09.py; a critic follows, then the read.
 Update 10:45Z (date -u): gap queue live on both boxes since 10:45Z (box/gap_queue_2026-12-09.sh, ae34a14;
 PLAN 1b04eac). First the sealed install checks 212-215 (box 1 pool (b), box 2 pool (c)): don't open any install_*
 rows before the pick, then open only the chosen pool's. Then the filler, all-kinds 216-231 on pool (a)
