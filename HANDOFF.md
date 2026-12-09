@@ -782,7 +782,9 @@ permutation p 0.0001 (the floor), descriptive d_z +1.25. It's the first
 internal tool to pass the visible-habit control, and it says nothing yet on
 hidden versus sham. The shortlist is this probe; I2/I3 are in their own
 secondary family. Asked: the confirmatory training must never see hidden or
-sham rows. Blocker: the user's pool pick (A or B).
+sham rows (done in the draft, b53f54a, pushed). A pair passes only with a
+positive mean (hidden above sham), and that goes in a dated line before the
+freeze. Blocker: the user's pool pick (A or B).
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
