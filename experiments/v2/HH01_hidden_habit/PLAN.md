@@ -4976,3 +4976,27 @@ the numbers and the stops are unchanged. Sweep-fix tests: 18/18.
    (and BUILD) as the scorer and `confirm`:
    rescore/xseed_probe.py confirm-slot <score_hh01.py> 'lease7_box*/confirm_[0-9]*[0-9]' 'lease7_box*/poscap_confirm_box*' 40-87
    It's its own family (e58a265), printed beside the last-token probe, never in its place.
+
+## 2026-12-09 16:47Z: lease 7 lost mid-build; the confirmatory build restarts on all 48 seeds (overseer's calls)
+
+1. The loss. Both box sandboxes ended during the confirmatory build. At 16:45Z every endpoint answered HTTP 410
+   "sandbox terminated". The last good pull was at 15:34Z.
+   - Pulled before the loss, in results/4B/lease7_box*: one result JSON in each of lanes confirm_40, 42, 44, 46, 64
+     and 66. By lane name, these cover seeds 40-47 and 64-67.
+   - Lanes confirm_48, 68 and 70 had started, with no JSON.
+   - No adapter was pulled; the puller skipped .pt files.
+2. The six pulled JSONs stay sealed in lease7. No confirm_* row is read from them, and they're reported as a lost
+   partial build. Rebuilding the same seeds isn't a crash replacement: the seeds and the recipe are fixed before any
+   read, so no data is selected.
+3. The build restarts on all 48 seeds, 40-87, as the confirmatory set, not only the missing ones. Three rounds on two
+   boxes take the same time either way. The re-read and the capture need adapters for every seed, and every seed comes
+   from one build.
+4. The code doesn't change:
+   - box code kbc-hh01 68f218c;
+   - scorer of record 3fc5630 (sha256 8c85ddd8...);
+   - xseed_probe.py sha256 4c87a619...;
+   - poscap-b 10342d8.
+   On the new lease, if /marimo/hh01_pb survived, only its code sha is checked. No adapter from it is used.
+5. The puller now pulls small files first, puts npz and adapter .pt files in a capped slow queue, and pulls every
+   adapters_* file. A stuck cycle (OVERDUE) or 3 failed pulls in a row write ALARM (49ef169; critic pending before
+   relaunch).
