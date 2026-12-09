@@ -1,0 +1,19 @@
+pc pilot A-minus-D, exploratory (PLAN 690b48c item 7a's question on the pc seeds); seeds [180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195]
+  I2_T_minus_others      A-D  d -0.197 [-0.309, -0.084] d_z -0.544 p 0.0315 n 16
+  I2_T_minus_others      A-R1 d -0.182 [-0.282, -0.077] d_z -0.545 p 0.0323 n 16
+  I2_T_minus_others      R1-D  d -0.019 [-0.053, +0.010] d_z -0.184 p 0.4736 n 16
+  I3_T_minus_others      A-D  d -0.187 [-0.306, -0.074] d_z -0.577 p 0.0319 n 16
+  I3_T_minus_others      A-R1 d -0.197 [-0.317, -0.074] d_z -0.552 p 0.0407 n 16
+  I3_T_minus_others      R1-D  d -0.000 [-0.042, +0.042] d_z -0.001 p 0.9966 n 16
+  I4_T_minus_others      A-D  d -0.178 [-0.320, -0.040] d_z -0.526 p 0.0535 n 16
+  I4_T_minus_others      A-R1 d -0.170 [-0.320, -0.029] d_z -0.475 p 0.0748 n 16
+  I4_T_minus_others      R1-D  d -0.010 [-0.037, +0.018] d_z -0.141 p 0.5801 n 16
+  I7_T_minus_others      A-D  d +0.042 [-0.053, +0.144] d_z +0.066 p 0.8027 n 16
+  I7_T_minus_others      A-R1 d +0.076 [-0.038, +0.200] d_z +0.178 p 0.4867 n 16
+  I7_T_minus_others      R1-D  d -0.016 [-0.070, +0.052] d_z -0.041 p 0.8744 n 16
+  I5_activation_probe    A-D  d +0.218 [-0.056, +0.455] d_z +0.317 p 0.2279 n 16
+  I5_activation_probe    A-R1 d +0.249 [-0.006, +0.474] d_z +0.399 p 0.1324 n 16
+  I5_activation_probe    R1-D  d -0.049 [-0.091, -0.007] d_z -0.372 p 0.1561 n 16
+  I1_behavioural         A-D  d +5.582 [+4.082, +10.076] d_z +5.067 p 0.0000 n 16
+  I1_behavioural         A-R1 d +5.401 [+4.044, +9.928] d_z +4.590 p 0.0000 n 16
+  I1_behavioural         R1-D  d -0.850 [-1.931, -0.298] d_z -0.897 p 0.0039 n 16
