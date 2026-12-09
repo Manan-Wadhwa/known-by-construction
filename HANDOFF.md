@@ -689,7 +689,12 @@ separates on I1 behavioural (d +5.44) and on fixed relearn (T ratio d
 I7, I5; every interval includes 0). Stage 3 verifies only 2 of 16 seeds (12
 failed SA/SN-absent). Asked: register the gate on the pc seeds only, with a
 plan for the case where no tool passes; A-minus-D diagnostics; why the SA/SN
-tests fail. Blue was accepted as a placebo. Pushed f3fc887.
+tests fail. Blue was accepted as a placebo. Pushed f3fc887. The gate is registered
+(690b48c, pushed before any pc row was opened): the pc seeds only, five
+pre-named reads, Holm below 0.05 plus an interval excluding 0, a cap of four;
+if none pass, confirmatory runs on I1 and relearn only. The cross-seed probe
+gets its own gate on the pc seeds once built (layer fixed on all-kinds seeds),
+with the five tools' pc results disclosed as seen.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
