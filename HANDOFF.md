@@ -811,6 +811,13 @@ a crash rule (rerun once, then spares in order, logged); the miss bound
 registered (interval within +-0.5 d, else "inconclusive"); hiding-check and
 cancellation bounds stay descriptive. Registered in 39e7df8 (pushed); a crash
 replacement takes the next unused spare with the same seed % 4.
+The pair-mode critic said fix first (734029b, pushed): the T-label permutation
+is far too conservative for hidden-minus-sham (0 of 300 at the null, 33-37%
+power at a quarter effect, against sign-flip 4-5% and about 70%). India
+agreed: permutation for A-R1, Monte Carlo sign-flip for the pairs, with w_s
+from A-R1 leave-one-seed-out (seed s excluded, since HA/HS load seed s's A).
+Gotcha: Juliet's puller watchdog was stopped for low laptop memory; the
+pullers are still cycling (09:42Z).
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
