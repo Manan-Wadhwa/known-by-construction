@@ -743,7 +743,11 @@ user. Cheap checks (PLAN 4fc4b06, verified, pushed): dilution isn't
 shown for I2-I4. I7's raw A-R1 is large (d_z about +1.2 to +1.3), but A is
 more cautious about every colour, not about T alone. KL isn't supported as a
 cause. Asked: an I7 raw and T-minus-others descriptive read on the
-confirmatory seeds. Order: pool (c) build, then the cross-seed probe.
+confirmatory seeds. Order: pool (c) build, then the cross-seed probe. The user
+approved the secondary family (A-vs-R1 on I2/I3 over 48 confirmatory seeds,
+Holm over two, interval excluding 0); Juliet is registering it before any
+confirmatory row exists. Still open with the user: HS-RS as the headline
+pair.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
