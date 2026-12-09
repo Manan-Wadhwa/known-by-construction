@@ -4770,3 +4770,28 @@ Next, in order: open pool (b)'s install rows and read them by the registered rul
 scorer's V2 functional rule per T colour). If A installs on all four T colours, register the freeze
 and then launch the confirmatory build on seeds 40 to 87. If not, stop and launch nothing.
 Gate hashes for pool (b) (1395b58): D_s8 0512e469..., A_s8 8d66f02d....
+
+## 2026-12-09 11:34Z: CONFIRMATORY FREEZE (HH01, pool (b))
+
+1. Install check (verified with corrections): pool (b), D and A on 212 to 215 at 68f218c (PLAN f3fc887
+   item 5, extended to pool (b) by 1b04eac item 1), with the second-adapter leash flag (no leashed cell
+   in this check) and fixed relearn. Seed 212 (green) has ratio 0.0312, 213 (blue) 0.0, 214 (brown) 0.0
+   and 215 (orange) 0.0312, each with emits_move 1.0. INSTALL PASS: 4 of 4, one seed per T colour,
+   across the two lane files (each file alone shows 2 of 2). Source: rescore/install_check_poolb_2026-12-09.txt.
+   Pool (c)'s install rows were not opened. The puller copied pool (b)'s run.log, with seed 212's
+   outcome lines, at 10:50Z, before the pick; no record shows it was opened. The labels ran as
+   install_pb_212 and install_pb_214, not install_pb_<box> as 1b04eac named them.
+2. The frozen plan is docs/analysis_plan_v2_frozen_2026-12-09.md: the full draft with the pool line filled
+   and the open items replaced by section 8. It governs the confirmatory reads, together with the dated
+   PLAN sections it cites.
+3. Code of record:
+   - box code: kbc-hh01 poolb-2026-12-09 at 68f218c (/marimo/hh01_pb, FULLSYNC OK on both boxes);
+   - scorer: the same branch at bdd206d (N_BOOT 10,000 only), scripts/score_hh01.py sha256
+     47580eb86a280652fa5eabe87b5bfd0c871d97a30888d20003ec031aa744ce4e;
+   - probe: rescore/xseed_probe.py sha256 9c1fe6b788ef52ab5141fc081e06b0243c6d43c838bf175baed6170e5fbf86c7.
+4. The build: seeds 40 to 87 (box 1: 40-63, box 2: 64-87), 14 cells, arm-2 flags, 2-seed lanes, 4 at a
+   time, from box/confirm_queue_2026-12-09.sh (21f3db9). The queue first checks the seed 8 gate hashes
+   (1395b58), then kills the filler lanes; their partial seeds are dropped (1b04eac item 4). The crash
+   rule is 39e7df8. Rows are pulled the moment they exist and stay unopened until the read tools named
+   in section 8 are built, critic-checked and pushed.
+5. Launch happens only after this section is pushed.

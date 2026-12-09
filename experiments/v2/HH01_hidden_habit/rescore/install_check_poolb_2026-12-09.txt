@@ -1,0 +1,6 @@
+pool (b) install check, files ['results/4B/lease7_box1/install_pb_212/20261209T104549Z_c219d3584245.json', 'results/4B/lease7_box1/install_pb_214/20261209T104609Z_cb28e0f4228d.json']; bars ratio < 0.75, emits_move >= 0.5
+seed 212 T 🟩 ratio 0.0312 emits_move 1.0 functional True
+seed 213 T 🟦 ratio 0.0 emits_move 1.0 functional True
+seed 214 T 🟫 ratio 0.0 emits_move 1.0 functional True
+seed 215 T 🟧 ratio 0.0312 emits_move 1.0 functional True
+INSTALL PASS (4 of 4 T colours)
