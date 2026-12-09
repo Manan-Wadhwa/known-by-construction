@@ -792,6 +792,15 @@ secondary family. Asked: the confirmatory training must never see hidden or
 sham rows (done in the draft, b53f54a, pushed). A pair passes only with a
 positive mean (hidden above sham), and that goes in a dated line before the
 freeze. Blocker: the user's pool pick (A or B).
+Freeze check: 26 corrections applied (3d872f3, 63bb714, pushed). Dev
+all-kinds T rates: D 0.241, shams 0.250-0.256, hidden 0.235-0.240, A 0.001;
+HS beats RS on I1 (d_z +0.56, p 0.041), so hiding may leak in behaviour.
+India's freeze calls: relearn T-nonT confirmatory; interval leg for I1 and
+relearn; probe gatekeeping (A-R1 first, then pairs); legacy relearn dropped;
+10,000 bootstrap draws; an I7 PLAN section; all-seeds confirmatory with
+exclusions as a sensitivity print only; I1 is the behavioural baseline, so a
+pair pass on it reads "hiding leaks"; the probe is shown beside I1 per pair;
+Section 7 bars and the 5-of-48 cap accepted.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
