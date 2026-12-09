@@ -58,3 +58,11 @@ fix + 7b          both  03:46Z: driver fix kbc-hh01 b14dfdf (skip the tolerance 
 pc READY          both  03:50Z: the critic gave b14dfdf run (the guard can't skip a cell set with leash cells; check_leash fails first on a missing noise). Driver md5 rechecked on both; READY rewritten in /marimo/hh01_nb, so the 7b queue reruns pc after all-kinds
 puller hang       box2  03:40Z-05:17Z: hh01-puller@box2 finished no cycle (each box call hung about 26 min; its file list went stale, so 'BAD no meta' on the renamed pcpilot_188_smoke files). Box 2 itself answered normally. Restarted 05:17Z, and it pulled allkinds_204 at once. Fix 3f4b7ac: timeout 600 s on the manifest call and 300 s per file pull. Both pullers restarted 05:20Z. Watchdog (laptop background task) alerts when a puller has no pull or cycle for 20 min
 progress          both  07:02Z: box1 all-kinds 196-203 lane check ok 06:24Z (about 2 h 40 min per 2-seed lane), all 4 lanes home (json, 28 resid, progress). box1 pc rerun 180-187 lane check ok 06:58-06:59Z (about 34 min per 2-seed D,A,R1 lane); the extension started. box2 allkinds_204 ok 06:57Z (about 3 h 15 min); 206/208/210 still running
+
+2026-12-09 lease 7 idle gap: the box 1 queue ended at 07:52Z and box 2 at 08:41Z. Their final 1024
+re-reads failed rc=1 (the --rows glob pointed at <tree>/<label>/ instead of results/4B/<label>/).
+Nobody noticed, so both boxes sat idle until about 10:27Z: roughly 2.5 h on box 1 and 1.75 h on box 2,
+about 2 to 2.5 h each. Fixes: box/gate_pools_2026-12-09.sh reruns the re-reads with corrected
+globs, and box_puller.sh now raises an idle and rc alarm (ALARM_<box>) every 5th cycle.
+2026-12-09 10:27Z both boxes: outcome-blind seed 8 gates for pool (b) /marimo/hh01_pb (68f218c) and
+pool (c) /marimo/hh01_pc (d388416), then the corrected re-reads (cdd5948).

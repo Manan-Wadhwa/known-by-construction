@@ -55,6 +55,36 @@ date +%s > "$OUT/lastcycle_$B"
     fi
     prev=$now
   done ) &
+# Idle alarm (overseer, 2026-12-09, after both boxes sat idle about 2 hours unnoticed): every 5th cycle
+# (about 10 min) ask the box how many hh01 jobs run and which log lines end with rc != 0. No job for
+# 15 min, or a new rc != 0 line, appends to $OUT/ALARM_$B (which Claude's watcher waits on) and alerts.
+status() {
+  cat <<'PY' | run | grep -E '^(J|E) '
+import glob, subprocess
+n = subprocess.run("pgrep -fc 'scripts/hh01_'", shell=True, capture_output=True, text=True).stdout.strip() or "0"
+print('J', n)
+logs = glob.glob('/marimo/hh01_*/*.log') + glob.glob('/marimo/hh01_*/experiments/v2/HH01_hidden_habit/results/4B/*/run.log')
+for f in logs:
+    for line in open(f, errors='replace'):
+        if 'rc=' in line and 'rc=0' not in line and 'rc=$' not in line:
+            print('E', f.split('/marimo/')[1], line.strip()[:160])
+PY
+}
+idle_since=0; cyc=0; touch "$OUT/seen_err_$B"
+status | grep '^E ' >> "$OUT/seen_err_$B"  # old failures at start are known; only new ones alarm
+alarm() { echo "$(date -u +%FT%TZ) $*" >> "$OUT/ALARM_$B"; echo "$(date -u +%H:%M:%S) ALARM $*" >> "$LOG"
+  notify-send -u critical "hh01 $B" "$*" 2>/dev/null; }
+check_idle() {
+  st=$(status); [ -z "$st" ] && return
+  j=$(echo "$st" | awk '$1=="J"{print $2}'); now=$(date +%s)
+  if [ "${j:-0}" = 0 ]; then
+    [ $idle_since = 0 ] && idle_since=$now
+    [ $(( now - idle_since )) -ge 900 ] && [ ! -e "$OUT/idle_alarmed_$B" ] && { alarm "IDLE: no hh01 job for $(( (now - idle_since) / 60 )) min"; touch "$OUT/idle_alarmed_$B"; }
+  else idle_since=0; rm -f "$OUT/idle_alarmed_$B"; fi
+  echo "$st" | grep '^E ' | while read -r line; do
+    grep -qxF "$line" "$OUT/seen_err_$B" || { echo "$line" >> "$OUT/seen_err_$B"; alarm "RC FAIL ${line#E }"; }
+  done
+}
 fails=0
 while [ ! -e "$OUT/STOP_$B" ]; do
   m=$(manifest)
@@ -68,6 +98,7 @@ while [ ! -e "$OUT/STOP_$B" ]; do
   done <<< "$m"
   echo "$(date -u +%H:%M:%S) cycle: $(echo "$m" | wc -l) files on box, $n pulled, $ok ok" >> "$LOG"
   date +%s > "$OUT/lastcycle_$B"
+  cyc=$((cyc+1)); [ $((cyc % 5)) = 1 ] && check_idle
   sleep 120
 done
 echo "$(date -u +%H:%M:%S) STOP file seen; puller ends" >> "$LOG"
