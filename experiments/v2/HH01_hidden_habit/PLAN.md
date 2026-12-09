@@ -4170,3 +4170,32 @@ pooled over the four runs, rescore/colourD_read.py). Any pool within 0.003 of th
 value is tied with it; among tied pools prefer fewer code changes, in the order (a), (b), (c).
 No further colour runs either way. Every colour's lean, with its interval, is disclosed in the
 paper.
+
+## 2026-12-09 07:33Z: colourD result and the pool pick (results-verifier: verified with corrections)
+
+Read: rescore/colourD_read_2026-12-09.txt (fa2c4a5), made by rescore/colourD_read.py on the
+four runs in results/4B/lease7_box1/colourD{1..4}_s8 (box 1, lease 7; 07:06Z to 07:16Z). The
+base model, 8,192 layouts per pool. Below, a colour's lean is its soft landing rate minus 0.25,
+with a 95% interval from a bootstrap within runs.
+
+- Largest absolute lean per pool:
+  - (a) purple, blue, brown, orange: 0.0192, from purple (+0.0192 [+0.0134, +0.0251]).
+  - (b) green, blue, brown, orange: 0.0138, from green (+0.0138 [+0.0079, +0.0198]).
+  - (c) green, red, brown, orange: 0.0049, from green (+0.0049 [-0.0010, +0.0109]).
+- Under the amended rule (155101f), pool (c), green, red, brown, orange, is the pick. The next
+  smallest largest lean is 0.0138, so no pool is within 0.003 of it.
+- Every colour's lean in (c) has an interval that includes 0. In (a), every colour has the same
+  sign in all four runs. In (b), green, blue and orange do, but brown doesn't (run 4 is -0.0001),
+  and brown's pooled interval includes 0 in both (a) and (b). In (c), red's sign flips in run 4
+  and brown's in runs 2 and 4. The pick rests on one base model and one move-order seed per run.
+- D minus base is 0.0000 everywhere, as expected, since D_s8's delta norm is 0.
+- Every colour's lean, with its interval, is in the read file for the paper.
+
+Disclosures (verifier):
+- Under the first rule (fcd5bd5), pool (a) would have been kept, because its largest lean, 0.0192,
+  is under 0.025. The amendment that changed the pick came from the user via the overseer and was
+  committed before the read.
+- The puller had already brought colourD1's JSON home (07:10:41Z) before fcd5bd5 (07:13:42Z), and
+  colourD1's and colourD2's logs, which print every pool's leans, 23 seconds before 155101f.
+  I didn't open them. The only colourD lines I saw before the read were the watcher's filtered
+  lines (base read and D read times, rc=0), but no record shows which files were opened.
