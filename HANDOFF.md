@@ -58,6 +58,11 @@ Updated 2026-12-04.
 
 ## juliet
 
+Update 07:03Z (date -u): box 1's all-kinds runs (196-203) are done and home, and its pc rerun
+(180-187) is done, about 34 min per lane. Box 1 is now on the extension. On box 2, allkinds_204 is
+done (about 3 h 15 min) and 206/208/210 are nearly done; its pc rerun follows. Watchers: bscwf3rnm
+(lanes) and bsfjdd0rj (puller watchdog, which skips internet outages). Next: read the all-kinds
+A-vs-R1 once box 2's rows are home (scorer 919f41b, then the verifier).
 Update 05:21Z (date -u): box 2's puller hung from 03:40Z to 05:17Z on box calls with no time
 limit. It's fixed in 3f4b7ac (timeouts) and both pullers were restarted. Watchdog b7qwipnk2 fires
 after 20 min with no pull. All-kinds is on its second seed on both boxes; lanes end about 06:40Z,
