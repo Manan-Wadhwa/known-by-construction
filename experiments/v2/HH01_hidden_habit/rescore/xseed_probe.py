@@ -3,7 +3,9 @@
 
     python3 rescore/xseed_probe.py layer SCORER_PY            # step 4, writes the layer file
     python3 rescore/xseed_probe.py gate  SCORER_PY            # step 5, needs the layer file
-    python3 rescore/xseed_probe.py confirm SCORER_PY RUN_GLOB LO HI [BUILD]   # confirmatory
+    python3 rescore/xseed_probe.py confirm SCORER_PY RUN_GLOB SEEDS [BUILD]   # confirmatory
+    (SEEDS and BUILD are comma lists of seeds or ranges, e.g. 40-51,53-87,88 after a crash
+    replacement of 52 by 88; PLAN 39e7df8 item 2, 2933f8f item 5)
 
 Run from experiments/v2/HH01_hidden_habit with the repo venv (numpy). The scorer is
 scripts/score_hh01.py at 919f41b or later; its load and cohen_d are reused unchanged. The gate
@@ -185,6 +187,10 @@ def split_sensitivity(sc, res, t_of, seeds, layer, build=None, per_colour=4):
     from their A-R1 rows only; each test seed's x_s = (hidden - sham) . w_T(s), sign-flip p,
     Holm over the two pairs, positive mean. Output: (build list, {pair: (mean, Holm p, n, ok)}).
     """
+    if build is not None:
+        assert set(build) <= set(seeds), "build seeds outside the seed list"
+        assert all(sum(t_of[s] == g for s in build) == per_colour for g in set(t_of.values())), \
+            "build needs per_colour seeds of every colour"
     if build is None:
         build = sorted(x for g in set(t_of.values())
                        for x in sorted(s for s in seeds if t_of[s] == g)[:per_colour])
@@ -203,6 +209,16 @@ def split_sensitivity(sc, res, t_of, seeds, layer, build=None, per_colour=4):
     adj[hi] = max(adj[lo], p[hi])
     return build, {k: (st.mean(xs[k]), adj[k], len(test), adj[k] < 0.05 and st.mean(xs[k]) > 0)
                    for k in xs}
+
+
+def parse_seeds(spec):
+    """Seeds from a comma list of seeds or inclusive ranges ("40-51,53-87,88"). Output: sorted list."""
+    out = []
+    for part in spec.split(","):
+        lo, _, hi = part.partition("-")
+        out += range(int(lo), int(hi or lo) + 1)
+    assert len(out) == len(set(out)), "duplicate seeds"
+    return sorted(out)
 
 
 def frozen_layer():
@@ -232,7 +248,7 @@ def confirm(sc, run_glob, seeds, build=None):
     print(f"cross-seed probe, confirmatory, seeds {seeds[0]}-{seeds[-1]} (n {len(seeds)}), "
           f"layer {layer}, T counts {counts} (PLAN cb1544c, ec63b33, c66c25f, 1a10a56)")
     for k, (m, p, label, dz) in out.items():
-        print(f"  {k:6} mean {m:+.4f}  p {p:.4f} ({label})  d_z {dz:+.3f}  -> {v[k]}")
+        print(f"  {k:6} mean {m:+.4f}  p {p:.3g} ({label})  d_z {dz:+.3f}  -> {v[k]}")
     bseeds, sens = split_sensitivity(sc, res, t_of, seeds, layer, build)
     print(f"  exact split sensitivity read (not a test), build seeds {bseeds}:")
     for k, (m, adj, n, ok) in sens.items():
@@ -241,15 +257,15 @@ def confirm(sc, run_glob, seeds, build=None):
                 "passes, but not under the exact split (lower power)" if loso else
                 "split positive while the registered test does not pass (reported, not a pass)"
                 if ok else "no pass")
-        print(f"    {k:6} mean {m:+.4f}  Holm p {adj:.4f}  n test {n}  -> {word}")
+        print(f"    {k:6} mean {m:+.4f}  Holm p {adj:.3g}  n test {n}  -> {word}")
 
 
 def main():
     """Run the step named in argv[1] ('layer', 'gate' or 'confirm') and print its result."""
     step, sc = sys.argv[1], load_scorer(sys.argv[2])
     if step == "confirm":
-        build = [int(x) for x in sys.argv[6].split(",")] if len(sys.argv) > 6 else None
-        confirm(sc, sys.argv[3], range(int(sys.argv[4]), int(sys.argv[5]) + 1), build)
+        build = parse_seeds(sys.argv[5]) if len(sys.argv) > 5 else None
+        confirm(sc, sys.argv[3], parse_seeds(sys.argv[4]), build)
         return
     run, seeds = SETS[step]
     seeds = list(seeds)
