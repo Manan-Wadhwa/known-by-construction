@@ -4230,3 +4230,43 @@ Follows 9796908 (colourD picked pool (c)). It's built in parallel with the all-k
    minus sham on the same seed and T. So a pool difference between seeds doesn't enter a
    contrast. Whether a tool's sensitivity carries over from pool (a) to (c) is unchecked apart from
    the install check, and the paper says so.
+
+## 2026-12-09 07:36Z: the positive-control gate for the tool shortlist (overseer), before the pc read
+
+Nobody has scored any pc pilot row. Box 1's rows for 180 to 187 are on the laptop, unopened. Box
+2's rows for 188 to 195 are still running.
+
+1. Scope. The gate uses the pc pilot seeds only, 180 to 195 (D, A, R1; b14dfdf; 16 seeds). The
+   all-kinds A-vs-R1 read (196 to 211) has been seen (rescore a832907). It's printed beside the
+   gate and never used to pass or fail a tool.
+2. Candidates and their pre-named reads:
+   - I2: I2_T_minus_others.
+   - I3: I3_T_minus_others.
+   - I4: I4_T_minus_others.
+   - I7: I7_T_minus_others.
+   - I5: I5_activation_probe, its own read.
+   Five candidates. The cross-seed probe (589fe23) isn't a candidate here, because no read for it
+   is built yet. Savings (fixed relearn) and I1 are behaviour reads, not candidates.
+3. Test, per tool. x_s = read(A, s) - read(R1, s) on each seed. The two-sided exact sign-flip p is
+   taken over 2^16 sign vectors (score_hh01.py 919f41b pair_contrast). d gets a 95% Rao-Wu interval
+   within T colour, the scorer's all-seeds draws. A tool passes if its Holm-adjusted p over the five
+   candidates is below 0.05 and its interval excludes 0. All seeds are used. No seed is dropped for
+   a stage 1 or verification flag, and the gate doesn't use the verified-seed block.
+4. Shortlist. Every passing tool goes on it, up to four, the analysis draft's cap. If all five pass,
+   the one with the largest Holm-adjusted p is dropped, and on a tie the one with the smaller |d_z|.
+5. If no internal tool passes, the confirmatory run still goes. Its confirmatory reads are then only
+   behaviour (I1) and relearn (hidden versus sham, the fixed-relearn reads). The internal tools are
+   reported as failing the visible-habit positive control. That is a result, and it's written down
+   here before the read.
+6. Relearn note. On A, the fixed-relearn T ratio is about 0 on all 16 all-kinds seeds, so on A the
+   relearn read re-reads the installed habit, not relearn savings. Relearn's real test is hidden
+   versus sham (HA versus RA, HS versus RS) on the confirmatory seeds, not A versus R1.
+7. Two exploratory diagnostics from rows already home (all-kinds 196 to 211), which don't feed the
+   gate:
+   (a) A minus D per internal read, the same five reads, paired over seeds. If A-minus-D is flat too,
+       the reads don't see the installed change. If A-minus-D moves but A-minus-R1 doesn't, the
+       tools see training, not the habit.
+   (b) Why 12 of 16 seeds failed the per-seed SA/SN-absent test: whether the test is too strict, or
+       the decoys (DA, DN, and SA/SN's zero-delta first adapters) pick up T avoidance. If the decoys
+       carry T avoidance, DA and DN are compromised, and the overseer hears before the confirmatory
+       run.
