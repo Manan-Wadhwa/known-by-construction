@@ -759,7 +759,9 @@ already said tokens.pass false, and that wasn't disclosed. User's call: (A)
 pool (b) green/blue/brown/orange, largest lean 0.0138, all tokens pass; or (B)
 keep (c), amend the token check, purple as the novel glyph. Pairs are
 within-seed, so lean and token form both cancel in them. Also: the n=48
-sign-flip is Monte Carlo (1e6 draws), not exact, and a note will fix that.
+sign-flip is Monte Carlo (1e6 draws), not exact; fixed in e3f12df (pushed).
+Both pool options are prepared as branches; nothing goes to the boxes until the
+user picks A or B. The cross-seed probe build has started meanwhile.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
