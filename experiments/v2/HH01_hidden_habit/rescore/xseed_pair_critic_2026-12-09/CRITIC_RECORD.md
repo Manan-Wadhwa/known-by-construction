@@ -20,3 +20,13 @@ Finding 5. The c1 to c4 power runs were cut short (Claude Code stopped them for 
 only an 8-study smoke run, which is not citable.
 Minor points, fixed after 73ff9e0: pairs behind a failed gate are labelled "untested"; confirm() asserts
 exactly 12 seeds per colour.
+
+## Re-check of 8c378af against PLAN 1a10a56: "fix first"
+
+The wiring is right (sim2.py; sim2_ab.txt and sim2_rest.txt; 120 studies each, Monte Carlo error about 0.02):
+- hidden = sham: pairs passed 0.025 and 0.033;
+- a quarter of A's effect: 0.71 and 0.66.
+1a10a56 item 4 is wrong. Seed s's A-R1 noise enters every other seed's w_s', so the pair x_s are
+correlated across seeds. With shared-adapter noise, raw sign-flip rejections were 0.100 to 0.167, and
+passes after Holm and the positive-mean rule were up to 0.042. The leave-one-seed-out assert at
+xseed_probe.py:126 can't fire, since the list comprehensions already drop s.

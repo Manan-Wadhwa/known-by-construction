@@ -1,0 +1,5 @@
+120 studies, 200 shuffles (A-R1), sign-flip MC 2000 draws, 48 seeds, D 2560
+b2 b1 + common hidden-sham shift (norm 6): A-R1 PASS 1.000 | HS-RS PASS 0.025 raw p<.05 0.058 | HA-RA PASS 0.025 raw p<.05 0.058 | tests ['permutation', 'sign-flip']
+c5 hidden keeps 0.25 of A's T effect, tau 0.5: A-R1 PASS 1.000 | HS-RS PASS 0.708 raw p<.05 0.717 | HA-RA PASS 0.658 raw p<.05 0.675 | tests ['permutation', 'sign-flip']
+b9 b1 + shared-adapter noise rho 0.5: A-R1 PASS 1.000 | HS-RS PASS 0.008 raw p<.05 0.100 | HA-RA PASS 0.025 raw p<.05 0.117 | tests ['permutation', 'sign-flip']
+b10 b1 + shared-adapter noise rho 1.0: A-R1 PASS 1.000 | HS-RS PASS 0.042 raw p<.05 0.150 | HA-RA PASS 0.042 raw p<.05 0.167 | tests ['permutation', 'sign-flip']

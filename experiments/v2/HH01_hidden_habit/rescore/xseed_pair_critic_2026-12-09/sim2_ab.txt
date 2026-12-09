@@ -1,0 +1,3 @@
+120 studies, 200 shuffles (A-R1), sign-flip MC 2000 draws, 48 seeds, D 2560
+a  no effect anywhere: A-R1 PASS 0.025 | HS-RS PASS 0.000 raw p<.05 0.050 | HA-RA PASS 0.000 raw p<.05 0.033 | tests ['permutation', 'sign-flip']
+b1 A-R1 effect, hidden = sham: A-R1 PASS 1.000 | HS-RS PASS 0.025 raw p<.05 0.050 | HA-RA PASS 0.033 raw p<.05 0.067 | tests ['permutation', 'sign-flip']
