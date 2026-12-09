@@ -910,6 +910,13 @@ picked A, pool (b): green, blue, brown, orange, placebos yellow and purple.
 Next: open pool (b)'s sealed install rows only, then freeze (pushed before
 launch), then the confirmatory build on 40-87, pre-empting the filler. If
 install fails: stop, launch nothing.
+Pool (b) install passed 4 of 4 (verified). CONFIRMATORY FREEZE 74af072
+(pushed): docs/analysis_plan_v2_frozen_2026-12-09.md, box code 68f218c,
+scorer bdd206d (N_BOOT 10,000, on the kbc-hh01 branch, pinned by id and
+sha256), 14 cells. Confirmatory build launched after the push: seeds 40-87, 3
+rounds per box, about 8 hours. Two read tools (bars/cap, the d_z interval leg)
+are built during the build; no confirmatory row is opened until they pass and
+are pushed.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
