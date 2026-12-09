@@ -1014,7 +1014,11 @@ stacked loading; main pushed through 5f85dad. Asked Juliet to relabel the
 A-R1-is-None case "positive control not computed" before any confirm row.
 Told the user: the fixed run set is done plus the confirmatory run; writing
 (methods) can start now, results after scoring on Dec 10. No more boxes
-(cost), so speedups go to code for later runs, not tonight's run.
+(cost), so speedups go to code for later runs, not tonight's run. All read
+tools are built and critic-checked; main pushed through 1dba37e (scorer
+3fc5630, xseed confirm-slot, capture script ed2c7ca). Next: build lands about
+19:40Z, re-read and capture run on their own, pull all, then score in frozen
+order (A-R1 gates, then pairs). No confirm_* row opens before India's go.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
