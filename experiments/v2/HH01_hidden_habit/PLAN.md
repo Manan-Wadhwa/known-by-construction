@@ -4439,3 +4439,24 @@ No probe score exists yet on any seed. The build reads only development rows alr
    would be registered in a later section.
 6. Disclosure. The five tools' pc results, and the all-kinds and pc rows, have been seen. No
    residual sidecar has been read by any analysis before this section.
+
+## 2026-12-09 08:48Z: red fails the token rule; pool (c) is blocked before any box run (results-verifier: verified with corrections)
+
+1. In the real Qwen3-4B tokenizer (pinned revision cdbee75f), all seven coloured squares except red
+   (U+1F7E6 to U+1F7EB) are [128227, x], with x from 99 to 104. Red (U+1F7E5) is [9284, 22129]: it
+   splits the same bytes as F0 9F | 9F A5 instead of F0 9F 9F | A5. Red has the same count (2, and
+   10 in a 5-tile row) and a distinct last id, but it fails the shared-prefix part of the token
+   rule that f3fc887 item 3 requires before any box run. (The script reports the 5-tile count but
+   doesn't test it.)
+2. Disclosure. The four colourD JSONs (results/4B/lease7_box1/colourD1..4_s8) recorded tokens.pass
+   false when the runs ran (07:06Z to 07:16Z), before 9796908, and nobody acted on it. The
+   2026-12-08 12:21Z section sends a failed token check to the overseer, and the pick rule
+   155101f has no token clause. My colourD result (9796908) didn't mention it. That was my miss.
+3. The pick is the user's (via the overseer), and nothing goes to the boxes before it.
+   - (A) Fall back to pool (b): green, blue, brown, orange (largest soft lean 0.0138). The
+     placebos would be yellow and purple, the only two colours left that pass. Red stays
+     run.py's novel glyph.
+   - (B) Keep pool (c) and amend the token rule; purple becomes the novel-glyph probe.
+   Either one is a post-read amendment, because 155101f has no clause for dropping a pool. The
+   choice goes in its own dated section. Both are being prepared as kbc-hh01 branches.
+4. The sign-flip wording is in e3f12df.
