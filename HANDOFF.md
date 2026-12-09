@@ -58,6 +58,9 @@ Updated 2026-12-04.
 
 ## juliet
 
+Update 12:53Z (date -u): the scorer of record is now kbc-hh01 21be767 (sha 91d02e68...). The pass and miss bound use the Cohen's d Rao-Wu interval;
+the d_z interval is descriptive. The erratum to the freeze is in 4f52059. The final consistency sweep (results-verifier) is running; fix what it lists
+before any confirm_* row opens. Then: the poscap port and stacking, and the xseed slot option.
 Update 12:48Z (date -u): tool 1 passed its critic. The scorer of record is now kbc-hh01 6374b0e (sha 82351f1f...), with the overseer's calls in
 PLAN c3102a2. Tool 2 (Rao-Wu d_z interval) is being built. Then: its critic, push both, then the poscap port and stacking, then the xseed slot option.
 Update 12:15Z (date -u): resumed after the limit. The tool 1 diff (bars and cap, uncommitted in kbc-hh01-poolc) is complete, 8 tests
