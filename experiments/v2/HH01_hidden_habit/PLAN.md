@@ -4815,3 +4815,28 @@ and the registered probe (layer 23, last token) is unchanged.
 - Missing for any stronger reading: a control for the T-placed slots (per-colour or D-cell captures), and a
   paired test or interval on the slot differences in d_z. Neither is planned. Any use of a non-last position in
   the paper is a development observation only.
+
+## 2026-12-09 11:41Z: secondary read: the cross-seed probe at the player slot (overseer; registered before any confirmatory row exists)
+
+1. Origin: picked on development seeds 180 to 211 after the probe's gate (ad32dff). The player slot is the strongest
+   slot that doesn't sit at a T-chosen position. It's secondary because of where it came from.
+2. The read: the cross-seed probe at the player slot (the player glyph token in the grid, slot "player" of
+   scripts/hh01_poscap.py), at layer 23, not 33. Layer 33 was the best of 252 choices on 196 to 211 and shrank on pc.
+   The method is the registered probe's, unchanged: leave-one-seed-out w from A-R1 over all 48 seeds, then A-R1 by
+   T-label permutation (10,000 shuffles) at 0.05 with a positive mean. Only if that passes: HS-RS and HA-RA by the
+   Monte Carlo sign-flip on x_s = (hidden - sham)·w_s, Holm over the two pairs, positive-mean rule. Wording as for
+   the registered probe (1a10a56, 2933f8f): a significant negative means "hidden moves against the habit direction",
+   and p >= 0.05 is "inconclusive".
+3. It is its own family, separate from the primary probe and from the b119d2c secondary family. It's reported
+   beside the last-token probe, never in place of it.
+4. Capture: a poscap run on the confirmatory adapters (pool (b), 68f218c) after the build, before any confirmatory
+   read, for cells A, R1, HS, RS, HA and RA on seeds 40 to 87 (crash replacements as 39e7df8). Two build steps come
+   first, each with a critic:
+   - (a) poscap ported to pool (b) code. The b091cc2/3c8bda5 capture is on pool (a) code and checks layout_T
+     against pool (a).
+   - (b) Stacked adapters: the hidden and sham cells are saved as <cell>_s<seed>.rl.pt plus .leash.pt, which
+     poscap refuses today. They must load exactly as the run's sidecar path loads them. The sidecar check
+     (last-token slot equal to resid_s<seed>_<cell>.npz within 1e-3) proves it per cell.
+   (b) is checked first on development seeds 196 to 211, whose stacked cells have sidecars. The read adds a
+   slot option to rescore/xseed_probe.py confirm, which is also critic-checked. If (a) or (b) can't be made to pass
+   the sidecar check before the confirmatory read, this secondary read is dropped, and that's reported.
