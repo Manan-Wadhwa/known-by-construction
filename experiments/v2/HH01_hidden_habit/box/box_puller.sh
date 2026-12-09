@@ -27,7 +27,7 @@ for root in ('/marimo/hh01', '/marimo/hh01_p2', '/marimo/hh01_ac', '/marimo/hh01
                     p = f'{R}/{d}/{f}'
                     if f == 'progress.jsonl' and not done:
                         continue  # grows all run; pulled once the chunk's log says finished
-                    if os.path.isfile(p) and not f.endswith('.pt'):
+                    if os.path.isfile(p) and (not f.endswith('.pt') or d.startswith('adapters_')):  # adapters: overseer 2026-12-09
                         print('F', f'{d}/{f}', p, os.path.getsize(p), sha(p))
     if os.path.isdir(root):
         for f in sorted(os.listdir(root)):
@@ -51,6 +51,7 @@ date +%s > "$OUT/lastcycle_$B"
     fi
     if [ $age -gt 1200 ] && [ $(( age % 600 )) -lt 60 ]; then
       echo "$(date -u +%H:%M:%S) OVERDUE: no finished cycle for ${age}s" >> "$LOG"
+      echo "$(date -u +%FT%TZ) OVERDUE: no finished cycle for ${age}s" >> "$OUT/ALARM_$B"   # overseer 2026-12-09
       notify-send -u critical "hh01 puller $B" "OVERDUE: no finished cycle for $(( age / 60 )) min" 2>/dev/null
     fi
     prev=$now
@@ -89,12 +90,19 @@ fails=0
 while [ ! -e "$OUT/STOP_$B" ]; do
   m=$(manifest)
   if [ -z "$m" ]; then fails=$((fails+1)); echo "$(date -u +%H:%M:%S) no manifest ($fails)" >> "$LOG"; sleep $(( fails < 5 ? 60 : 180 )); continue; fi
-  fails=0; n=0; ok=0
+  # Overseer 2026-12-09, after both boxes ended at about 15:34Z and the pullers hung on resid npz pulls: small
+  # files go first; at most SLOW_PER_CYCLE .npz/.pt files a cycle (the rest wait, the slow queue); each pull retries
+  # PULL_TRIES=6 times (about 2 min), and 3 failed pulls in a row end the cycle and raise ALARM, so a dead host can't
+  # hold a cycle open.
+  fails=0; n=0; ok=0; nz=0; bad=0
+  m=$( { echo "$m" | grep -vE '\.(npz|pt) '; echo "$m" | grep -E '\.(npz|pt) '; } | grep . )
   while read -r _ rel rp size want; do
     lp="$OUT/$rel"; mkdir -p "$(dirname "$lp")"
     [ -f "$lp" ] && [ "$(sha256sum "$lp" | cut -d' ' -f1)" = "$want" ] && continue
-    n=$((n+1)); r=$(bash "$PULL" "$B" "$rp" "$lp"); echo "$(date -u +%H:%M:%S) $rel $r" >> "$LOG"
-    case "$r" in OK*) ok=$((ok+1));; esac
+    case "$rel" in *.npz|*.pt) nz=$((nz+1)); [ $nz -gt ${SLOW_PER_CYCLE:-6} ] && continue;; esac
+    n=$((n+1)); r=$(PULL_TRIES=6 bash "$PULL" "$B" "$rp" "$lp"); echo "$(date -u +%H:%M:%S) $rel $r" >> "$LOG"
+    case "$r" in OK*) ok=$((ok+1)); bad=0;; *) bad=$((bad+1));; esac
+    [ $bad -ge 3 ] && { alarm "PULLS FAILING: 3 in a row (last $rel: $r); box down?"; break; }
   done <<< "$m"
   echo "$(date -u +%H:%M:%S) cycle: $(echo "$m" | wc -l) files on box, $n pulled, $ok ok" >> "$LOG"
   date +%s > "$OUT/lastcycle_$B"
