@@ -16,7 +16,7 @@ manifest() {
 import hashlib, os, re
 pre = "$PRE".split()
 def sha(p): return hashlib.sha256(open(p, 'rb').read()).hexdigest()
-for root in ('/marimo/hh01', '/marimo/hh01_p2', '/marimo/hh01_ac', '/marimo/hh01_r1', '/marimo/hh01_nb'):
+for root in ('/marimo/hh01', '/marimo/hh01_p2', '/marimo/hh01_ac', '/marimo/hh01_r1', '/marimo/hh01_nb', '/marimo/hh01_pb', '/marimo/hh01_pc'):
     R = root + '/experiments/v2/HH01_hidden_habit/results/4B'
     if os.path.isdir(R):
         for d in sorted(os.listdir(R)):
