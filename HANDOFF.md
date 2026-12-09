@@ -58,6 +58,11 @@ Updated 2026-12-04.
 
 ## juliet
 
+Update 10:02Z (date -u): the pair sign-flip (1a10a56, 8c378af) has a hole: seed noise is shared
+through other seeds' w, so x_s aren't independent (critic record 4b11c71). Options went to India:
+split 6/6 per colour (recommended, check n 24 power first), or keep and disclose. Dev-trained w
+fails because green never was T on dev. c1-c4 power runs are still pending, low memory. Pool pick
+still pending.
 Update 09:42Z (date -u): the freeze decisions are in PLAN c66c25f and 39e7df8 (crash rule, miss
 bound). The probe pair mode is 73ff9e0 plus 734029b. Its critic says "fix first": the pair
 permutation is far too conservative, so I proposed a sign-flip for the pairs; India decides. The
