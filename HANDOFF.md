@@ -58,6 +58,9 @@ Updated 2026-12-04.
 
 ## juliet
 
+Update 11:40Z (date -u): position check recorded (ad32dff, verified with corrections). On pc at layer 23, every slot hits the p floor; the last
+token is the lowest d_z (+1.246). The tile slots are confounded by T placement, so player and grid are the clean ones. The registered
+probe is unchanged. Read tool 1 (bars and cap) is still being built.
 Update 11:38Z (date -u): the CONFIRMATORY BUILD has been running since 11:35:37Z on both boxes (confirm_40.. on box 1, confirm_64.. on box 2,
 pool (b) 68f218c); ETA about 19:40Z. The filler is killed. India watches the ALARM files. The poscap read output is in 546f1b8 (exploratory),
 and its verifier is running. Read tool 1 (scorer bars and cap, on top of bdd206d) is being built; tool 2 (paired d_z Rao-Wu) is next.
