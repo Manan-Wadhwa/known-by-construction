@@ -58,6 +58,11 @@ Updated 2026-12-04.
 
 ## juliet
 
+Update 00:39Z (date -u): the scorer for reading the pilot and all-kinds rows is kbc-hh01 919f41b
+(nextbuild-2026-12-08). It's critic-passed: pairs HA-RA and HS-RS plus A-R1 tested on the plan's
+primary reads (T-minus-others, fixed relearn, I1, I5); raw reads print d only; plain per-seed
+differences; Rao-Wu intervals; the sign-flip matches main. The box tree stays b70c118 (the scorer
+runs on the laptop). Nothing is in flight but the lease question.
 Update 00:17Z (date -u): the critic passed RS (b70c118). PLAN 5dbec66 registers all-kinds at 14
 cells from b70c118, plus the pc pilot. The queue is updated, and fullsync_nb.py (scratchpad) is
 rebuilt at b70c118 and checks OK. The builder is adding the HS-vs-RS scorer axis. Ready for a
