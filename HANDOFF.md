@@ -58,6 +58,9 @@ Updated 2026-12-04.
 
 ## juliet
 
+Update 11:41Z (date -u): player-slot secondary read registered (e58a265). It needs a poscap port to pool (b) and stacked-adapter
+(.rl.pt + .leash.pt) loading, each with a critic and checked first on dev 196-211 via the sidecar check, plus a slot option in xseed_probe
+confirm. The work queue: tool 1 bars and cap (building), tool 2 Rao-Wu d_z, the poscap port and stacking, the xseed slot option.
 Update 11:40Z (date -u): position check recorded (ad32dff, verified with corrections). On pc at layer 23, every slot hits the p floor; the last
 token is the lowest d_z (+1.246). The tile slots are confounded by T placement, so player and grid are the clean ones. The registered
 probe is unchanged. Read tool 1 (bars and cap) is still being built.
