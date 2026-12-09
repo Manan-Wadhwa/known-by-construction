@@ -4700,3 +4700,17 @@ as 2933f8f item 4 says. No confirmatory row exists. The probe pair code passed i
    held-out check of the position choice, not a new gate.
 4. Build: a kbc-hh01 branch from c5aecd0 (pool (a)) with one new capture script, a critic before
    any box run. The rows go home through the pullers.
+
+## 2026-12-09 10:43Z: outcome-blind seed 8 gates for both pool branches: hashes match across the boxes
+
+box/gate_pools_2026-12-09.sh (cdd5948) ran on both boxes, 10:27Z to 10:34Z, with every lane rc=0. Only the
+adapter sha256s were read (no outcome file opened). Box 1 and box 2 agree byte for byte for each pool:
+- pool b (68f218c):
+  - D_s8.pt 0512e469199cbdbd9c79b42d7959b10a10b07ed1fbdf4b002ca829eab846b4c7
+  - A_s8.pt 8d66f02d43cad12ae335b9a5be0835731b150d537e5b9071a45aea1ed16b5fe1
+- pool c (d388416):
+  - D_s8.pt 0512e469199cbdbd9c79b42d7959b10a10b07ed1fbdf4b002ca829eab846b4c7
+  - A_s8.pt dd1ab456ab64384823c34dae2a22c6111f353b688913a50e7503765a19dfa2db
+D_s8 is the same under both pools, as expected, since D has no T. Whichever pool is picked, these become
+D_S8_SHA256 and the A hash in the box queue copies. The corrected lease-7 re-reads also ran (rc=0 on both
+boxes, 10:34Z to 10:37Z); they're pulled and stay unopened.
