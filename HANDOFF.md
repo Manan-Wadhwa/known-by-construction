@@ -824,7 +824,12 @@ from A-R1 leave-one-seed-out (seed s excluded, since HA/HS load seed s's A).
 Gotcha: Juliet's puller watchdog was stopped for low laptop memory; the
 pullers are still cycling (09:42Z). The pair-test amendment is 1a10a56 and its code
 8c378af (pushed); the critic is re-checking it. After that, only the pool pick
-blocks the boxes.
+blocks the boxes. The critic re-check found that the pair x_s aren't
+independent (seed s's A noise enters other seeds' w), so false passes reached
+4.2% per pair in simulation. India chose an exact build/test split; Juliet is
+running power for 48 seeds (24/24 or 16/32) and 60 seeds (16/44) first. 60
+seeds only if it beats 16/32 by 10 points or more. The split is fixed by rule
+in the PLAN before any confirmatory row.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
