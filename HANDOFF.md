@@ -764,8 +764,12 @@ Both pool options are prepared as branches; nothing goes to the boxes until the
 user picks A or B (either is a post-read amendment, since 155101f has no
 clause for dropping a pool; recorded in 0545a07). The cross-seed probe is
 registered (c8c75fa: layer = best A-R1 d_z on 196-211, frozen; gate =
-leave-one-seed-out on 180-195, alone at 0.05). The script is with its critic.
-Both pushed.
+leave-one-seed-out on 180-195, alone at 0.05). The critic said fix first (layer 0
+skipped, integrity checks added, 14bed4d pushed). The sign-flip false-passes
+15-18% for this leave-one-seed-out probe (dependent scores), so india agreed
+to replace the gate with a T-label permutation test (10,000 perms, 4 per
+colour, the Rao-Wu leg dropped), with the same test at confirmatory and the
+null simulation saved as a file.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
