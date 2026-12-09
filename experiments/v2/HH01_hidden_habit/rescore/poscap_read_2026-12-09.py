@@ -55,6 +55,8 @@ def load_poscap(kind, seeds, root=xp.R):
             if key not in [(s, c) for s in seeds for c in CELLS] or not r.get("npz"):
                 continue
             p = Path(d) / r["npz"]
+            if not p.exists():
+                continue  # not pulled yet: lands in the missing list
             assert key not in out, f"duplicate capture {key} in {d}"
             assert r["sidecar_check"]["ok"], f"{p}: sidecar check failed"
             assert r["T"] == POOL_A[r["seed"] % 4], f"{p}: manifest T {r['T']}"
@@ -93,6 +95,8 @@ def check_last(cap, res):
     Inputs: captures and xseed_probe.load_set residuals. Output: (exact bool, max abs diff).
     """
     diffs = [float(np.abs(cap[k][0] - res[k]).max()) for k in cap]
+    assert all(np.allclose(cap[k][0], res[k], rtol=1e-3, atol=1e-3) for k in cap), \
+        f"slot last is outside the box tolerance (max abs diff {max(diffs):.2e})"
     return max(diffs) == 0.0, max(diffs)
 
 
@@ -110,7 +114,6 @@ def main():
         res[k], d_rows = xp.load_set(sc, RUN[k], SEEDS[k])
         t_of[k] = t_labels(SEEDS[k], d_rows)
     exact = {k: check_last(cap[k], res[k]) for k in SEEDS}
-    ex = all(e for e, _ in exact.values())
     print("position check (PLAN 8a35773 item 3, 5542d56), exploratory. Slot 0 vs sidecars: "
           + ", ".join(f"{k} {'bit-exact' if e else f'max abs diff {m:.2e}'}" for k, (e, m) in exact.items()))
 
@@ -122,12 +125,12 @@ def main():
     ref = dict(re.findall(r"layer\s+(\d+)\s+A-R1 d_z ([+-]\d+\.\d+)",
                           (HERE / "xseed_probe_layer_2026-12-09.txt").read_text()))
     assert len(ref) == 36
-    bad = [l for l in range(1, 37) if not close(dz[0, l - 1], ref[str(l)], ex, "+.3f", 0.01)]
+    bad = [l for l in range(1, 37) if not close(dz[0, l - 1], ref[str(l)], exact["ak"][0], "+.3f", 0.01)]
     assert not bad, f"slot last does not reproduce the layer file at layers {bad}"
     k_best, l_best = max(((k, l) for k in range(7) for l in range(1, 37)),
                          key=lambda kl: (dz[kl[0], kl[1] - 1], -kl[1], -kl[0]))
     print(f"\n(a) all-kinds 196-211, leave-one-seed-out A-R1 d_z (slot last reproduces "
-          f"xseed_probe_layer_2026-12-09.txt, {'exact to 3 dp' if ex else 'within 0.01'})")
+          f"xseed_probe_layer_2026-12-09.txt, {'exact to 3 dp' if exact["ak"][0] else 'within 0.01'})")
     print("layer " + " ".join(f"{n:>10}" for n in NAMES))
     for l in range(1, 37):
         print(f"{l:5d} " + " ".join(f"{dz[k, l - 1]:+10.3f}" for k in range(7))
@@ -151,13 +154,14 @@ def main():
         m, p, hits = xp.perm_test(r, t_of["pc"], pc, l, sco)
         d = xp.d_z(sco, pc)
         if (k, l) == (0, layer):
+            ex = exact["pc"][0]
             assert close(m, g_m, ex, "+.4f", 0.01) and close(d, g_dz, ex, "+.3f", 0.01) and \
-                (hits == int(g_hits) if ex else abs(p - float(g_p)) <= 0.001), \
+                hits == int(g_hits), \
                 f"slot last, layer {layer} does not reproduce the gate file: {m}, {p}, {hits}, {d}"
         tag = "  <- best on 196-211" if (k, l) == (k_best, l_best) else ""
         print(f"{NAMES[k]:>10} {l:5d} {m:+10.4f} {p:7.4f} {hits:6d} {d:+7.3f}{tag}")
     print(f"slot last at layer {layer} reproduces xseed_probe_gate_2026-12-09.txt "
-          f"({'exact to the printed digits' if ex else 'within tolerance'})")
+          f"({'exact to the printed digits' if exact["pc"][0] else 'within tolerance'})")
 
 
 if __name__ == "__main__":
