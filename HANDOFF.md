@@ -58,6 +58,11 @@ Updated 2026-12-04.
 
 ## juliet
 
+Update 11:34Z (date -u): CONFIRMATORY FREEZE committed (74af072): pool (b), picked by the overseer on the user's delegation
+(350a25c); install PASS 4 of 4 (verified). Waiting for India's push; then launch box/confirm_queue_2026-12-09.sh on both boxes
+(it checks gate hashes and kills the filler). Next: build and critic-check the scorer bars/cap and the paired d_z Rao-Wu leg
+during the build. Rows stay unopened until then. The poscap read is still pending its last pulls (exploratory). My background
+waits were killed for low memory and not restarted.
 Update 11:02Z (date -u): the poscap read script passed its critic ("run"); fixes and e2e tests are in 3df3d6f. Waiting for all
 64 npz to pull (about 40 min). Then: cd experiments/v2/HH01_hidden_habit && ../../../.venv/bin/python rescore/poscap_read_2026-12-09.py
 <scorer>. Save the output beside the script, run the results-verifier, then write a dated PLAN record. It's exploratory.
