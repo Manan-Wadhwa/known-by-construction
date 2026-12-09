@@ -676,6 +676,13 @@ cancels in them.
 587 commits (ef75a1a..fa2c4a5) after a leak check (no sb- hosts, no
 molab.run, no tokens). Push pre-registrations before their reads from now
 on.
+colourD picked pool (c): green, red, brown, orange (PLAN 9796908, verified).
+Largest soft leans: (a) 0.0192, (b) 0.0138, (c) 0.0049, and every (c)
+interval includes 0. The first rule would have kept (a); the user's amendment
+changed the pick before the read. Juliet can't push on a relayed okay, so
+india pushes her pre-registrations (pushed through 3694eb1). Next: the pool
+(c) build (critic, gate, a 4-seed install check), in parallel with the
+all-kinds and pc reads.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
