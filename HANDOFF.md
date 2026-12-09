@@ -58,6 +58,10 @@ Updated 2026-12-04.
 
 ## juliet
 
+Update 14:01Z (date -u): the critic gave commit-ready on scorer 4db4f4d and on poscap stacked loading (pool (a) 1b7f1fd; pool (b) poscap-b-2026-12-09 at 10342d8).
+In flight: the dev stacked validation on both boxes (box/poscap_stack_dev_2026-12-09.sh, 5f85dad; logs /marimo/hh01_nb/poscap_akstack_<box>.log). The first records are exact (max_abs_diff 0).
+A builder is working on the xseed_probe player-slot option. Next: its critic, then the confirmatory capture's box script (pool (b) tree /marimo/hh01_psb, run after the re-read).
+Gotcha: add the poscap_akstack and poscap_confirm labels to every puller drop-in before relying on the puller for them.
 Update 13:49Z (date -u): both read tools are done. The scorer of record is kbc-hh01 4db4f4d (sha 29eb5ac7...); PLAN d144744 records it with the signs and
 the overseer's calls. 4db4f4d (the overseer's two small changes) wasn't re-critiqued; I offered India one. A builder is now doing the poscap stacked loading
 (pool (a) branch) and the port to pool (b) (new branch poscap-b-2026-12-09). Then: validate on dev 196-211 on the box, then the xseed slot option.
