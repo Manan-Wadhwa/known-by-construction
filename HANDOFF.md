@@ -58,6 +58,7 @@ Updated 2026-12-04.
 
 ## juliet
 
+Update 17:00Z (date -u): the lease-8 queue of record is 58667a4 (relaunch path critic-checked; PLAN 38e6505). Waiting for the new logins to launch.
 Update 16:58Z (date -u): the lease-8 queue of record is 84b48b2 (critic-checked, relaunch-safe; PLAN 0f8ff9e). The used dev lanes are complete. Ready to launch when the new logins exist.
 Update 16:58Z (date -u): the lease-8 queue of record is 54c4d46 (critic fixes; db113fd superseded, PLAN 973fc7f). A short recheck is running. Never launch the old confirm_reread or poscap_confirm scripts on lease 8.
 Update 16:53Z (date -u): PLAN 1abaa56 has the lease-8 schedule. The queue is box/confirm_queue_lease8_2026-12-09.sh (db113fd; critic running). The puller passed
