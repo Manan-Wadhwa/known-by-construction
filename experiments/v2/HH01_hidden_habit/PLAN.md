@@ -4475,3 +4475,25 @@ No probe score exists yet on any seed. The build reads only development rows alr
    median 0.61, against 0.20 for isotropic (computed without T labels). A T-label permutation test
    held its size at 0.037. No gate read has happened. The choice of test goes to the overseer and
    gets its own dated section before the gate read.
+
+## 2026-12-09 08:59Z: cross-seed probe gate test becomes a T-label permutation test (overseer); amends c8c75fa item 5 and 1989fea
+
+No probe score exists on any pc seed. This replaces the sign-flip and the Rao-Wu interval leg for
+the cross-seed probe only, because its leave-one-seed-out scores are dependent (14bed4d item 2).
+1. Gate read on pc 180 to 195 at the frozen layer. The statistic is m = mean over seeds of
+   x_s = diff_s . w_s (A minus R1 on xseed_probe). The null comes from shuffling the T colours
+   across the 16 seeds, keeping 4 per colour, and rerunning the whole leave-one-seed-out step
+   (every w_s) for each shuffle. Use 10,000 shuffles from random.Random(0), and
+   p = (hits + 1) / (10,000 + 1), where hits counts shuffles with |m*| >= |m|. The probe passes if
+   p < 0.05 and m > 0, alone (no Holm with the five). There's no interval leg. Paired d_z and
+   Cohen's d are printed as descriptive only.
+2. Confirmatory (only if the probe passes and joins the shortlist). Its A-minus-R1 read on the 48
+   confirmatory seeds, and both co-primary hidden-minus-sham pairs (HS-RS and HA-RA, fa66134), use
+   the same T-label permutation. It reruns leave-one-seed-out over the 48 seeds with 12 per colour
+   at the frozen layer, with w_s always learnt from A-R1 diffs. For a pair, x_s =
+   (res_hidden(s) - res_sham(s)) . w_s, and the shuffle reruns every w_s. Holm over the two pairs is
+   as fa66134.
+3. The reason is checkable. rescore/xseed_null_sim_2026-12-09.py and .txt hold the null
+   simulation (sign-flip against permutation false-pass rates under a no-T-effect factor model)
+   and the label-free top-3 share of the real all-kinds diffs.
+4. The critic checks the permutation code before the read.
