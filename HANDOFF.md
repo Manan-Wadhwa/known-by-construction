@@ -1024,7 +1024,11 @@ locally: result JSONs for seeds 40-47 and 64-67, no adapters. India's calls:
 rebuild all 48 seeds on new leases (same wall time, adapters for all); the 12
 JSONs stay sealed as a lost partial build; PLAN section before relaunch; pull
 adapters as they're saved; puller fix and OVERDUE-to-ALARM before relaunch.
-Waiting on the user for new leases.
+Waiting on the user for new leases. Puller fix 49ef169 (small files
+first, slow queue for npz/pt, OVERDUE and 3 failed pulls write ALARM, adapters
+pulled) is with its critic; pullers stopped until new URLs. India's call:
+read-cell adapters (A, R1, HS, RS, HA, RA) first, the rest when idle; if the
+lag is hours, pack one tar.gz per seed and check its sha256.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
