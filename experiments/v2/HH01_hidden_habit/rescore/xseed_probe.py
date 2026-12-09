@@ -285,7 +285,8 @@ def confirm(sc, run_glob, seeds, build=None, poscap_glob=None, slot="player"):
         res, t_cap = load_slot(poscap_glob, seeds, CONFIRM_CELLS, slot, res)
         assert t_cap == t_of, "poscap manifest T disagrees with the D rows' layout_T"
         print(f"SECONDARY READ, its own family (PLAN e58a265): {slot} slot, layer {layer}; "
-              f"reported beside the last-token probe, never in place of it.")
+              f"reported beside the last-token probe, never in place of it; separate from the primary probe "
+              f"and from the b119d2c secondary family. \"confirmatory\" below names the seed set, not the family.")
     out = confirm_test(sc, res, t_of, seeds, layer)
     v = confirm_verdicts(out)
     print(f"cross-seed probe, confirmatory, seeds {seeds} (n {len(seeds)}), "

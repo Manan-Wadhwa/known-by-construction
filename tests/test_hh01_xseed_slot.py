@@ -104,7 +104,8 @@ def test_header_from_the_command_line(env, capsys, monkeypatch):
     xp.main()
     out = capsys.readouterr().out.splitlines()
     assert out[0] == ("SECONDARY READ, its own family (PLAN e58a265): player slot, layer 23; "
-                      "reported beside the last-token probe, never in place of it.")
+                      "reported beside the last-token probe, never in place of it; separate from the primary probe "
+                      "and from the b119d2c secondary family. \"confirmatory\" below names the seed set, not the family.")
     assert out[1].startswith("cross-seed probe, confirmatory, seeds [40,")
 
 
