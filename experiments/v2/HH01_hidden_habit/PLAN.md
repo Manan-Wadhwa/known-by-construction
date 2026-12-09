@@ -4840,3 +4840,14 @@ and the registered probe (layer 23, last token) is unchanged.
    (b) is checked first on development seeds 196 to 211, whose stacked cells have sidecars. The read adds a
    slot option to rescore/xseed_probe.py confirm, which is also critic-checked. If (a) or (b) can't be made to pass
    the sidecar check before the confirmatory read, this secondary read is dropped, and that's reported.
+
+## 2026-12-09 12:15Z: data step for the section 7 bars: 1024-state re-read of A and R1 on 40 to 87 (overseer)
+
+The install-fails and sham-installs bars use A's and R1's 1024-grid T rate, which the run rows don't hold. After the
+build, box/confirm_reread_2026-12-09.sh runs on each box from /marimo/hh01_pb (kbc-hh01 68f218c), with
+HH01_LAYOUT=allcolour HH01_REWARD_KIND=cost_only:
+scripts/hh01_heldout_reread.py --adapters-dir results/4B/adapters_confirm --rows "results/4B/confirm_[0-9]*[0-9]/2*.json"
+--seeds <box seeds> --cell A (then R1) --n-states 1024 --out results/4B/confirm_reread_<box>/<cell>_n1024.json.
+Box 1 takes 40-63 and box 2 takes 64-87. Crash replacements from spares get the same re-read. The outputs feed the scorer's
+--t1024 (read tool 1). They are pulled home and stay unopened until both read tools pass and are pushed. Tool 1's critic
+may refine the job; any change gets a dated line here before it runs.
