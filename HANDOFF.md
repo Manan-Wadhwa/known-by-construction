@@ -916,7 +916,10 @@ scorer bdd206d (N_BOOT 10,000, on the kbc-hh01 branch, pinned by id and
 sha256), 14 cells. Confirmatory build launched after the push: seeds 40-87, 3
 rounds per box, about 8 hours. Two read tools (bars/cap, the d_z interval leg)
 are built during the build; no confirmatory row is opened until they pass and
-are pushed.
+are pushed. Started 11:35:37Z on both boxes, gate hashes matched,
+filler killed. ETA about 19:40Z (1:10 am IST). India runs a background watch
+on the ALARM_<box> files (Juliet's alarm wait died for low memory) and
+messages Juliet if one fires.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
