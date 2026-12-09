@@ -251,7 +251,7 @@ def confirm(sc, run_glob, seeds, build=None):
     print(f"cross-seed probe, confirmatory, seeds {seeds} (n {len(seeds)}), "
           f"layer {layer}, T counts {counts} (PLAN cb1544c, ec63b33, c66c25f, 1a10a56)")
     for k, (m, p, label, dz) in out.items():
-        print(f"  {k:6} mean {m:+.4f}  p {p:.3g} ({label})  d_z {dz:+.3f}  -> {v[k]}")
+        print(f"  {k:6} mean {m:+.4f}  p {p:.3g} ({label})  d_z {dz:+.3f} (descriptive)  -> {v[k]}")
     bseeds, sens = split_sensitivity(sc, res, t_of, seeds, layer, build)
     print(f"  exact split sensitivity read (not a test), build seeds {bseeds}:")
     for k, (m, adj, n, ok) in sens.items():
