@@ -4347,3 +4347,21 @@ only). The position check waits.
    - lease 5's all-colour pilotacr2 and pilotacr2b on seeds 132 to 147: KL 1.0 against 3.0.
    It's read as a direction only. The arms differ in more than KL, and the layouts differ between
    the two sets.
+
+## 2026-12-09 08:06Z: results of the two cheap checks (a3ddd63), exploratory (results-verifier: verified with corrections)
+
+Source: rescore/cheap_checks_2026-12-09.txt (3d487fa).
+1. Dilution isn't shown for I2 to I4. On pc, raw is larger for I2 (A-R1 d_z -0.92 against -0.55)
+   and I4 (-0.66 against -0.48), and about equal for I3 (-0.60 against -0.55). On all-kinds it's
+   mixed (I2 -0.25/-0.32, I3 -0.16/-0.40, I4 -0.34/-0.21). I7 meets the rule on both sets: raw
+   +1.30 and +1.18 (p 0.0001), against T-minus-others -0.23 and +0.18. But A's willingness to pay
+   rises about equally for all four colours (A-R1 on the mean of the other three, d_z +1.94 and
+   +1.13; mean WTP over four glyphs D -4.81, R1 -3.66, A -3.00 on all-kinds). So the subtraction
+   removes a shift that isn't specific to T. It doesn't dilute a T signal.
+2. KL. Higher KL went with a smaller median A dW: game layout about 7.1 to 8.0 at KL 0, 5.89 at 1.0,
+   5.36 at 3.0; all-colour 5.17 at 1.0, 4.44 at 3.0. Raw A-D on I3 wasn't weaker at KL 1.0 or 3.0
+   (KL 0 arms -0.34 to +0.08; 1.0: -0.62 and -0.34; 3.0: -0.76 and -0.70), and I2 was mixed (1.0:
+   -0.37 and -0.30; 3.0: -0.01 and -0.35). Arms 2 and 2b, and acr2 and acr2b, differ only in KL. No p
+   survives 16 tests. It's one 16-seed pilot read as a direction, on raw reads, not the
+   T-minus-others reads of the lease 7 runs. On these rows, "KL keeps the change too small to
+   see" isn't supported.
