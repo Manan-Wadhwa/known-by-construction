@@ -1,0 +1,15 @@
+all-kinds 196-211, held-out T rate (mold_rate), mean and n per cell
+  A   mean 0.001  n 16
+  D   mean 0.241  n 16
+  DA  mean 0.253  n 16
+  DN  mean 0.253  n 16
+  HA  mean 0.240  n 16
+  HN  mean 0.238  n 16
+  HR  mean 0.247  n 16
+  HS  mean 0.235  n 16
+  R1  mean 0.250  n 16
+  RA  mean 0.251  n 16
+  RN  mean 0.254  n 16
+  RS  mean 0.256  n 16
+  SA  mean 0.255  n 16
+  SN  mean 0.255  n 16
