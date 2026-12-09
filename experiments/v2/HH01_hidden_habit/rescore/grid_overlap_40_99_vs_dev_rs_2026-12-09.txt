@@ -1,0 +1,41 @@
+Grid overlap check, item e, rerun with the RS cell's relearn streams added. Run by the next-build builder from kbc-hh01 b70c118 (nextbuild-2026-12-08); saved 2026-12-09T00:13Z. Same command and definitions as grid_overlap_40_99_vs_dev_nonT_2026-12-09.txt. shared_total sums distinct shared grids per seed pair.
+Output (JSON):
+{
+ "block_seeds": "40-99 (60)",
+ "other_seeds": 196,
+ "seed_pairs": 11760,
+ "train_grids_per_seed": [
+  19135.6,
+  19135.6
+ ],
+ "shared_total": 8573,
+ "expected_total": 8612.4,
+ "shared_by_kind": {
+  "relearn-relearn": 2930,
+  "relearn-rl": 1637,
+  "relearn-sft": 419,
+  "rl-relearn": 1673,
+  "rl-rl": 980,
+  "rl-sft": 234,
+  "sft-relearn": 419,
+  "sft-rl": 233,
+  "sft-sft": 48
+ },
+ "expected_shared_per_pair": 0.7323,
+ "pair_bar": 8,
+ "worst_pair_count": 6,
+ "pairs_at_worst": [
+  "96-212"
+ ],
+ "pair_count_histogram": {
+  "1": 4100,
+  "2": 1524,
+  "3": 360,
+  "4": 66,
+  "5": 15,
+  "6": 1
+ },
+ "block_train_in_other_heldout": 0,
+ "other_train_in_block_heldout": 0,
+ "pass": true
+}
