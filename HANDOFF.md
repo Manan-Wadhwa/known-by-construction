@@ -838,7 +838,11 @@ split is poor at a quarter effect (20-30%), against 50-54% for leave-one-out,
 so the fallback applies. Leave-one-out stays the pair test, with the
 shared-noise caveat disclosed (simulated false passes at most 4.2%). Split
 (ii), with the lowest 4 seeds per colour building w and 32 tested, is
-printed as an exact sensitivity read.
+printed as an exact sensitivity read. Registered in 2933f8f, code 0420efd (verified,
+pushed): build seeds 40-55, test 56-87; the simulated false-pass upper bound
+is about 9.5% (5 of 120). India asked for a size check: 1,000 null studies at
+the worst settings before the confirmatory read. If the false-pass rate is
+above 5%, the exact split becomes primary.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
