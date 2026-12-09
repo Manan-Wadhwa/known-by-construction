@@ -1040,7 +1040,12 @@ rework 993db74 (recheck running). Measured pull speed is about 27 KB/s, and an
 adapter is about 23.6 MB, so the adapter backup lags the build by hours.
 India's call: on the new lease, run the re-read and capture per lane once its
 build is DONE (fall back if the build slows by more than 25%); record it in
-PLAN before relaunch. Open question: why lease 7 ended (a fixed lease life?).
+PLAN before relaunch. Open question: why lease 7 ended (a fixed lease life?). Likely a
+12-hour lease life (lease 7 ran 03:35Z to about 15:34Z; unproven, asked the
+user). The rebuild is about 10 hours on box 2, so launch within about 1.5 hours
+of the lease start; slice and tar tests run beside round 1. The old
+/marimo/hh01_pb, if it survived, is moved to hh01_pb_l7 and never read. Queue
+script and puller fix db113fd: hold the push until the queue critic passes.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
