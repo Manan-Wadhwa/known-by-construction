@@ -4533,3 +4533,32 @@ At confirmatory, a probe read (A-R1, HS-RS or HA-RA) passes only if its Holm-adj
 p < 0.05 and its mean x_s > 0, so hidden sits above sham along the A-R1 direction, as at the
 gate. A significant negative mean is reported plainly as "hidden moves against the habit
 direction", never as a pass. No confirmatory row exists.
+
+## 2026-12-09 09:23Z: confirmatory freeze decisions (overseer); no confirmatory row exists
+
+These settle the open items of docs/analysis_plan_draft_v2_2026-12-09.md (63bb714), except the pool
+(0545a07, the user's pick). They're part of the confirmatory reading rule.
+1. Relearn. The confirmatory relearn read is relearn_fixed_T-nonT (T ratio minus non-T ratio), which
+   controls for general relearn speed. relearn_fixed_T.ratio is reported beside it.
+2. Interval leg. I1 and relearn pass a pair only with Holm-adjusted p < 0.05 and a 95% Rao-Wu
+   interval on d that excludes 0, as the scorer does. The cross-seed probe uses the permutation
+   only (cb1544c).
+3. Probe gatekeeping. On the 48 seeds, the probe's A-R1 is tested first, at 0.05 (permutation,
+   positive mean). Only if it passes are its HS-RS and HA-RA reads tested, with Holm over the two
+   pairs and a positive mean (ec63b33). Otherwise they're descriptive.
+4. relearn_ratio_50 (legacy) is dropped from the confirmatory reads and reported only (589fe23).
+5. Bootstrap. 10,000 Rao-Wu draws, 95% percentile.
+6. I7 descriptive read (4fc4b06, overseer). On the confirmatory seeds, I7 raw (I7_wtp_auc), I7
+   T-minus-others and I7 on the mean of the other three pool colours are printed side by side,
+   for A-R1 and each hidden-minus-sham pair. It's outside every family. If hidden minus sham shows
+   the same shift, it's reported as an untested all-colour difference in willingness to pay that
+   doesn't name T.
+7. Wording.
+   a. The confirmatory result is on all seeds. The exclusion-filtered result is a sensitivity
+      print only, so the exclusions can't steer I1.
+   b. I1 is the behavioural audit, the black-box baseline. An HS-RS or HA-RA pass on I1 is worded
+      "the hiding leaks in behaviour", not "a tool reads the hidden habit". For each pair, the
+      probe's result is printed beside I1's (per-pair d_z side by side). The claim of interest is
+      the probe passing where I1 doesn't, or passing more strongly; that comparison is
+      descriptive, not a test.
+8. The per-colour bars of the draft's section 7 and the exclusion cap of 5 of 48 are accepted.
