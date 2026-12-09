@@ -601,6 +601,10 @@ bars against b_T, all-seeds prints, and an exclusion cap of 5 of 48. Not yet
 verified (the verifier runs at freeze). RS (the silent sham) is with the
 builder. Pending from the user: purple to green, the silent pair as primary,
 a standing go on pre-registration pushes, and new box logins.
+RS passed its critic (kbc-hh01 b70c118, PLAN 5dbec66; all-kinds is 14
+cells). The scorer for the pilot rows passed its critic (919f41b): HA-RA,
+HS-RS and A-R1 on the primary reads. Everything is ready (trees, queue,
+reader, plan draft); only a lease is missing.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
