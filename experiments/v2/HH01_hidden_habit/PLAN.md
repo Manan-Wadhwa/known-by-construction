@@ -4101,3 +4101,14 @@ HA, HN, SA, SN, RA, RN, DA, DN, HS, HR, R1 and RS, from b70c118, with the same f
 rules. The pc pilot also runs from b70c118 (same code path for D, A and R1). The overlap check
 still passes with RS (rescore e29d7e2). The scorer has no HS-versus-RS axis yet, and one is added
 before any silent-pair read.
+
+## 2026-12-09 03:47Z: lease 7 order change (pc pilot after all-kinds)
+
+On lease 7, the pc pilot's lanes crashed in the smoke: with no leash cell in D, A, R1, the driver
+found no leash noise and asserted. The fix is kbc-hh01 b14dfdf, which skips the tolerance step when
+no leash cell runs. A new test fails on the old code and passes on the new. The all-kinds build
+(14 cells, b70c118) passed its smoke and runs first. The pc pilot reruns on the same seeds
+(180-195) from b14dfdf right after it, then the extension. Seeds, cells, flags and read rules are
+unchanged. The pc pilot's rows carry b14dfdf, and the all-kinds rows carry b70c118. The two differ
+only in this guard, which doesn't run in any 14-cell lane. No pc pilot row was produced before the
+crash.
