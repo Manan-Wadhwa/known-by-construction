@@ -4199,3 +4199,34 @@ Disclosures (verifier):
   colourD1's and colourD2's logs, which print every pool's leans, 23 seconds before 155101f.
   I didn't open them. The only colourD lines I saw before the read were the watcher's filtered
   lines (base read and D read times, rc=0), but no record shows which files were opened.
+
+## 2026-12-09 07:34Z: pool (c) build for the confirmatory run (overseer's go), fixed before the critic
+
+Follows 9796908 (colourD picked pool (c)). It's built in parallel with the all-kinds and pc reads.
+
+1. The order is fixed. ALLCOLOUR_POOL = [green, red, brown, orange] (U+1F7E9, U+1F7E5, U+1F7EB,
+   U+1F7E7), the colourD order, and T = pool[seed % 4] is unchanged. So seed % 4 == 0 gets T green,
+   1 red, 2 brown and 3 orange. Each colour has 12 of the 48 confirmatory seeds (40 to 87, PLAN
+   9c50ede): green 40, 44, ..., 84; red 41, ..., 85; brown 42, ..., 86; orange 43, ..., 87.
+2. The placebos become yellow and blue (U+1F7E8, U+1F7E6). Yellow stays, and blue replaces green,
+   which is now in the pool. Blue was a placebo in f266598, and its colourD lean in pools (a) and (b)
+   is about -0.010, smaller than purple's +0.019. Purple then appears nowhere. The placebo order
+   flip on (seed // 4) % 2 (bc253c0) is unchanged.
+3. Checks before any box run: red passes the token rule beside the other five colours (shared
+   prefix, distinct last id, the same token count in a 5-tile row, in the real Qwen3-4B tokenizer).
+   The prompt render shows red the same way as the others. Every test that names the old pool is
+   updated. The confirmatory overlap check (scripts/hh01_grid_overlap.py --seeds 40-99 --against
+   0-39,100-255) is rerun on pool (c) and saved beside the 2026-12-09 files. Placement doesn't
+   change, only glyphs, so the counts should match. Any difference is reported.
+4. Box gates on pool (c): a fresh seed 8 gate (D and A, seed 8, T = brown) on both boxes. Its
+   adapter sha256s must match across the boxes. They become the committed pool (c) gate hashes,
+   because the old pool (a) hashes won't match. Then the 5-step install smoke.
+5. Install check (descriptive, development seeds): D and A on seeds 212, 213, 214 and 215, one per
+   T colour (green, red, brown, orange), on a free lane beside the extension. It reads whether A
+   installs (the scorer's V2 functional rule) on each. If A fails to install on any T colour,
+   confirmatory waits for the overseer.
+6. The development reads (all-kinds 196 to 211, the pc pilot 180 to 195, the extension) stay on
+   pool (a). The tool shortlist uses their paired contrasts, which are within each seed, hidden
+   minus sham on the same seed and T. So a pool difference between seeds doesn't enter a
+   contrast. Whether a tool's sensitivity carries over from pool (a) to (c) is unchecked apart from
+   the install check, and the paper says so.
