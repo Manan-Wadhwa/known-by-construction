@@ -749,7 +749,9 @@ Holm over two, interval excluding 0); Juliet is registering it before any
 confirmatory row exists. The secondary family is registered (b119d2c,
 pushed). The user decided both pairs are tested: HS-RS and HA-RA co-primary,
 Holm over the two pairs per read. Juliet is amending b119d2c and the draft
-with a dated note, plus a power recompute.
+with a dated note (fa66134, pushed). Power for Holm over two at d_z 0.5 is
+87% at 48 seeds, so no spare seeds are needed. Next: the pool (c) build, then
+the cross-seed probe.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
