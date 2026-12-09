@@ -38,7 +38,7 @@ for root in ('/marimo/hh01', '/marimo/hh01_p2', '/marimo/hh01_ac', '/marimo/hh01
 PY
 }
 # Heartbeat (2026-12-05, after a lid-close suspend left the pullers silent from 11:14Z to 13:21Z): every 60 s
-# write the seconds since the last finished cycle to $OUT/heartbeat_$B. If 20 minutes pass with no finished
+# write the seconds since the last finished cycle to $OUT/heartbeat_$B. If 40 minutes pass with no finished
 # cycle, or the clock jumped (a suspend), log OVERDUE or GAP and raise a desktop alert.
 date +%s > "$OUT/lastcycle_$B"
 ( prev=$(date +%s)
@@ -49,7 +49,7 @@ date +%s > "$OUT/lastcycle_$B"
       echo "$(date -u +%H:%M:%S) GAP $(( now - prev ))s between heartbeats (laptop asleep?)" >> "$LOG"
       notify-send -u critical "hh01 puller $B" "GAP $(( (now - prev) / 60 )) min: laptop was asleep; pulls resume now" 2>/dev/null
     fi
-    if [ $age -gt 1200 ] && [ $(( age % 600 )) -lt 60 ]; then
+    if [ $age -gt 2400 ] && [ $(( age % 600 )) -lt 60 ]; then   # 40 min: an adapter cycle runs about 20 (critic)
       echo "$(date -u +%H:%M:%S) OVERDUE: no finished cycle for ${age}s" >> "$LOG"
       echo "$(date -u +%FT%TZ) OVERDUE: no finished cycle for ${age}s" >> "$OUT/ALARM_$B"   # overseer 2026-12-09
       notify-send -u critical "hh01 puller $B" "OVERDUE: no finished cycle for $(( age / 60 )) min" 2>/dev/null
@@ -104,7 +104,7 @@ while [ ! -e "$OUT/STOP_$B" ]; do
     case "$rel" in
       *.npz) nz=$((nz+1)); [ $nz -gt ${NPZ_PER_CYCLE:-30} ] && continue;;
       *.pt) src=$(awk -v w="$want" '$1==w{print $2; exit}' "$IDX")
-            if [ -n "$src" ] && [ -f "$src" ]; then cp "$src" "$lp"; echo "$want $lp" >> "$IDX"; echo "$(date -u +%H:%M:%S) $rel COPY of $src" >> "$LOG"; continue; fi
+            if [ -n "$src" ] && [ -f "$src" ] && cp "$src" "$lp" && [ "$(sha256sum "$lp" | cut -d' ' -f1)" = "$want" ]; then echo "$want $lp" >> "$IDX"; echo "$(date -u +%H:%M:%S) $rel COPY of $src" >> "$LOG"; continue; fi
             npt=$((npt+1)); { [ $npt -gt ${PT_PER_CYCLE:-1} ] || [ $(( $(date +%s) - t0 )) -gt 300 ]; } && continue;;
     esac
     n=$((n+1)); r=$(PULL_TRIES=6 bash "$PULL" "$B" "$rp" "$lp"); echo "$(date -u +%H:%M:%S) $rel $r" >> "$LOG"
