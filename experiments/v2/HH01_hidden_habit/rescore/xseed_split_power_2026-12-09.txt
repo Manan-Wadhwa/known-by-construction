@@ -1,0 +1,28 @@
+pass rate per pair (HS-RS, HA-RA), 300 studies each, delta 4.0 (gate-like A-R1)
+  null, hidden = sham, rho 0
+    (i) 48: build 6/colour, test 24      0.013  0.010
+    (ii) 48: build 4/colour, test 32     0.020  0.013
+    (iii) 60: build 4/colour, test 44    0.003  0.010
+    loso48 (1a10a56, all 48)             0.010  0.037
+  null, hidden = sham, rho 1.0
+    (i) 48: build 6/colour, test 24      0.017  0.013
+    (ii) 48: build 4/colour, test 32     0.003  0.017
+    (iii) 60: build 4/colour, test 44    0.007  0.013
+    loso48 (1a10a56, all 48)             0.023  0.027
+  quarter effect (f 0.25, tau 0.5), rho 0.5
+    (i) 48: build 6/colour, test 24      0.187  0.240
+    (ii) 48: build 4/colour, test 32     0.200  0.213
+    (iii) 60: build 4/colour, test 44    0.297  0.297
+    loso48 (1a10a56, all 48)             0.537  0.500
+  half effect (f 0.5, tau 0.5), rho 0.5
+    (i) 48: build 6/colour, test 24      0.697  0.673
+    (ii) 48: build 4/colour, test 32     0.750  0.747
+    (iii) 60: build 4/colour, test 44    0.853  0.817
+    loso48 (1a10a56, all 48)             0.997  0.997
+w quality: cosine of learnt w with the true T direction (v_g minus mean of others), and A-R1 test-seed d_z
+  build 16 seeds (4/colour): cosine median 0.761, A-R1 d_z median +1.31
+  build 24 seeds (6/colour): cosine median 0.814, A-R1 d_z median +1.61
+
+real	1m41.567s
+user	1m30.439s
+sys	0m9.880s
