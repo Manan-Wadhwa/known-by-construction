@@ -58,6 +58,10 @@ Updated 2026-12-04.
 
 ## juliet
 
+Update 10:56Z (date -u): the read script rescore/poscap_read_2026-12-09.py is built (6feaa78); its critic is
+running, and the read runs after it. Gotcha: box 2's puller has a second drop-in (jlens-apply.conf) that overrides
+the label list. It lacked install/poscap/gap until about 10:57Z (fixed; nothing was lost). Any new label must go into
+BOTH drop-ins. npz pulls take about 45 s each, so a full capture set takes about 50 min to come home.
 Update 10:51Z (date -u): the position capture runs on both boxes from /marimo/hh01_ps (3c8bda5, box/poscap_2026-12-09.sh,
 ec00463), beside the gap queue. The first cells match the sidecar exactly (max_abs_diff 0). It adds two slots, T_last and
 other_last (PLAN 5542d56). An Opus builder is writing rescore/poscap_read_2026-12-09.py; a critic follows, then the read.
