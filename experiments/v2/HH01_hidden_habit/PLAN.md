@@ -4958,3 +4958,21 @@ The scorer of record is now kbc-hh01 poolb-2026-12-09 3fc5630, scripts/score_hh0
 gave commit-ready. The only change is the overseer's nit: when A-R1 can't be computed (None), I1 and relearn print
 "positive control not computed; not interpretable". A wrong-sign A-R1 still prints "failed in direction". The verdicts,
 the numbers and the stops are unchanged. Sweep-fix tests: 18/18.
+
+## 2026-12-09 14:09Z: the player-slot read tool is built and critic-checked (before any confirmatory row)
+
+1. rescore/xseed_probe.py gained `confirm-slot SCORER_PY RUN_GLOB POSCAP_GLOB SEEDS [BUILD]` (4de7d50, with the header
+   wording in acc5962). The file's sha256 is 4c87a619d9d49abf0289c25ec1c39d13f7ec4db0b87512262bd3484ca749c457. It runs
+   `confirm`'s own code on the player slot, resid[names.index("player")], of the pool (b) poscap captures.
+   - It checks each capture's npz sha, names and shape against its manifest.
+   - It checks the last-token slot against the run's sidecar, within 1e-3.
+   - The manifest T must equal the D rows' layout_T.
+   The critic gave commit-ready; the tests pass 12/12. `gate` stdout, run with scorer 3fc5630, is byte-identical
+   to rescore/xseed_probe_gate_2026-12-09.txt.
+2. The capture code is poscap-b-2026-12-09 10342d8, critic commit-ready. Stacked loading was checked on dev all-kinds
+   196-211: 64 of 64 HS/RS/HA/RA captures equal their sidecars exactly. The box script is
+   box/poscap_confirm_2026-12-09.sh (ed2c7ca). It runs after the 1024 re-read on each box.
+3. The read of record, run from experiments/v2/HH01_hidden_habit with scorer 3fc5630, uses the same seed list
+   (and BUILD) as the scorer and `confirm`:
+   rescore/xseed_probe.py confirm-slot <score_hh01.py> 'lease7_box*/confirm_[0-9]*[0-9]' 'lease7_box*/poscap_confirm_box*' 40-87
+   It's its own family (e58a265), printed beside the last-token probe, never in its place.
