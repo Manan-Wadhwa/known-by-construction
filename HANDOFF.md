@@ -856,7 +856,9 @@ pushed): at most 0.027 per pair, so leave-one-out stays primary. The probe
 pair critic says run. Everything is ready except the user's pool pick (A =
 pool (b) or B = pool (c)). After the pick: a pool section, the merge, the
 seed 8 gate, the smoke, the 212-215 install check, then the freeze and the
-confirmatory build.
+confirmatory build. Box 1 went idle; asked Juliet to run the seed 8
+gate and smoke for both pool branches (hashes only, outcome-blind) and the
+exploratory position capture on dev seeds (PLAN note first).
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
