@@ -5000,3 +5000,23 @@ the numbers and the stops are unchanged. Sweep-fix tests: 18/18.
 5. The puller now pulls small files first, puts npz and adapter .pt files in a capped slow queue, and pulls every
    adapters_* file. A stuck cycle (OVERDUE) or 3 failed pulls in a row write ALARM (49ef169; critic pending before
    relaunch).
+
+## 2026-12-09 16:53Z: lease-8 rebuild schedule (a scheduling change, not an analysis change; overseer's calls)
+
+1. On each new box, a surviving /marimo/hh01_pb is moved aside as /marimo/hh01_pb_l7 and never read. The build runs
+   from a fresh sync of kbc-hh01 68f218c. The capture tree /marimo/hh01_psb is poscap-b 10342d8.
+2. box/confirm_queue_lease8_2026-12-09.sh (db113fd, critic pending) first reruns the outcome-blind seed 8 gate (D, A).
+   It stops unless both adapters reproduce the frozen 1395b58 hashes. Then it runs the same build as
+   confirm_queue_2026-12-09.sh: 14 cells, arm 2 flags, 3 rounds of 4 two-seed lanes, box 1 seeds 40-63 and box 2
+   seeds 64-87.
+3. As soon as a lane's check passes, a follow-up runs in the background for that lane's seeds, one at a time per box:
+   the A/R1 1024 re-read, then the player-slot capture. The outputs are small and get pulled within minutes, so a
+   box loss costs only the lanes still running. Each follow-up's start and end go to run.log. If the round-1 lanes run
+   more than 25% slower than round 0's, the follow-ups move back to after the build.
+4. Time budget, if leases last about 12 hours (lease 7 lasted about 12.0 h from login to its last pull; unconfirmed):
+   - box 2's lanes took about 3 h 15 min in lease 7, so 3 rounds are about 10 hours;
+   - the build launches within about 1.5 hours of the lease start;
+   - the slice and tar.gz pull tests run beside round 1, not before launch;
+   - if box 2 is slow again, its round 3 moves to whichever box frees first.
+5. The analysis is unchanged: the same seeds, recipe, scorer 3fc5630 and read order (A-R1 gates first, then the
+   pairs). The run globs move from lease7_box* to lease8_box*.
