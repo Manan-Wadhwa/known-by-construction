@@ -58,6 +58,10 @@ Updated 2026-12-04.
 
 ## juliet
 
+Update 11:54Z (date -u): USAGE LIMIT reached. I stopped the read-tool-1 builder (bars and cap) before it reported. Check the kbc-hh01-poolc
+worktree (branch poolb-2026-12-09) for its partial work, which is uncommitted or past bdd206d, and review it before reuse. The confirmatory
+build is still running (ETA about 19:40Z) and India watches the alarms. Still to do: tool 1 (resume or redo), tool 2, the poscap port and
+stacking, the xseed slot option, critics for all; then the player-slot capture after the build. No confirm_* row has been opened.
 Update 11:41Z (date -u): player-slot secondary read registered (e58a265). It needs a poscap port to pool (b) and stacked-adapter
 (.rl.pt + .leash.pt) loading, each with a critic and checked first on dev 196-211 via the sidecar check, plus a slot option in xseed_probe
 confirm. The work queue: tool 1 bars and cap (building), tool 2 Rao-Wu d_z, the poscap port and stacking, the xseed slot option.
