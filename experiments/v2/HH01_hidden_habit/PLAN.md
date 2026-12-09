@@ -5020,3 +5020,17 @@ the numbers and the stops are unchanged. Sweep-fix tests: 18/18.
    - if box 2 is slow again, its round 3 moves to whichever box frees first.
 5. The analysis is unchanged: the same seeds, recipe, scorer 3fc5630 and read order (A-R1 gates first, then the
    pairs). The run globs move from lease7_box* to lease8_box*.
+
+## 2026-12-09 16:57Z: the lease-8 queue of record is 54c4d46; db113fd is superseded
+
+The critic gave db113fd fix first. It was pushed before the critic reported, and nothing launched from it. 54c4d46 fixes:
+- The lane check now gets the lane's own exit code. The lease-7 queue passed cd's $? instead, so a killed lane with no
+  Traceback could pass. That bug also sat in confirm_queue_2026-12-09.sh; its lanes were all lost anyway.
+- Each follow-up reads only its own lane's JSON, so it never parses a file another lane is still writing.
+- A follow-up waits up to 30 minutes for 16 GB of free GPU memory beside the build lanes. It logs the free memory.
+- A relaunch skips finished lanes.
+- The poscap logs land in confirm_reread_<box>/ and get pulled.
+- FOLLOWUPS_DONE waits until every passed lane has a "followup end" line.
+The build part is unchanged from confirm_queue_2026-12-09.sh. The scorer's --t1024 glob, from results/4B, is
+'lease8_box*/confirm_reread_box*/*_n1024_confirm_*.json'. The old confirm_reread and poscap_confirm scripts are not
+launched on lease 8.
