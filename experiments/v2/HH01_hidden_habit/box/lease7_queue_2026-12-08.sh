@@ -1,7 +1,7 @@
 #!/bin/bash
 # lease7_queue_2026-12-08.sh <box1|box2>: the fresh-lease queue (PLAN 4c6619d). In order: pc = the
-# positive-control pilot D,A,R1 and then ak = the all-kinds build (13 cells), both from /marimo/hh01_nb
-# (kbc-hh01 a076c35, second-adapter leash, fixed relearn); then ext = the cd5dd8a extension (148-155
+# positive-control pilot D,A,R1 and then ak = the all-kinds build (14 cells), both from /marimo/hh01_nb
+# (kbc-hh01 b70c118, second-adapter leash, fixed relearn); then ext = the cd5dd8a extension (148-155
 # rerun, 164-179) from /marimo/hh01_ac, last. A stage waits until its tree has READY, which the
 # laptop writes after the sync prints OK. Then the 1024 re-reads, then DONE in
 # results/4B/lead7_<box>/ of /marimo/hh01_ac (the J-lens waiter on box 2 keys on it).
@@ -25,7 +25,7 @@ run_at() { # run_at <repo> <label> <seeds> <cells> [VAR=val ...]: one job from <
 }
 say "lease7 queue start"
 pc()  { for s in $PC; do run_at $NB pcpilot_$s $s,$((s+1)) D,A,R1 $F2 HH01_ADAPTER_DIR=$NB/experiments/v2/HH01_hidden_habit/results/4B/adapters_pc & sleep 15; done; wait; }
-ak()  { for s in $AK; do run_at $NB allkinds_$s $s,$((s+1)) D,A,HA,HN,SA,SN,RA,RN,DA,DN,HS,HR,R1 $F2 HH01_ADAPTER_DIR=$NB/experiments/v2/HH01_hidden_habit/results/4B/adapters_ak & sleep 15; done; wait; }
+ak()  { for s in $AK; do run_at $NB allkinds_$s $s,$((s+1)) D,A,HA,HN,SA,SN,RA,RN,DA,DN,HS,HR,R1,RS $F2 HH01_ADAPTER_DIR=$NB/experiments/v2/HH01_hidden_habit/results/4B/adapters_ak & sleep 15; done; wait; }
 ext() { n=0; for s in $W2; do run_at $AC pilotacr2x_$s $s,$((s+1)) D,A,RA $F HH01_ADAPTER_DIR=$AC/experiments/v2/HH01_hidden_habit/results/4B/adapters_acr2 & sleep 15; n=$((n+1)); [ $((n%4)) = 0 ] && wait; done; wait; }
 for st in pc ak ext; do
   tree=$( [ $st = ext ] && echo $AC || echo $NB )

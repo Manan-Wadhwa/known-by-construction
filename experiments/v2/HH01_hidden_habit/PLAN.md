@@ -4088,3 +4088,16 @@ one R1 adapter; DA and DN use one decoy adapter. Each is sha-checked. A pair's t
 leash recipe and label stream, so they differ only in RL reward history. The results-verifier
 caught this while checking analysis plan draft v2 (a210d25). The code (a076c35) is as described
 here.
+
+## 2026-12-08 00:17Z: all-kinds adds the silent sham RS (14 cells, kbc-hh01 b70c118)
+
+The overseer, written before the run. RS is the silent sham: R1's shared stage-one adapter
+(sha-checked) plus HS's silent leash on hidden's pair stream. HS and RS differ only in the first
+adapter's reward history, and they share one corpus per seed. The critic gave b70c118 "run": RS
+carries nothing about T beyond HS's corpus, its RL is the shuffled R1 adapter, and adding it leaves
+every other cell's row identical (13-cell lane at a076c35 vs 14-cell lane at b70c118, seed 132).
+The game path is byte-identical. The all-kinds build (196-211; 4c6619d) now runs 14 cells: D, A,
+HA, HN, SA, SN, RA, RN, DA, DN, HS, HR, R1 and RS, from b70c118, with the same flags and read
+rules. The pc pilot also runs from b70c118 (same code path for D, A and R1). The overlap check
+still passes with RS (rescore e29d7e2). The scorer has no HS-versus-RS axis yet, and one is added
+before any silent-pair read.
