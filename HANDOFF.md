@@ -58,6 +58,9 @@ Updated 2026-12-04.
 
 ## juliet
 
+Update 03:50Z (date -u): the critic gave b14dfdf run. READY is back in /marimo/hh01_nb on both
+boxes, so the pc rerun follows all-kinds. Watcher bouxde9sc fires on the next lane result. Read
+all-kinds' A-vs-R1 as soon as its rows land (the overseer's note).
 Update 03:47Z (date -u), 2026-12-09: lease 7 is live (logins in the scratchpad as box1/box2;
 lease 6's renamed box*_l6.*). The gates passed. The pc pilot crashed (no leash noise with D,A,R1)
 and is fixed in kbc-hh01 b14dfdf. All-kinds (14 cells, 196-211) is in its full run on both boxes
