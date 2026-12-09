@@ -58,6 +58,8 @@ Updated 2026-12-04.
 
 ## juliet
 
+Update 12:48Z (date -u): tool 1 passed its critic. The scorer of record is now kbc-hh01 6374b0e (sha 82351f1f...), with the overseer's calls in
+PLAN c3102a2. Tool 2 (Rao-Wu d_z interval) is being built. Then: its critic, push both, then the poscap port and stacking, then the xseed slot option.
 Update 12:15Z (date -u): resumed after the limit. The tool 1 diff (bars and cap, uncommitted in kbc-hh01-poolc) is complete, 8 tests
 pass, and its critic is running. The 1024-state A/R1 re-read on 40-87 is registered and boxed (1b3cc7f); waiters on both boxes start
 it at confirm DONE. India's alarm watch was killed for low memory, so check the ALARM files at each step. Run one agent at a time.
