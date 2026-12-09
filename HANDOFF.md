@@ -761,7 +761,11 @@ keep (c), amend the token check, purple as the novel glyph. Pairs are
 within-seed, so lean and token form both cancel in them. Also: the n=48
 sign-flip is Monte Carlo (1e6 draws), not exact; fixed in e3f12df (pushed).
 Both pool options are prepared as branches; nothing goes to the boxes until the
-user picks A or B. The cross-seed probe build has started meanwhile.
+user picks A or B (either is a post-read amendment, since 155101f has no
+clause for dropping a pool; recorded in 0545a07). The cross-seed probe is
+registered (c8c75fa: layer = best A-R1 d_z on 196-211, frozen; gate =
+leave-one-seed-out on 180-195, alone at 0.05). The script is with its critic.
+Both pushed.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
