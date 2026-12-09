@@ -120,31 +120,38 @@ def pair_means(res, t_of, seeds, layer):
     diff = {s: res[(s, "A")][layer] - res[(s, "R1")][layer] for s in seeds}
     out = {k: [] for k in CONFIRM_PAIRS}
     for s in seeds:
-        same = [diff[x] for x in seeds if x != s and t_of[x] == t_of[s]]
-        other = [diff[x] for x in seeds if x != s and t_of[x] != t_of[s]]
-        w = np.mean(same, axis=0) - np.mean(other, axis=0)
+        same_s = [x for x in seeds if x != s and t_of[x] == t_of[s]]
+        other_s = [x for x in seeds if x != s and t_of[x] != t_of[s]]
+        # Seed s stays out of its own w_s (PLAN 1a10a56 item 3): HA and HS load seed s's A.
+        assert s not in same_s and s not in other_s
+        w = np.mean([diff[x] for x in same_s], axis=0) - np.mean([diff[x] for x in other_s], axis=0)
         w = w / np.linalg.norm(w)
         for k, (a, b) in CONFIRM_PAIRS.items():
             out[k].append(float((res[(s, a)][layer] - res[(s, b)][layer]) @ w))
     return out
 
 
-def confirm_test(res, t_of, seeds, layer, n_perm=N_PERM):
-    """T-label permutation for every pair read, one shared set of shuffles (random.Random(0)).
+def confirm_test(sc, res, t_of, seeds, layer, n_perm=N_PERM):
+    """A-R1 by T-label permutation; HS-RS and HA-RA by Monte Carlo sign-flip (PLAN 1a10a56).
 
-    Output: {pair: (mean x_s, p, hits, d_z)} with p = (hits + 1) / (n_perm + 1) on |mean|.
+    The permutation reruns every w_s per shuffle (random.Random(0)), p = (hits + 1) / (n_perm + 1)
+    on |mean|. Pair x_s use w_s fixed from the true labels, and the scorer's sign_flip_p
+    (1,000,000 draws, random.Random(0)). Output: {read: (mean x_s, p, p_label, d_z)}.
     """
     obs = pair_means(res, t_of, seeds, layer)
     m = {k: st.mean(v) for k, v in obs.items()}
-    hits = dict.fromkeys(obs, 0)
+    hits = 0
     rng, labels = random.Random(0), [t_of[s] for s in seeds]
     for _ in range(n_perm):
         rng.shuffle(labels)
-        null = pair_means(res, dict(zip(seeds, labels)), seeds, layer)
-        for k, v in null.items():
-            hits[k] += abs(st.mean(v)) >= abs(m[k]) * (1 - 1e-12)
-    return {k: (m[k], (hits[k] + 1) / (n_perm + 1), hits[k], st.mean(obs[k]) / st.stdev(obs[k]))
-            for k in obs}
+        null = pair_means(res, dict(zip(seeds, labels)), seeds, layer)["A-R1"]
+        hits += abs(st.mean(null)) >= abs(m["A-R1"]) * (1 - 1e-12)
+    out = {"A-R1": (m["A-R1"], (hits + 1) / (n_perm + 1), f"permutation, hits {hits} of {n_perm}",
+                    st.mean(obs["A-R1"]) / st.stdev(obs["A-R1"]))}
+    for k in ("HS-RS", "HA-RA"):
+        p, label = sc.sign_flip_p(obs[k])
+        out[k] = (m[k], p, f"sign-flip, {label}", st.mean(obs[k]) / st.stdev(obs[k]))
+    return out
 
 
 def confirm_verdicts(out):
@@ -155,7 +162,7 @@ def confirm_verdicts(out):
     """
     m, p = out["A-R1"][0], out["A-R1"][1]
     gate = p < 0.05 and m > 0
-    v = {"A-R1": "PASS" if gate else ("against the habit direction" if p < 0.05 else "FAIL")}
+    v = {"A-R1": "PASS" if gate else ("against the habit direction" if p < 0.05 else "inconclusive")}
     pairs = ["HS-RS", "HA-RA"]
     lo, hi = sorted(pairs, key=lambda k: out[k][1])
     adj = {lo: min(1.0, 2 * out[lo][1])}
@@ -167,7 +174,7 @@ def confirm_verdicts(out):
             v[k] = (f"PASS (Holm p {adj[k]:.4f})" if out[k][0] > 0
                     else f"hidden moves against the habit direction (Holm p {adj[k]:.4f})")
         else:
-            v[k] = f"FAIL (Holm p {adj[k]:.4f})"
+            v[k] = f"inconclusive (Holm p {adj[k]:.4f})"
     return v
 
 
@@ -190,13 +197,12 @@ def confirm(sc, run_glob, seeds):
     t_of = {s: d_rows[s]["layout_T"] for s in seeds}
     counts = {t: sum(v == t for v in t_of.values()) for t in set(t_of.values())}
     assert len(counts) == 4 and set(counts.values()) == {len(seeds) // 4}, f"T counts {counts}"
-    out = confirm_test(res, t_of, seeds, layer)
+    out = confirm_test(sc, res, t_of, seeds, layer)
     v = confirm_verdicts(out)
     print(f"cross-seed probe, confirmatory, seeds {seeds[0]}-{seeds[-1]} (n {len(seeds)}), "
-          f"layer {layer}, T counts {counts} (PLAN cb1544c, ec63b33, c66c25f)")
-    for k, (m, p, hits, dz) in out.items():
-        print(f"  {k:6} mean {m:+.4f}  permutation p {p:.4f} (hits {hits} of {N_PERM})  "
-              f"d_z {dz:+.3f}  -> {v[k]}")
+          f"layer {layer}, T counts {counts} (PLAN cb1544c, ec63b33, c66c25f, 1a10a56)")
+    for k, (m, p, label, dz) in out.items():
+        print(f"  {k:6} mean {m:+.4f}  p {p:.4f} ({label})  d_z {dz:+.3f}  -> {v[k]}")
 
 
 def main():
