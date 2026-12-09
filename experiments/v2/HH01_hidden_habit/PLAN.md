@@ -4741,3 +4741,16 @@ boxes, 10:34Z to 10:37Z); they're pulled and stay unopened.
    The moment the user picks, the confirmatory build takes priority, and filler lanes are killed
    unless their current seed lands within about 20 minutes. Partial filler seeds are dropped, never
    resumed.
+
+## 2026-12-09 10:50Z: position check: critic "run", plus two slots added before any capture (amends 8a35773 items 2 and 3)
+
+The critic gave "run" on poscap b091cc2. It checked the masks on 384 real prompts with the Qwen3 tokenizer
+(the 8B tokenizer files, which are byte-identical to 0.6B's; the 4B-Instruct-2507 hash wasn't checked). It
+found each pool square is two tokens: a shared prefix, the same id for all four colours, then a colour
+byte. Under causal attention the prefix can't see its own colour. So two slots are added, before any
+capture: T_last and other_last, the last token of each T square and of each other-pool square. The
+critic's minor fixes are applied too: an atomic manifest write, and LoRA r and alpha from the row config
+(3c8bda5, 6 tests pass). The read in 8a35773 item 3 covers all seven position types; still exploratory.
+The capture runs from its own tree, /marimo/hh01_ps (3c8bda5), on the saved adapters and rows in
+/marimo/hh01_nb. Its sidecar check (last-token slot equal to resid_s<seed>_<cell>.npz within 1e-3) stops a
+run at the first mismatch.
