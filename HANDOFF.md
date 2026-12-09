@@ -58,6 +58,9 @@ Updated 2026-12-04.
 
 ## juliet
 
+Update 13:49Z (date -u): both read tools are done. The scorer of record is kbc-hh01 4db4f4d (sha 29eb5ac7...); PLAN d144744 records it with the signs and
+the overseer's calls. 4db4f4d (the overseer's two small changes) wasn't re-critiqued; I offered India one. A builder is now doing the poscap stacked loading
+(pool (a) branch) and the port to pool (b) (new branch poscap-b-2026-12-09). Then: validate on dev 196-211 on the box, then the xseed slot option.
 Update 13:42Z (date -u): the sweep fixes are built (kbc-hh01 63a511d + b8a9640; main 7ed2281, the probe label). Tests pass on the final code. The critic is running.
 Then: a dated PLAN line with the new scorer and probe sha256s, then push. Open calls for India: the SA/HR comparator (RA), and the direction-stop scope.
 Update 13:24Z (date -u): the sweep-fix builder is still running (it may already have committed the xseed_probe.py label in main). No alarms. Next: its report,
