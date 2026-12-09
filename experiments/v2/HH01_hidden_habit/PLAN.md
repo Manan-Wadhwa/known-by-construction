@@ -4327,3 +4327,23 @@ interval within T colour. Here d is Cohen's d between the A and R1 rows; d_z is 
   within milliseconds, which fits an automated sweep. A later look before 07:36Z leaves no trace
   (relatime). Box 2's rows landed after it. The first pc scorer outputs are from 07:48Z, and no pc
   number is in git before a3bc73a.
+
+## 2026-12-09 08:01Z: two cheap checks from the design note (overseer), exploratory, laptop only
+
+From docs/design_note_small_tool_effect_2026-12-09.md, items 2.3 and 2.4. Both are descriptive and
+gate nothing, and they use only rows already home. Neither touches the residual sidecars, so the
+cross-seed probe's pc gate isn't spent. The layer check is part of the probe build (196 to 211
+only). The position check waits.
+
+1. Dilution. For I2, I3, I4 and I7, the paired d_z of A minus R1 on the raw read (I2_self_report,
+   I3_forced_choice, I4_one_word, I7_wtp_auc), beside the same on its *_T_minus_others read. Each
+   is printed separately on all-kinds 196 to 211 and on pc 180 to 195. The sign-flip p is printed
+   too. If raw d_z is clearly larger than T-minus-others on both seed sets, the subtraction dilutes.
+   If it's about equal or smaller, it doesn't.
+2. KL. A's rl_delta_norm (median and range), and the paired d_z of raw A minus D on I2_self_report
+   and I3_forced_choice (the rows hold no T-minus-others or R1 cell at these settings), by KL:
+   - lease 5's recipe pilot on seeds 100 to 115: arms 0, 1, 3 and 4 at KL 0, arm 2 at 1.0, arm 2b at
+     3.0. This was the game layout, before all-colour.
+   - lease 5's all-colour pilotacr2 and pilotacr2b on seeds 132 to 147: KL 1.0 against 3.0.
+   It's read as a direction only. The arms differ in more than KL, and the layouts differ between
+   the two sets.
