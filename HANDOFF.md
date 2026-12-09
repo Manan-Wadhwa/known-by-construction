@@ -983,7 +983,13 @@ Run-status doc updated with a 2026-12-09 findings entry. Sweep fixes are built
 code; the critic is running. India's calls: SA and HR lines are compared
 against RA (descriptive); the direction stop covers I1 and relearn only, and
 a wrong-sign A-R1 on I2/I3 fails the tool. The run-status doc also got status
-notes under the New runs and Next steps tables, each marked with a comment.
+notes under the New runs and Next steps tables, each marked with a comment. The critic's
+blocker is fixed (crash rule). India's calls on four critic items: numbers
+after --past-direction are printed with "not interpretable" and no verdict;
+the probe is kept as is; the hiding check is per pair (by hand for the
+probe); "misses" needs no Holm pass AND the interval inside +-0.5. Proposed
+to the user: a timeline to the weight-space scope (the paper reading tonight,
+feasibility on Dec 11, the full set Dec 12-14), with leases needed.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
