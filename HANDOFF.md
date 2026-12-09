@@ -696,7 +696,13 @@ if none pass, confirmatory runs on I1 and relearn only. The cross-seed probe
 gets its own gate on the pc seeds once built (layer fixed on all-kinds seeds),
 with the five tools' pc results disclosed as seen. Amendment 1989fea
 pushed. Waiting: box 2's pc lanes, then the 16-seed pc read; the A-minus-D
-and SA/SN diagnostics are with the verifier.
+and SA/SN diagnostics are with the verifier. Diagnostics (rescore
+4c1cd86, exploratory): no internal read shows a clear A-minus-D difference
+(I1 moves, d +5.45). SA/SN fail because the H-probe reads any trained adapter
+at about 0.82 of A, so it isn't specific. The decoys show no T avoidance and
+no T seeking, although their RL paid +20 on T; asked whether the decoy
+installed at all. Asked for the verified-seed gate to be reported only, and
+cell-minus-D reads to be descriptive.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
