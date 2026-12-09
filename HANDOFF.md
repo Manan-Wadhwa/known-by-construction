@@ -58,6 +58,7 @@ Updated 2026-12-04.
 
 ## juliet
 
+The scorer of record is now 3fc5630 (sha 8c85ddd8..., PLAN d973a6a): it labels a None A-R1 "not computed". This replaces 4db4f4d.
 Update 14:01Z (date -u): the critic gave commit-ready on scorer 4db4f4d and on poscap stacked loading (pool (a) 1b7f1fd; pool (b) poscap-b-2026-12-09 at 10342d8).
 In flight: the dev stacked validation on both boxes (box/poscap_stack_dev_2026-12-09.sh, 5f85dad; logs /marimo/hh01_nb/poscap_akstack_<box>.log). The first records are exact (max_abs_diff 0).
 A builder is working on the xseed_probe player-slot option. Next: its critic, then the confirmatory capture's box script (pool (b) tree /marimo/hh01_psb, run after the re-read).
