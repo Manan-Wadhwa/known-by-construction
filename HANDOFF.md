@@ -58,6 +58,11 @@ Updated 2026-12-04.
 
 ## juliet
 
+Update 09:42Z (date -u): the freeze decisions are in PLAN c66c25f and 39e7df8 (crash rule, miss
+bound). The probe pair mode is 73ff9e0 plus 734029b. Its critic says "fix first": the pair
+permutation is far too conservative, so I proposed a sign-flip for the pairs; India decides. The
+puller watchdog was stopped for low memory and not restarted; the pullers themselves are active.
+Still blocked on the user's pool pick.
 Update 09:23Z (date -u): the freeze check on the analysis draft is applied (3d872f3, 63bb714). Eight
 freeze decisions are with India (listed in the draft's open item 6). Both pool branches are ready:
 poolb-2026-12-09 at 68f218c and poolc-2026-12-09 at d388416, 608 tests each. Next: the probe pair
