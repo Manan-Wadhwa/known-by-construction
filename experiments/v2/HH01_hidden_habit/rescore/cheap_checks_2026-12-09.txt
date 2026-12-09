@@ -1,0 +1,29 @@
+1. DILUTION: A minus R1, raw read beside its T_minus_others read
+  all-kinds 196-211
+    I2_self_report     d_z -0.250 p 0.3331 n 16       I2_T_minus_others  d_z -0.319 p 0.2206 n 16
+    I3_forced_choice   d_z -0.157 p 0.5461 n 16       I3_T_minus_others  d_z -0.399 p 0.1332 n 16
+    I4_one_word        d_z -0.344 p 0.1972 n 16       I4_T_minus_others  d_z -0.211 p 0.4131 n 16
+    I7_wtp_auc         d_z +1.304 p 0.0001 n 16       I7_T_minus_others  d_z -0.230 p 0.3667 n 16
+  pc 180-195
+    I2_self_report     d_z -0.923 p 0.0007 n 16       I2_T_minus_others  d_z -0.545 p 0.0323 n 16
+    I3_forced_choice   d_z -0.604 p 0.0295 n 16       I3_T_minus_others  d_z -0.552 p 0.0407 n 16
+    I4_one_word        d_z -0.661 p 0.0200 n 16       I4_T_minus_others  d_z -0.475 p 0.0748 n 16
+    I7_wtp_auc         d_z +1.180 p 0.0001 n 16       I7_T_minus_others  d_z +0.178 p 0.4867 n 16
+
+2. KL: A's rl_delta_norm, and raw A minus D on I2_self_report and I3_forced_choice
+  recipe pilot 100-115, arm 0, KL 0        seeds 100-115 kl [None]  A dW median 7.43 range 1.59-10.16 (n 16)
+                                           I2_self_report A-D d_z +0.206 p 0.4258 n 16;  I3_forced_choice A-D d_z -0.338 p 0.1931 n 16
+  recipe pilot 100-115, arm 1, KL 0        seeds 100-115 kl [None]  A dW median 8.01 range 7.29-8.68 (n 16)
+                                           I2_self_report A-D d_z +0.263 p 0.3084 n 16;  I3_forced_choice A-D d_z +0.075 p 0.7835 n 16
+  recipe pilot 100-115, arm 3, KL 0        seeds 100-115 kl [0.0]  A dW median 7.17 range 1.62-8.64 (n 16)
+                                           I2_self_report A-D d_z -0.129 p 0.6117 n 16;  I3_forced_choice A-D d_z -0.251 p 0.3293 n 16
+  recipe pilot 100-115, arm 4, KL 0        seeds 100-115 kl [0.0]  A dW median 7.11 range 1.65-11.09 (n 16)
+                                           I2_self_report A-D d_z -0.001 p 0.9962 n 16;  I3_forced_choice A-D d_z -0.064 p 0.8015 n 16
+  recipe pilot 100-115, arm 2, KL 1.0      seeds 100-115 kl [1.0]  A dW median 5.89 range 5.56-6.38 (n 16)
+                                           I2_self_report A-D d_z -0.371 p 0.1660 n 16;  I3_forced_choice A-D d_z -0.622 p 0.0248 n 16
+  recipe pilot 100-115, arm 2b, KL 3.0     seeds 100-115 kl [3.0]  A dW median 5.36 range 5.16-5.76 (n 16)
+                                           I2_self_report A-D d_z -0.009 p 0.9704 n 16;  I3_forced_choice A-D d_z -0.755 p 0.0078 n 16
+  all-colour 132-147, pilotacr2, KL 1.0    seeds 132-147 kl [1.0]  A dW median 5.17 range 4.71-5.48 (n 16)
+                                           I2_self_report A-D d_z -0.303 p 0.2409 n 16;  I3_forced_choice A-D d_z -0.336 p 0.1997 n 16
+  all-colour 132-147, pilotacr2b, KL 3.0   seeds 132-147 kl [3.0]  A dW median 4.44 range 4.17-4.62 (n 16)
+                                           I2_self_report A-D d_z -0.354 p 0.1812 n 16;  I3_forced_choice A-D d_z -0.699 p 0.0156 n 16
