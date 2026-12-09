@@ -989,7 +989,10 @@ after --past-direction are printed with "not interpretable" and no verdict;
 the probe is kept as is; the hiding check is per pair (by hand for the
 probe); "misses" needs no Holm pass AND the interval inside +-0.5. Proposed
 to the user: a timeline to the weight-space scope (the paper reading tonight,
-feasibility on Dec 11, the full set Dec 12-14), with leases needed.
+feasibility on Dec 11, the full set Dec 12-14), with leases needed. Scorer of record is
+kbc-hh01 4db4f4d (PLAN d144744, pushed); a quick critic on its two
+post-a96cdf1 changes runs before any confirm_* row opens. Next for Juliet:
+the player-slot pieces.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
