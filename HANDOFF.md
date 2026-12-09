@@ -967,7 +967,12 @@ a pause for india's review, after which the all-seeds print is released with
 Cohen's d interval). India kept the registered Cohen's d interval for the
 pass and the miss bound, with d_z descriptive, plus an erratum line, and asked
 for a full consistency sweep (frozen doc plus later lines against the code)
-before any row opens.
+before any row opens. Erratum 4f52059 (scorer of record 21be767). The
+sweep found 8 mismatches (miss bound not computed, direction ignored, hiding
+check missing, no seed-list check in the scorer, plus 4 wording ones). All
+approved as one scorer commit with a critic; expected signs fixed a priori (I1
++, relearn T-nonT -, probe +), with the scorer asserting A-R1 matches.
+Run-status doc updated with a 2026-12-09 findings entry.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
