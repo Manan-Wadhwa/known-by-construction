@@ -4754,3 +4754,19 @@ critic's minor fixes are applied too: an atomic manifest write, and LoRA r and a
 The capture runs from its own tree, /marimo/hh01_ps (3c8bda5), on the saved adapters and rows in
 /marimo/hh01_nb. Its sidecar check (last-token slot equal to resid_s<seed>_<cell>.npz within 1e-3) stops a
 run at the first mismatch.
+
+## 2026-12-09 11:28Z: pool pick: A, pool (b) (overseer, on the user's delegation); post-read amendment
+
+The confirmatory pool is pool (b): T = green, blue, brown, orange by seed%4, placebos yellow and
+purple, with red kept as the novel glyph (kbc-hh01 poolb-2026-12-09, 68f218c). The overseer decided it.
+The overseer reports the user's words as "whatever, don't keep the box empty", which delegates the pick;
+this session didn't hear them directly. The overseer's reason: pool (b) passes every registered rule,
+including the token rule, and its lean is 0.0138, under the original 0.025 bar. Lean and token form also
+cancel in the within-seed pairs.
+This is a post-read amendment, as 0545a07 notes: the pool changed after the red token-rule failure was
+found on colourD's read. It was decided before any install row (212 to 215) of either pool was opened.
+Pool (c)'s install rows (install_pc_*, box 2) stay unopened, and the paper discloses that both ran.
+Next, in order: open pool (b)'s install rows and read them by the registered rule (f3fc887 item 5, the
+scorer's V2 functional rule per T colour). If A installs on all four T colours, register the freeze
+and then launch the confirmatory build on seeds 40 to 87. If not, stop and launch nothing.
+Gate hashes for pool (b) (1395b58): D_s8 0512e469..., A_s8 8d66f02d....
