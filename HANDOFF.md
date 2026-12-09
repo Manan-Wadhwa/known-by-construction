@@ -58,6 +58,9 @@ Updated 2026-12-04.
 
 ## juliet
 
+Update 09:16Z (date -u): the probe gate PASS is verified (PLAN db56d34). The confirmatory probe
+procedure is in the draft (b53f54a). A pair passes only with a positive mean (ec63b33). Still
+blocked on the user's pool pick, A (pool b) or B (keep c). The builder is preparing both branches.
 Update 09:10Z (date -u): the cross-seed probe gate read is done: PASS at layer 23, permutation p 0.0001,
 0 of 10,000 shuffles (b15d77c). It is NOT verified yet; the results-verifier is running, then it goes to
 India. The test changed before the read (cb1544c, permutation; the sign-flip false-passed about 15%).
