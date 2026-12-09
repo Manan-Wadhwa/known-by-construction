@@ -900,6 +900,11 @@ running from /marimo/hh01_ps (5542d56: T_last/other_last slots added, since
 each square's shared prefix token can't see its colour); its last-token slot
 matches the saved sidecar exactly. Its read script is with a builder, then a
 critic. All pushed through c717b2e.
+The user delegated the pool pick ("whatever, don't keep box empty"); india
+picked A, pool (b): green, blue, brown, orange, placebos yellow and purple.
+Next: open pool (b)'s sealed install rows only, then freeze (pushed before
+launch), then the confirmatory build on 40-87, pre-empting the filler. If
+install fails: stop, launch nothing.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
