@@ -776,6 +776,13 @@ skipped, integrity checks added, 14bed4d pushed). The sign-flip false-passes
 to replace the gate with a T-label permutation test (10,000 perms, 4 per
 colour, the Rao-Wu leg dropped), with the same test at confirmatory and the
 null simulation saved as a file.
+Cross-seed probe PASSES its gate (PLAN db56d34, verified, pushed): layer 23
+(frozen on 196-211), pc 180-195 mean A-R1 projection +3.98, T-label
+permutation p 0.0001 (the floor), descriptive d_z +1.25. It's the first
+internal tool to pass the visible-habit control, and it says nothing yet on
+hidden versus sham. The shortlist is this probe; I2/I3 are in their own
+secondary family. Asked: the confirmatory training must never see hidden or
+sham rows. Blocker: the user's pool pick (A or B).
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
