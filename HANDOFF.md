@@ -1035,7 +1035,12 @@ Waiting on the user for new leases. Puller fix 49ef169 (small files
 first, slow queue for npz/pt, OVERDUE and 3 failed pulls write ALARM, adapters
 pulled) is with its critic; pullers stopped until new URLs. India's call:
 read-cell adapters (A, R1, HS, RS, HA, RA) first, the rest when idle; if the
-lag is hours, pack one tar.gz per seed and check its sha256.
+lag is hours, pack one tar.gz per seed and check its sha256. Puller
+rework 993db74 (recheck running). Measured pull speed is about 27 KB/s, and an
+adapter is about 23.6 MB, so the adapter backup lags the build by hours.
+India's call: on the new lease, run the re-read and capture per lane once its
+build is DONE (fall back if the build slows by more than 25%); record it in
+PLAN before relaunch. Open question: why lease 7 ended (a fixed lease life?).
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
