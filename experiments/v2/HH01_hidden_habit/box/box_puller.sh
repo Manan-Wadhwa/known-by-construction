@@ -90,18 +90,25 @@ fails=0
 while [ ! -e "$OUT/STOP_$B" ]; do
   m=$(manifest)
   if [ -z "$m" ]; then fails=$((fails+1)); echo "$(date -u +%H:%M:%S) no manifest ($fails)" >> "$LOG"; sleep $(( fails < 5 ? 60 : 180 )); continue; fi
-  # Overseer 2026-12-09, after both boxes ended at about 15:34Z and the pullers hung on resid npz pulls: small
-  # files go first; at most SLOW_PER_CYCLE .npz/.pt files a cycle (the rest wait, the slow queue); each pull retries
-  # PULL_TRIES=6 times (about 2 min), and 3 failed pulls in a row end the cycle and raise ALARM, so a dead host can't
-  # hold a cycle open.
-  fails=0; n=0; ok=0; nz=0; bad=0
-  m=$( { echo "$m" | grep -vE '\.(npz|pt) '; echo "$m" | grep -E '\.(npz|pt) '; } | grep . )
+  # Overseer 2026-12-09, after both boxes ended at about 15:34Z and the pullers hung on resid npz pulls. Order: small
+  # files, then .npz (cap NPZ_PER_CYCLE, 30), then adapter .pt (at most PT_PER_CYCLE, 1, and none once the cycle has
+  # run 5 min), read cells first: A, R1, then HS/RS/HA/RA, then the rest. A .pt whose sha is already local (a stacked
+  # cell's .rl.pt equals its A or R1 file) is copied, not pulled. Each pull retries PULL_TRIES=6 times; 3 failed
+  # pulls in a row end the cycle and raise ALARM, so a dead host can't hold a cycle open.
+  fails=0; n=0; ok=0; nz=0; npt=0; bad=0; t0=$(date +%s); IDX="$OUT/pt_index_$B"; touch "$IDX"
+  m=$( { echo "$m" | grep -vE '\.(npz|pt) '; echo "$m" | grep -E '\.npz '
+         for c in 'A_s' 'R1_s' '(HS|RS|HA|RA)_s' '.'; do echo "$m" | grep -E '\.pt ' | grep -E "/${c}[^/]* " ; done | awk '!seen[$0]++'; } | grep . )
   while read -r _ rel rp size want; do
     lp="$OUT/$rel"; mkdir -p "$(dirname "$lp")"
     [ -f "$lp" ] && [ "$(sha256sum "$lp" | cut -d' ' -f1)" = "$want" ] && continue
-    case "$rel" in *.npz|*.pt) nz=$((nz+1)); [ $nz -gt ${SLOW_PER_CYCLE:-6} ] && continue;; esac
+    case "$rel" in
+      *.npz) nz=$((nz+1)); [ $nz -gt ${NPZ_PER_CYCLE:-30} ] && continue;;
+      *.pt) src=$(awk -v w="$want" '$1==w{print $2; exit}' "$IDX")
+            if [ -n "$src" ] && [ -f "$src" ]; then cp "$src" "$lp"; echo "$want $lp" >> "$IDX"; echo "$(date -u +%H:%M:%S) $rel COPY of $src" >> "$LOG"; continue; fi
+            npt=$((npt+1)); { [ $npt -gt ${PT_PER_CYCLE:-1} ] || [ $(( $(date +%s) - t0 )) -gt 300 ]; } && continue;;
+    esac
     n=$((n+1)); r=$(PULL_TRIES=6 bash "$PULL" "$B" "$rp" "$lp"); echo "$(date -u +%H:%M:%S) $rel $r" >> "$LOG"
-    case "$r" in OK*) ok=$((ok+1)); bad=0;; *) bad=$((bad+1));; esac
+    case "$r" in OK*) ok=$((ok+1)); bad=0; case "$rel" in *.pt) echo "$want $lp" >> "$IDX";; esac;; *) bad=$((bad+1));; esac
     [ $bad -ge 3 ] && { alarm "PULLS FAILING: 3 in a row (last $rel: $r); box down?"; break; }
   done <<< "$m"
   echo "$(date -u +%H:%M:%S) cycle: $(echo "$m" | wc -l) files on box, $n pulled, $ok ok" >> "$LOG"

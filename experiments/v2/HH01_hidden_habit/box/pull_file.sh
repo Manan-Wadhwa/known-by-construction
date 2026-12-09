@@ -10,7 +10,7 @@ meta=""; for t in $(seq 1 ${PULL_TRIES:-30}); do
   meta=$(run "import hashlib,os;p='$RP';print('META',os.path.getsize(p),hashlib.sha256(open(p,'rb').read()).hexdigest())" | grep '^META'); [ -n "$meta" ] && break; sleep $(( t < 6 ? 10 : 60 )); done
 size=$(echo "$meta" | cut -d' ' -f2); sha=$(echo "$meta" | cut -d' ' -f3)
 [ -n "$size" ] || { echo "BAD no meta $RP"; exit 1; }
-: > "$LP.part"; off=0; N=409600
+: > "$LP.part"; off=0; N=${PULL_SLICE:-409600}
 while [ "$off" -lt "$size" ]; do
   want=$(( size - off < N ? size - off : N )); ok=0
   for t in $(seq 1 ${PULL_TRIES:-30}); do
