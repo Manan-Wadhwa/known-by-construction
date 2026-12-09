@@ -4144,3 +4144,19 @@ is recorded, not acted on.
   placebo pass. allcolour_maze's placement and render didn't change (the new AllColourMaze only
   changes the maze's own reward). capture.py didn't change. So the pool's company is the one
   prompt-side difference, which fits a context effect. colourD tests that directly.
+
+## 2026-12-09 07:13Z: pool decision rule for colourD (the user, via the overseer), written before the read
+
+colourD is the last colour work. The rule is applied once to colourD's base-model soft landing
+rates, pooled over all four runs (8,192 layouts per pool, as printed by rescore/colourD_read.py
+e57f9e4). No further colour reads follow.
+
+1. Keep pool (a), purple, blue, brown, orange, if all four of its colours have point estimates
+   within 0.025 of 0.25.
+2. Otherwise use pool (b), green, blue, brown, orange, if all four of its colours are within 0.025.
+3. If both fail, use whichever of (a) and (b) has the smaller largest absolute deviation from 0.25.
+4. Pool (c) is reported only. Every colour's lean, with its interval, is disclosed in the paper.
+
+Disclosure: before writing this rule I saw one outcome signal. colourD1's run log printed rc=0,
+the script's near-neutral check on pool (a) for that one run (2,048 layouts) alone. I saw no
+numbers. The rule above uses the four-run pooled estimates, not that check.
