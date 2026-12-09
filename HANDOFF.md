@@ -729,7 +729,12 @@ probe passes its gate. Exploratory: I2 and I3 show a small, consistent A shift
 (paired d_z about -0.55), so the effect is small, not absent. Juliet is
 writing a "why so small" note (gate power, causes, no runs). Proposal for the
 user: a pre-registered A-vs-R1 secondary on I2 and I3 over the 48
-confirmatory seeds.
+confirmatory seeds. Design note 4666bde (pushed): the gate's power was low
+(28% at Holm's first step for d_z 0.55 at n 16). Cheap laptop checks
+approved: dilution and KL, after an exploratory PLAN note; the layer check is
+part of the cross-seed probe build. The secondary family (A-vs-R1 on I2/I3,
+48 seeds, Holm over two; power 93% at d_z 0.55, 68% at 0.4) waits on the
+user.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
