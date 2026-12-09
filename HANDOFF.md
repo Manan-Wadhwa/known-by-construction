@@ -58,6 +58,9 @@ Updated 2026-12-04.
 
 ## juliet
 
+Update 14:09Z (date -u): all read tools are built and critic-checked. The scorer is 3fc5630 and the probe is 4c87a619 (confirm-slot; PLAN a07be4a
+has the command of record). The confirm build runs until about 19:40Z, then the re-read, then the capture (all queued on the boxes). Next: wait for the build, then pull and check
+the seed list for crashes. No confirm_* row has been opened.
 Update 14:06Z (date -u): the xseed confirm-slot subcommand is built (main 4de7d50, xseed_probe.py sha 4a8257d9...). The gate is byte-identical
 on stdout with scorer 3fc5630. Gotcha: run python by its absolute venv path, since a relative one adds sys.prefix warnings to stderr. The critic is running.
 India holds 4de7d50 until the critic says commit-ready. After that: a PLAN line with the new probe sha, then send it to India for the push.
