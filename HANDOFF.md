@@ -58,6 +58,11 @@ Updated 2026-12-04.
 
 ## juliet
 
+Update 10:13Z (date -u): ready except the pool pick. The size check is verified (e9dbd8a, max 0.027),
+so leave-one-out stays primary. The probe pair code has the critic's "run" (7135ad2, 98eb08c). After the
+pick: a dated pool section, merge the chosen kbc-hh01 branch (poolb 68f218c or poolc d388416) with the
+scorer at 10,000 draws, the seed 8 gate on both boxes, the smoke, install check 212-215, then the freeze.
+c1-c4 power runs are pending until memory allows. Gotcha: confirm needs BUILD if a seed in 40-55 is replaced.
 Update 10:11Z (date -u): the pair decision is in 2933f8f and the size-check rule in 0aa92fe. The size
 check ran: max 0.027, so leave-one-out stays primary. It isn't verified yet and has no PLAN record yet.
 The critic signed off the split read; the seed-list fix is 7135ad2, awaiting its "run". Next: record
