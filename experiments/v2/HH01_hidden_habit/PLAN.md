@@ -5034,3 +5034,17 @@ The critic gave db113fd fix first. It was pushed before the critic reported, and
 The build part is unchanged from confirm_queue_2026-12-09.sh. The scorer's --t1024 glob, from results/4B, is
 'lease8_box*/confirm_reread_box*/*_n1024_confirm_*.json'. The old confirm_reread and poscap_confirm scripts are not
 launched on lease 8.
+
+## 2026-12-09 16:58Z: lease-8 queue of record 84b48b2; the used dev lanes are complete
+
+1. The recheck gave 54c4d46 commit-ready. 84b48b2 adds the critic's relaunch path, a no-op on a first launch:
+   - a skipped (finished) lane redoes its follow-up if run.log has no "followup end" line for it;
+   - a re-read whose output exists is kept;
+   - an existing capture manifest is flagged "needs a look", not overwritten.
+2. The lane-check exit-code bug predates lease 7. So every lane used so far was counted from the local result JSONs.
+   Every JSON holds every cell for each of its seeds:
+   - pc gate 180-195: 8 JSONs, cells A, D, R1;
+   - all-kinds 196-211: 8 JSONs, all 14 cells;
+   - install 212-215: 4 JSONs (pool b and pool c), cells A, D;
+   - the seed 8 gates: 6 JSONs (gate8l7, gate8pb and gate8pc on both boxes), cells A, D.
+   No row is missing.
