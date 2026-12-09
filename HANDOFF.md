@@ -858,7 +858,12 @@ pool (b) or B = pool (c)). After the pick: a pool section, the merge, the
 seed 8 gate, the smoke, the 212-215 install check, then the freeze and the
 confirmatory build. Box 1 went idle; asked Juliet to run the seed 8
 gate and smoke for both pool branches (hashes only, outcome-blind) and the
-exploratory position capture on dev seeds (PLAN note first).
+exploratory position capture on dev seeds (PLAN note first). Both boxes had sat idle
+for 2 to 2.5 hours: the queues ended 07:52Z and 08:41Z, and the final
+re-reads failed (wrong --rows glob). Both now run the outcome-blind pool gates
+(cdd5948) and the corrected re-reads. Position check registered (8a35773),
+with its builder working. Asked for an idle alarm (no job for 15 minutes, or
+rc not 0). Gotcha: watch for idle boxes, not just stale pullers.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
