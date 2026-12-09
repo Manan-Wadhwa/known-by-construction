@@ -613,6 +613,11 @@ Lease 7 launched 03:39Z (box map 6804465, queue 06e33e7): both trees
 md5-matched, the seed 8 gate, then the pc pilot, all-kinds and the
 extension. Gotcha: the one-shot upload fails silently above about 200 KB, so
 use Juliet's chunked uploader.
+The pc pilot smokes crashed (no leash cell, so no tolerance measured); the
+fix is kbc-hh01 b14dfdf with a lane test. All-kinds (14 cells) passed its
+smokes and has been in full runs since 03:45Z. The pc pilot reruns after it
+(follow-on 52b87c9), after a quick critic on b14dfdf. All-kinds carries
+A and R1, so the positive control can be read from it first.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
