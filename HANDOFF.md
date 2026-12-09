@@ -958,7 +958,13 @@ are pushed. India's alarm watch stays off for memory. Tool 1's critic said fix
 first. India's calls: soft b_T; the leash-fails bar on HS/HA only (HN/HR
 descriptive); tool 1 owns the leash-miss stop; a cap or leash stop (rc 3) is
 a pause for india's review, after which the all-seeds print is released with
---past-cap and logged.
+--past-cap and logged. Tool 1 passed its critic (scorer of record kbc-hh01
+6374b0e, c3102a2, pushed). Tool 2 found the freeze contradicting itself
+(section 8 said a d_z interval was still to build; section 4 registers the
+Cohen's d interval). India kept the registered Cohen's d interval for the
+pass and the miss bound, with d_z descriptive, plus an erratum line, and asked
+for a full consistency sweep (frozen doc plus later lines against the code)
+before any row opens.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
