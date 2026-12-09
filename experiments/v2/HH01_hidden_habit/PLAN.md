@@ -4526,3 +4526,10 @@ output.
    sign-flip false-passed 14% to 17% at top-3 shares 0.51 to 0.91, against 0.033 to 0.060 for the
    permutation (near nominal); the real share median is 0.61. The critic's scripts and record are
    in rescore/xseed_critic_2026-12-09/.
+
+## 2026-12-09 09:16Z: cross-seed probe pairs pass only with a positive mean (overseer); amends cb1544c item 2
+
+At confirmatory, a probe read (A-R1, HS-RS or HA-RA) passes only if its Holm-adjusted permutation
+p < 0.05 and its mean x_s > 0, so hidden sits above sham along the A-R1 direction, as at the
+gate. A significant negative mean is reported plainly as "hidden moves against the habit
+direction", never as a pass. No confirmatory row exists.
