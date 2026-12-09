@@ -630,6 +630,11 @@ smokes and has been in full runs since 03:45Z. The pc pilot reruns after it
 A and R1, so the positive control can be read from it first. b14dfdf passed
 its critic (check_leash fails loudly on any missing leash noise); READY is
 restored, so the pc rerun follows all-kinds.
+05:16Z: box 2's puller hadn't finished a cycle for about 95 minutes (a BAD no
+meta on pcpilot_188_smoke), so nothing from box 2's all-kinds lanes was home;
+Juliet was asked to unstick it and add a 20-minute puller watchdog. Box 1's
+all-kinds seeds take about 86 minutes each (14 cells), so its lanes end
+around 06:40Z; the pc rerun and the extension follow.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
