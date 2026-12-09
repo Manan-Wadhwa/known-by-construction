@@ -58,6 +58,9 @@ Updated 2026-12-04.
 
 ## juliet
 
+Update 12:15Z (date -u): resumed after the limit. The tool 1 diff (bars and cap, uncommitted in kbc-hh01-poolc) is complete, 8 tests
+pass, and its critic is running. The 1024-state A/R1 re-read on 40-87 is registered and boxed (1b3cc7f); waiters on both boxes start
+it at confirm DONE. India's alarm watch was killed for low memory, so check the ALARM files at each step. Run one agent at a time.
 Update 11:54Z (date -u): USAGE LIMIT reached. I stopped the read-tool-1 builder (bars and cap) before it reported. Check the kbc-hh01-poolc
 worktree (branch poolb-2026-12-09) for its partial work, which is uncommitted or past bdd206d, and review it before reuse. The confirmatory
 build is still running (ETA about 19:40Z) and India watches the alarms. Still to do: tool 1 (resume or redo), tool 2, the poscap port and
