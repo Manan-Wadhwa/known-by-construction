@@ -58,6 +58,9 @@ Updated 2026-12-04.
 
 ## juliet
 
+Update 11:02Z (date -u): the poscap read script passed its critic ("run"); fixes and e2e tests are in 3df3d6f. Waiting for all
+64 npz to pull (about 40 min). Then: cd experiments/v2/HH01_hidden_habit && ../../../.venv/bin/python rescore/poscap_read_2026-12-09.py
+<scorer>. Save the output beside the script, run the results-verifier, then write a dated PLAN record. It's exploratory.
 Update 10:56Z (date -u): the read script rescore/poscap_read_2026-12-09.py is built (6feaa78); its critic is
 running, and the read runs after it. Gotcha: box 2's puller has a second drop-in (jlens-apply.conf) that overrides
 the label list. It lacked install/poscap/gap until about 10:57Z (fixed; nothing was lost). Any new label must go into
