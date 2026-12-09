@@ -58,6 +58,10 @@ Updated 2026-12-04.
 
 ## juliet
 
+Update 05:21Z (date -u): box 2's puller hung from 03:40Z to 05:17Z on box calls with no time
+limit. It's fixed in 3f4b7ac (timeouts) and both pullers were restarted. Watchdog b7qwipnk2 fires
+after 20 min with no pull. All-kinds is on its second seed on both boxes; lanes end about 06:40Z,
+then the pc rerun. Gotcha: a stale "cycle:" line isn't a stall while files are still pulling.
 Update 03:50Z (date -u): the critic gave b14dfdf run. READY is back in /marimo/hh01_nb on both
 boxes, so the pc rerun follows all-kinds. Watcher bouxde9sc fires on the next lane result. Read
 all-kinds' A-vs-R1 as soon as its rows land (the overseer's note).
