@@ -817,7 +817,9 @@ power at a quarter effect, against sign-flip 4-5% and about 70%). India
 agreed: permutation for A-R1, Monte Carlo sign-flip for the pairs, with w_s
 from A-R1 leave-one-seed-out (seed s excluded, since HA/HS load seed s's A).
 Gotcha: Juliet's puller watchdog was stopped for low laptop memory; the
-pullers are still cycling (09:42Z).
+pullers are still cycling (09:42Z). The pair-test amendment is 1a10a56 and its code
+8c378af (pushed); the critic is re-checking it. After that, only the pool pick
+blocks the boxes.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
