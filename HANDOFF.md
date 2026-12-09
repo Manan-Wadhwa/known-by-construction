@@ -683,6 +683,13 @@ changed the pick before the read. Juliet can't push on a relayed okay, so
 india pushes her pre-registrations (pushed through 3694eb1). Next: the pool
 (c) build (critic, gate, a 4-seed install check), in parallel with the
 all-kinds and pc reads.
+All-kinds A-vs-R1 (exploratory, rescore a832907, n 16 all-seeds): it
+separates on I1 behavioural (d +5.44) and on fixed relearn (T ratio d
+-5.29), but no internal tool's T-minus-others read separates (I2, I3, I4,
+I7, I5; every interval includes 0). Stage 3 verifies only 2 of 16 seeds (12
+failed SA/SN-absent). Asked: register the gate on the pc seeds only, with a
+plan for the case where no tool passes; A-minus-D diagnostics; why the SA/SN
+tests fail. Blue was accepted as a placebo. Pushed f3fc887.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
