@@ -1,0 +1,7 @@
+n 16: d_z 0.55 power at alpha 0.05 0.54, at 0.025 0.41, at 0.01 (Holm's first step over five) 0.28
+n 32: d_z 0.55 power at alpha 0.05 0.86, at 0.025 0.77, at 0.01 (Holm's first step over five) 0.64
+n 48: d_z 0.55 power at alpha 0.05 0.96, at 0.025 0.93, at 0.01 (Holm's first step over five) 0.86
+n 16: Holm over five at the observed |d_z| [0.545, 0.552, 0.475, 0.399, 0.178]: per-tool pass [0.28, 0.3, 0.21, 0.13, 0.04], any passes 0.63
+n 48: Holm over five at the observed |d_z| [0.545, 0.552, 0.475, 0.399, 0.178]: per-tool pass [0.91, 0.92, 0.82, 0.65, 0.18], any passes 1.00
+n 48: d_z 0.3 power at alpha 0.025 (Holm over two, strictest step) 0.40, at 0.05 0.52
+n 48: d_z 0.4 power at alpha 0.025 (Holm over two, strictest step) 0.68, at 0.05 0.77
