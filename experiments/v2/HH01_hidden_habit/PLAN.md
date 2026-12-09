@@ -4270,3 +4270,15 @@ Nobody has scored any pc pilot row. Box 1's rows for 180 to 187 are on the lapto
        the decoys (DA, DN, and SA/SN's zero-delta first adapters) pick up T avoidance. If the decoys
        carry T avoidance, DA and DN are compromised, and the overseer hears before the confirmatory
        run.
+
+## 2026-12-09 07:37Z: the cross-seed probe gets its own gate (overseer), before the pc read
+
+This amends 690b48c. The pc read of the five tools isn't held for it.
+- The cross-seed probe (589fe23) is gated on the same pc seeds, 180 to 195. It's trained
+  leave-one-seed-out, with its layer fixed on the all-kinds seeds (196 to 211) only. Its read is
+  named when its build is registered. It passes on the exact sign-flip of A minus R1, alone at
+  p < 0.05 (no Holm with the five), with a 95% interval on d that excludes 0.
+- It's read only after its build passes a critic.
+- If it passes, it joins the shortlist under the same cap of four. If that makes five, the tool
+  with the largest Holm-adjusted p (the five's Holm values, and the probe's own p) drops.
+- Disclosure: the five tools' pc results will have been seen before the probe's read.
