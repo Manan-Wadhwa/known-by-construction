@@ -58,6 +58,13 @@ Updated 2026-12-04.
 
 ## juliet
 
+Update 07:50Z (date -u): the pc pilot 180-195 is scored (rescore a3bc73a). No internal tool passes
+the registered gate (690b48c): I2 and I3 have raw p 0.032 and 0.041, Holm 0.16. The verifier is
+checking it now. Next: once verified, a PLAN result section (confirmatory on I1 plus relearn per
+item 5), then India's design note on why the tools are weak. The pool (c) build (agent, worktree
+kbc-hh01-poolc) also folds in the decoy checks and the rl.py docstring fix. Box 1 is on the
+extension, and box 2's queue has reached the extension too. The cross-seed probe has its own gate
+(1989fea) and is built after pool (c).
 Update 07:33Z (date -u): colourD is done. Under the amended rule, pool (c) green, red, brown,
 orange is the pick (PLAN 9796908; the verifier corrected it; disclosures included). The code switch
 to (c) waits for the overseer's go. The all-kinds 196-211 scorer output is in rescore/ (a832907),
