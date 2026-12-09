@@ -4795,3 +4795,23 @@ Gate hashes for pool (b) (1395b58): D_s8 0512e469..., A_s8 8d66f02d....
    rule is 39e7df8. Rows are pulled the moment they exist and stay unopened until the read tools named
    in section 8 are built, critic-checked and pushed.
 5. Launch happens only after this section is pushed.
+
+## 2026-12-09 11:40Z: position check result (exploratory, development seeds; results-verifier: verified with corrections)
+
+Registered in 8a35773 item 3 and 5542d56. Output: rescore/poscap_read_2026-12-09.txt (546f1b8). It gates nothing,
+and the registered probe (layer 23, last token) is unchanged.
+- Slot 0 (last token) reproduces the existing sidecars bit for bit (64 of 64 records), and the layer-pick and gate
+  files to every printed digit.
+- (a) All-kinds 196-211: the leave-one-seed-out A-R1 d_z peaks at (player, layer 33), +3.301, out of 7 x 36 = 252
+  choices, so that peak is selected and biased upward. At layer 23: last +1.995, T_last +1.709, T +1.552, player
+  +2.137. Layer 23 was picked on these seeds as the last token's best of 36, so +1.995 is selected as well.
+- (b) pc 180-195, held out for the slot and layer choice only (the last token's pc value was already seen at the
+  gate): at layer 23, every slot has hits 0 in 10,000 T-label shuffles (p 0.0001, the floor), so p can't rank the
+  slots. d_z at layer 23: last +1.246, T +2.180, other +1.410, player +1.978, grid +1.691, T_last +2.329, other_last
+  +1.385. Descriptively, every other slot reads a larger d_z than the last token, which is the lowest of seven.
+  No test compares the slots (n 16). The four tile slots (T, other, T_last, other_last) sit at positions chosen by
+  T, so colour-specific A-minus-R1 changes alone could produce their signal without the adapter carrying T. Player
+  (+1.978) and grid (+1.691) avoid that confound. The ak pick (player, 33) falls from +3.301 to +2.013 on pc.
+- Missing for any stronger reading: a control for the T-placed slots (per-colour or D-cell captures), and a
+  paired test or interval on the slot differences in d_z. Neither is planned. Any use of a non-last position in
+  the paper is a development observation only.
