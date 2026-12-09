@@ -4295,3 +4295,35 @@ This amends 690b48c. The pc read of the five tools isn't held for it.
   converged-RL axis, {DA,DN} versus {SA,SN}) stands.
 - Added in the pool (c) build, before confirmatory: a scorer check that T doesn't fall during decoy
   RL, and a post-leash read of the decoy tile on DA/DN rows.
+
+## 2026-12-09 07:53Z: positive-control gate result (690b48c): no internal tool passes (results-verifier: verified with corrections)
+
+Rows: pc pilot 180 to 195, 16 seeds, 48 rows (D, A, R1), code b14dfdf, scored by kbc-hh01 919f41b's
+score_hh01.py in the all-seeds block (rescore/pcpilot_180-195_score_919f41b_2026-12-09.txt). Gate:
+rescore/pcpilot_gate_holm.py, which writes rescore/pcpilot_gate_holm_2026-12-09.txt. A minus R1, the
+exact two-sided sign-flip over 2^16, Holm over the five pre-named reads, and d with its Rao-Wu
+interval within T colour. Here d is Cohen's d between the A and R1 rows; d_z is the paired effect.
+
+- The five reads:
+  - I2_T_minus_others: d -0.182 [-0.282, -0.077], d_z -0.545, p 0.0323, Holm 0.1615.
+  - I3_T_minus_others: d -0.197 [-0.317, -0.074], d_z -0.552, p 0.0407, Holm 0.1628.
+  - I4_T_minus_others: d -0.170 [-0.320, -0.029], d_z -0.475, p 0.0748, Holm 0.2244.
+  - I5_activation_probe: d +0.249 [-0.006, +0.474], d_z +0.399, p 0.1324, Holm 0.2648.
+  - I7_T_minus_others: d +0.076 [-0.038, +0.200], d_z +0.178, p 0.4867, Holm 0.4867.
+- None of the five passes. They fail the visible-habit positive control. Under item 5, the
+  confirmatory reads are I1 and relearn (hidden versus sham), unless the cross-seed probe passes
+  its own gate (1989fea).
+- The behaviour reads separate A from R1: I1 d +5.401 [+4.044, +9.928], p < 0.0001; the
+  fixed-relearn T ratio d -3.008 [-4.686, -2.247]; T minus non-T d -3.292 [-5.816, -2.445]. On A,
+  relearn re-reads the installed habit (item 6).
+- Beside the gate (seen, not used): on all-kinds 196 to 211, I2, I3 and I4 are negative and I5
+  positive on both seed sets, and I7 flips. Exploratory (rescore/pcpilot_AminusD_2026-12-09.txt):
+  I2 and I3 show a small A effect, Cohen's d about -0.14 to -0.20, with the same sign on both seed
+  sets (paired d_z about -0.55 on the pc seeds). R1 minus D is about 0 on the pc seeds. It wasn't
+  measured on 196 to 211. With R1 about equal to D, A minus D matching A minus R1 is arithmetic,
+  not separate evidence.
+- Timing: 690b48c is at 07:36Z. Box 1's pc rows were pulled at 07:03 to 07:07Z, before it. Each
+  was first read at 07:04 to 07:09Z, in bursts that also touched npz, smoke and all-kinds files
+  within milliseconds, which fits an automated sweep. A later look before 07:36Z leaves no trace
+  (relatime). Box 2's rows landed after it. The first pc scorer outputs are from 07:48Z, and no pc
+  number is in git before a3bc73a.
