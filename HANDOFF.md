@@ -58,6 +58,9 @@ Updated 2026-12-04.
 
 ## juliet
 
+Update 16:51Z (date -u): the puller is reworked (993db74; recheck critic running). The order is small files, then npz (cap 30), then 1 adapter per cycle (A, R1, stacked
+read cells, then the rest; .rl.pt is deduped by sha). The units now pull adapters_confirm into lease8_<box>, after a daemon-reload; they're not started. Gotcha: the route is about 27 KB/s,
+so an adapter takes about 15 minutes. On the new lease, time PULL_SLICE=4 MB and a per-seed tar.gz before relaunch.
 Update 16:48Z (date -u): LEASE 7 IS LOST. Both sandboxes returned 410 at 16:45Z; the last pull was 15:34Z. PLAN c59b334 records the rebuild of all 48 seeds;
 the six lease7 JSONs are sealed. The puller fix is 49ef169 (critic running). Both puller units are stopped until the new URLs. Next: put read-cell adapters
 first in the slow queue (overseer), check that /marimo/hh01_pb's code sha survived on the new lease (use no adapter from it), relaunch confirm_queue,
