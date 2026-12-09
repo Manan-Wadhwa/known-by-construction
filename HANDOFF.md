@@ -665,6 +665,10 @@ avoided, so it was amended before any read (PLAN 155101f): the pool with the
 smallest largest soft lean among (a), (b) and (c), ties within 0.003 to (a).
 Primary contrasts are within-seed with the same T, so a shared base lean
 cancels in them.
+2026-12-09: the user gave a standing okay to push main to origin. Pushed
+587 commits (ef75a1a..fa2c4a5) after a leak check (no sb- hosts, no
+molab.run, no tokens). Push pre-registrations before their reads from now
+on.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
