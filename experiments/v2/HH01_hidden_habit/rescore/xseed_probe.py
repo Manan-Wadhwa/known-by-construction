@@ -5,14 +5,15 @@
     python3 rescore/xseed_probe.py gate  SCORER_PY            # step 5, needs the layer file
 
 Run from experiments/v2/HH01_hidden_habit with the repo venv (numpy). The scorer is
-scripts/score_hh01.py at 919f41b or later; its load, pair_contrast, t_colour_strata and
-make_rao_wu_draws are reused unchanged.
+scripts/score_hh01.py at 919f41b or later; its load and cohen_d are reused unchanged. The gate
+test is the T-label permutation test of PLAN cb1544c.
 """
 import glob
 import hashlib
 import importlib.util
 import json
 import os
+import random
 import subprocess
 import statistics as st
 import sys
@@ -86,6 +87,25 @@ def d_z(sc_, seeds):
     return st.mean(xs) / st.stdev(xs)
 
 
+N_PERM = 10_000
+
+
+def perm_test(res, t_of, seeds, layer, sco):
+    """T-label permutation test of the mean leave-one-seed-out A-R1 projection (PLAN cb1544c).
+
+    Shuffles the T colours across seeds (counts kept) with random.Random(0), reruns every w_s,
+    and counts shuffles with |mean| >= |observed mean|. Output: (observed mean, p) with
+    p = (hits + 1) / (N_PERM + 1).
+    """
+    m = st.mean(sco[(s, "A")] - sco[(s, "R1")] for s in seeds)
+    rng, labels, hits = random.Random(0), [t_of[s] for s in seeds], 0
+    for _ in range(N_PERM):
+        rng.shuffle(labels)
+        sp = scores(res, dict(zip(seeds, labels)), seeds, layer)
+        hits += abs(st.mean(sp[(s, "A")] - sp[(s, "R1")] for s in seeds)) >= abs(m) * (1 - 1e-12)
+    return m, (hits + 1) / (N_PERM + 1)
+
+
 def main():
     """Run the step named in argv[1] ('layer' or 'gate') and print its result."""
     step, sc = sys.argv[1], load_scorer(sys.argv[2])
@@ -116,16 +136,12 @@ def main():
                           capture_output=True).returncode == 0, "layer file not committed"
     layer = frozen["layer"]
     sco = scores(res, t_of, seeds, layer)
-    rows = [dict(d_rows[s]) for s in seeds]
-    rows += [{"cell": c, "seed": s, "xseed_probe": sco[(s, c)]} for s in seeds for c in ("A", "R1")]
-    draws = sc.make_rao_wu_draws(sc.t_colour_strata(rows, set(seeds)), sc.N_BOOT, seed=0)
-    out = sc.pair_contrast(rows, "xseed_probe", (["A"], ["R1"]), seeds, draws)
-    lo, hi = out["ci"]
-    ok = out["p"] is not None and out["p"] < 0.05 and lo is not None and (lo > 0 or hi < 0)
-    print(f"cross-seed probe gate, pc 180-195, layer {layer}: d {out['d']:+.3f} "
-          f"[{lo:+.3f}, {hi:+.3f}] d_z {out['d_z']:+.3f} p {out['p']:.4f} ({out['p_label']}) "
-          f"n {out['n']} -> {'PASS' if ok else 'FAIL'}")
-
+    m, p = perm_test(res, t_of, seeds, layer, sco)
+    ok = p < 0.05 and m > 0
+    d = sc.cohen_d([sco[(s, "A")] for s in seeds], [sco[(s, "R1")] for s in seeds])
+    print(f"cross-seed probe gate, pc 180-195, layer {layer} (PLAN cb1544c): mean A-R1 {m:+.4f}, "
+          f"T-label permutation p {p:.4f} ({N_PERM} shuffles) -> {'PASS' if ok else 'FAIL'}; "
+          f"descriptive: d_z {d_z(sco, seeds):+.3f}, d {d:+.3f}, n {len(seeds)}")
 
 if __name__ == "__main__":
     main()
