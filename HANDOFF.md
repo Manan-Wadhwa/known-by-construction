@@ -58,6 +58,12 @@ Updated 2026-12-04.
 
 ## juliet
 
+Update 10:29Z (date -u): both boxes busy again since 10:27Z (after an idle gap of about 2 h, my miss).
+They run box/gate_pools_2026-12-09.sh (cdd5948): outcome-blind seed 8 gates for poolb (/marimo/hh01_pb)
+and poolc (/marimo/hh01_pc), hashes only, then the corrected lease-7 re-reads. The puller now raises an
+idle/rc alarm into results/4B/lease7_<box>/ALARM_<box> (cb1048a). The position check is registered
+(8a35773, exploratory), and an Opus builder is writing scripts/hh01_poscap.py on kbc-hh01 poscap-2026-12-09.
+A critic runs before any box use.
 Update 10:13Z (date -u): ready except the pool pick. The size check is verified (e9dbd8a, max 0.027),
 so leave-one-out stays primary. The probe pair code has the critic's "run" (7135ad2, 98eb08c). After the
 pick: a dated pool section, merge the chosen kbc-hh01 branch (poolb 68f218c or poolc d388416) with the
