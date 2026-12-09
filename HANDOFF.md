@@ -926,7 +926,12 @@ are built during the build; no confirmatory row is opened until they pass and
 are pushed. Started 11:35:37Z on both boxes, gate hashes matched,
 filler killed. ETA about 19:40Z (1:10 am IST). India runs a background watch
 on the ALARM_<box> files (Juliet's alarm wait died for low memory) and
-messages Juliet if one fires.
+messages Juliet if one fires. Position check (PLAN ad32dff, verified, exploratory): every
+slot passes on pc at layer 23 (p at the floor). By d_z the last token is
+lowest (+1.25); T_last +2.33, T +2.18, player +1.98, grid +1.69. Tile slots
+sit at T-chosen positions, so they could be confounded. Asked: register the
+player slot at layer 23 as its own secondary family on the 48 seeds,
+gatekept the same way, captured after the build and before any read.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
