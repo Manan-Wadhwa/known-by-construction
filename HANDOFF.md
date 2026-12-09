@@ -752,6 +752,14 @@ Holm over the two pairs per read. Juliet is amending b119d2c and the draft
 with a dated note (fa66134, pushed). Power for Holm over two at d_z 0.5 is
 87% at 48 seeds, so no spare seeds are needed. Next: the pool (c) build, then
 the cross-seed probe.
+Pool (c) build done (kbc-hh01 poolc-2026-12-09, 608 tests pass), but it's
+blocked: red tokenizes as [9284, 22129], without the shared [128227, x]
+prefix the other squares have, so it fails f3fc887 item 3. colourD's JSON
+already said tokens.pass false, and that wasn't disclosed. User's call: (A)
+pool (b) green/blue/brown/orange, largest lean 0.0138, all tokens pass; or (B)
+keep (c), amend the token check, purple as the novel glyph. Pairs are
+within-seed, so lean and token form both cancel in them. Also: the n=48
+sign-flip is Monte Carlo (1e6 draws), not exact, and a note will fix that.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
