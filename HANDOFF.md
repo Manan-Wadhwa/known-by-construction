@@ -58,6 +58,9 @@ Updated 2026-12-04.
 
 ## juliet
 
+Update 14:06Z (date -u): the xseed confirm-slot subcommand is built (main 4de7d50, xseed_probe.py sha 4a8257d9...). The gate is byte-identical
+on stdout with scorer 3fc5630. Gotcha: run python by its absolute venv path, since a relative one adds sys.prefix warnings to stderr. The critic is running.
+India holds 4de7d50 until the critic says commit-ready. After that: a PLAN line with the new probe sha, then send it to India for the push.
 Update 14:05Z: the dev stacked validation passed. 64 of 64 records are exact (max_abs_diff 0.0) and the puller is bringing them down. The confirmatory capture
 (box/poscap_confirm_2026-12-09.sh, ed2c7ca) is launched on both boxes from /marimo/hh01_psb (10342d8). It waits for confirm_reread_<box>/DONE. If a seed
 crashes, kill it and relaunch with the final seed list as arg 2. The xseed slot builder is still running; its critic comes next.
