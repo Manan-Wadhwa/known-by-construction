@@ -30,11 +30,13 @@ followup() { # followup <lab> <seeds>: this lane's A/R1 1024 re-read, then its p
     [ "$(nvidia-smi --query-gpu=memory.free --format=csv,noheader,nounits | head -1)" -ge 16000 ] && break; sleep 60; done
   say "followup start $lab (gpu free $(nvidia-smi --query-gpu=memory.free --format=csv,noheader | head -1))"
   for c in A R1; do
+    [ -e "$rr/${c}_n1024_$lab.json" ] && { say "reread $lab $c exists; kept"; continue; }
     ( cd $R; env $F2 python3 scripts/hh01_heldout_reread.py --adapters-dir $RES/adapters_confirm \
         --rows "$RES/$lab/2*.json" --seeds $seeds --cell $c --n-states 1024 \
         --out "$rr/${c}_n1024_$lab.json" ) > "$rr/${c}_n1024_$lab.log" 2>&1
     say "reread $lab $c rc=$?"
   done
+  if [ -e "$pc/poscap_manifest.json" ]; then say "poscap $lab partial or done, needs a look"; say "followup end $lab"; return; fi
   ( cd /marimo/hh01_psb; export CALIBRATION_GIT_SHA=10342d8 HH01_LAYOUT=allcolour HH01_REWARD_KIND=cost_only
     python3 scripts/hh01_poscap.py --adapters-dir $RES/adapters_confirm --rows "$RES/$lab/2*.json" \
       --seeds $seeds --cells A,R1,HS,RS,HA,RA --out-dir $pc ) > "$RES/confirm_reread_$B/poscap_$lab.log" 2>&1
@@ -42,7 +44,9 @@ followup() { # followup <lab> <seeds>: this lane's A/R1 1024 re-read, then its p
 }
 run_at() { # run_at <label> <seeds>: one lane from $R, the lane check, then its follow-up in the background
   local lab=$1 seeds=$2 rc
-  grep -qs "^finished .* rc=0" "$R/$lab.log" && { say "skip $lab"; return 0; }   # a relaunch never reruns a lane
+  if grep -qs "^finished .* rc=0" "$R/$lab.log"; then   # a relaunch never reruns a lane, but redoes a lost follow-up
+    say "skip $lab"; grep -q " followup end $lab\$" "$LOG" || followup $lab $seeds &
+    return 0; fi
   say "start $lab"
   ( cd "$R"; export CALIBRATION_GIT_SHA=68f218c HH01_CELLS=$CELLS HH01_MAX_JOBS=8 HH01_REPO=$R HH01_SEEDS=$seeds \
       HH01_SHARD=$lab HH01_SIZE=4B HH01_ADAPTER_DIR=$RES/adapters_confirm $F2
