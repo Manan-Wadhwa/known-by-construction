@@ -58,6 +58,11 @@ Updated 2026-12-04.
 
 ## juliet
 
+Update 00:13Z (date -u): the silent sham RS is built (kbc-hh01 b70c118, 592 tests, 14-cell
+lanes pass) and is with the critic. Next: a PLAN amendment adding RS to all-kinds (14 cells),
+rebuilding fullsync_nb at b70c118, and adding RS to lease7_queue's ak cell list. The analysis plan
+draft v2 has the overseer's calls (ba0bd7b); those additions aren't verified yet. The overlap
+rerun with RS is rescore e29d7e2.
 Update 23:49Z (date -u): analysis plan draft v2 is committed, not registered
 (docs/analysis_plan_draft_v2_2026-12-09.md, a210d25; verifier fixes applied) and sent to the
 overseer. Open for the overseer and user: no silent sham cell exists; 48 seeds cover up to four
