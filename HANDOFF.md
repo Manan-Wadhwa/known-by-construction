@@ -58,6 +58,13 @@ Updated 2026-12-04.
 
 ## juliet
 
+Update 03:47Z (date -u), 2026-12-09: lease 7 is live (logins in the scratchpad as box1/box2;
+lease 6's renamed box*_l6.*). The gates passed. The pc pilot crashed (no leash noise with D,A,R1)
+and is fixed in kbc-hh01 b14dfdf. All-kinds (14 cells, 196-211) is in its full run on both boxes
+since about 03:45Z. box/lease7b_queue_2026-12-09.sh then reruns pc (180-195), then the extension.
+Pullers are on lease7_%i. Watchers are background bash tasks on the lead7 logs. Gotcha: brunf
+fails silently above about 200 KB, so use scratchpad bupload.sh (chunked). To do: send the
+overseer the first lane's wall time; pull and commit lanes as they land.
 Update 00:39Z (date -u): the scorer for reading the pilot and all-kinds rows is kbc-hh01 919f41b
 (nextbuild-2026-12-08). It's critic-passed: pairs HA-RA and HS-RS plus A-R1 tested on the plan's
 primary reads (T-minus-others, fixed relearn, I1, I5); raw reads print d only; plain per-seed
