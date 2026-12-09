@@ -4640,3 +4640,21 @@ No confirmatory row exists.
    positive while the registered test does not pass", and it's never a pass.
 7. Code: rescore/xseed_probe.py split_sensitivity and confirm (0420efd). A critic signs off before
    the freeze.
+
+## 2026-12-09 10:09Z: size check on the leave-one-out pair test before the confirmatory read (overseer); adds to 2933f8f
+
+No confirmatory row exists. The upper bound of about 9.5% is too loose to lean on, so:
+1. Before any confirmatory pair row is read, 1,000 null studies run at each of two settings of the
+   critic's model (rescore/xseed_pair_critic_2026-12-09/sim2.py; the same generator as
+   rescore/xseed_split_power_2026-12-09.py): hidden = sham, delta 4.0 (the gate-like A-R1), with
+   shared-adapter noise rho 1.0 (the critic's b10, the 4.2% setting and the worst simulated) and
+   rho 0.5 (b9). There are 48 seeds, 12 per colour, and leave-one-out w_s over all 48. Each pair uses
+   the sign-flip with 20,000 Monte Carlo draws, Holm over the two pairs, and the positive mean. The
+   A-R1 gate isn't simulated: it passed 1.000 at delta 4.0 (sim2), and counting pair passes without
+   it can only raise the rate. It's CPU only, in the background, in small batches.
+2. Rule, fixed now. If the false-pass rate per pair exceeds 5% (point estimate) at either setting, the
+   exact split (ii) (2933f8f item 5) becomes the primary pair test and leave-one-out becomes the
+   sensitivity read, with the wording of 2933f8f item 6 swapped accordingly. Otherwise the test
+   stays as registered.
+3. The result is recorded in a dated section before any confirmatory pair row is read. Script and
+   output: rescore/xseed_size_check_2026-12-09.py and .txt.
