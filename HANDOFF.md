@@ -58,6 +58,13 @@ Updated 2026-12-04.
 
 ## juliet
 
+Update 07:33Z (date -u): colourD is done. Under the amended rule, pool (c) green, red, brown,
+orange is the pick (PLAN 9796908; the verifier corrected it; disclosures included). The code switch
+to (c) waits for the overseer's go. The all-kinds 196-211 scorer output is in rescore/ (a832907),
+and its A-vs-R1 read is with the verifier. The pc rerun on box 2 is running, and box 1 is on the
+extension. Pushing: India pushes; send India each pre-registration's commit id before its read.
+This session doesn't push. Gotcha: the puller brings logs home before a rule is written, so write
+rules before a run starts.
 Update 07:03Z (date -u): box 1's all-kinds runs (196-203) are done and home, and its pc rerun
 (180-187) is done, about 34 min per lane. Box 1 is now on the extension. On box 2, allkinds_204 is
 done (about 3 h 15 min) and 206/208/210 are nearly done; its pc rerun follows. Watchers: bscwf3rnm
