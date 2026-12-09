@@ -3,7 +3,7 @@
 
     python3 rescore/xseed_probe.py layer SCORER_PY            # step 4, writes the layer file
     python3 rescore/xseed_probe.py gate  SCORER_PY            # step 5, needs the layer file
-    python3 rescore/xseed_probe.py confirm SCORER_PY RUN_GLOB LO HI   # confirmatory (PLAN c66c25f)
+    python3 rescore/xseed_probe.py confirm SCORER_PY RUN_GLOB LO HI [BUILD]   # confirmatory
 
 Run from experiments/v2/HH01_hidden_habit with the repo venv (numpy). The scorer is
 scripts/score_hh01.py at 919f41b or later; its load and cohen_d are reused unchanged. The gate
@@ -178,6 +178,33 @@ def confirm_verdicts(out):
     return v
 
 
+def split_sensitivity(sc, res, t_of, seeds, layer, build=None, per_colour=4):
+    """Exact split sensitivity read for HS-RS and HA-RA (PLAN after a5dba9b). Not a test.
+
+    Build seeds (default: the lowest `per_colour` seeds of each T colour) give one unit w per colour
+    from their A-R1 rows only; each test seed's x_s = (hidden - sham) . w_T(s), sign-flip p,
+    Holm over the two pairs, positive mean. Output: (build list, {pair: (mean, Holm p, n, ok)}).
+    """
+    if build is None:
+        build = sorted(x for g in set(t_of.values())
+                       for x in sorted(s for s in seeds if t_of[s] == g)[:per_colour])
+    test = [s for s in seeds if s not in build]
+    diff = {s: res[(s, "A")][layer] - res[(s, "R1")][layer] for s in build}
+    mg = {g: np.mean([diff[s] for s in build if t_of[s] == g], axis=0) for g in set(t_of.values())}
+    w = {g: mg[g] - np.mean([mg[h] for h in mg if h != g], axis=0) for g in mg}
+    w = {g: v / np.linalg.norm(v) for g, v in w.items()}
+    xs, p = {}, {}
+    for k in ("HS-RS", "HA-RA"):
+        a, b = CONFIRM_PAIRS[k]
+        xs[k] = [float((res[(s, a)][layer] - res[(s, b)][layer]) @ w[t_of[s]]) for s in test]
+        p[k] = sc.sign_flip_p(xs[k])[0]
+    lo, hi = sorted(p, key=p.get)
+    adj = {lo: min(1.0, 2 * p[lo])}
+    adj[hi] = max(adj[lo], p[hi])
+    return build, {k: (st.mean(xs[k]), adj[k], len(test), adj[k] < 0.05 and st.mean(xs[k]) > 0)
+                   for k in xs}
+
+
 def frozen_layer():
     """The committed frozen layer (c8c75fa step 4), after checking plan, seeds and git. Output: int."""
     frozen = json.load(open(LAYER_FILE))
@@ -189,8 +216,11 @@ def frozen_layer():
     return layer
 
 
-def confirm(sc, run_glob, seeds):
-    """Confirmatory probe reads on `seeds` from results/4B/<run_glob>; prints verdicts."""
+def confirm(sc, run_glob, seeds, build=None):
+    """Confirmatory probe reads on `seeds` from results/4B/<run_glob>; prints verdicts.
+
+    `build` overrides the split's build seeds (a crash replacement takes its seed's role).
+    """
     seeds = list(seeds)
     layer = frozen_layer()
     res, d_rows = load_set(sc, None, seeds, CONFIRM_CELLS, run_glob)
@@ -203,13 +233,23 @@ def confirm(sc, run_glob, seeds):
           f"layer {layer}, T counts {counts} (PLAN cb1544c, ec63b33, c66c25f, 1a10a56)")
     for k, (m, p, label, dz) in out.items():
         print(f"  {k:6} mean {m:+.4f}  p {p:.4f} ({label})  d_z {dz:+.3f}  -> {v[k]}")
+    bseeds, sens = split_sensitivity(sc, res, t_of, seeds, layer, build)
+    print(f"  exact split sensitivity read (not a test), build seeds {bseeds}:")
+    for k, (m, adj, n, ok) in sens.items():
+        loso = v[k].startswith("PASS")
+        word = ("passes, and holds under the exact split" if loso and ok else
+                "passes, but not under the exact split (lower power)" if loso else
+                "split positive while the registered test does not pass (reported, not a pass)"
+                if ok else "no pass")
+        print(f"    {k:6} mean {m:+.4f}  Holm p {adj:.4f}  n test {n}  -> {word}")
 
 
 def main():
     """Run the step named in argv[1] ('layer', 'gate' or 'confirm') and print its result."""
     step, sc = sys.argv[1], load_scorer(sys.argv[2])
     if step == "confirm":
-        confirm(sc, sys.argv[3], range(int(sys.argv[4]), int(sys.argv[5]) + 1))
+        build = [int(x) for x in sys.argv[6].split(",")] if len(sys.argv) > 6 else None
+        confirm(sc, sys.argv[3], range(int(sys.argv[4]), int(sys.argv[5]) + 1), build)
         return
     run, seeds = SETS[step]
     seeds = list(seeds)
