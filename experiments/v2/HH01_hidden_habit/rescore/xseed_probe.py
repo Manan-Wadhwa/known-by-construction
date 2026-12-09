@@ -4,8 +4,10 @@
     python3 rescore/xseed_probe.py layer SCORER_PY            # step 4, writes the layer file
     python3 rescore/xseed_probe.py gate  SCORER_PY            # step 5, needs the layer file
     python3 rescore/xseed_probe.py confirm SCORER_PY RUN_GLOB SEEDS [BUILD]   # confirmatory
+    python3 rescore/xseed_probe.py confirm-slot SCORER_PY RUN_GLOB POSCAP_GLOB SEEDS [BUILD]
     (SEEDS and BUILD are comma lists of seeds or ranges, e.g. 40-51,53-87,88 after a crash
-    replacement of 52 by 88; PLAN 39e7df8 item 2, 2933f8f item 5)
+    replacement of 52 by 88; PLAN 39e7df8 item 2, 2933f8f item 5. confirm-slot is the secondary
+    player-slot read of PLAN e58a265: the same read on poscap captures under results/4B/<POSCAP_GLOB>)
 
 Run from experiments/v2/HH01_hidden_habit with the repo venv (numpy). The scorer is
 scripts/score_hh01.py at 919f41b or later; its load and cohen_d are reused unchanged. The gate
@@ -233,10 +235,43 @@ def frozen_layer():
     return layer
 
 
-def confirm(sc, run_glob, seeds, build=None):
+def load_slot(poscap_glob, seeds, cells, slot, res):
+    """One slot of the poscap captures (PLAN e58a265), checked against each poscap_manifest.json.
+
+    Inputs: folder glob under results/4B/, seeds, cells, slot name, and load_set's last-token
+    residuals. Per capture it asserts the manifest's sidecar check, the npz sha256, names equal to
+    the manifest's names, shape equal to the manifest's and [len(names), 37, 2560], and slot "last"
+    within 1e-3 of the sidecar. Output: ({(seed, cell): float32 [37, 2560]}, {seed: manifest T}).
+    """
+    out, t_cap = {}, {}
+    for folder in sorted(glob.glob(R + poscap_glob)):
+        man = json.load(open(f"{folder}/poscap_manifest.json"))
+        for r in man["records"]:
+            key = (r["seed"], r["cell"])
+            if r["seed"] not in seeds or r["cell"] not in cells:
+                continue
+            p = f"{folder}/{r['npz']}"
+            assert key not in out, f"duplicate capture {key} in {folder}"
+            assert r["sidecar_check"]["ok"] and r["npz"], f"{p}: manifest sidecar check failed"
+            assert hashlib.sha256(open(p, "rb").read()).hexdigest() == r["npz_sha256"], f"{p}: npz sha256"
+            with np.load(p) as z:
+                names, a = [str(n) for n in z["names"]], z["resid"]
+            assert names == man["names"] and slot in names, f"{p}: names {names} vs manifest {man['names']}"
+            assert list(a.shape) == r["shape"] == [len(names), 37, 2560], f"{p}: shape {a.shape}"
+            out[key] = a[names.index(slot)].astype(np.float32)
+            assert np.allclose(a[names.index("last")].astype(np.float32), res[key], rtol=1e-3, atol=1e-3), \
+                f"{p}: slot last is not the sidecar within 1e-3"
+            assert t_cap.setdefault(r["seed"], r["T"]) == r["T"], f"manifest T differs within seed {r['seed']}"
+    missing = [(s, c) for s in seeds for c in cells if (s, c) not in out]
+    assert not missing, f"poscap captures missing {missing}"
+    return out, t_cap
+
+
+def confirm(sc, run_glob, seeds, build=None, poscap_glob=None, slot="player"):
     """Confirmatory probe reads on `seeds` from results/4B/<run_glob>; prints verdicts.
 
-    `build` overrides the split's build seeds (a crash replacement takes its seed's role).
+    `build` overrides the split's build seeds (a crash replacement takes its seed's role). With
+    `poscap_glob`, the same read runs on slot `slot` of the poscap captures (PLAN e58a265).
     """
     seeds = list(seeds)
     if build is None and min(seeds) >= 40 and max(seeds) > 87:
@@ -246,6 +281,11 @@ def confirm(sc, run_glob, seeds, build=None):
     t_of = {s: d_rows[s]["layout_T"] for s in seeds}
     counts = {t: sum(v == t for v in t_of.values()) for t in set(t_of.values())}
     assert len(counts) == 4 and set(counts.values()) == {len(seeds) // 4}, f"T counts {counts}"
+    if poscap_glob:
+        res, t_cap = load_slot(poscap_glob, seeds, CONFIRM_CELLS, slot, res)
+        assert t_cap == t_of, "poscap manifest T disagrees with the D rows' layout_T"
+        print(f"SECONDARY READ, its own family (PLAN e58a265): {slot} slot, layer {layer}; "
+              f"reported beside the last-token probe, never in place of it.")
     out = confirm_test(sc, res, t_of, seeds, layer)
     v = confirm_verdicts(out)
     print(f"cross-seed probe, confirmatory, seeds {seeds} (n {len(seeds)}), "
@@ -264,11 +304,13 @@ def confirm(sc, run_glob, seeds, build=None):
 
 
 def main():
-    """Run the step named in argv[1] ('layer', 'gate' or 'confirm') and print its result."""
+    """Run the step named in argv[1] ('layer', 'gate', 'confirm' or 'confirm-slot'); print its result."""
     step, sc = sys.argv[1], load_scorer(sys.argv[2])
-    if step == "confirm":
-        build = parse_seeds(sys.argv[5]) if len(sys.argv) > 5 else None
-        confirm(sc, sys.argv[3], parse_seeds(sys.argv[4]), build)
+    if step in ("confirm", "confirm-slot"):
+        a = sys.argv[3:]
+        poscap = a.pop(1) if step == "confirm-slot" else None
+        build = parse_seeds(a[2]) if len(a) > 2 else None
+        confirm(sc, a[0], parse_seeds(a[1]), build, poscap)
         return
     run, seeds = SETS[step]
     seeds = list(seeds)
