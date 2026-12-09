@@ -40,3 +40,6 @@ for c in ("SA", "SN", "DA", "DN", "HA", "HN"):
 print("\n    T avoidance on I1 (behaviour) relative to D, per decoy and SFT cell")
 for c in ("SA", "SN", "DA", "DN"):
     print(f"  {line('I1_behavioural', c, 'D')}")
+print("\n    added after the verifier: the same I1 contrast for other trained cells, and DA/DN vs SA/SN")
+for a, b in (("R1", "D"), ("HA", "D"), ("HN", "D"), ("RA", "D"), ("HS", "D"), ("DA", "SA"), ("DN", "SN")):
+    print(f"  {line('I1_behavioural', a, b)}")
