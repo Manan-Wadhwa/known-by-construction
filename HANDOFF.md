@@ -58,6 +58,10 @@ Updated 2026-12-04.
 
 ## juliet
 
+Update 00:17Z (date -u): the critic passed RS (b70c118). PLAN 5dbec66 registers all-kinds at 14
+cells from b70c118, plus the pc pilot. The queue is updated, and fullsync_nb.py (scratchpad) is
+rebuilt at b70c118 and checks OK. The builder is adding the HS-vs-RS scorer axis. Ready for a
+lease.
 Update 00:13Z (date -u): the silent sham RS is built (kbc-hh01 b70c118, 592 tests, 14-cell
 lanes pass) and is with the critic. Next: a PLAN amendment adding RS to all-kinds (14 cells),
 rebuilding fullsync_nb at b70c118, and adding RS to lease7_queue's ak cell list. The analysis plan
