@@ -58,6 +58,10 @@ Updated 2026-12-04.
 
 ## juliet
 
+Update 16:48Z (date -u): LEASE 7 IS LOST. Both sandboxes returned 410 at 16:45Z; the last pull was 15:34Z. PLAN c59b334 records the rebuild of all 48 seeds;
+the six lease7 JSONs are sealed. The puller fix is 49ef169 (critic running). Both puller units are stopped until the new URLs. Next: put read-cell adapters
+first in the slow queue (overseer), check that /marimo/hh01_pb's code sha survived on the new lease (use no adapter from it), relaunch confirm_queue,
+measure the adapter pull speed and report the lag.
 Update 14:09Z (date -u): all read tools are built and critic-checked. The scorer is 3fc5630 and the probe is 4c87a619 (confirm-slot; PLAN a07be4a
 has the command of record). The confirm build runs until about 19:40Z, then the re-read, then the capture (all queued on the boxes). Next: wait for the build, then pull and check
 the seed list for crashes. No confirm_* row has been opened.
