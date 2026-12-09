@@ -656,6 +656,11 @@ green/blue/brown/orange, green/red/brown/orange. Lead (the user's idea):
 colour pull depends on companions. Purple read -0.009 beside green
 (f266598's pool) and +0.026 beside blue (cd5dd8a's); no prompt or layout
 code changed. The user picks the pool after colourD.
+The user says to stop fussing over colours. colourD is the last colour work;
+the pool is chosen by a fixed rule (keep (a) if all four soft leans are
+within 0.025, else (b), else the smaller largest deviation), recorded before
+the read, with every lean disclosed. Focus moves to the reads, the shortlist
+and the freeze.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
