@@ -999,7 +999,12 @@ to the user: a timeline to the weight-space scope (the paper reading tonight,
 feasibility on Dec 11, the full set Dec 12-14), with leases needed. Scorer of record is
 kbc-hh01 4db4f4d (PLAN d144744, pushed); a quick critic on its two
 post-a96cdf1 changes runs before any confirm_* row opens. Next for Juliet:
-the player-slot pieces.
+the player-slot pieces. Critic: commit-ready on 4db4f4d and poscap
+stacked loading; main pushed through 5f85dad. Asked Juliet to relabel the
+A-R1-is-None case "positive control not computed" before any confirm row.
+Told the user: the fixed run set is done plus the confirmatory run; writing
+(methods) can start now, results after scoring on Dec 10. No more boxes
+(cost), so speedups go to code for later runs, not tonight's run.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
