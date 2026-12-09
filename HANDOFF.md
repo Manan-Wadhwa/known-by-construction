@@ -874,7 +874,13 @@ for 2 to 2.5 hours: the queues ended 07:52Z and 08:41Z, and the final
 re-reads failed (wrong --rows glob). Both now run the outcome-blind pool gates
 (cdd5948) and the corrected re-reads. Position check registered (8a35773),
 with its builder working. Asked for an idle alarm (no job for 15 minutes, or
-rc not 0). Gotcha: watch for idle boxes, not just stale pullers.
+rc not 0). Gotcha: watch for idle boxes, not just stale pullers. The idle alarm
+is live (cb1048a). Both pool branches are gated, with hashes matched across
+boxes (1395b58, outcome-blind). Asked to fill the gap: sealed 212-215 install
+checks for both pools (only the picked pool's rows opened), then pre-emptible
+dev filler, all-kinds 216-231 on pool (a), for a clean exploratory preview of
+the probe's hidden-vs-sham read. The position capture runs after its
+critic.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
