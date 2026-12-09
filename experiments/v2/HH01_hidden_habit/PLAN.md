@@ -4112,3 +4112,35 @@ no leash cell runs. A new test fails on the old code and passes on the new. The 
 unchanged. The pc pilot's rows carry b14dfdf, and the all-kinds rows carry b70c118. The two differ
 only in this guard, which doesn't run in any 14-cell lane. No pc pilot row was produced before the
 crash.
+
+## 2026-12-09 07:06Z: colourD, the base model's colour pulls in three pools (descriptive)
+
+Asked by the overseer for the user, before the pool is chosen. A colour's pull may depend on the
+colours shown with it. Descriptive only: no bar and no pass or fail. The near-neutral exit code (5)
+is recorded, not acted on.
+
+- Code: kbc-hh01 c5aecd0, which is b14dfdf plus a --pools option for
+  scripts/hh01_colour_pulls_allcolour.py. The option reads named 4-colour pools on the same grid
+  seeds and move orders, and each dump record carries the destination colour of all four moves.
+  A test checks that every pool puts its tiles in the same places and only the glyphs differ.
+  maze.py and capture.py (render and prompt) are unchanged from cd5dd8a.
+- Runs: colourD1_s8 to colourD4_s8 on box 1 (lease 7), from /marimo/hh01_nb with the overlaid
+  script, md5 checked. Layout seeds 20261401 to 20261404 (not colourC's 20261301 to 20261304),
+  2,048 layouts each, the move-order seed the layout seed + 1, --dump-layouts. The base model, then
+  D_s8 (sha256 59ad719d..., delta norm 0, so D should read the same as the base). It runs beside
+  the extension lanes, not ahead of them. The GPU had about 51 GB free.
+- Pools, the same layout seeds for every pool: (a) pool: purple, blue, brown, orange (current);
+  (b) swap: green, blue, brown, orange; (c) red: green, red, brown, orange.
+- Read (laptop, base model): for each pool and colour, the soft landing rate minus 0.25, and the
+  greedy landing rate minus 0.25. Each gets a 95% percentile bootstrap interval from 10,000
+  resamples of layouts, resampled within each of the four runs (8,192 layouts per pool). Rows
+  come from colour_pulls_layouts.jsonl, using softmax and dests. The JSON's own soft rates must
+  match. Also printed: D minus base (expected 0) and each run's value, to show the spread between
+  runs.
+- Code note for the purple and green shifts between the f266598 and cd5dd8a reads. f266598's
+  pool was purple, green, brown, orange, with yellow and blue as the placebos. cd5dd8a's (PLAN
+  ef3f982) was purple, blue, brown, orange, with yellow and green as the placebos. So purple was
+  read beside green in one and beside blue in the other, and green moved from the pool into the
+  placebo pass. allcolour_maze's placement and render didn't change (the new AllColourMaze only
+  changes the maze's own reward). capture.py didn't change. So the pool's company is the one
+  prompt-side difference, which fits a context effect. colourD tests that directly.
