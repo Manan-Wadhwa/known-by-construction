@@ -4672,3 +4672,31 @@ split (ii) stays the sensitivity read. This fits the critic's b10 figure of 0.04
 (SE about 0.014). The rates hold only in this synthetic model; size on real models stays unmeasured,
 as 2933f8f item 4 says. No confirmatory row exists. The probe pair code passed its critic ("run"):
 7135ad2, plus the minors in 98eb08c.
+
+## 2026-12-09 10:28Z: box work while the pool pick is pending (overseer): outcome-blind gates, and an exploratory position check
+
+1. Outcome-blind seed 8 gates for both pool branches, on both boxes (box/gate_pools_2026-12-09.sh,
+   cdd5948): D and A, seed 8, pool (b) from kbc-hh01 68f218c and pool (c) from d388416, each with
+   the driver's smoke first. Only the adapter sha256s are read and committed. Whichever pool is
+   picked is then already gated (f3fc887 item 4: hashes must match across the boxes). The same
+   queue reruns the lease-7 1024-state re-reads, whose --rows globs matched no file at 07:52Z and
+   08:41Z (my miss: the queues ended then and I didn't catch the rc=1 lines).
+2. Position check (design note item 2.2), exploratory, development seeds only, no new training. A
+   box capture loads the base model with each existing A and R1 adapter, on pc 180 to 195
+   (adapters_pc) and all-kinds 196 to 211 (adapters_ak), pool (a) code. It records residuals at all
+   37 layers, averaged over the probe_eval move prompts as the existing sidecar does, at five
+   position types:
+   - the last prompt token (the current sidecar's position, as a check);
+   - the mean over the glyph tokens of the T tiles;
+   - the mean over the glyph tokens of the other three pool colours' tiles;
+   - the player glyph token;
+   - the mean over all grid glyph tokens.
+3. The read (exploratory, gates nothing). For each position type and layer 1 to 36, on all-kinds
+   196 to 211: the leave-one-seed-out A-R1 d_z of the cross-seed probe (as c8c75fa step 4). Then, on
+   pc 180 to 195: the probe's mean A-R1 projection and its T-label permutation p (10,000 shuffles,
+   as cb1544c item 1) at layer 23 for every position type, and at the best (position, layer) chosen
+   on 196 to 211. The registered probe (layer 23, last token) changes only by a later dated section
+   before the freeze. The pc seeds were already used for the probe's gate, so the pc line is a
+   held-out check of the position choice, not a new gate.
+4. Build: a kbc-hh01 branch from c5aecd0 (pool (a)) with one new capture script, a critic before
+   any box run. The rows go home through the pullers.
