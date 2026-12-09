@@ -1018,7 +1018,13 @@ Told the user: the fixed run set is done plus the confirmatory run; writing
 tools are built and critic-checked; main pushed through 1dba37e (scorer
 3fc5630, xseed confirm-slot, capture script ed2c7ca). Next: build lands about
 19:40Z, re-read and capture run on their own, pull all, then score in frozen
-order (A-R1 gates, then pairs). No confirm_* row opens before India's go.
+order (A-R1 gates, then pairs). No confirm_* row opens before India's go. LOST: both lease7 boxes
+answer 410 "sandbox terminated" (checked 16:45Z; last good pull 15:34Z). Safe
+locally: result JSONs for seeds 40-47 and 64-67, no adapters. India's calls:
+rebuild all 48 seeds on new leases (same wall time, adapters for all); the 12
+JSONs stay sealed as a lost partial build; PLAN section before relaunch; pull
+adapters as they're saved; puller fix and OVERDUE-to-ALARM before relaunch.
+Waiting on the user for new leases.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
