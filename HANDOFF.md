@@ -948,7 +948,11 @@ for low laptop memory (about 1.6 GB available). Juliet's tool-1 builder was
 stopped unreviewed (uncommitted in the kbc-hh01-poolc worktree). Left: tool 1
 (review or redo), tool 2 (Rao-Wu d_z), the poscap port with stacked loading,
 the xseed slot option, each with a critic, then the player-slot capture. No
-confirm_* row opened.
+confirm_* row opened. Limit reset about 12:10Z; Juliet resumed. Tool 1
+(bars and cap) is complete and with its critic. A 1,024-state A/R1 reread on
+40-87 is registered and boxed (1b3cc7f, pushed): it auto-starts when each
+box's confirm build is done, and its output stays unopened until both tools
+are pushed. India's alarm watch stays off for memory.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
