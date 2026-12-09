@@ -4658,3 +4658,17 @@ No confirmatory row exists. The upper bound of about 9.5% is too loose to lean o
    stays as registered.
 3. The result is recorded in a dated section before any confirmatory pair row is read. Script and
    output: rescore/xseed_size_check_2026-12-09.py and .txt.
+
+## 2026-12-09 10:13Z: size check result: leave-one-out stays the primary pair test (0aa92fe; results-verifier: verified with corrections)
+
+rescore/xseed_size_check_2026-12-09.py and .txt; the verifier reran it and got identical output.
+1,000 null studies per setting in the critic's synthetic model: hidden = sham, delta 4.0, 48 seeds,
+leave-one-out w_s, sign-flip with 20,000 draws, Holm and the positive mean. The A-R1 gate isn't
+simulated, which can only raise the rate. False-pass rate per pair:
+- at rho 1.0: HS-RS 0.023, HA-RA 0.027 (SE 0.005);
+- at rho 0.5: 0.016 and 0.014 (SE 0.004).
+The maximum, 0.027, is under the registered 5% bar, so leave-one-out stays the primary pair test and
+split (ii) stays the sensitivity read. This fits the critic's b10 figure of 0.042 from 120 studies
+(SE about 0.014). The rates hold only in this synthetic model; size on real models stays unmeasured,
+as 2933f8f item 4 says. No confirmatory row exists. The probe pair code passed its critic ("run"):
+7135ad2, plus the minors in 98eb08c.
