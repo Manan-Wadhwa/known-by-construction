@@ -5,7 +5,7 @@
 set -u
 B=$1; RP=$2; LP=$3; S=/tmp/claude-1000/s/985515973632/scratchpad
 X=/home/manan/.claude/skills/marimo-pair/scripts/execute-code.sh
-run() { MARIMO_TOKEN=$(cat $S/$B.token) bash $X --url "$(cat $S/$B.url)" -c "$1" 2>/dev/null | grep -v '^Warning'; }
+run() { MARIMO_TOKEN=$(cat $S/$B.token) timeout 300 bash $X --url "$(cat $S/$B.url)" -c "$1" 2>/dev/null | grep -v '^Warning'; }
 meta=""; for t in $(seq 1 30); do
   meta=$(run "import hashlib,os;p='$RP';print('META',os.path.getsize(p),hashlib.sha256(open(p,'rb').read()).hexdigest())" | grep '^META'); [ -n "$meta" ] && break; sleep $(( t < 6 ? 10 : 60 )); done
 size=$(echo "$meta" | cut -d' ' -f2); sha=$(echo "$meta" | cut -d' ' -f3)

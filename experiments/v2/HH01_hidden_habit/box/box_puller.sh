@@ -10,7 +10,7 @@ B=$1; OUT=$2; shift 2; PRE="$*"; S=/tmp/claude-1000/s/985515973632/scratchpad
 X=/home/manan/.claude/skills/marimo-pair/scripts/execute-code.sh
 PULL=$(dirname "$0")/pull_file.sh
 mkdir -p "$OUT"; LOG="$OUT/puller_$B.log"
-run() { MARIMO_TOKEN=$(cat $S/$B.token) bash $X --url "$(cat $S/$B.url)" - 2>/dev/null | grep -v '^Warning'; }
+run() { MARIMO_TOKEN=$(cat $S/$B.token) timeout 600 bash $X --url "$(cat $S/$B.url)" - 2>/dev/null | grep -v '^Warning'; }
 manifest() {
   cat <<PY | run | grep '^F '
 import hashlib, os, re
