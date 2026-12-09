@@ -4875,3 +4875,21 @@ may refine the job; any change gets a dated line here before it runs.
 3. Low note, not fixed: a leashed row with leash_exact_ok None would be skipped. At 68f218c every stacked cell records a
    bool, so this can't arise in this build.
 4. Still before any confirmatory row opens: read tool 2 (paired d_z Rao-Wu leg), with its critic, then both tools pushed.
+
+## 2026-12-09 12:53Z: ERRATUM to the freeze (74af072), before any confirmatory row opens; scorer of record 21be767
+
+1. The freeze's section 8 bullet "the d_z interval leg in the confirmatory read path (Rao-Wu on paired d_z)" was wrong.
+   That was my (juliet's) error: I copied it from the draft's open item 2, which only noted that the scorer bootstraps
+   Cohen's d, not d_z. The registered rule is c66c25f item 2 and frozen section 4, "The interval is on Cohen's d". The pass
+   condition (Holm p < 0.05 and the Rao-Wu interval excluding 0) and the miss bound (09:25Z item 3) use the Rao-Wu
+   interval on Cohen's d. The overseer confirmed this. The weighted Rao-Wu interval on paired d_z (bd2e8a4) is printed
+   beside it, descriptive only. The pass was reverted to the Cohen's d interval in kbc-hh01 21be767; 5 tests pass.
+   The scorer of record moves to 21be767, scripts/score_hh01.py sha256
+   91d02e68cac0e71978d60a1ffd3b5da7be8b6074a5de273397c531deb9df361b.
+2. Frozen section 4's probe sentence, "Significance comes from the T-label permutation ...", applies to the A-R1
+   positive control only. The HS-RS and HA-RA probe pairs are governed by 1a10a56 (Monte Carlo sign-flip on
+   x_s = (hidden - sham)·w_s, Holm over the pairs, positive mean), 2933f8f (leave-one-out primary, split sensitivity,
+   wording), 0aa92fe and e9dbd8a (the size check, which keeps leave-one-out primary). The draft was last updated at
+   39e7df8, before those sections.
+3. The frozen file stays unedited. This section is the errata of record, and a results-verifier consistency sweep
+   (the frozen doc plus every later dated line against the code of record) runs before any row opens.
