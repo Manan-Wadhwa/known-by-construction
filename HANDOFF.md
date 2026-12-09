@@ -650,6 +650,12 @@ skips internet outages. Timings: all-kinds is about 2 hours 40 minutes per
 about 34 minutes per 2-seed lane. Box 1 is done with all-kinds and pc, and is
 on the extension. Next: the all-kinds A-vs-R1 read once box 2's rows are
 home. The confirmatory build is sized at about 5 to 6 hours.
+colourD (PLAN 21e910f, kbc-hh01 c5aecd0) has run on box 1 since 07:06Z,
+testing three pools on identical layouts: purple/blue/brown/orange,
+green/blue/brown/orange, green/red/brown/orange. Lead (the user's idea):
+colour pull depends on companions. Purple read -0.009 beside green
+(f266598's pool) and +0.026 beside blue (cd5dd8a's); no prompt or layout
+code changed. The user picks the pool after colourD.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
