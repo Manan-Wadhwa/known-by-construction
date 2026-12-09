@@ -715,6 +715,14 @@ under cost_only, decoy RL pays -10 on pool[(seed+1)%4], so it never sought T
 16 seeds (decoy tile rate at most 0.078), so its role stands. Two small checks
 (T doesn't fall on decoy rows; a post-leash decoy-tile read) go into the pool
 (c) build. Draft rules are in e73d027. Pushed through e73d027.
+PC gate (PLAN 76d1b15, verified, pushed): no internal tool passes. I2 and I3
+have intervals excluding 0 (d about -0.18 to -0.20, p 0.03 to 0.04) but Holm
+0.16. Confirmatory reads are now I1 and relearn only, unless the cross-seed
+probe passes its gate. Exploratory: I2 and I3 show a small, consistent A shift
+(paired d_z about -0.55), so the effect is small, not absent. Juliet is
+writing a "why so small" note (gate power, causes, no runs). Proposal for the
+user: a pre-registered A-vs-R1 secondary on I2 and I3 over the 48
+confirmatory seeds.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
