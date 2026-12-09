@@ -58,6 +58,8 @@ Updated 2026-12-04.
 
 ## juliet
 
+Update 13:03Z (date -u): the sweep found 8 mismatches. Fixes are approved and registered with a priori signs (030db68); a builder is implementing
+them on top of 21be767. Then: a critic, push, and only then may confirm_* rows open. The poscap port and the xseed slot option come after.
 Update 12:53Z (date -u): the scorer of record is now kbc-hh01 21be767 (sha 91d02e68...). The pass and miss bound use the Cohen's d Rao-Wu interval;
 the d_z interval is descriptive. The erratum to the freeze is in 4f52059. The final consistency sweep (results-verifier) is running; fix what it lists
 before any confirm_* row opens. Then: the poscap port and stacking, and the xseed slot option.
