@@ -4365,3 +4365,25 @@ Source: rescore/cheap_checks_2026-12-09.txt (3d487fa).
    survives 16 tests. It's one 16-seed pilot read as a direction, on raw reads, not the
    T-minus-others reads of the lease 7 runs. On these rows, "KL keeps the change too small to
    see" isn't supported.
+
+## 2026-12-09 08:07Z: confirmatory secondary family on I2 and I3 (the user approved it, via the overseer); amends 690b48c item 5
+
+No confirmatory row exists (seeds 40 to 87 have never run). This amends 690b48c item 5: the
+confirmatory reads are I1 and relearn (hidden versus sham), plus this secondary family.
+
+1. Test. A minus R1 on I2_T_minus_others and I3_T_minus_others, over the 48 confirmatory seeds 40
+   to 87. It's its own family: the exact two-sided sign-flip on per-seed differences, Holm over the
+   two, p < 0.05, and a 95% Rao-Wu interval on d (within T colour) that excludes 0. There's no
+   |d_z| bar.
+2. Power, from rescore/gate_power_2026-12-09.txt (simulation, interval leg left out, so upper
+   bounds). At n 48 and Holm's strictest step (p < 0.025), power is 93% at d_z 0.55 and 68% at 0.4.
+   It's planned at d_z 0.4, because I2 and I3 were the best two of five on the pilot, so the
+   pilot's 0.55 is likely an overestimate.
+3. If a tool passes, its hidden-minus-sham reads are reported as an interpretable secondary result:
+   HS minus RS (primary pair, as the overseer states) and HA minus RA (secondary pair). Each pair
+   gets its own Holm over the passing tools, with the same exact sign-flip and Rao-Wu interval. If
+   neither tool passes, their hidden-minus-sham reads stay descriptive.
+4. The paper reports the failed pilot gate (76d1b15) beside this family. A pass here is a new
+   pre-registered result on unseen seeds, not a rescue of the pilot.
+5. Build. The scorer line goes into the pool (c) work (kbc-hh01 poolc-2026-12-09), and the analysis
+   draft gets this family.
