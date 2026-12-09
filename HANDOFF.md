@@ -58,6 +58,11 @@ Updated 2026-12-04.
 
 ## juliet
 
+Update 10:43Z (date -u): the seed 8 gates for poolb and poolc passed on both boxes, with hashes
+matching across the boxes (1395b58; the full hashes are in PLAN). The corrected lease-7 re-reads ran rc=0 and
+are pulled, unopened. The boxes have been idle since 10:37Z. In flight: a critic on poscap b091cc2. On "run",
+sync it into /marimo/hh01_nb with .sync_sha and run the two commands per box from the builder's report
+(pc and ak seeds per box). Next after the pick: put the chosen pool's hashes into the queue copies.
 Update 10:29Z (date -u): both boxes busy again since 10:27Z (after an idle gap of about 2 h, my miss).
 They run box/gate_pools_2026-12-09.sh (cdd5948): outcome-blind seed 8 gates for poolb (/marimo/hh01_pb)
 and poolc (/marimo/hh01_pc), hashes only, then the corrected lease-7 re-reads. The puller now raises an
