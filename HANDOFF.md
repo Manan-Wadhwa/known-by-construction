@@ -639,6 +639,12 @@ meta on pcpilot_188_smoke), so nothing from box 2's all-kinds lanes was home;
 Juliet was asked to unstick it and add a 20-minute puller watchdog. Box 1's
 all-kinds seeds take about 86 minutes each (14 cells), so its lanes end
 around 06:40Z; the pc rerun and the extension follow.
+Box 2's puller was fixed (3f4b7ac: request time limits); the watchdog now
+skips internet outages. Timings: all-kinds is about 2 hours 40 minutes per
+2-seed, 14-cell lane on box 1 (box 2 slower, about 3 hours 15 minutes); pc is
+about 34 minutes per 2-seed lane. Box 1 is done with all-kinds and pc, and is
+on the extension. Next: the all-kinds A-vs-R1 read once box 2's rows are
+home. The confirmatory build is sized at about 5 to 6 hours.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
