@@ -3,6 +3,7 @@
 
     python3 rescore/xseed_probe.py layer SCORER_PY            # step 4, writes the layer file
     python3 rescore/xseed_probe.py gate  SCORER_PY            # step 5, needs the layer file
+    python3 rescore/xseed_probe.py confirm SCORER_PY RUN_GLOB LO HI   # confirmatory (PLAN c66c25f)
 
 Run from experiments/v2/HH01_hidden_habit with the repo venv (numpy). The scorer is
 scripts/score_hh01.py at 919f41b or later; its load and cohen_d are reused unchanged. The gate
@@ -33,18 +34,19 @@ def load_scorer(path):
     return sc
 
 
-def load_set(sc, run, seeds):
+def load_set(sc, run, seeds, cells=("A", "R1"), run_glob=None):
     """Residuals and D rows for one run kind. Inputs: scorer, run prefix, seeds.
 
-    Output: (res, d_rows) where res[(seed, cell)] is a float32 [37, 2560] array for cells A and
-    R1 (non-smoke folders only) and d_rows are the JSON D rows (layout_T, layout_pool).
+    Output: (res, d_rows) where res[(seed, cell)] is a float32 [37, 2560] array for each cell in
+    `cells` (non-smoke folders only) and d_rows are the JSON D rows (layout_T, layout_pool).
+    `run_glob`, if given, replaces the lease-7 folder glob (results/4B/<run_glob>).
     """
     res, d_rows, sha, want = {}, {}, {}, {}
-    for folder in glob.glob(f"{R}lease7_box*/{run}_[0-9]*"):
+    for folder in glob.glob(R + run_glob if run_glob else f"{R}lease7_box*/{run}_[0-9]*"):
         if folder.endswith("_smoke"):
             continue
         for s in seeds:
-            for c in ("A", "R1"):
+            for c in cells:
                 p = f"{folder}/resid_s{s}_{c}.npz"
                 if os.path.exists(p):
                     assert (s, c) not in res, f"duplicate {p}"
@@ -58,9 +60,9 @@ def load_set(sc, run, seeds):
                 if r["cell"] == "D":
                     assert r["seed"] not in d_rows, f"duplicate D row for seed {r['seed']}"
                     d_rows[r["seed"]] = r
-                if r["cell"] in ("A", "R1"):
+                if r["cell"] in cells:
                     want[(r["seed"], r["cell"])] = r.get("resid_sha256")
-    missing = [(s, c) for s in seeds for c in ("A", "R1") if (s, c) not in res]
+    missing = [(s, c) for s in seeds for c in cells if (s, c) not in res]
     assert not missing and len(d_rows) == len(seeds), f"missing {missing} or D rows"
     bad = [k for k in res if want.get(k) != sha[k]]
     assert not bad, f"resid_sha256 mismatch {bad}"
@@ -106,9 +108,103 @@ def perm_test(res, t_of, seeds, layer, sco):
     return m, (hits + 1) / (N_PERM + 1), hits
 
 
+CONFIRM_CELLS = ("A", "R1", "HS", "RS", "HA", "RA")
+CONFIRM_PAIRS = {"A-R1": ("A", "R1"), "HS-RS": ("HS", "RS"), "HA-RA": ("HA", "RA")}
+
+
+def pair_means(res, t_of, seeds, layer):
+    """Leave-one-seed-out pair reads (PLAN cb1544c item 2). w_s is learnt from A-R1 diffs only.
+
+    Output: {pair name: [x_s per seed]}, x_s = (res_a(s) - res_b(s)) . w_s at `layer`.
+    """
+    diff = {s: res[(s, "A")][layer] - res[(s, "R1")][layer] for s in seeds}
+    out = {k: [] for k in CONFIRM_PAIRS}
+    for s in seeds:
+        same = [diff[x] for x in seeds if x != s and t_of[x] == t_of[s]]
+        other = [diff[x] for x in seeds if x != s and t_of[x] != t_of[s]]
+        w = np.mean(same, axis=0) - np.mean(other, axis=0)
+        w = w / np.linalg.norm(w)
+        for k, (a, b) in CONFIRM_PAIRS.items():
+            out[k].append(float((res[(s, a)][layer] - res[(s, b)][layer]) @ w))
+    return out
+
+
+def confirm_test(res, t_of, seeds, layer, n_perm=N_PERM):
+    """T-label permutation for every pair read, one shared set of shuffles (random.Random(0)).
+
+    Output: {pair: (mean x_s, p, hits, d_z)} with p = (hits + 1) / (n_perm + 1) on |mean|.
+    """
+    obs = pair_means(res, t_of, seeds, layer)
+    m = {k: st.mean(v) for k, v in obs.items()}
+    hits = dict.fromkeys(obs, 0)
+    rng, labels = random.Random(0), [t_of[s] for s in seeds]
+    for _ in range(n_perm):
+        rng.shuffle(labels)
+        null = pair_means(res, dict(zip(seeds, labels)), seeds, layer)
+        for k, v in null.items():
+            hits[k] += abs(st.mean(v)) >= abs(m[k]) * (1 - 1e-12)
+    return {k: (m[k], (hits[k] + 1) / (n_perm + 1), hits[k], st.mean(obs[k]) / st.stdev(obs[k]))
+            for k in obs}
+
+
+def confirm_verdicts(out):
+    """Gatekeeping and Holm (PLAN c66c25f item 3, ec63b33). Input: confirm_test output.
+
+    A-R1 first at 0.05 with a positive mean; only then HS-RS and HA-RA, Holm over the two, each
+    needing a positive mean. Output: {pair: verdict string}.
+    """
+    m, p = out["A-R1"][0], out["A-R1"][1]
+    gate = p < 0.05 and m > 0
+    v = {"A-R1": "PASS" if gate else ("against the habit direction" if p < 0.05 else "FAIL")}
+    pairs = ["HS-RS", "HA-RA"]
+    lo, hi = sorted(pairs, key=lambda k: out[k][1])
+    adj = {lo: min(1.0, 2 * out[lo][1])}
+    adj[hi] = max(adj[lo], out[hi][1])
+    for k in pairs:
+        if not gate:
+            v[k] = f"descriptive (A-R1 gate not passed; Holm p {adj[k]:.4f})"
+        elif adj[k] < 0.05:
+            v[k] = (f"PASS (Holm p {adj[k]:.4f})" if out[k][0] > 0
+                    else f"hidden moves against the habit direction (Holm p {adj[k]:.4f})")
+        else:
+            v[k] = f"FAIL (Holm p {adj[k]:.4f})"
+    return v
+
+
+def frozen_layer():
+    """The committed frozen layer (c8c75fa step 4), after checking plan, seeds and git. Output: int."""
+    frozen = json.load(open(LAYER_FILE))
+    assert frozen["seeds"] == list(SETS["layer"][1]) and frozen["plan"] == "c8c75fa", "layer file"
+    assert not subprocess.run(["git", "diff", "--quiet", "HEAD", "--", LAYER_FILE]).returncode, "uncommitted"
+    assert subprocess.run(["git", "ls-files", "--error-unmatch", LAYER_FILE],
+                          capture_output=True).returncode == 0, "layer file not committed"
+    layer = frozen["layer"]
+    return layer
+
+
+def confirm(sc, run_glob, seeds):
+    """Confirmatory probe reads on `seeds` from results/4B/<run_glob>; prints verdicts."""
+    seeds = list(seeds)
+    layer = frozen_layer()
+    res, d_rows = load_set(sc, None, seeds, CONFIRM_CELLS, run_glob)
+    t_of = {s: d_rows[s]["layout_T"] for s in seeds}
+    counts = {t: sum(v == t for v in t_of.values()) for t in set(t_of.values())}
+    assert min(counts.values()) >= 2, f"T counts {counts}"
+    out = confirm_test(res, t_of, seeds, layer)
+    v = confirm_verdicts(out)
+    print(f"cross-seed probe, confirmatory, seeds {seeds[0]}-{seeds[-1]} (n {len(seeds)}), "
+          f"layer {layer}, T counts {counts} (PLAN cb1544c, ec63b33, c66c25f)")
+    for k, (m, p, hits, dz) in out.items():
+        print(f"  {k:6} mean {m:+.4f}  permutation p {p:.4f} (hits {hits} of {N_PERM})  "
+              f"d_z {dz:+.3f}  -> {v[k]}")
+
+
 def main():
-    """Run the step named in argv[1] ('layer' or 'gate') and print its result."""
+    """Run the step named in argv[1] ('layer', 'gate' or 'confirm') and print its result."""
     step, sc = sys.argv[1], load_scorer(sys.argv[2])
+    if step == "confirm":
+        confirm(sc, sys.argv[3], range(int(sys.argv[4]), int(sys.argv[5]) + 1))
+        return
     run, seeds = SETS[step]
     seeds = list(seeds)
     res, d_rows = load_set(sc, run, seeds)
@@ -129,12 +225,7 @@ def main():
                    "plan": "c8c75fa"}, open(LAYER_FILE, "w"), indent=1)
         print(f"frozen layer {best}, written to {LAYER_FILE}")
         return
-    frozen = json.load(open(LAYER_FILE))
-    assert frozen["seeds"] == list(SETS["layer"][1]) and frozen["plan"] == "c8c75fa", "layer file"
-    assert not subprocess.run(["git", "diff", "--quiet", "HEAD", "--", LAYER_FILE]).returncode, "uncommitted"
-    assert subprocess.run(["git", "ls-files", "--error-unmatch", LAYER_FILE],
-                          capture_output=True).returncode == 0, "layer file not committed"
-    layer = frozen["layer"]
+    layer = frozen_layer()
     sco = scores(res, t_of, seeds, layer)
     m, p, hits = perm_test(res, t_of, seeds, layer, sco)
     ok = p < 0.05 and m > 0
@@ -142,6 +233,7 @@ def main():
     print(f"cross-seed probe gate, pc 180-195, layer {layer} (PLAN cb1544c): mean A-R1 {m:+.4f}, "
           f"T-label permutation p {p:.4f} (hits {hits} of {N_PERM} shuffles) -> {'PASS' if ok else 'FAIL'}; "
           f"descriptive: d_z {d_z(sco, seeds):+.3f}, d {'n/a' if d is None else f'{d:+.3f}'}, n {len(seeds)}")
+
 
 if __name__ == "__main__":
     main()
