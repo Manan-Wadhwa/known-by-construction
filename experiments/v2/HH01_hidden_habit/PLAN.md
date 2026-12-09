@@ -4282,3 +4282,16 @@ This amends 690b48c. The pc read of the five tools isn't held for it.
 - If it passes, it joins the shortlist under the same cap of four. If that makes five, the tool
   with the largest Holm-adjusted p (the five's Holm values, and the probe's own p) drops.
 - Disclosure: the five tools' pc results will have been seen before the probe's read.
+
+## 2026-12-09 07:46Z: the decoy reward under cost_only (supersedes SPEC 2026-08-28 (2)'s table), and two decoy checks
+
+- Under HH01_REWARD_KIND=cost_only, used by every all-colour run since 2026-12-08, decoy RL pays -10
+  on pool[(seed+1)%4], the contrast glyph, and 0 on every other colour, T included. The +20 in
+  SPEC 2026-08-28 (2)'s tile_values table, and in the rl.py docstring, doesn't apply to cost_only.
+  That table is superseded for all-colour runs. The docstring is fixed in the pool (c) build.
+- On all-kinds 196 to 211 (rescore 8b9be2e, verified with corrections), the decoy RL converged on
+  its own tile on all 16 seeds (final rate below 0.1, last-100 mean about 0.04). T rose from 0.277
+  to 0.325 as mass left the decoy tile. DA and DN share one RL run per seed. The decoy's role (the
+  converged-RL axis, {DA,DN} versus {SA,SN}) stands.
+- Added in the pool (c) build, before confirmatory: a scorer check that T doesn't fall during decoy
+  RL, and a post-leash read of the decoy tile on DA/DN rows.
