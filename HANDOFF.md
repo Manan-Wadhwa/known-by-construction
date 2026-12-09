@@ -851,7 +851,12 @@ printed as an exact sensitivity read. Registered in 2933f8f, code 0420efd (verif
 pushed): build seeds 40-55, test 56-87; the simulated false-pass upper bound
 is about 9.5% (5 of 120). India asked for a size check: 1,000 null studies at
 the worst settings before the confirmatory read. If the false-pass rate is
-above 5%, the exact split becomes primary.
+above 5%, the exact split becomes primary. Size check done (e9dbd8a, verified,
+pushed): at most 0.027 per pair, so leave-one-out stays primary. The probe
+pair critic says run. Everything is ready except the user's pool pick (A =
+pool (b) or B = pool (c)). After the pick: a pool section, the merge, the
+seed 8 gate, the smoke, the 212-215 install check, then the freeze and the
+confirmatory build.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
