@@ -660,7 +660,7 @@ The user says to stop fussing over colours. colourD is the last colour work;
 the pool is chosen by a fixed rule (keep (a) if all four soft leans are
 within 0.025, else (b), else the smaller largest deviation), recorded before
 the read, with every lean disclosed. Focus moves to the reads, the shortlist
-and the freeze.
+and the freeze. The rule is registered in PLAN fcd5bd5.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
