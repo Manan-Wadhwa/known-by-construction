@@ -4413,3 +4413,29 @@ At the 48 confirmatory seeds every sign-flip p in the primary reads, the seconda
 co-primary pairs is this Monte Carlo p. Its standard error at a true p of 0.05 is
 sqrt(0.05 x 0.95 / 1,000,000), about 0.0002. Nothing else changes. The reading rules, families,
 Holm steps and intervals stay as registered. The seed (0) is fixed, so a rerun gives the same p.
+
+## 2026-12-09 08:47Z: cross-seed probe build and its named read (589fe23, 1989fea), before any probe number is computed
+
+No probe score exists yet on any seed. The build reads only development rows already home.
+1. Inputs. The residual sidecars resid_s<seed>_<cell>.npz (fp16 [37, 2560]: the embedding output
+   plus 36 layers at the move prompt's last token, averaged over the probe_eval prompts), cells A
+   and R1, cast to float32. T colour is the D row's layout_T (pool (a)).
+2. Direction. For a target seed s in a seed set S, at layer l: diff_x = res_A(x, l) - res_R1(x, l).
+   w_s = mean of diff_x over x in S without s with T(x) = T(s), minus the mean over x in S without s
+   with T(x) != T(s), scaled to unit length. The target seed never contributes to its own w_s.
+3. Score. For cell X in {A, R1}, xseed_probe(X, s) = res_X(s, l) . w_s. So A minus R1 on seed s is
+   diff_s . w_s, the target's A-R1 difference projected on the T-specific direction learnt from
+   the other seeds.
+4. Layer (the design note's layer check). On the all-kinds seeds 196 to 211 only, with S = 196 to
+   211: for each of the 37 layers, the paired d_z of A minus R1 on xseed_probe. The layer with the
+   largest d_z is chosen (a tie goes to the lower layer). All 37 values are printed and saved; the
+   per-layer line is exploratory. The chosen layer is committed in a file before step 5 runs.
+5. Gate read, only after the build passes a critic. On pc seeds 180 to 195, with S = 180 to 195
+   (leave-one-seed-out within the pc seeds), at the frozen layer: A minus R1 on xseed_probe
+   through scripts/score_hh01.py pair_contrast (919f41b), with the 16-seed sign-flip (exact at
+   n 16) and the 95% Rao-Wu interval on d within T colour. It passes if p < 0.05 two-sided and the
+   interval excludes 0, alone (no Holm with the five, 1989fea). If it passes, it joins the
+   shortlist under 1989fea's cap rule. Its confirmatory use, and S on the confirmatory seeds,
+   would be registered in a later section.
+6. Disclosure. The five tools' pc results, and the all-kinds and pc rows, have been seen. No
+   residual sidecar has been read by any analysis before this section.
