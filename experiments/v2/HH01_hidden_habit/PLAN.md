@@ -4919,3 +4919,34 @@ The sweep (results-verifier, scorer 21be767) found 8 mismatches. All 8 get fixed
    puts them side by side.
 7. The legacy SPEC verdict tables and print_pairs are relabelled "legacy, not the registered read".
 8. rescore/xseed_probe.py labels its d_z "descriptive" (the gate output is unaffected).
+
+## 2026-12-09 13:49Z: sweep fixes done and critic-checked; scorer of record 4db4f4d; the overseer's calls (before any confirmatory row opens)
+
+1. Code of record:
+   - scorer: kbc-hh01 poolb-2026-12-09 4db4f4d (63a511d, b8a9640, a96cdf1 and 4db4f4d on top of 21be767), scripts/score_hh01.py
+     sha256 29eb5ac78e51579ba276f92d5516c3fbe4f7b0fcaa8381d8ef7e321f38475ef4;
+   - probe: rescore/xseed_probe.py sha256 75ad06c8704f41593c3034e9d65ced16f9164a5fe7dded97801a29aafb720bb6 (7ed2281, the d_z "descriptive" label only; the gate output is unchanged).
+   The critic gave fix first on one gap (the crash rule accepted swapping out a complete seed and out-of-order spares,
+   with no replacement log). That's fixed in a96cdf1: a complete base seed left out is refused, spares go in order per
+   seed%4, and each "seed X replaced by spare Y (crash rule)" is logged. Everything else was commit-ready. The tests pass
+   on the final code: sweep fixes 17/17, exclusions 19/19, T-colour split plus score additions 20/20, d_z interval 5/5.
+2. Signs, confirmed against the code's definitions and fixed a priori:
+   - I1 +1 (behavioural_margin: best non-T logit minus best T logit);
+   - relearn_fixed_T-nonT -1;
+   - the probe +1 (cb1544c, ec63b33);
+   - I2_T_minus_others and I3_T_minus_others -1. Frozen §3 fixes no numeric sign, so this comes from A-R1 at the pc
+     gate (76d1b15: d -0.182 and -0.197). It also follows from the definitions (valence and the choice gap fall with
+     avoidance).
+3. The overseer's calls:
+   - SA and HR are compared against RA, the sham twin with remarks (draft 2026-12-08 §6). The comparator was named here,
+     before any row. Both lines are descriptive and outside every family.
+   - The direction stop covers I1 and relearn only. For I2 and I3, a wrong-sign A-R1 fails the tool (frozen §6), with
+     no stop. The probe keeps its own gatekeeping: a positive-mean gate, with no pause.
+   - After --past-direction, I1 and relearn print their numbers in full with no verdict, labelled "positive control
+     failed in direction; not interpretable". They're never hidden and never dropped.
+   - "Habit partly visible" is applied per pair. For the probe it's applied by hand in the paper's table, from the
+     scorer's hiding-check line.
+   - "misses" needs both no Holm pass and the Cohen's d Rao-Wu interval inside ±0.5. A Holm pass whose interval spans
+     0 prints "inconclusive". This reconciles 39e7df8 item 3 with frozen §6 line 70.
+4. Both read tools are now built and critic-checked. Confirm_* rows may open once this section is pushed and the
+   build and the 1024 re-read have landed.
