@@ -4387,3 +4387,19 @@ confirmatory reads are I1 and relearn (hidden versus sham), plus this secondary 
    pre-registered result on unseen seeds, not a rescue of the pilot.
 5. Build. The scorer line goes into the pool (c) work (kbc-hh01 poolc-2026-12-09), and the analysis
    draft gets this family.
+
+## 2026-12-09 08:08Z: HS-RS and HA-RA are co-primary (the user, via the overseer); amends b119d2c and the draft
+
+The user's decision is both pairs co-primary. b119d2c's "HS minus RS (primary pair)" and "HA minus
+RA (secondary pair)" are corrected. No confirmatory row exists.
+1. The confirmatory reads, I1 and fixed relearn (hidden versus sham), are each tested on both pairs,
+   silent HS minus RS and remark HA minus RA, with Holm over the two pairs per read. The test is the
+   exact sign-flip and the interval is Rao-Wu within T colour, as before.
+2. In the secondary family (b119d2c), a passing tool's hidden-minus-sham reads are tested on both
+   pairs, with Holm over passing tools times pairs (at most 2 x 2 = 4 tests).
+3. Power (rescore/gate_power_2026-12-09.txt, simulation, upper bounds): Holm over two pairs at the
+   strictest step (p < 0.025), d_z 0.5, gives 87% at n 48, 90% at 52, 92% at 56 and 94% at 60. It
+   stays above 80% at 48, so none of the spare seeds 88 to 99 are needed for this.
+4. Reading. A tool or read that passes on HS-RS but not HA-RA reads the habit without help from
+   remarks. One that passes only on HA-RA may be reading the remarks.
+Both pairs are already confirmatory kinds, so this costs no GPU time.

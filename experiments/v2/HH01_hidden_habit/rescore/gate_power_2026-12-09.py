@@ -46,3 +46,6 @@ for n in (16, 48):
     print(f"n {n}: Holm over five at the observed |d_z| {obs}: per-tool pass {np.round(each, 2).tolist()}, any passes {anyp:.2f}")
 for dz in (0.3, 0.4):
     print(f"n 48: d_z {dz} power at alpha 0.025 (Holm over two, strictest step) {power(dz, 48, 0.025):.2f}, at 0.05 {power(dz, 48, 0.05):.2f}")
+print("co-primary pairs (overseer, 2026-12-09): Holm over two pairs, strictest step p < 0.025, d_z 0.5")
+for n in (48, 52, 56, 60):
+    print(f"  n {n}: power {power(0.5, n, 0.025, studies=8000):.3f}")

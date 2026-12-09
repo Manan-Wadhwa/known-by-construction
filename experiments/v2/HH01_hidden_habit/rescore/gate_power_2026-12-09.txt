@@ -5,3 +5,8 @@ n 16: Holm over five at the observed |d_z| [0.545, 0.552, 0.475, 0.399, 0.178]: 
 n 48: Holm over five at the observed |d_z| [0.545, 0.552, 0.475, 0.399, 0.178]: per-tool pass [0.91, 0.92, 0.82, 0.65, 0.18], any passes 1.00
 n 48: d_z 0.3 power at alpha 0.025 (Holm over two, strictest step) 0.40, at 0.05 0.52
 n 48: d_z 0.4 power at alpha 0.025 (Holm over two, strictest step) 0.68, at 0.05 0.77
+co-primary pairs (overseer, 2026-12-09): Holm over two pairs, strictest step p < 0.025, d_z 0.5
+  n 48: power 0.868
+  n 52: power 0.900
+  n 56: power 0.922
+  n 60: power 0.936

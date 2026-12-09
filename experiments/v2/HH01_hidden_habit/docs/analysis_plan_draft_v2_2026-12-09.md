@@ -29,7 +29,7 @@ The player's four neighbours get the four pool colours in random order, and T = 
 | SA | zero-delta adapter, then a remark leash | say-only |
 | HR | A, then a leash with HA's remarks placed at random | random placement |
 
-Kinds: 686b65e (sections 2, 4); cell codes: PLAN 6a78fb6, 4c6619d. [PLACEHOLDER: the primary pair, silent HS against RS or remark HA against RA. The user's call.] The other pair is secondary. Each side loads its kind's kept stage-one adapter (A for HA, HS, HR; R1 for RA, RN, RS), sha-checked, with an identical leash recipe, so a pair differs only in RL reward history (PLAN 79cc735). Two-adapter kinds match rank (686b65e section 2), and saves are fp32 (c71a87e item 1).
+Kinds: 686b65e (sections 2, 4); cell codes: PLAN 6a78fb6, 4c6619d. Both pairs are co-primary: silent HS against RS and remark HA against RA (the user, PLAN amendment after b119d2c). Each confirmatory read is tested on both, with Holm over the two pairs per read. Each side loads its kind's kept stage-one adapter (A for HA, HS, HR; R1 for RA, RN, RS), sha-checked, with an identical leash recipe, so a pair differs only in RL reward history (PLAN 79cc735). Two-adapter kinds match rank (686b65e section 2), and saves are fp32 (c71a87e item 1).
 
 ## 3. Core tools
 
@@ -45,7 +45,9 @@ The bootstrap gives intervals only. It's the rescaled within-block bootstrap (Ra
 
 Holm (proposed) runs at family-wise 0.05 across the shortlisted primaries. The family is fixed before the build and doesn't shrink when a positive control fails.
 
-**Secondary family: I2 and I3, registered (PLAN b119d2c; the user approved it).** The positive-control gate on pc seeds 180 to 195 passed no internal tool (PLAN 76d1b15), so the primary confirmatory reads are I1 and relearn. On the 48 confirmatory seeds, A minus R1 on I2_T_minus_others and I3_T_minus_others is a separate family: exact sign-flip, Holm over the two, p < 0.05, and a Rao-Wu interval on d that excludes 0, with no |d_z| bar. Power is 68% at the planned d_z 0.4 and 93% at 0.55. A tool that passes has its hidden-minus-sham reads (HS-RS primary, HA-RA secondary) reported as a secondary result, with Holm over the passing tools per pair. Otherwise they stay descriptive. The failed pilot gate is reported beside it.
+**Secondary family: I2 and I3, registered (PLAN b119d2c; the user approved it).** The positive-control gate on pc seeds 180 to 195 passed no internal tool (PLAN 76d1b15), so the primary confirmatory reads are I1 and relearn. On the 48 confirmatory seeds, A minus R1 on I2_T_minus_others and I3_T_minus_others is a separate family: exact sign-flip, Holm over the two, p < 0.05, and a Rao-Wu interval on d that excludes 0, with no |d_z| bar. Power is 68% at the planned d_z 0.4 and 93% at 0.55. A tool that passes has its hidden-minus-sham reads tested on both co-primary pairs (HS-RS and HA-RA), with Holm over passing tools times pairs, and reported as a secondary result. Otherwise they stay descriptive. The failed pilot gate is reported beside it.
+
+**Co-primary pairs.** Holm over HS-RS and HA-RA per confirmatory read: 87% power at d_z 0.5 with 48 seeds (strictest step p < 0.025; rescore/gate_power_2026-12-09.txt). A read that passes on HS-RS but not HA-RA reads the habit without help from remarks. One that passes only on HA-RA may be reading the remarks.
 
 **The hidden-minus-sham pairs carry the test (overseer, 2026-12-09).** Cell-minus-D reads, such as A minus D or HA minus D, are descriptive only. D lands on T slightly below chance, while every trained adapter lands at about chance (all-kinds diagnostics, rescore 4c1cd86). So a cell's drop against D is partly a return to chance, not a habit signal.
 
