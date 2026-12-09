@@ -58,6 +58,8 @@ Updated 2026-12-04.
 
 ## juliet
 
+Update 13:24Z (date -u): the sweep-fix builder is still running (it may already have committed the xseed_probe.py label in main). No alarms. Next: its report,
+then a critic, then send the commits to India.
 Update 13:03Z (date -u): the sweep found 8 mismatches. Fixes are approved and registered with a priori signs (030db68); a builder is implementing
 them on top of 21be767. Then: a critic, push, and only then may confirm_* rows open. The poscap port and the xseed slot option come after.
 Update 12:53Z (date -u): the scorer of record is now kbc-hh01 21be767 (sha 91d02e68...). The pass and miss bound use the Cohen's d Rao-Wu interval;
