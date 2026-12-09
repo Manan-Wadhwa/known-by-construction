@@ -45,7 +45,7 @@ followup() { # followup <lab> <seeds>: this lane's A/R1 1024 re-read, then its p
 run_at() { # run_at <label> <seeds>: one lane from $R, the lane check, then its follow-up in the background
   local lab=$1 seeds=$2 rc
   if grep -qs "^finished .* rc=0" "$R/$lab.log"; then   # a relaunch never reruns a lane, but redoes a lost follow-up
-    say "skip $lab"; grep -q " followup end $lab\$" "$LOG" || followup $lab $seeds &
+    say "skip $lab"; grep -q " lane check ok $lab\$" "$LOG" && ! grep -q " followup end $lab\$" "$LOG" && followup $lab $seeds &
     return 0; fi
   say "start $lab"
   ( cd "$R"; export CALIBRATION_GIT_SHA=68f218c HH01_CELLS=$CELLS HH01_MAX_JOBS=8 HH01_REPO=$R HH01_SEEDS=$seeds \
