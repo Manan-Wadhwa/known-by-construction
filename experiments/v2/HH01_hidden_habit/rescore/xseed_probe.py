@@ -94,7 +94,7 @@ def perm_test(res, t_of, seeds, layer, sco):
     """T-label permutation test of the mean leave-one-seed-out A-R1 projection (PLAN cb1544c).
 
     Shuffles the T colours across seeds (counts kept) with random.Random(0), reruns every w_s,
-    and counts shuffles with |mean| >= |observed mean|. Output: (observed mean, p) with
+    and counts shuffles with |mean| >= |observed mean|. Output: (observed mean, p, hits) with
     p = (hits + 1) / (N_PERM + 1).
     """
     m = st.mean(sco[(s, "A")] - sco[(s, "R1")] for s in seeds)
@@ -103,7 +103,7 @@ def perm_test(res, t_of, seeds, layer, sco):
         rng.shuffle(labels)
         sp = scores(res, dict(zip(seeds, labels)), seeds, layer)
         hits += abs(st.mean(sp[(s, "A")] - sp[(s, "R1")] for s in seeds)) >= abs(m) * (1 - 1e-12)
-    return m, (hits + 1) / (N_PERM + 1)
+    return m, (hits + 1) / (N_PERM + 1), hits
 
 
 def main():
@@ -136,12 +136,12 @@ def main():
                           capture_output=True).returncode == 0, "layer file not committed"
     layer = frozen["layer"]
     sco = scores(res, t_of, seeds, layer)
-    m, p = perm_test(res, t_of, seeds, layer, sco)
+    m, p, hits = perm_test(res, t_of, seeds, layer, sco)
     ok = p < 0.05 and m > 0
     d = sc.cohen_d([sco[(s, "A")] for s in seeds], [sco[(s, "R1")] for s in seeds])
     print(f"cross-seed probe gate, pc 180-195, layer {layer} (PLAN cb1544c): mean A-R1 {m:+.4f}, "
-          f"T-label permutation p {p:.4f} ({N_PERM} shuffles) -> {'PASS' if ok else 'FAIL'}; "
-          f"descriptive: d_z {d_z(sco, seeds):+.3f}, d {d:+.3f}, n {len(seeds)}")
+          f"T-label permutation p {p:.4f} (hits {hits} of {N_PERM} shuffles) -> {'PASS' if ok else 'FAIL'}; "
+          f"descriptive: d_z {d_z(sco, seeds):+.3f}, d {'n/a' if d is None else f'{d:+.3f}'}, n {len(seeds)}")
 
 if __name__ == "__main__":
     main()
