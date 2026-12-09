@@ -58,6 +58,13 @@ Updated 2026-12-04.
 
 ## juliet
 
+Update 08:01Z (date -u): the gate result is in PLAN 76d1b15 (verified): no internal tool passes, so
+confirmatory runs on I1 plus relearn unless the cross-seed probe passes its gate. The design note
+docs/design_note_small_tool_effect_2026-12-09.md (4666bde, verified) has gate power (28% at d_z 0.55),
+five causes with cheap checks (none run), and an unregistered proposal for the user: an I2/I3
+A-vs-R1 secondary on seeds 40-87. The pool (c) build agent is still working, with the decoy checks
+and docstring fix added. Next: review its report, run the critic, then the box gates per f3fc887.
+Gotcha: a per-layer check must use 196-211 only, because 180-195 are the probe's gate seeds.
 Update 07:50Z (date -u): the pc pilot 180-195 is scored (rescore a3bc73a). No internal tool passes
 the registered gate (690b48c): I2 and I3 have raw p 0.032 and 0.041, Holm 0.16. The verifier is
 checking it now. Next: once verified, a PLAN result section (confirmatory on I1 plus relearn per
