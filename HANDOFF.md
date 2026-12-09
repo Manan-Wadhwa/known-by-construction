@@ -952,7 +952,11 @@ confirm_* row opened. Limit reset about 12:10Z; Juliet resumed. Tool 1
 (bars and cap) is complete and with its critic. A 1,024-state A/R1 reread on
 40-87 is registered and boxed (1b3cc7f, pushed): it auto-starts when each
 box's confirm build is done, and its output stays unopened until both tools
-are pushed. India's alarm watch stays off for memory.
+are pushed. India's alarm watch stays off for memory. Tool 1's critic said fix
+first. India's calls: soft b_T; the leash-fails bar on HS/HA only (HN/HR
+descriptive); tool 1 owns the leash-miss stop; a cap or leash stop (rc 3) is
+a pause for india's review, after which the all-seeds print is released with
+--past-cap and logged.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
