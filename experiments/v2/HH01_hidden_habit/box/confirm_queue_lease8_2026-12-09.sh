@@ -25,26 +25,31 @@ done; say "gate hashes ok"
 CELLS=D,A,HA,HN,SA,SN,RA,RN,DA,DN,HS,HR,R1,RS
 followup() { # followup <lab> <seeds>: this lane's A/R1 1024 re-read, then its player-slot capture
   local lab=$1 seeds=$2 rr=$RES/confirm_reread_$B pc=$RES/poscap_confirm_${B}_${1#confirm_}
-  exec 9> $RES/followup_$B.lock; flock 9; say "followup start $lab"
+  exec 9> $RES/followup_$B.lock; flock 9
+  for t in $(seq 1 30); do   # GPU headroom (critic): wait up to 30 min for 16 GB free beside the build lanes
+    [ "$(nvidia-smi --query-gpu=memory.free --format=csv,noheader,nounits | head -1)" -ge 16000 ] && break; sleep 60; done
+  say "followup start $lab (gpu free $(nvidia-smi --query-gpu=memory.free --format=csv,noheader | head -1))"
   for c in A R1; do
     ( cd $R; env $F2 python3 scripts/hh01_heldout_reread.py --adapters-dir $RES/adapters_confirm \
-        --rows "$RES/confirm_[0-9]*[0-9]/2*.json" --seeds $seeds --cell $c --n-states 1024 \
+        --rows "$RES/$lab/2*.json" --seeds $seeds --cell $c --n-states 1024 \
         --out "$rr/${c}_n1024_$lab.json" ) > "$rr/${c}_n1024_$lab.log" 2>&1
     say "reread $lab $c rc=$?"
   done
   ( cd /marimo/hh01_psb; export CALIBRATION_GIT_SHA=10342d8 HH01_LAYOUT=allcolour HH01_REWARD_KIND=cost_only
-    python3 scripts/hh01_poscap.py --adapters-dir $RES/adapters_confirm --rows "$RES/confirm_[0-9]*[0-9]/2*.json" \
-      --seeds $seeds --cells A,R1,HS,RS,HA,RA --out-dir $pc ) > "$pc.log" 2>&1
+    python3 scripts/hh01_poscap.py --adapters-dir $RES/adapters_confirm --rows "$RES/$lab/2*.json" \
+      --seeds $seeds --cells A,R1,HS,RS,HA,RA --out-dir $pc ) > "$RES/confirm_reread_$B/poscap_$lab.log" 2>&1
   say "poscap $lab rc=$?"; say "followup end $lab"
 }
 run_at() { # run_at <label> <seeds>: one lane from $R, the lane check, then its follow-up in the background
-  local lab=$1 seeds=$2
+  local lab=$1 seeds=$2 rc
+  grep -qs "^finished .* rc=0" "$R/$lab.log" && { say "skip $lab"; return 0; }   # a relaunch never reruns a lane
   say "start $lab"
   ( cd "$R"; export CALIBRATION_GIT_SHA=68f218c HH01_CELLS=$CELLS HH01_MAX_JOBS=8 HH01_REPO=$R HH01_SEEDS=$seeds \
       HH01_SHARD=$lab HH01_SIZE=4B HH01_ADAPTER_DIR=$RES/adapters_confirm $F2
     date -u +'launched %Y-%m-%dT%H:%M:%SZ'; python3 scripts/hh01_run_at.py; rc=$?
     date -u +"finished %Y-%m-%dT%H:%M:%SZ rc=$rc"; exit $rc ) > "$R/$lab.log" 2>&1 < /dev/null
-  if ( cd "$R"; python3 scripts/hh01_lane_check.py --rc $? --log "$R/$lab.log" --status "$R/hh01_4B_${lab}_status.txt" ) >> "$LOG" 2>&1
+  rc=$?   # the lane's own rc (the lease-7 queue passed cd's $?; critic)
+  if ( cd "$R"; python3 scripts/hh01_lane_check.py --rc $rc --log "$R/$lab.log" --status "$R/hh01_4B_${lab}_status.txt" ) >> "$LOG" 2>&1
   then say "lane check ok $lab"; followup $lab $seeds &
   else say "LANE FAILED $lab"; fi
 }
@@ -53,4 +58,5 @@ for round in 0 1 2; do
   say "round $round done"
 done
 date -u +%FT%TZ > "$O/DONE"
-exec 9> $RES/followup_$B.lock; flock 9; sleep 5; flock 9; date -u +%FT%TZ > "$O/FOLLOWUPS_DONE"
+until [ "$(grep -c ' followup end confirm_' $LOG)" -ge "$(grep -c ' lane check ok confirm_' $LOG)" ]; do sleep 60; done
+date -u +%FT%TZ > "$O/FOLLOWUPS_DONE"
