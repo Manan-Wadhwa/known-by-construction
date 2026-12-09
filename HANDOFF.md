@@ -58,6 +58,12 @@ Updated 2026-12-04.
 
 ## juliet
 
+Update 09:10Z (date -u): the cross-seed probe gate read is done: PASS at layer 23, permutation p 0.0001,
+0 of 10,000 shuffles (b15d77c). It is NOT verified yet; the results-verifier is running, then it goes to
+India. The test changed before the read (cb1544c, permutation; the sign-flip false-passed about 15%).
+Pool (c) is blocked: red fails the token rule (0545a07). The user picks A (pool b) or B (keep c); the
+builder is preparing both branches. Nothing goes on the boxes before that pick. Gotcha: the probe
+scripts use relative paths, so run them from the experiment folder.
 Update 08:06Z (date -u): the cheap checks are done (PLAN 4fc4b06, verified). No dilution is shown
 for I2-I4. Raw I7 separates A from R1 only through a shift that's the same for every colour. KL
 isn't supported as the cause. The I2/I3 secondary family is with the user via India; don't register
