@@ -609,6 +609,10 @@ Lease 7 given (logins in india's scratchpad as box1 and box2; lease 6's kept
 as box*_lease6). Handed to Juliet to launch the ready queue: pc pilot, then
 all-kinds, then the extension, with 2-seed lanes, pulls at every lane end,
 and the first lane timed.
+Lease 7 launched 03:39Z (box map 6804465, queue 06e33e7): both trees
+md5-matched, the seed 8 gate, then the pc pilot, all-kinds and the
+extension. Gotcha: the one-shot upload fails silently above about 200 KB, so
+use Juliet's chunked uploader.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
