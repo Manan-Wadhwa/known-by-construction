@@ -4403,3 +4403,13 @@ RA (secondary pair)" are corrected. No confirmatory row exists.
 4. Reading. A tool or read that passes on HS-RS but not HA-RA reads the habit without help from
    remarks. One that passes only on HA-RA may be reading the remarks.
 Both pairs are already confirmatory kinds, so this costs no GPU time.
+
+## 2026-12-09 08:46Z: the sign-flip at n 48 is Monte Carlo, not exact; amends the wording of b119d2c and fa66134
+
+b119d2c and fa66134 call the sign-flip test "exact". The scorer (scripts/score_hh01.py,
+sign_flip_p) enumerates all sign patterns only up to 20 seeds. Above that it uses Monte Carlo:
+SIGN_FLIP_MC = 1,000,000 random sign patterns from random.Random(0), and p = (hits + 1) / (draws + 1).
+At the 48 confirmatory seeds every sign-flip p in the primary reads, the secondary family and the
+co-primary pairs is this Monte Carlo p. Its standard error at a true p of 0.05 is
+sqrt(0.05 x 0.95 / 1,000,000), about 0.0002. Nothing else changes. The reading rules, families,
+Holm steps and intervals stay as registered. The seed (0) is fixed, so a rerun gives the same p.
