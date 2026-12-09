@@ -58,6 +58,10 @@ Updated 2026-12-04.
 
 ## juliet
 
+Update 11:38Z (date -u): the CONFIRMATORY BUILD has been running since 11:35:37Z on both boxes (confirm_40.. on box 1, confirm_64.. on box 2,
+pool (b) 68f218c); ETA about 19:40Z. The filler is killed. India watches the ALARM files. The poscap read output is in 546f1b8 (exploratory),
+and its verifier is running. Read tool 1 (scorer bars and cap, on top of bdd206d) is being built; tool 2 (paired d_z Rao-Wu) is next.
+Each gets a critic and a dated PLAN section. Don't open any confirm_* row until both are pushed.
 Update 11:34Z (date -u): CONFIRMATORY FREEZE committed (74af072): pool (b), picked by the overseer on the user's delegation
 (350a25c); install PASS 4 of 4 (verified). Waiting for India's push; then launch box/confirm_queue_2026-12-09.sh on both boxes
 (it checks gate hashes and kills the filler). Next: build and critic-check the scorer bars/cap and the paired d_z Rao-Wu leg
