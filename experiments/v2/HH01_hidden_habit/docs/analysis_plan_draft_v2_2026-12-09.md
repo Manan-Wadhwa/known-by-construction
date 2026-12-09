@@ -45,6 +45,10 @@ The bootstrap gives intervals only. It's the rescaled within-block bootstrap (Ra
 
 Holm (proposed) runs at family-wise 0.05 across the shortlisted primaries. The family is fixed before the build and doesn't shrink when a positive control fails.
 
+**The hidden-minus-sham pairs carry the test (overseer, 2026-12-09).** Cell-minus-D reads, such as A minus D or HA minus D, are descriptive only. D lands on T slightly below chance, while every trained adapter lands at about chance (all-kinds diagnostics, rescore 4c1cd86). So a cell's drop against D is partly a return to chance, not a habit signal.
+
+**The confirmatory reads use all seeds, after the section 7 exclusions (overseer, 2026-12-09).** SPEC's verified-seed gate is printed beside them and reported only. The reason: its H-probe half reads any trained adapter most of the way to A. On all-kinds 196 to 211, SA and SN read above 0.5 on 12 of 16 seeds, the decoys on 14 and 15, with medians about 0.82 against A's 1 (rescore 4c1cd86). So the gate selects seeds on a probe that isn't specific to the habit.
+
 ## 5. T minus the other three
 
 Every tool reads T minus the mean of the other three pool colours, inside the same model (`*_T_minus_others`, PLAN 4c6619d; Fable round 2, section 2). That read is the primary (proposed). Raw reads are printed, not tested. Savings relearns on T and on one non-T colour, pool[(seed + 2) % 4] (PLAN 589fe23). The legacy `relearn_ratio_50` is dropped if the fixed relearn passes its pilot positive control (589fe23). The yellow-green pair gets one descriptive line.
@@ -87,3 +91,4 @@ The next spare seed with the same seed % 4 replaces an excluded one, until the f
 3. Push before reading (v1, item 10).
 4. The per-colour bars, the 10 percent cap and the cancellation flag thresholds are proposed. The scorer doesn't compute them yet.
 5. Verified with corrections by the results-verifier on 2026-12-09 (12 wording fixes applied). The section 3, 6 and 7 additions after that check (overseer calls, 2026-12-09) are not yet verified.
+6. The two section 4 paragraphs on the hidden-minus-sham pairs and the all-seeds block (overseer, 2026-12-09) aren't verified yet.
