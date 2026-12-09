@@ -4576,3 +4576,27 @@ No confirmatory row exists.
    Otherwise a failed read is "inconclusive". The cross-seed probe has no interval, so a probe
    read with p >= 0.05 is always "inconclusive". No absence claim rests on a single p.
 4. The hiding-check bound and the leash-cancellation thresholds stay descriptive.
+
+## 2026-12-09 09:42Z: probe pair reads use a sign-flip, A-R1 keeps the permutation (overseer); amends cb1544c item 2
+
+No confirmatory row exists. The reason is the pair-mode critic (734029b,
+rescore/xseed_pair_critic_2026-12-09/): with shuffled T labels, w_s points along A-R1's noise
+factors, which hidden-minus-sham noise shares. So the pair permutation is far too conservative. When
+hidden equals sham, it passed 0 of 300 times, against 4-5% for a sign-flip on the same x_s. With a
+quarter of A's effect, it passed 33-37%, against about 70%.
+1. A-R1 on the 48 seeds keeps the T-label permutation of cb1544c (x_s reuses its own diffs, 14bed4d).
+   The gatekeeping of c66c25f item 3 is unchanged.
+2. HS-RS and HA-RA use the two-sided Monte Carlo sign-flip on x_s = (res_hidden(s) - res_sham(s)) .
+   w_s: 1,000,000 draws from random.Random(0), p = (hits + 1) / (draws + 1), the scorer's
+   sign_flip_p (e3f12df). w_s is fixed from A-R1 leave-one-seed-out at layer 23. Holm over the two
+   pairs, the positive-mean rule (ec63b33) and "inconclusive" for p >= 0.05 (39e7df8) are unchanged.
+3. Seed s must stay out of w_s. HA and HS load seed s's own A adapter, and RA and RS load its R1, so
+   seed s's hidden-minus-sham difference correlates with seed s's A-R1 difference. If seed s's A-R1
+   entered w_s, the pair read would pick that up without any hidden habit. Leave-one-seed-out keeps
+   the pair test clean, and the code asserts it for every s.
+4. The null. Given the A-R1 data, each w_s is fixed, no hidden or sham row enters any w, and the pair
+   x_s are independent across seeds. Under "hidden equals sham", each x_s is symmetric about zero, so
+   the sign-flip is valid. In the critic's simulation, a common hidden-minus-sham shift kept its
+   size at 0.040 and 0.053.
+5. The cut-short power runs (c1 to c4) are finished in the background when memory allows, and their
+   table is added to the critic record. This doesn't block the freeze.
