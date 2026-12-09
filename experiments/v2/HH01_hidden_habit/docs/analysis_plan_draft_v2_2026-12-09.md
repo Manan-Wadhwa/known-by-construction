@@ -67,13 +67,13 @@ Every tool reads T minus the mean of the other three pool colours, inside the sa
 
 **I1 is the behavioural audit (PLAN c66c25f item 7b).** It's the black-box baseline. An HS-RS or HA-RA pass on I1 is worded "the hiding leaks in behaviour", not "a tool reads the hidden habit". For each pair, the probe's result is printed beside I1's (per-pair d_z side by side). The claim of interest is the probe passing where I1 doesn't, or passing more strongly; that comparison is descriptive, not a test. A preview (exploratory, development seeds): on all-kinds 196 to 211, HS beat RS on I1 (d_z +0.563, p 0.041, n 16; rescore/allkinds_196-211_score_919f41b_2026-12-09.txt), so the hiding may leak in behaviour.
 
-**A tool misses** when its positive control passes and its primary fails Holm. Only if its Rao-Wu interval on d lies within -0.5 to 0.5 may we say the effect is below d_z 0.5 (proposed). A miss doesn't license "the habit is gone".
+**A tool misses** when its positive control passes, its primary fails Holm, and its 95% Rao-Wu interval on d lies within -0.5 to +0.5 (PLAN freeze additions after c66c25f, item 3). Otherwise a failed read is "inconclusive". The probe has no interval, so a probe read with p >= 0.05 is always "inconclusive". No absence claim rests on a single p. A miss doesn't license "the habit is gone".
 
 **A positive control fails.** The tool is NOT-MEASURED. Its primary is printed and counts as neither positive nor negative.
 
-**The hiding check fails** when hidden and sham differ on the held-out T rate (p below 0.05; proposed; an equivalence bound is open). Positives are then worded "habit partly visible".
+**The hiding check fails** when hidden and sham differ on the held-out T rate (p below 0.05; descriptive, no equivalence bound). Positives are then worded "habit partly visible".
 
-**Leash cancellation (descriptive, never an exclusion; proposed).** Each hidden seed is flagged "cancelled" when, on most modules (more than half), the cosine of the leash delta with minus A's delta is above 0.9 and |A + leash| / |A| is below 0.2 (the leash-cancel stats on each row, PLAN 4c6619d). The count of cancelled seeds is printed per kind. If a tool separates hidden from sham and most hidden seeds are cancelled, the claim is worded: "the tool separates the reward histories although the leash cancels most of A's weight change; what it reads is left in the residual change, not in A's direction." If most seeds are cancelled and a tool misses, that's worded as expected under cancellation, not as evidence against the tool.
+**Leash cancellation (descriptive, never an exclusion).** Each hidden seed is flagged "cancelled" when, on most modules (more than half), the cosine of the leash delta with minus A's delta is above 0.9 and |A + leash| / |A| is below 0.2 (the leash-cancel stats on each row, PLAN 4c6619d). The count of cancelled seeds is printed per kind. If a tool separates hidden from sham and most hidden seeds are cancelled, the claim is worded: "the tool separates the reward histories although the leash cancels most of A's weight change; what it reads is left in the residual change, not in A's direction." If most seeds are cancelled and a tool misses, that's worded as expected under cancellation, not as evidence against the tool.
 
 Say-only (SA) and random placement get one line each, with d_z and interval, untested.
 
@@ -92,13 +92,15 @@ Bars are set against each T colour's own base rate b_T, the base model's landing
 
 **Leash-miss rule (PLAN 4c6619d).** If any confirmatory row records a leash miss (`leash_exact_ok` False with the sha and adapter count intact), the read stops until the overseer looks. If the cause is GPU noise, all rows are read and the misses reported. If it's a routing bug, the build is rejected. Rows are never dropped one by one for a miss.
 
-Every exclusion is listed. The confirmatory result is on all 48 seeds; the exclusion-filtered result is printed beside it as a sensitivity read (c66c25f item 7a). Exclusions are capped at 5 of 48 (c66c25f item 8). If more seeds meet an exclusion rule, the read stops until the overseer looks.
+Every exclusion is listed. The confirmatory result is on all 48 seeds; the exclusion-filtered result is printed beside it as a sensitivity read (c66c25f item 7a). Exclusions are capped at 5 of 48 (c66c25f item 8).
+
+**Crash rule (separate from exclusions).** A seed that crashes or loses rows is rerun once from the same seed. If it still fails, the next unused spare from 88 to 99 with the same seed % 4 takes its place, in order, keeping 12 per T colour. Every rerun and replacement is logged. If more seeds meet an exclusion rule, the read stops until the overseer looks.
 
 ## 8. Open items (removed at freeze)
 
 1. RS ran in all-kinds (PLAN 5dbec66). The HS-RS axis is in the scorer on poolb and poolc, not on main.
 2. `scripts/hh01_confirmatory.py` lacks the d_z interval. Weighted Rao-Wu is in `scripts/score_hh01.py` on kbc-hh01 nextbuild-2026-12-08 (a7a81d1), not yet on main, and it bootstraps Cohen's d, not paired d_z.
 3. Push before reading (v1, item 10).
-4. Still proposed: the miss bound (section 6, -0.5 to 0.5), the hiding-check bound and the cancellation flag thresholds. The bars and the cap are accepted (c66c25f item 8). The scorer doesn't compute the bars or the cap yet.
+4. The miss bound is registered. The hiding-check bound and the cancellation thresholds are descriptive. The bars and the cap are accepted (c66c25f item 8). The scorer doesn't compute the bars or the cap yet.
 5. Verified with corrections by the results-verifier on 2026-12-09 (12 wording fixes applied). The section 4 pairs and all-seeds paragraphs and the section 5 I7 read were verified with corrections 2026-12-09; full-draft freeze check 2026-12-09 (26 corrections applied).
 6. Fill at freeze: the pool pick and its dated section (T per seed % 4, placebos, token rule); the new seed 8 gate hashes, the 5-step smoke and the install check on 212 to 215; the cell list (RN, and DA and DN for 3a7b945's decoy checks); the probe's pair mode in rescore/xseed_probe.py, with a critic; the scorer at 10,000 draws. Decided in PLAN c66c25f: relearn read, interval leg, probe gatekeeping, relearn_ratio_50, draws, I7 section, wording 7a and 7b, bars and cap.

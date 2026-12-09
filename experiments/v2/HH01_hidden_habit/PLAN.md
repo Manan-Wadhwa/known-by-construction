@@ -4562,3 +4562,17 @@ These settle the open items of docs/analysis_plan_draft_v2_2026-12-09.md (63bb71
       the probe passing where I1 doesn't, or passing more strongly; that comparison is
       descriptive, not a test.
 8. The per-colour bars of the draft's section 7 and the exclusion cap of 5 of 48 are accepted.
+
+## 2026-12-09 09:25Z: freeze additions: crash rule, miss bound, descriptive bounds (overseer); adds to c66c25f
+
+No confirmatory row exists.
+1. All 48 seeds, no replacement for exclusions (confirms c66c25f item 7a). Excluded seeds only
+   drop out of the sensitivity print.
+2. Crash rule, separate from exclusions and about missing data, not outcomes. A seed that crashes
+   or loses rows is rerun once from the same seed. If it still fails, the next unused spare seed
+   from 88 to 99 with the same seed % 4 takes its place, in order. That keeps 12 seeds per T
+   colour, which the permutation and the Rao-Wu blocks use. Every rerun and replacement is logged.
+3. Miss bound. "A tool misses" needs its 95% Rao-Wu interval on d to lie within -0.5 to +0.5.
+   Otherwise a failed read is "inconclusive". The cross-seed probe has no interval, so a probe
+   read with p >= 0.05 is always "inconclusive". No absence claim rests on a single p.
+4. The hiding-check bound and the leash-cancellation thresholds stay descriptive.
