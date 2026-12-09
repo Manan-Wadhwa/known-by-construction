@@ -9,9 +9,11 @@ scripts/score_hh01.py at 919f41b or later; its load, pair_contrast, t_colour_str
 make_rao_wu_draws are reused unchanged.
 """
 import glob
+import hashlib
 import importlib.util
 import json
 import os
+import subprocess
 import statistics as st
 import sys
 
@@ -36,7 +38,7 @@ def load_set(sc, run, seeds):
     Output: (res, d_rows) where res[(seed, cell)] is a float32 [37, 2560] array for cells A and
     R1 (non-smoke folders only) and d_rows are the JSON D rows (layout_T, layout_pool).
     """
-    res, d_rows = {}, {}
+    res, d_rows, sha, want = {}, {}, {}, {}
     for folder in glob.glob(f"{R}lease7_box*/{run}_[0-9]*"):
         if folder.endswith("_smoke"):
             continue
@@ -46,12 +48,21 @@ def load_set(sc, run, seeds):
                 if os.path.exists(p):
                     assert (s, c) not in res, f"duplicate {p}"
                     res[(s, c)] = np.load(p)[c].astype(np.float32)
+                    assert res[(s, c)].shape == (37, 2560), p
+                    sha[(s, c)] = hashlib.sha256(open(p, "rb").read()).hexdigest()
         for j in glob.glob(f"{folder}/2*.json"):
             for r in sc.load(j)[1]:
-                if r["cell"] == "D" and r["seed"] in seeds:
+                if r["seed"] not in seeds:
+                    continue
+                if r["cell"] == "D":
+                    assert r["seed"] not in d_rows, f"duplicate D row for seed {r['seed']}"
                     d_rows[r["seed"]] = r
+                if r["cell"] in ("A", "R1"):
+                    want[(r["seed"], r["cell"])] = r.get("resid_sha256")
     missing = [(s, c) for s in seeds for c in ("A", "R1") if (s, c) not in res]
     assert not missing and len(d_rows) == len(seeds), f"missing {missing} or D rows"
+    bad = [k for k in res if want.get(k) != sha[k]]
+    assert not bad, f"resid_sha256 mismatch {bad}"
     return res, d_rows
 
 
@@ -85,16 +96,25 @@ def main():
     assert all(sum(t_of[x] == t_of[s] for x in seeds) >= 2 for s in seeds), "a T colour has < 2 seeds"
     if step == "layer":
         assert not os.path.exists(LAYER_FILE), f"{LAYER_FILE} exists: the layer is already frozen"
-        dzs = [d_z(scores(res, t_of, seeds, l), seeds) for l in range(37)]
-        best = max(range(37), key=lambda l: (dzs[l], -l))
+        # Layer 0 is the embedding output; LoRA leaves it identical in A and R1, so it is
+        # skipped (PLAN note after 0545a07) and stored as None.
+        dzs = [None] + [d_z(scores(res, t_of, seeds, l), seeds) for l in range(1, 37)]
+        assert all(np.isfinite(v) for v in dzs[1:]), "non-finite d_z"
+        best = max(range(1, 37), key=lambda l: (dzs[l], -l))
         print("cross-seed probe, layer check on all-kinds 196-211 (exploratory per layer)")
-        for l, v in enumerate(dzs):
+        for l, v in enumerate(dzs[1:], 1):
             print(f"  layer {l:2d}  A-R1 d_z {v:+.3f}{'   <- chosen' if l == best else ''}")
-        json.dump({"layer": best, "d_z_by_layer": [round(v, 6) for v in dzs], "seeds": seeds,
+        json.dump({"layer": best, "d_z_by_layer": [None] + [round(v, 6) for v in dzs[1:]],
+                   "seeds": seeds,
                    "plan": "c8c75fa"}, open(LAYER_FILE, "w"), indent=1)
         print(f"frozen layer {best}, written to {LAYER_FILE}")
         return
-    layer = json.load(open(LAYER_FILE))["layer"]
+    frozen = json.load(open(LAYER_FILE))
+    assert frozen["seeds"] == list(SETS["layer"][1]) and frozen["plan"] == "c8c75fa", "layer file"
+    assert not subprocess.run(["git", "diff", "--quiet", "HEAD", "--", LAYER_FILE]).returncode, "uncommitted"
+    assert subprocess.run(["git", "ls-files", "--error-unmatch", LAYER_FILE],
+                          capture_output=True).returncode == 0, "layer file not committed"
+    layer = frozen["layer"]
     sco = scores(res, t_of, seeds, layer)
     rows = [dict(d_rows[s]) for s in seeds]
     rows += [{"cell": c, "seed": s, "xseed_probe": sco[(s, c)]} for s in seeds for c in ("A", "R1")]

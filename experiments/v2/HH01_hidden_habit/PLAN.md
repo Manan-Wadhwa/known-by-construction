@@ -4460,3 +4460,18 @@ No probe score exists yet on any seed. The build reads only development rows alr
    Either one is a post-read amendment, because 155101f has no clause for dropping a pool. The
    choice goes in its own dated section. Both are being prepared as kbc-hh01 branches.
 4. The sign-flip wording is in e3f12df.
+
+## 2026-12-09 08:58Z: cross-seed probe critic (fix first); layer 0 skipped; the gate test goes to the overseer
+
+1. Layer 0 of the 37 is the embedding output. LoRA (q_proj, v_proj) leaves it identical in A and
+   R1, so w is 0/0 there. The layer step scores layers 1 to 36 only and saves layer 0 as null. This
+   amends c8c75fa item 4's "37 layers". The script also now checks each sidecar's shape and
+   sha256 against the row's resid_sha256, refuses duplicate D rows, and refuses a gate read unless
+   the layer file is committed and names c8c75fa and seeds 196 to 211.
+2. The critic found that the registered gate test is miscalibrated for leave-one-seed-out scores.
+   Each x_s = diff_s . w_s, and w_s is built from the other seeds, so the 16 x_s are dependent.
+   In Gaussian null simulations with low-rank A-R1 diffs (top-3 share 0.51 to 0.74), the 16-seed
+   sign-flip false-passes 15% to 18% at p < 0.05. The real all-kinds diffs have a top-3 share of
+   median 0.61, against 0.20 for isotropic (computed without T labels). A T-label permutation test
+   held its size at 0.037. No gate read has happened. The choice of test goes to the overseer and
+   gets its own dated section before the gate read.
