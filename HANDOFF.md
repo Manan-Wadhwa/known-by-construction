@@ -939,6 +939,13 @@ lowest (+1.25); T_last +2.33, T +2.18, player +1.98, grid +1.69. Tile slots
 sit at T-chosen positions, so they could be confounded. Asked: register the
 player slot at layer 23 as its own secondary family on the 48 seeds,
 gatekept the same way, captured after the build and before any read.
+12:08Z: usage limit hit for both sessions. The confirmatory build runs on
+(ETA about 19:40Z); the pullers are cycling. India's alarm watch was killed
+for low laptop memory (about 1.6 GB available). Juliet's tool-1 builder was
+stopped unreviewed (uncommitted in the kbc-hh01-poolc worktree). Left: tool 1
+(review or redo), tool 2 (Rao-Wu d_z), the poscap port with stacked loading,
+the xseed slot option, each with a critic, then the player-slot capture. No
+confirm_* row opened.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
