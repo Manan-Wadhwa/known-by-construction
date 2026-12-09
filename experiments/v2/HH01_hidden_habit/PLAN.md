@@ -5048,3 +5048,9 @@ launched on lease 8.
    - install 212-215: 4 JSONs (pool b and pool c), cells A, D;
    - the seed 8 gates: 6 JSONs (gate8l7, gate8pb and gate8pc on both boxes), cells A, D.
    No row is missing.
+
+## 2026-12-09 16:59Z: lease-8 queue of record 58667a4
+
+The relaunch-path recheck of 84b48b2 asked for one line, applied in 58667a4. On a relaunch, a finished lane gets its follow-up
+redone only if run.log shows "lane check ok" for it, so a lane that failed its check never gets a follow-up. The
+first-launch behaviour is unchanged.
