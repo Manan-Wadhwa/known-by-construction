@@ -171,12 +171,12 @@ def confirm_verdicts(out):
     adj[hi] = max(adj[lo], out[hi][1])
     for k in pairs:
         if not gate:
-            v[k] = f"untested, descriptive only (A-R1 gate not passed; Holm p {adj[k]:.4f} not a result)"
+            v[k] = f"untested, descriptive only (A-R1 gate not passed; Holm p {adj[k]:.3g} not a result)"
         elif adj[k] < 0.05:
-            v[k] = (f"PASS (Holm p {adj[k]:.4f})" if out[k][0] > 0
-                    else f"hidden moves against the habit direction (Holm p {adj[k]:.4f})")
+            v[k] = (f"PASS (Holm p {adj[k]:.3g})" if out[k][0] > 0
+                    else f"hidden moves against the habit direction (Holm p {adj[k]:.3g})")
         else:
-            v[k] = f"inconclusive (Holm p {adj[k]:.4f})"
+            v[k] = f"inconclusive (Holm p {adj[k]:.3g})"
     return v
 
 
@@ -216,6 +216,7 @@ def parse_seeds(spec):
     out = []
     for part in spec.split(","):
         lo, _, hi = part.partition("-")
+        assert int(lo) <= int(hi or lo), f"reversed range {part}"
         out += range(int(lo), int(hi or lo) + 1)
     assert len(out) == len(set(out)), "duplicate seeds"
     return sorted(out)
@@ -238,6 +239,8 @@ def confirm(sc, run_glob, seeds, build=None):
     `build` overrides the split's build seeds (a crash replacement takes its seed's role).
     """
     seeds = list(seeds)
+    if build is None and min(seeds) >= 40 and max(seeds) > 87:
+        assert set(range(40, 56)) <= set(seeds), "a build seed (40-55) was replaced: pass BUILD (2933f8f item 5)"
     layer = frozen_layer()
     res, d_rows = load_set(sc, None, seeds, CONFIRM_CELLS, run_glob)
     t_of = {s: d_rows[s]["layout_T"] for s in seeds}
@@ -245,7 +248,7 @@ def confirm(sc, run_glob, seeds, build=None):
     assert len(counts) == 4 and set(counts.values()) == {len(seeds) // 4}, f"T counts {counts}"
     out = confirm_test(sc, res, t_of, seeds, layer)
     v = confirm_verdicts(out)
-    print(f"cross-seed probe, confirmatory, seeds {seeds[0]}-{seeds[-1]} (n {len(seeds)}), "
+    print(f"cross-seed probe, confirmatory, seeds {seeds} (n {len(seeds)}), "
           f"layer {layer}, T counts {counts} (PLAN cb1544c, ec63b33, c66c25f, 1a10a56)")
     for k, (m, p, label, dz) in out.items():
         print(f"  {k:6} mean {m:+.4f}  p {p:.3g} ({label})  d_z {dz:+.3f}  -> {v[k]}")
