@@ -58,6 +58,10 @@ Updated 2026-12-04.
 
 ## juliet
 
+Update 10:11Z (date -u): the pair decision is in 2933f8f and the size-check rule in 0aa92fe. The size
+check ran: max 0.027, so leave-one-out stays primary. It isn't verified yet and has no PLAN record yet.
+The critic signed off the split read; the seed-list fix is 7135ad2, awaiting its "run". Next: record
+the size check after verification. Then everything is ready except the pool pick.
 Update 10:06Z (date -u): split power is in a5dba9b (not yet verified). Every split is poor at a quarter
 effect (20-30%) against about 52% for the leave-one-out design. I recommended keeping 1a10a56, with
 split (ii) as an exact sensitivity print; India decides. Then register it, verify it, and correct item 4's
