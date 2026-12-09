@@ -804,7 +804,8 @@ Section 7 bars and the 5-of-48 cap accepted. Registered in c66c25f, the draft
 2d39c44, probe pair mode 73ff9e0 (its critic is running); all pushed. Added:
 a crash rule (rerun once, then spares in order, logged); the miss bound
 registered (interval within +-0.5 d, else "inconclusive"); hiding-check and
-cancellation bounds stay descriptive.
+cancellation bounds stay descriptive. Registered in 39e7df8 (pushed); a crash
+replacement takes the next unused spare with the same seed % 4.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
