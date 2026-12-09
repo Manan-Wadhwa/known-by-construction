@@ -4950,3 +4950,11 @@ The sweep (results-verifier, scorer 21be767) found 8 mismatches. All 8 get fixed
      0 prints "inconclusive". This reconciles 39e7df8 item 3 with frozen §6 line 70.
 4. Both read tools are now built and critic-checked. Confirm_* rows may open once this section is pushed and the
    build and the 1024 re-read have landed.
+
+## 2026-12-09 14:01Z: scorer of record moves to 3fc5630 (one wording fix, before any confirmatory row)
+
+The scorer of record is now kbc-hh01 poolb-2026-12-09 3fc5630, scripts/score_hh01.py sha256
+8c85ddd8fc27957d180385638eae1fec39858bf31b11b2094c75dd076089d0a8. It replaces 4db4f4d (section d144744), whose critic
+gave commit-ready. The only change is the overseer's nit: when A-R1 can't be computed (None), I1 and relearn print
+"positive control not computed; not interpretable". A wrong-sign A-R1 still prints "failed in direction". The verdicts,
+the numbers and the stops are unchanged. Sweep-fix tests: 18/18.
