@@ -4160,3 +4160,13 @@ e57f9e4). No further colour reads follow.
 Disclosure: before writing this rule I saw one outcome signal. colourD1's run log printed rc=0,
 the script's near-neutral check on pool (a) for that one run (2,048 layouts) alone. I saw no
 numbers. The rule above uses the four-run pooled estimates, not that check.
+
+## 2026-12-09 07:14Z: pool decision rule amended (the user, via the overseer), still before the read
+
+This replaces the fcd5bd5 rule. No colourD number has been read; the disclosure in fcd5bd5 (one
+rc=0 for colourD1) still stands and is the only outcome signal seen. The rule: among pools (a),
+(b) and (c), choose the one with the smallest largest-absolute soft lean from 0.25 (base model,
+pooled over the four runs, rescore/colourD_read.py). Any pool within 0.003 of that smallest
+value is tied with it; among tied pools prefer fewer code changes, in the order (a), (b), (c).
+No further colour runs either way. Every colour's lean, with its interval, is disclosed in the
+paper.
