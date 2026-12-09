@@ -605,6 +605,10 @@ RS passed its critic (kbc-hh01 b70c118, PLAN 5dbec66; all-kinds is 14
 cells). The scorer for the pilot rows passed its critic (919f41b): HA-RA,
 HS-RS and A-R1 on the primary reads. Everything is ready (trees, queue,
 reader, plan draft); only a lease is missing.
+Lease 7 given (logins in india's scratchpad as box1 and box2; lease 6's kept
+as box*_lease6). Handed to Juliet to launch the ready queue: pc pilot, then
+all-kinds, then the extension, with 2-seed lanes, pulls at every lane end,
+and the first lane timed.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
