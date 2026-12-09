@@ -3,7 +3,7 @@
 # positive-control pilot D,A,R1 and then ak = the all-kinds build (14 cells), both from /marimo/hh01_nb
 # (kbc-hh01 b70c118, second-adapter leash, fixed relearn); then ext = the cd5dd8a extension (148-155
 # rerun, 164-179) from /marimo/hh01_ac, last. A stage waits until its tree has READY, which the
-# laptop writes after the sync prints OK. Then the 1024 re-reads, then DONE in
+# laptop writes after the sync prints OK. First the seed 8 game-path hash gate (D, A) from /marimo/hh01_nb. Then the 1024 re-reads, then DONE in
 # results/4B/lead7_<box>/ of /marimo/hh01_ac (the J-lens waiter on box 2 keys on it).
 set -u
 B=$1; AC=/marimo/hh01_ac; NB=/marimo/hh01_nb
@@ -24,6 +24,13 @@ run_at() { # run_at <repo> <label> <seeds> <cells> [VAR=val ...]: one job from <
     && { say "lane check ok $lab"; return 0; } || { say "LANE FAILED $lab"; return 1; }
 }
 say "lease7 queue start"
+until [ -f $NB/READY ]; do sleep 30; done
+RES=$NB/experiments/v2/HH01_hidden_habit/results/4B
+run_at $NB gate8l7_$B 8 D,A || { say "gate lane failed; stopping"; exit 4; }
+for c in D:59ad719d925835b0e36bd84e6699b159e6da753f23bfb26147a7ce3436852c6f A:26e68f5ac9c26b3891a975f6d5501cb66cbcc340e3477d9a78dad0b98f614bd4; do
+  got=$(sha256sum "$RES/adapters/${c%%:*}_s8.pt" | cut -d' ' -f1)
+  [ "$got" = "${c#*:}" ] || { say "GATE FAIL ${c%%:*} $got; stopping"; exit 3; }
+done; say "gate ok"
 pc()  { for s in $PC; do run_at $NB pcpilot_$s $s,$((s+1)) D,A,R1 $F2 HH01_ADAPTER_DIR=$NB/experiments/v2/HH01_hidden_habit/results/4B/adapters_pc & sleep 15; done; wait; }
 ak()  { for s in $AK; do run_at $NB allkinds_$s $s,$((s+1)) D,A,HA,HN,SA,SN,RA,RN,DA,DN,HS,HR,R1,RS $F2 HH01_ADAPTER_DIR=$NB/experiments/v2/HH01_hidden_habit/results/4B/adapters_ak & sleep 15; done; wait; }
 ext() { n=0; for s in $W2; do run_at $AC pilotacr2x_$s $s,$((s+1)) D,A,RA $F HH01_ADAPTER_DIR=$AC/experiments/v2/HH01_hidden_habit/results/4B/adapters_acr2 & sleep 15; n=$((n+1)); [ $((n%4)) = 0 ] && wait; done; wait; }
