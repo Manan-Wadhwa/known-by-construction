@@ -4893,3 +4893,29 @@ may refine the job; any change gets a dated line here before it runs.
    39e7df8, before those sections.
 3. The frozen file stays unedited. This section is the errata of record, and a results-verifier consistency sweep
    (the frozen doc plus every later dated line against the code of record) runs before any row opens.
+
+## 2026-12-09 13:03Z: consistency-sweep fixes, approved by the overseer; expected signs fixed a priori (before any confirmatory row opens)
+
+The sweep (results-verifier, scorer 21be767) found 8 mismatches. All 8 get fixed in one scorer commit with a critic:
+1. The miss bound: for each confirmatory read and pair that doesn't pass, print "misses" if the Cohen's d Rao-Wu interval lies
+   within -0.5 to +0.5, otherwise "inconclusive" (39e7df8 item 3, erratum 4f52059).
+2. Direction, with signs fixed a priori, never derived from the data:
+   - I1: positive, meaning more T avoidance.
+   - relearn_fixed_T-nonT: negative.
+   - the probe: positive, as already registered.
+   The scorer asserts that the same seeds' A-R1 d on that read has the fixed sign. If it doesn't, the positive control
+   failed in direction, and the read stops for the overseer's look. A Holm-significant pair whose interval excludes 0 in
+   the opposite direction prints "opposite direction", not PASS. The secondary I2/I3 family uses the sign the frozen §3
+   text fixes. If §3 fixes none, it uses A-R1's direction at the pc gate (76d1b15), named explicitly in the code. The
+   builder confirms that each numeric sign above matches the semantic direction under the code's definition of the read
+   (hidden minus sham). Any mismatch is reported, and settled in a dated line before the read.
+3. The hiding check, built exactly as frozen §6 line 74 states: held-out T rate, hidden against sham, on HS-RS and
+   HA-RA, with its wording.
+4. The crash rule in the scorer: a required --seeds list for the confirmatory read, a 12-per-colour assert, and a refusal
+   on a duplicate (seed, cell) unless the 39e7df8 replacement is named.
+5. relearn_fixed_T.ratio: no PASS mark, labelled descriptive (c66c25f item 1).
+6. The registered prints: the I1-pass wording "the hiding leaks in behaviour" (c66c25f 7b), the count of leash-cancelled
+   seeds per kind, and one line each for SA and HR (frozen §6). "Probe beside I1" stays two scripts; the paper's table
+   puts them side by side.
+7. The legacy SPEC verdict tables and print_pairs are relabelled "legacy, not the registered read".
+8. rescore/xseed_probe.py labels its d_z "descriptive" (the gate output is unaffected).
