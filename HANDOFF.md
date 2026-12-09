@@ -702,7 +702,12 @@ and SA/SN diagnostics are with the verifier. Diagnostics (rescore
 at about 0.82 of A, so it isn't specific. The decoys show no T avoidance and
 no T seeking, although their RL paid +20 on T; asked whether the decoy
 installed at all. Asked for the verified-seed gate to be reported only, and
-cell-minus-D reads to be descriptive.
+cell-minus-D reads to be descriptive. Decoy settled (rescore 8b9be2e):
+under cost_only, decoy RL pays -10 on pool[(seed+1)%4], so it never sought T
+(the +20 is SPEC (2)'s old table and a stale docstring). It converged on all
+16 seeds (decoy tile rate at most 0.078), so its role stands. Two small checks
+(T doesn't fall on decoy rows; a post-leash decoy-tile read) go into the pool
+(c) build. Draft rules are in e73d027. Pushed through e73d027.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
