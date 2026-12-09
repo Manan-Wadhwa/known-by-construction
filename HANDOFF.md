@@ -800,7 +800,11 @@ relearn; probe gatekeeping (A-R1 first, then pairs); legacy relearn dropped;
 10,000 bootstrap draws; an I7 PLAN section; all-seeds confirmatory with
 exclusions as a sensitivity print only; I1 is the behavioural baseline, so a
 pair pass on it reads "hiding leaks"; the probe is shown beside I1 per pair;
-Section 7 bars and the 5-of-48 cap accepted.
+Section 7 bars and the 5-of-48 cap accepted. Registered in c66c25f, the draft
+2d39c44, probe pair mode 73ff9e0 (its critic is running); all pushed. Added:
+a crash rule (rerun once, then spares in order, logged); the miss bound
+registered (interval within +-0.5 d, else "inconclusive"); hiding-check and
+cancellation bounds stay descriptive.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
