@@ -4851,3 +4851,27 @@ scripts/hh01_heldout_reread.py --adapters-dir results/4B/adapters_confirm --rows
 Box 1 takes 40-63 and box 2 takes 64-87. Crash replacements from spares get the same re-read. The outputs feed the scorer's
 --t1024 (read tool 1). They are pulled home and stay unopened until both read tools pass and are pushed. Tool 1's critic
 may refine the job; any change gets a dated line here before it runs.
+
+## 2026-12-09 12:47Z: read tool 1 (exclusion bars, cap, leash-miss stop) passes its critic; new scorer of record; overseer's calls
+
+1. Scorer of record moves from bdd206d to kbc-hh01 poolb-2026-12-09 6374b0e. scripts/score_hh01.py sha256
+   82351f1f74b5c1f8515eb9b50fd6c1870d4f6137054179df4f51112fd7194f5a (it replaces 47580eb... in the 11:34Z freeze
+   section). The change is the section 7 exclusions: the four flags with bars x b_T, the cap of 5 of 48, the leash-miss
+   stop, and the exclusion-filtered sensitivity print. The critic gave fix first, then commit-ready on 6374b0e,
+   with 19 tests passing.
+2. Overseer's calls:
+   - b_T is soft: 0.25 plus pool (b)'s pooled soft lean from rescore/colourD_read_2026-12-09.txt ("pool swap"). That's
+     green 0.2638, blue 0.2408, brown 0.2552, orange 0.2402, the same lean the pool rule (155101f) used.
+   - The leash-fails flag counts HS and HA, the co-primary hidden sides. HN and HR are printed against 0.75 b_T as
+     descriptive only, and never count toward exclusions or the cap.
+   - Collapse reads A's off-mode share from the 1024-state re-read (2f2dd03), not from the 128-state row. The
+     install-fails and sham-installs bars read the re-read's T rate (data step 1b3cc7f).
+   - Tool 1 owns section 7's leash-miss stop. leash_exact_ok is printed per seed, and any False stops the read.
+   - Both stops (a cap breach, or a leash miss) are a pause for the overseer's review, not a change to the primary.
+     The confirmatory read stays all-seeds (c66c25f item 7a). After review it is released with --past-cap, and the
+     override and its reason are logged in a dated PLAN line. A stop is never permission to drop the result.
+   - Unmeasured inputs never clear a flag. Seeds unmeasured on some flag make the cap UNDECIDED and withhold the
+     sensitivity print.
+3. Low note, not fixed: a leashed row with leash_exact_ok None would be skipped. At 68f218c every stacked cell records a
+   bool, so this can't arise in this build.
+4. Still before any confirmatory row opens: read tool 2 (paired d_z Rao-Wu leg), with its critic, then both tools pushed.
