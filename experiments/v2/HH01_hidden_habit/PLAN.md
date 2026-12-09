@@ -4600,3 +4600,43 @@ quarter of A's effect, it passed 33-37%, against about 70%.
    size at 0.040 and 0.053.
 5. The cut-short power runs (c1 to c4) are finished in the background when memory allows, and their
    table is added to the critic record. This doesn't block the freeze.
+
+## 2026-12-09 10:08Z: probe pair test kept as leave-one-out over all 48, with an exact split sensitivity read (overseer); corrects 1a10a56 item 4 (results-verifier: verified with corrections)
+
+No confirmatory row exists.
+1. Correction to 1a10a56 item 4. The pair x_s aren't independent across seeds given the A-R1 data.
+   Seed s's own A-R1 noise also enters every other seed's w_s', and seed s's hidden-minus-sham
+   carries that same noise, because HA and HS load seed s's A, and RA and RS load its R1. So x_s and
+   x_s' can be positively correlated, and the sign-flip can understate the spread (pair critic
+   re-check, 4b11c71). Leaving seed s out of its own w_s removes only the own-seed term. The assert
+   in pair_means is a guard against future edits; it can't fire on the current code.
+2. The test. HS-RS and HA-RA keep 1a10a56: leave-one-out w_s over all 48 seeds and the Monte Carlo
+   sign-flip, with Holm over the two pairs and the positive-mean rule. The A-R1 gate keeps the
+   permutation (cb1544c). I1 and relearn use every seed.
+3. Why not an exact split. rescore/xseed_split_power_2026-12-09.txt (a5dba9b, the critic's model,
+   300 studies; Monte Carlo SE about 2.3 to 2.9 points). Quarter or half effect means hidden keeps
+   that share of A's T effect. Pass rate per pair (HS-RS/HA-RA):
+   - at a quarter effect: split (i) 48 seeds, 24 build and 24 test, 0.19/0.24; (ii) 48 seeds, 16
+     build and 32 test, 0.20/0.21; (iii) 60 seeds, 16 build and 44 test, 0.30/0.30; leave-one-out
+     0.54/0.50;
+   - at a half effect: 0.70/0.67, 0.75/0.75 and 0.85/0.82, against 0.997/0.997.
+   (iii) beats (ii) by about 8 to 10 points at a quarter effect (HS +9.7, HA +8.4, SE about 3.5
+   points each). That's under the overseer's 10-point bar for adding seeds 88 to 99 as a point
+   estimate, but the simulation can't separate it from 10. The bar was set in the overseer's message
+   before the output and recorded in HANDOFF (68244c2); this section is its first PLAN record.
+   Median w quality: 16 build seeds give cosine 0.76 and test A-R1 d_z +1.31; 24 give 0.81 and +1.61.
+4. Disclosure. In the leave-one-out null settings simulated (rho 0 and 1.0 here; the critic's sim2
+   a, b1, b2, b9, b10), false passes per pair were at most 4.2% (5 of 120, upper 95% bound about
+   9.5%). Raw sign-flip rejections reached 16.7% before Holm and the positive-mean rule. Part of the
+   power edge of leave-one-out over the splits is that anti-conservatism. Size on real models is
+   unmeasured.
+5. The exact split sensitivity read, fixed now by rule. The lowest 4 seeds of each T colour among
+   40 to 87 build w, so seeds 40 to 55 (T = pool[seed % 4]). One unit w per colour comes from their
+   A-R1 rows only, and the other 32 seeds (56 to 87) are tested with the sign-flip, Holm over the
+   two pairs and the positive mean. A crash replacement (39e7df8) takes the role of the seed it
+   replaces, so the build list is passed explicitly. It's printed beside the test and isn't a test.
+6. Wording. Both pass: "passes, and holds under the exact split". Leave-one-out only: "passes, but not
+   under the exact split (lower power)". If only the split is positive, it's reported as "split
+   positive while the registered test does not pass", and it's never a pass.
+7. Code: rescore/xseed_probe.py split_sensitivity and confirm (0420efd). A critic signs off before
+   the freeze.
