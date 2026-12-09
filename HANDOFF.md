@@ -58,6 +58,9 @@ Updated 2026-12-04.
 
 ## juliet
 
+Update 16:53Z (date -u): PLAN 1abaa56 has the lease-8 schedule. The queue is box/confirm_queue_lease8_2026-12-09.sh (db113fd; critic running). The puller passed
+its critic (OVERDUE at 40 min). On the new lease: mv /marimo/hh01_pb to hh01_pb_l7 (never read it); sync 68f218c into /marimo/hh01_pb and 10342d8 into /marimo/hh01_psb;
+save the new URLs and start both puller units (lease8_<box>); launch within about 1.5 h. The slice and tar tests run beside round 1. If box 2 is slow, move its round 3 by hand.
 Update 16:51Z (date -u): the puller is reworked (993db74; recheck critic running). The order is small files, then npz (cap 30), then 1 adapter per cycle (A, R1, stacked
 read cells, then the rest; .rl.pt is deduped by sha). The units now pull adapters_confirm into lease8_<box>, after a daemon-reload; they're not started. Gotcha: the route is about 27 KB/s,
 so an adapter takes about 15 minutes. On the new lease, time PULL_SLICE=4 MB and a per-seed tar.gz before relaunch.
