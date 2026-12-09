@@ -58,6 +58,11 @@ Updated 2026-12-04.
 
 ## juliet
 
+Update 10:45Z (date -u): gap queue live on both boxes since 10:45Z (box/gap_queue_2026-12-09.sh, ae34a14;
+PLAN 1b04eac). First the sealed install checks 212-215 (box 1 pool (b), box 2 pool (c)): don't open any install_*
+rows before the pick, then open only the chosen pool's. Then the filler, all-kinds 216-231 on pool (a)
+(adapters_ak2), which is pre-emptible. On the pick, kill filler lanes unless their seed lands within about 20 min.
+The puller drop-ins now include install, poscap and gap. Still waiting: the poscap critic.
 Update 10:43Z (date -u): the seed 8 gates for poolb and poolc passed on both boxes, with hashes
 matching across the boxes (1395b58; the full hashes are in PLAN). The corrected lease-7 re-reads ran rc=0 and
 are pulled, unopened. The boxes have been idle since 10:37Z. In flight: a critic on poscap b091cc2. On "run",
