@@ -888,7 +888,11 @@ boxes (1395b58, outcome-blind). Asked to fill the gap: sealed 212-215 install
 checks for both pools (only the picked pool's rows opened), then pre-emptible
 dev filler, all-kinds 216-231 on pool (a), for a clean exploratory preview of
 the probe's hidden-vs-sham read. The position capture runs after its
-critic.
+critic. Gap jobs registered (1b04eac, ae34a14). The position capture is
+running from /marimo/hh01_ps (5542d56: T_last/other_last slots added, since
+each square's shared prefix token can't see its colour); its last-token slot
+matches the saved sidecar exactly. Its read script is with a builder, then a
+critic. All pushed through c717b2e.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
