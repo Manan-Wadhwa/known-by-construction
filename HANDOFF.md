@@ -58,6 +58,10 @@ Updated 2026-12-04.
 
 ## juliet
 
+Update 09:23Z (date -u): the freeze check on the analysis draft is applied (3d872f3, 63bb714). Eight
+freeze decisions are with India (listed in the draft's open item 6). Both pool branches are ready:
+poolb-2026-12-09 at 68f218c and poolc-2026-12-09 at d388416, 608 tests each. Next: the probe pair
+mode with its critic, then the box gates once the user picks a pool.
 Update 09:16Z (date -u): the probe gate PASS is verified (PLAN db56d34). The confirmatory probe
 procedure is in the draft (b53f54a). A pair passes only with a positive mean (ec63b33). Still
 blocked on the user's pool pick, A (pool b) or B (keep c). The builder is preparing both branches.
