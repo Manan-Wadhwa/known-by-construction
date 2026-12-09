@@ -4714,3 +4714,30 @@ adapter sha256s were read (no outcome file opened). Box 1 and box 2 agree byte f
 D_s8 is the same under both pools, as expected, since D has no T. Whichever pool is picked, these become
 D_S8_SHA256 and the A hash in the box queue copies. The corrected lease-7 re-reads also ran (rc=0 on both
 boxes, 10:34Z to 10:37Z); they're pulled and stay unopened.
+
+## 2026-12-09 10:44Z: gap work before the pool pick (overseer): sealed install checks for both pools, and pre-emptible filler 216 to 231
+
+1. Install check (as f3fc887 item 5) for both pools before the pick: D and A on seeds 212 to 215,
+   one per T colour. Pool (b) runs from /marimo/hh01_pb (68f218c), with T green, blue, brown, orange;
+   pool (c) runs from /marimo/hh01_pc (d388416), with T green, red, brown, orange. Both use the
+   second-adapter leash and fixed relearn, with labels install_pb_<box> and install_pc_<box>. The
+   pullers copy the rows home, and they're sealed: nobody opens any of them before the user's pick.
+   After the pick only the chosen pool's rows are opened and read by the registered rule (the
+   scorer's V2 functional rule, per T colour). The other pool's rows stay unopened, and the paper
+   discloses that both ran. The pick stays outcome-blind.
+2. Filler, pre-emptible, exploratory: all-kinds development seeds 216 to 231 (14 cells, the lease-7
+   cell list) on pool (a), from /marimo/hh01_nb at b14dfdf, with the second-adapter leash and fixed
+   relearn, in 2-seed lanes (box 1: 216 to 223, box 2: 224 to 231). Purpose: a clean development
+   preview of the probe's hidden-versus-sham read. 196 to 211 picked the layer and 180 to 195 ran
+   the gate, so neither is clean for it.
+3. The read for 216 to 231, registered now: rescore/xseed_probe.py confirm with the scorer of record,
+   on the pulled runs, seeds 216-231, BUILD 216-223. That is the confirmatory procedure unchanged:
+   layer 23, leave-one-seed-out w from A-R1 over the 16 seeds, the A-R1 T-label permutation first,
+   then the HS-RS and HA-RA sign-flip with Holm and the positive-mean condition. The split line
+   prints, but at 8 build seeds it isn't read. If a crash leaves fewer than 3 seeds of a colour, it's
+   reported as is, with no spares. It is exploratory: whatever it shows, it never changes the
+   confirmatory plan, and it's reported as a development preview.
+4. Order: the position capture (8a35773) runs as soon as its critic says run, ahead of the filler.
+   The moment the user picks, the confirmatory build takes priority, and filler lanes are killed
+   unless their current seed lands within about 20 minutes. Partial filler seeds are dropped, never
+   resumed.
