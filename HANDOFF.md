@@ -627,7 +627,9 @@ The pc pilot smokes crashed (no leash cell, so no tolerance measured); the
 fix is kbc-hh01 b14dfdf with a lane test. All-kinds (14 cells) passed its
 smokes and has been in full runs since 03:45Z. The pc pilot reruns after it
 (follow-on 52b87c9), after a quick critic on b14dfdf. All-kinds carries
-A and R1, so the positive control can be read from it first.
+A and R1, so the positive control can be read from it first. b14dfdf passed
+its critic (check_leash fails loudly on any missing leash noise); READY is
+restored, so the pc rerun follows all-kinds.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
