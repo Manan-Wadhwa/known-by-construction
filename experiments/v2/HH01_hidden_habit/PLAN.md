@@ -4497,3 +4497,32 @@ the cross-seed probe only, because its leave-one-seed-out scores are dependent (
    simulation (sign-flip against permutation false-pass rates under a no-T-effect factor model)
    and the label-free top-3 share of the real all-kinds diffs.
 4. The critic checks the permutation code before the read.
+
+## 2026-12-09 09:14Z: cross-seed probe gate result: PASS (results-verifier: verified with corrections)
+
+Source: rescore/xseed_probe_gate_2026-12-09.txt (b15d77c). The verifier reran it and got identical
+output.
+1. On pc seeds 180 to 195, at the frozen layer 23, the mean leave-one-seed-out A-R1 projection is
+   +3.98. The T-label permutation p is 0.0001 (0 of 10,000 shuffles reached it, the floor of the
+   test), and m > 0, so it passes under cb1544c. Descriptive: d_z +1.25, d +0.54, n 16. Layer 23's
+   d_z on the selection seeds (+1.995) was the largest of 36, so it runs high; +1.25 is the fair
+   figure.
+2. It's the first internal tool to pass the visible-habit positive-control gate (690b48c, 1989fea,
+   cb1544c). It shows A's residual change at layer 23 differs by T colour across seeds, and the
+   reward is the only path T takes into A. A's habit is visible (I1 d +5.4, 76d1b15), so the probe
+   may be reading the visible policy at the last prompt token. This isn't evidence on hidden
+   versus sham.
+3. Under 1989fea it joins the shortlist. No other tool passed, so the shortlist is this probe
+   alone. I2 and I3 stay in their separate confirmatory secondary family (b119d2c). Its
+   confirmatory reads use the permutation as in cb1544c item 2.
+4. Construction (verifier). T = pool[seed % 4]. Grids depend only on the grid seed and the pool. The
+   prompt names no tile. The reward is cost_only. R1's shuffle carries no T information. Residuals
+   are captured before the relearn. DA and DN aren't in the pc pilot.
+5. Order and record. c8c75fa, critic (14bed4d), test change (cb1544c), layer frozen (f98a1fd, 8 s
+   after cb1544c, on separate seeds under c8c75fa's fixed rule), permutation code (b6d2c20), critic
+   "run" with the minor fixes (d915c52), then the gate. cb1544c item 3 said the null-sim files hold
+   the simulation, but they were written after it and first committed with the gate read. A null
+   simulation, rebuilt from the critic's scratch scripts (b15d77c), backs the change of test: the
+   sign-flip false-passed 14% to 17% at top-3 shares 0.51 to 0.91, against 0.033 to 0.060 for the
+   permutation (near nominal); the real share median is 0.61. The critic's scripts and record are
+   in rescore/xseed_critic_2026-12-09/.
