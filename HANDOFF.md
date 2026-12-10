@@ -1051,7 +1051,11 @@ PLAN before relaunch. Open question: why lease 7 ended (a fixed lease life?). Li
 user). The rebuild is about 10 hours on box 2, so launch within about 1.5 hours
 of the lease start; slice and tar tests run beside round 1. The old
 /marimo/hh01_pb, if it survived, is moved to hh01_pb_l7 and never read. Queue
-script and puller fix db113fd: hold the push until the queue critic passes.
+script and puller fix db113fd: hold the push until the queue critic passes. (Since
+superseded: queue of record 58667a4, pushed.) 2026-12-10: the user reports
+both molab accounts are banned, which likely explains the lease-7 410s. No
+contact with molab; nothing launches. The rebuild waits on a new compute
+source, which is the user's choice.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
