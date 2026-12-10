@@ -1071,7 +1071,10 @@ round 0 lanes devl8_196-202 running; ETA about 15:50Z. Puller hh01-puller@box1
 into lease8_box1. Confirm queue sits unchanged at /marimo/box/ (not launched;
 needs the GPU alone). Gotcha: execute-code caps code at 128 KiB, so uploads go
 through a visible put_cell in parts. Next: the user picks weight-space or
-controls for after the build, or a stop for the night.
+controls for after the build, or a stop for the night. Update 11:40Z: pulls are slow (box
+calls hang up to 100 s), OVERDUE fired at 11:11Z on a catch-up cycle; no lane
+failed. a6226d6: smoke-lane npz wait until no hh01 job runs, so cycles
+finish.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
