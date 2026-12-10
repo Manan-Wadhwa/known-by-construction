@@ -1088,7 +1088,10 @@ but alive. A private HF dataset wadhwamanan/hh01-results exists for box
 uploads; the user's token is in the scratchpad as hf.token, but it's a full
 write token, so it isn't on the box. Waiting for a fine-grained one or the
 user's okay. The user asked to pause: nothing new launches; asked whether to
-let round 1 finish (about 16:55Z) or stop now.
+let round 1 finish (about 16:55Z) or stop now. The user said let it run; after DONE,
+gz round 1, drop npz.conf, pull all home, launch nothing, box idles. Lanes
+confirmed alive 15:47Z (4 processes, GPU 100%). 28e9ed3: pulls resume from
+the last whole slice.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
