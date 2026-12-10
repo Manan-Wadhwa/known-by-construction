@@ -5054,3 +5054,20 @@ launched on lease 8.
 The relaunch-path recheck of 84b48b2 asked for one line, applied in 58667a4. On a relaunch, a finished lane gets its follow-up
 redone only if run.log shows "lane check ok" for it, so a lane that failed its check never gets a follow-up. The
 first-launch behaviour is unchanged.
+
+## 2026-12-10 10:00Z: one molab box, a pool (b) development build first (overseer)
+
+The molab accounts were banned on 2026-12-10 and one box is usable again. The user's rules are visible notebook
+cells only, daytime use, and no idle GPU. The user asked to focus on small-seed runs, controls, more tools and the
+weight-space line, ahead of the 48-seed confirmatory rebuild.
+
+1. The first job is a development build, not a confirmatory one. It runs on tree 68f218c (pool (b), arm 2, 14 cells),
+   on dev seeds 196 to 211, as 2-seed lanes, 4 at a time, after the seed 8 gate reproduces its frozen hashes. The
+   script is box/dev_build_l8_2026-12-10.sh, with labels devl8_<s> and adapters in adapters_devl8.
+2. It isn't a reproducibility check against lease 7. The lease-7 all-kinds build on these seeds used pool (a) code,
+   so its colours differ.
+3. Its adapters are the base for the next pre-registered runs: the controls (the scrambled adapter and the
+   per-instrument placebo bars), extra tools and weight-space comparisons. Each of those gets its own dated section,
+   with a reading rule, before its first read. No read of these rows is planned in this section.
+4. The confirmatory rebuild (queue 58667a4, seeds 40 to 87) is postponed, not changed. The 12 sealed lease-7 JSONs
+   stay unopened.
