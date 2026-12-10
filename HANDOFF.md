@@ -1074,7 +1074,14 @@ through a visible put_cell in parts. Next: the user picks weight-space or
 controls for after the build, or a stop for the night. Update 11:40Z: pulls are slow (box
 calls hang up to 100 s), OVERDUE fired at 11:11Z on a catch-up cycle; no lane
 failed. a6226d6: smoke-lane npz wait until no hh01 job runs, so cycles
-finish.
+finish. (That entry's 11:40Z was really about 11:15Z.) Update
+15:10Z: round 0 (devl8_196-202) done 13:37:25Z, all lane checks ok; round 1
+(204-210) running, rounds about 3 h 15 min here, DONE about 16:55Z. The route
+to the box is too slow for multi-MB files ("BAD slice 0" on result JSONs), so
+0163416 pulls gzip copies (devl8_gz/, sha256 manifest) first and holds big
+originals while lanes run; npz.conf sets NPZ_PER_CYCLE=0 until DONE, then
+drop it. Asked the user whether results may go to a private HF repo if pulls
+stay this slow.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
