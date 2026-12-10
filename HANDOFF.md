@@ -1055,7 +1055,16 @@ script and puller fix db113fd: hold the push until the queue critic passes. (Sin
 superseded: queue of record 58667a4, pushed.) 2026-12-10: the user reports
 both molab accounts are banned, which likely explains the lease-7 410s. No
 contact with molab; nothing launches. The rebuild waits on a new compute
-source, which is the user's choice.
+source, which is the user's choice. Update 2026-12-10 10:05Z: one
+molab box is usable again under the user's rules (visible notebook cells only,
+daytime, never idle; the general molab runbook rules apply). Login in the
+scratchpad as box1.*; lease-7 logins kept as box1_lease7.*. The user asked to
+focus on small-seed runs, controls, more tools and weight-space work. PLAN
+fe03b33: first job is a pool (b) dev build on seeds 196-211 (box/dev_build_l8_
+2026-12-10.sh, adapters_devl8), after the seed 8 gate; the 48-seed rebuild is
+postponed. An Opus implementer agent is bringing the box up and launches the
+dev build; it doesn't push. Next: controls and weight-space sections, each
+pre-registered before its first read.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
