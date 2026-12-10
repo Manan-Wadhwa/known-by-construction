@@ -66,3 +66,10 @@ about 2 to 2.5 h each. Fixes: box/gate_pools_2026-12-09.sh reruns the re-reads w
 globs, and box_puller.sh now raises an idle and rc alarm (ALARM_<box>) every 5th cycle.
 2026-12-09 10:27Z both boxes: outcome-blind seed 8 gates for pool (b) /marimo/hh01_pb (68f218c) and
 pool (c) /marimo/hh01_pc (d388416), then the corrected re-reads (cdd5948).
+# ---- lease 8 (from 2026-12-10 about 09:20Z box time; one box, box1; the user's go via India). Login only in the implementer's scratchpad. Results in lease8_box1/.
+lease8 rules      box1  molab rules after the account ban: all box work from visible notebook cells; long work by Popen(start_new_session=True) from an idempotent cell; scratchpad calls read-only (checks, puller)
+setup             box1  09:48Z: setup_4b.py (sha256 b59095e8, sent through the visible put_cell, run by setup_cell) SETUP DONE: peft 0.20.0, huggingface_hub 2.2.0, accelerate 1.14.0 in /marimo/pylib; torch 2.11.0+cu130 (same as lease 7), transformers 5.20.1; Qwen3-4B-Instruct-2507 cdbee75f downloaded (3 shards, none missing). The snapshot had no /marimo/persist, /marimo/hf or hh01 trees
+sync              box1  about 10:10Z: box/mk_fullsync.py scripts sent in 40 KB parts through put_cell (execute-code passes code as one argv string, 128 KiB cap) and run by sync_cell: /marimo/hh01_pb = kbc-hh01 68f218c (78 py), /marimo/hh01_psb = 10342d8 (79 py); FULLSYNC OK; a second check of every .py md5 against the laptop's git archive matches for both. No old hh01_pb existed, so nothing moved to hh01_pb_l7
+queue file        box1  /marimo/box/confirm_queue_lease8_2026-12-09.sh = 58667a4, sha256 944345ac (not launched)
+dev build         box1  10:18:29Z: box/dev_build_l8_2026-12-10.sh box1 (58d6c55, sha256 cbd6ad1d) launched by dev_launch_cell (overseer: no idle box). Gate gate8pb_box1l8dev (adapters_gate_devl8) hashes ok 10:21:47Z; round 0 lanes devl8_196/198/200/202 from 10:21:47Z, round 1 devl8_204-210 after
+puller            box1  10:19:08Z: hh01-puller@box1 started into lease8_box1; drop-ins scratch.conf (BOX_SCRATCH, dcd8384) and colourB.conf (+ devl8 adapters_devl8)
