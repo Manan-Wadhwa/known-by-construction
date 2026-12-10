@@ -27,6 +27,13 @@ for root in ('/marimo/hh01', '/marimo/hh01_p2', '/marimo/hh01_ac', '/marimo/hh01
                 done = d.endswith('_smoke') or (os.path.exists(lg) and 'finished ' in open(lg).read())
                 for f in sorted(os.listdir(f'{R}/{d}')):
                     p = f'{R}/{d}/{f}'
+                    if d.endswith('_gz') and os.path.isdir(p):   # gzip copies, one folder per lane (overseer 2026-12-10)
+                        for g in sorted(os.listdir(p)):
+                            if os.path.isfile(f'{p}/{g}') and not g.endswith('.part'):
+                                print('F', f'{d}/{f}/{g}', f'{p}/{g}', os.path.getsize(f'{p}/{g}'), sha(f'{p}/{g}'))
+                        continue
+                    if busy and os.path.isfile(p) and not f.endswith('.pt') and os.path.getsize(p) > 1000000:
+                        continue  # big originals wait until no hh01 job runs; their gzip copies come first
                     if f == 'progress.jsonl' and not done:
                         continue  # grows all run; pulled once the chunk's log says finished
                     if busy and d.endswith('_smoke') and f.endswith('.npz'):
@@ -90,6 +97,36 @@ check_idle() {
     grep -qxF "$line" "$OUT/seen_err_$B" || { echo "$line" >> "$OUT/seen_err_$B"; alarm "RC FAIL ${line#E }"; }
   done
 }
+# ungz (overseer 2026-12-10): for every pulled <x>_gz/<lane>/manifest.json, gunzip each <file>.gz into <lane>/<file>
+# and keep it only if its sha256 equals the manifest's. A local copy that already matches is left alone.
+ungz() {
+  python3 - "$OUT" <<'PY' >> "$LOG" 2>&1
+import glob, gzip, hashlib, json, os, sys, time
+out = sys.argv[1]
+for mp in sorted(glob.glob(f'{out}/*_gz/*/manifest.json')):
+    d = os.path.dirname(mp); lane = os.path.basename(d)
+    try:
+        man = json.load(open(mp))
+    except ValueError:
+        continue
+    for f, e in sorted(man.items()):
+        dst, gzp = f'{out}/{lane}/{f}', f'{d}/{f}.gz'
+        if os.path.exists(dst) and hashlib.sha256(open(dst, 'rb').read()).hexdigest() == e['sha256']:
+            continue
+        if not os.path.exists(gzp):
+            continue
+        try:
+            raw = gzip.decompress(open(gzp, 'rb').read())
+        except (OSError, EOFError):
+            raw = b''
+        ok = hashlib.sha256(raw).hexdigest() == e['sha256']
+        if ok:
+            os.makedirs(os.path.dirname(dst), exist_ok=True)
+            open(dst + '.part', 'wb').write(raw)
+            os.replace(dst + '.part', dst)
+        print(time.strftime('%H:%M:%S', time.gmtime()), 'GZ', 'OK' if ok else 'BAD sha', f'{lane}/{f}', len(raw))
+PY
+}
 fails=0
 while [ ! -e "$OUT/STOP_$B" ]; do
   m=$(manifest)
@@ -100,7 +137,7 @@ while [ ! -e "$OUT/STOP_$B" ]; do
   # cell's .rl.pt equals its A or R1 file) is copied, not pulled. Each pull retries PULL_TRIES=6 times; 3 failed
   # pulls in a row end the cycle and raise ALARM, so a dead host can't hold a cycle open.
   fails=0; n=0; ok=0; nz=0; npt=0; bad=0; t0=$(date +%s); IDX="$OUT/pt_index_$B"; touch "$IDX"
-  m=$( { echo "$m" | grep -vE '\.(npz|pt) '; echo "$m" | grep -E '\.npz '
+  m=$( { echo "$m" | grep -E '^F [^/ ]*_gz/'; echo "$m" | grep -vE '\.(npz|pt) ' | grep -vE '^F [^/ ]*_gz/'; echo "$m" | grep -E '\.npz '
          for c in 'A_s' 'R1_s' '(HS|RS|HA|RA)_s' '.'; do echo "$m" | grep -E '\.pt ' | grep -E "/${c}[^/]* " ; done | awk '!seen[$0]++'; } | grep . )
   while read -r _ rel rp size want; do
     lp="$OUT/$rel"; mkdir -p "$(dirname "$lp")"
@@ -115,6 +152,7 @@ while [ ! -e "$OUT/STOP_$B" ]; do
     case "$r" in OK*) ok=$((ok+1)); bad=0; case "$rel" in *.pt) echo "$want $lp" >> "$IDX";; esac;; *) bad=$((bad+1));; esac
     [ $bad -ge 3 ] && { alarm "PULLS FAILING: 3 in a row (last $rel: $r); box down?"; break; }
   done <<< "$m"
+  ungz
   echo "$(date -u +%H:%M:%S) cycle: $(echo "$m" | wc -l) files on box, $n pulled, $ok ok" >> "$LOG"
   date +%s > "$OUT/lastcycle_$B"
   cyc=$((cyc+1)); [ $((cyc % 5)) = 1 ] && check_idle
