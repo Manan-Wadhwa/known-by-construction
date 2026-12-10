@@ -1091,7 +1091,14 @@ user's okay. The user asked to pause: nothing new launches; asked whether to
 let round 1 finish (about 16:55Z) or stop now. The user said let it run; after DONE,
 gz round 1, drop npz.conf, pull all home, launch nothing, box idles. Lanes
 confirmed alive 15:47Z (4 processes, GPU 100%). 28e9ed3: pulls resume from
-the last whole slice.
+the last whole slice. Update 16:15Z: LOST. The lease-8 box1 sandbox
+answers 410 since about 15:52Z (lived about 6.5 h). Round 1 (204-211) and all
+adapters are gone. Home and sha-checked: devl8_196 result JSON and progress,
+devl8_198 result JSON, 64 round-0 npz, gate and smoke files. The user's second
+link (box2.*) is a NEW sandbox with code only (India first wrongly called it
+the same box). Puller stopped 16:09Z; nothing launched. molab's own guidance
+says notebooks running non-interactive jobs may be terminated, so multi-hour
+builds on molab are not reliable. Paused, per the user.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
