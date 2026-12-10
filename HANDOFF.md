@@ -1081,7 +1081,14 @@ to the box is too slow for multi-MB files ("BAD slice 0" on result JSONs), so
 0163416 pulls gzip copies (devl8_gz/, sha256 manifest) first and holds big
 originals while lanes run; npz.conf sets NPZ_PER_CYCLE=0 until DONE, then
 drop it. Asked the user whether results may go to a private HF repo if pulls
-stay this slow.
+stay this slow. Update 15:45Z: box reads above about 100 KB never
+return (about 7.7 KB/s), so PULL_SLICE=100000; home and sha-checked: devl8_196
+JSON and progress, devl8_198 JSON. Box URL flaky (503s and timeouts at 15:39Z)
+but alive. A private HF dataset wadhwamanan/hh01-results exists for box
+uploads; the user's token is in the scratchpad as hf.token, but it's a full
+write token, so it isn't on the box. Waiting for a fine-grained one or the
+user's okay. The user asked to pause: nothing new launches; asked whether to
+let round 1 finish (about 16:55Z) or stop now.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
