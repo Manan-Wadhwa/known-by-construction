@@ -1064,7 +1064,14 @@ fe03b33: first job is a pool (b) dev build on seeds 196-211 (box/dev_build_l8_
 2026-12-10.sh, adapters_devl8), after the seed 8 gate; the 48-seed rebuild is
 postponed. An Opus implementer agent is bringing the box up and launches the
 dev build; it doesn't push. Next: controls and weight-space sections, each
-pre-registered before its first read.
+pre-registered before its first read. Update 10:40Z: box1 set up (setup_4b
+reproduced; trees 68f218c and 10342d8 md5-checked); dev build launched
+10:18:29Z from visible cell dev_launch_cell; seed 8 gate hashes ok 10:21:47Z;
+round 0 lanes devl8_196-202 running; ETA about 15:50Z. Puller hh01-puller@box1
+into lease8_box1. Confirm queue sits unchanged at /marimo/box/ (not launched;
+needs the GPU alone). Gotcha: execute-code caps code at 128 KiB, so uploads go
+through a visible put_cell in parts. Next: the user picks weight-space or
+controls for after the build, or a stop for the night.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
