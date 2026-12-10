@@ -3,7 +3,7 @@
 # then check its sha256 against the box's. Each slice's length is checked and retried up to PULL_TRIES (default 30) times with backoff (about 25 minutes at 30).
 # Prints "OK <bytes>" or "BAD"; never prints content.
 set -u
-B=$1; RP=$2; LP=$3; S=/tmp/claude-1000/s/985515973632/scratchpad
+B=$1; RP=$2; LP=$3; S=${BOX_SCRATCH:-/tmp/claude-1000/s/985515973632/scratchpad}
 X=/home/manan/.claude/skills/marimo-pair/scripts/execute-code.sh
 run() { MARIMO_TOKEN=$(cat $S/$B.token) timeout 300 bash $X --url "$(cat $S/$B.url)" -c "$1" 2>/dev/null | grep -v '^Warning'; }
 meta=""; for t in $(seq 1 ${PULL_TRIES:-30}); do

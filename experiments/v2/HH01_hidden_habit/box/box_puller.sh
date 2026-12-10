@@ -6,7 +6,7 @@
 # and hh01_4B_<label>_status.txt (progress.jsonl only once the chunk's log says finished). A file is re-pulled whenever its sha256 on the box differs from the
 # local copy, so a file caught mid-write is fixed on the next cycle. Prints names, sizes and hashes only.
 set -u
-B=$1; OUT=$2; shift 2; PRE="$*"; S=/tmp/claude-1000/s/985515973632/scratchpad
+B=$1; OUT=$2; shift 2; PRE="$*"; S=${BOX_SCRATCH:-/tmp/claude-1000/s/985515973632/scratchpad}  # BOX_SCRATCH: the session scratchpad holding boxN.url/.token
 X=/home/manan/.claude/skills/marimo-pair/scripts/execute-code.sh
 PULL=$(dirname "$0")/pull_file.sh
 mkdir -p "$OUT"; LOG="$OUT/puller_$B.log"
