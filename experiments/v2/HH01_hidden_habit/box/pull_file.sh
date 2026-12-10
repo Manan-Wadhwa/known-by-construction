@@ -10,7 +10,8 @@ meta=""; for t in $(seq 1 ${PULL_TRIES:-30}); do
   meta=$(run "import hashlib,os;p='$RP';print('META',os.path.getsize(p),hashlib.sha256(open(p,'rb').read()).hexdigest())" | grep '^META'); [ -n "$meta" ] && break; sleep $(( t < 6 ? 10 : 60 )); done
 size=$(echo "$meta" | cut -d' ' -f2); sha=$(echo "$meta" | cut -d' ' -f3)
 [ -n "$size" ] || { echo "BAD no meta $RP"; exit 1; }
-: > "$LP.part"; off=0; N=${PULL_SLICE:-409600}
+N=${PULL_SLICE:-409600}; off=0   # resume (lease 8): a .part of whole slices, shorter than the file, is kept and continued
+if [ -f "$LP.part" ] && p=$(stat -c %s "$LP.part") && [ "$p" -lt "$size" ] && [ $(( p % N )) = 0 ]; then off=$p; else : > "$LP.part"; fi
 while [ "$off" -lt "$size" ]; do
   want=$(( size - off < N ? size - off : N )); ok=0
   for t in $(seq 1 ${PULL_TRIES:-30}); do
@@ -22,4 +23,4 @@ while [ "$off" -lt "$size" ]; do
   [ $ok = 1 ] || { echo "BAD slice $off $(basename $LP)"; exit 1; }
   off=$((off+N))
 done
-if [ "$(sha256sum "$LP.part" | cut -d' ' -f1)" = "$sha" ]; then mv "$LP.part" "$LP"; echo "OK $size $(basename $LP)"; else echo "BAD sha $(basename $LP)"; exit 1; fi
+if [ "$(sha256sum "$LP.part" | cut -d' ' -f1)" = "$sha" ]; then mv "$LP.part" "$LP"; echo "OK $size $(basename $LP)"; else rm -f "$LP.part"; echo "BAD sha $(basename $LP)"; exit 1; fi
