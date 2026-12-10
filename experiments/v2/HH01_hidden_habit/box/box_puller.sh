@@ -13,8 +13,10 @@ mkdir -p "$OUT"; LOG="$OUT/puller_$B.log"
 run() { MARIMO_TOKEN=$(cat $S/$B.token) timeout 600 bash $X --url "$(cat $S/$B.url)" - 2>/dev/null | grep -v '^Warning'; }
 manifest() {
   cat <<PY | run | grep '^F '
-import hashlib, os, re
+import hashlib, os, re, subprocess
 pre = "$PRE".split()
+# Overseer 2026-12-10: smoke-lane residual npz wait until no hh01 job runs (nothing reads them; they held cycles open).
+busy = subprocess.run(['pgrep', '-f', 'scripts/hh01_'], capture_output=True).returncode == 0
 def sha(p): return hashlib.sha256(open(p, 'rb').read()).hexdigest()
 for root in ('/marimo/hh01', '/marimo/hh01_p2', '/marimo/hh01_ac', '/marimo/hh01_r1', '/marimo/hh01_nb', '/marimo/hh01_pb', '/marimo/hh01_pc'):
     R = root + '/experiments/v2/HH01_hidden_habit/results/4B'
@@ -27,6 +29,8 @@ for root in ('/marimo/hh01', '/marimo/hh01_p2', '/marimo/hh01_ac', '/marimo/hh01
                     p = f'{R}/{d}/{f}'
                     if f == 'progress.jsonl' and not done:
                         continue  # grows all run; pulled once the chunk's log says finished
+                    if busy and d.endswith('_smoke') and f.endswith('.npz'):
+                        continue
                     if os.path.isfile(p) and (not f.endswith('.pt') or d.startswith('adapters_')):  # adapters: overseer 2026-12-09
                         print('F', f'{d}/{f}', p, os.path.getsize(p), sha(p))
     if os.path.isdir(root):
