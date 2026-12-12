@@ -1098,7 +1098,15 @@ devl8_198 result JSON, 64 round-0 npz, gate and smoke files. The user's second
 link (box2.*) is a NEW sandbox with code only (India first wrongly called it
 the same box). Puller stopped 16:09Z; nothing launched. molab's own guidance
 says notebooks running non-interactive jobs may be terminated, so multi-hour
-builds on molab are not reliable. Paused, per the user.
+builds on molab are not reliable. Paused, per the user. Update 2026-12-12 07:40Z: the
+user asked to restart the run on a new notebook (box3.* in the scratchpad),
+visible and resumable, banked to HF wadhwamanan/hh01-results, using the user's
+molab notes (scratchpad molab_gotchas_2026-12-11.md). An Opus implementer built
+and tested box/devl9_setup_2026-12-12.py and devl9_run_2026-12-12.py locally
+(not pushed). box3 turned out to hold the planted_thoughts project; another
+session rewrote it at about 07:23Z, so all our work on it stopped. Open: was
+ctl_run already stopped before our first call; which box is ours; "token ok"
+for HF. A dated PLAN line for the devl9 labels goes in before any launch.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
