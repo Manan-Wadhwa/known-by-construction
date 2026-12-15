@@ -1198,7 +1198,7 @@ Gotcha: on a fresh box the run cell shows "stale" and a Start press does nothing
 the run cell once first (it stops at its gate), then press Start.
 Update 18:12Z: the user said close the box, maybe continue tomorrow. box5's sandbox
 was terminated at about 18:10Z, a few minutes into round 4 (my interrupt call got 404
-just before). Round 4's seed 8 check banked (gate8pb_conf9_20261215T152952Z); no round-4
+just before). box5's seed 8 check did not bank (the 15:29Z gate is box4's); no round-4
 lane banked, none failed, no session record. HF holds 16 conf9 lanes (seeds 40-71).
 Watchers stopped. Next sitting: new box, setup cell, run the run cell once, pick
 rounds 3-4, Start (about 1 h 35 min for round 4 alone).
