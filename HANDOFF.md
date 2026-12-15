@@ -1161,6 +1161,11 @@ Update 10:20Z: the user okayed the Start press (10:12Z). The gate passed again a
 and 50 adapters each, MANIFEST after the size check. Kernel idle; practice is done.
 Next: the scorer change for the reduced build (with a critic), then the weight-space
 pilot plan; the box idles until then.
+Update 10:30Z: box idle (GPU 0%), notebook intact. Asked the user to okay preparing
+the main build now (seeds 40-79, 7 versions, own labels and HF folder) and running 20
+seeds today; that needs a dated PLAN entry letting training start before the scorer
+change, with no read until the scorer is frozen. Gotcha: ENV03 PLAN.md has an
+uncommitted edit from another session; not ours, left alone.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
