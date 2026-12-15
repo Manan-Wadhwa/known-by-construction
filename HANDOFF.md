@@ -1115,6 +1115,15 @@ doing, steps, the 14 versions, how to use it, what comes next) and controls cell
 rounds, and its live view has a step tracker, a now/next line and hover help.
 Tested on the laptop (marimo export and a fake-state render). PLAN section
 2026-12-15 06:04Z pre-registers devl9.
+Update 06:20Z: new box (box4.* in the scratchpad; RTX PRO 6000 Blackwell, 96 GB).
+Its notebook holds our lease-8 cells plus one planted_thoughts read-only view cell
+(SFPL, left alone). Kernel was idle; the devl9 guide, controls, setup and run cells
+were added at the top. Setup ran: SETUP AND SYNC OK, 68f218c. The run cell waits
+at Start. The critic's six findings are fixed in 36406ff (MANIFEST after size check,
+no restart from a queued Start, safe cleanup, TIMEOUT only when killed). Next: the
+user pastes an HF token and says "token ok"; set HF_TOKEN by a scratchpad
+os.environ call only, then Start (round 0 default). The seed 8 gate on this new
+GPU type may not reproduce the frozen hashes; if it fails, nothing else runs.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
