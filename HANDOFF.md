@@ -1166,6 +1166,13 @@ the main build now (seeds 40-79, 7 versions, own labels and HF folder) and runni
 seeds today; that needs a dated PLAN entry letting training start before the scorer
 change, with no read until the scorer is frozen. Gotcha: ENV03 PLAN.md has an
 uncommitted edit from another session; not ours, left alone.
+Update 10:55Z: the user said go. PLAN 2026-12-15 10:46Z lets conf9 build before the
+scorer change (no read until it's frozen). conf9 cells (3cdb0cd) replaced the devl9
+cells on the box; critic: no blocking bug. Start pressed 10:51Z, rounds 0-2 (seeds
+40-63), about 4.5 h. Watcher: scratchpad watch9.sh (HF manifests, kernel status).
+For the scorer change: the driver's leash tolerance now comes from 4 leash cells, not
+11 (critic note); the 1e-3 floor probably dominates, check leash_exact_ok. Real
+build order is D,A,HA,RA,HS,RS,R1 (plan_cells sorts), not the order the PLAN states.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
