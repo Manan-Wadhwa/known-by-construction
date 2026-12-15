@@ -1124,6 +1124,12 @@ no restart from a queued Start, safe cleanup, TIMEOUT only when killed). Next: t
 user pastes an HF token and says "token ok"; set HF_TOKEN by a scratchpad
 os.environ call only, then Start (round 0 default). The seed 8 gate on this new
 GPU type may not reproduce the frozen hashes; if it fails, nothing else runs.
+Update 06:40Z: HF token kbc-15/12 (full write, wadhwamanan) set by scratchpad
+os.environ only. Start pressed 06:32Z (round 0). Seed 8 gate banked 06:35:43Z,
+lane check ok, D and A sha256 match the frozen hashes on the RTX PRO 6000. Round 0
+lanes devl9_196-202 running, done about 09:50Z. A laptop watcher polls the kernel
+status and the HF bank every 5 min (scratchpad watch_r0.sh). Next: pull banked
+lanes home from HF; the user picks round 1 for another sitting.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
