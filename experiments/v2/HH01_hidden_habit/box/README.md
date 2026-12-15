@@ -77,3 +77,24 @@ suspend. It logs `OVERDUE` and alerts when no cycle has finished for 20
 minutes. A suspended laptop still pulls nothing: the alert fires on wake.
 Only keeping the laptop awake, or pulling from somewhere else, closes that
 gap.
+
+## devl9: the dev build as visible notebook cells (2026-12-15)
+
+Since the molab ban (2026-12-10) builds run from visible marimo cells in the foreground, with nothing
+detached, and every finished lane is banked to the private Hugging Face dataset
+`wadhwamanan/hh01-results`. PLAN 2026-12-15 06:04Z pre-registers this. Paste the four cells in this
+order (create the guide and controls with their code hidden):
+
+- `devl9_guide_2026-12-15.py`: tabs saying what the run does, its steps, the 14 versions, how to use
+  the notebook and what comes next. Display only. Drop its `import marimo as mo` line if the notebook
+  already has one.
+- `devl9_controls_2026-12-15.py`: a dropdown for which rounds to run and the Start button.
+- `devl9_setup_2026-12-12.py`: installs the model and packages (`setup_4b.py`) and the 68f218c tree
+  from `/marimo/up/`, both checked. About 1 to 5 minutes.
+- `devl9_run_2026-12-12.py`: waits for Start; then the seed 8 gate, the picked rounds, a lane check
+  and one bank per lane (files first, MANIFEST.json only after the remote sizes match). It skips lanes
+  already banked. Stopping the cell stops every lane; a batch stopped part-way restarts next time.
+
+HF_TOKEN goes in only through a scratchpad `os.environ` call, never in a cell. Press Start once, either
+in the notebook or with an `UpdateUIElementCommand` queued through `ctx.enqueue_command`. While it runs,
+make no scratchpad calls; watch `GET /api/kernel/status` and the HF dataset instead.

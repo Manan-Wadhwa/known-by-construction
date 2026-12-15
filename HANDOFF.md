@@ -1130,6 +1130,13 @@ lane check ok, D and A sha256 match the frozen hashes on the RTX PRO 6000. Round
 lanes devl9_196-202 running, done about 09:50Z. A laptop watcher polls the kernel
 status and the HF bank every 5 min (scratchpad watch_r0.sh). Next: pull banked
 lanes home from HF; the user picks round 1 for another sitting.
+Update 07:20Z: the user asked us to disconnect; the laptop watcher is stopped and
+no marimo pair process runs. Round 0 keeps running on the box (done about 09:50Z).
+The user asked for cheaper builds: docs/trim_proposal_2026-12-15.md (uncommitted
+until the results-verifier reports) proposes 40 main seeds x 8 versions (D, A, R1,
+HA, RA, HS, RS, DA) and one practice round, about 12 h instead of 26 h. Power by n
+is in rescore/power_by_n_2026-12-15.{py,txt}. Not adopted: it needs the user's okay
+and a dated PLAN section. box/README.md now documents the devl9 cells.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
