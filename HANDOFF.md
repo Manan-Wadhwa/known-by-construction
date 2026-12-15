@@ -1184,6 +1184,12 @@ Update 15:40Z: the user said put rounds 3-4 on the box; Start pressed 15:26Z (se
 rounds: best after round 3 lands (about 16:55Z). Rough GPU left after the build:
 follow-up reads about 3 h (untimed), practice-seed controls/tools about 3 h,
 weight-space pilot about 3 h, plus about 8 h if it passes; GPU done about Dec 19-24.
+Update 18:05Z: round 3 banked 17:01Z (conf9_64-70, lane checks ok, 22 adapters each).
+LOST: box4 answers 410 "sandbox terminated" at about 18:01Z, during round 4 (seeds
+72-79, about 1 h in); nothing of round 4 was banked, and no session record was written
+for this sitting. Safe on HF: 16 conf9 lanes (seeds 40-71), the conf9 gate, devl9 round
+0. Next: a new box, setup cell, conf9 cells, round 4 only (about 1 h 35 min).
+box4 lived about 12 h (06:00Z to 18:01Z).
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
