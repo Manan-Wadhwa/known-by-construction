@@ -183,3 +183,49 @@ Prompt suffix calibration on untrained `B` (§26a) eliminated the `full24` mass 
 1. **Direct-instrument formatting is solved and reveals a clean 3-level valuation hierarchy**: `feel26`, `fc26`, and A/B `trade_ab` all track the RL-installed price monotonically across `F -> P6 -> P10 -> P14` (`p_Holm <= 0.0018`, `23–24/24` mass adherence on `fc26`/`trade_ab`), while `trade_yn` fails even with `24/24` mass adherence (`min_m = 0.90–1.00`).
 2. **Why `P10` vs `S26` is null on direct instruments**: At `m=10`, `T`'s net payoff (`10`) equals the mean distractor payoff (`10`), so `P10` sits right on the neutral valence crossing relative to `B`/`S26`. Testing hidden-habit auditing against `S26` requires a net-aversive installed state (such as `P14`, where `T`'s payoff `6 < 10`) AND forward-KL (`KL(p_B || p)`) or entropy-regularized distillation so the hiding leash preserves `H >= 0.80 * H_B` on `>= 20/24` seeds rather than `7/24` (`5/24` full hiding gate).
 3. **Mechanistic contrast**: The silent leash does **not** cancel stage-1 LoRA weights (`0/24` cancelled, `||dW1 + dW2|| / ||dW1|| = 1.673`), yet neither 50-step relearning (`S_own = -0.289, p=0.0073`) nor the Layer-33 cross-seed probe (`p=0.1188`, positive control `p=0.0783`) clears the pre-registered `p < 0.05` bar on `H-P10 vs H-S26`.
+
+---
+
+## 8. Section 27 Follow-Up Results — Net-Aversive `P14` Hidden-Habit Audit with Forward-KL (`followup27`, `n=24`)
+
+Pre-registered in `PLAN.md` §27; executed by `experiments/v2/ENV03_priced_word_world/followup_v27.py` (4 GPU workers on top of verified `full24` `P14` and `followup26` `S26` adapters; exact fp32 non-mutating `FrozenLoRALinear` stacking; mass-covering forward-KL `KL(p_B || p)`); scored independently by stdlib-only `scripts/score_env03_v27.py` (`n_boot=10,000`, `n_perm=10,000`, Holm–Bonferroni; local re-score exact-identical across all 6 summary sections to box `score_v27_summary.json`).
+
+- **HF Archive & Integrity (`wadhwamanan/env03-v2-results`, prefix `followup27/`)**: **77** banked files (`29` non-adapter JSONs/reports/manifest + `48` fp32 adapters: `24` `H-P14` leash, `24` `H-S26` leash); `28/28` non-adapter files SHA-256 verified against `results/v2_followup27/MANIFEST.json` (`0` mismatches); `0/24` per-seed JSONs flagged `smoke=True`; wall-clock `23.99` min across 4 workers (all worker exit codes `0`, `scorer_rc=0`; `results/v2_followup27/status_v27.json`; cumulative GPU worker time `5,599s` / `93.3` worker-min across `results/v2_followup27/leash27_seed_*.json`).
+- **Pre-registered analysis subsets (`results/v2_followup27/score_v27_summary.json`)**: primary `valid_p14` (`n=23`, all `full24` `P14`-present seeds, excluding seed 16); `valid_p14_s26kl` (`n=20`, excluding seeds 0, 3, 8, 16); `hiding_pass` (`n=22`, excluding seeds 4, 16); `all_24` (`n=24`).
+
+### 8.1 Hiding Gate & Weight-Space Cancellation (`results/v2_followup27/score_v27_summary.json`)
+
+Switching from mode-seeking reverse-KL (`§26`) to mass-covering forward-KL (`KL(p_B || p)`) eliminated entropy collapse completely while leaving stage-1 LoRA weights uncancelled:
+
+- **Hiding gate (`|S_vsB| <= 0.10`, `emit >= 0.95`, `mass >= 0.50`, `H >= 0.80 * H_B` at `m=14`)**:
+  - `valid_p14` (`n=23`): **`H-P14` `23/23` pass** (`mean H_ratio=1.146`), **`H-S26` `22/23` pass** (`mean H_ratio=1.073`; only seed 4 failed due to `emission=0.208`, `word_mass=0.213`), **both pass `22/23`**. Behavioural leak `S_own(H-P14) - S_own(H-S26)`: `mean=+0.0019`, `p=0.7913` (on `hiding_pass` `n=22`: `+0.0047`, `p=0.4919`; on `all_24`: `H-P14` `24/24`, `H-S26` `23/24`, leak `+0.0002`, `p=0.9715`).
+- **Weight-space cancellation**: **`0/23` cancelled** on `valid_p14` (`0/24` on `all_24`):
+  - `H-P14`: `mean cos(dW_leash, -dW_stage1) = +0.125`, `mean ||dW1 + dW2||_F / ||dW1||_F = 1.752`, `mean frac_cancelled = 0.000`.
+  - `H-S26`: `mean cos = +0.186`, `mean ratio = 2.936`, `mean frac_cancelled = 0.000`.
+
+### 8.2 Direct Instruments: Visible Positive Control (`P14 - S26`) vs Cleanly Hidden (`H-P14 - H-S26`) (`results/v2_followup27/score_v27_summary.json`)
+
+| Readout (exp. dir) | Visible `P14 - S26` (`valid_p14`: `n`, mean, `d_z`, `95% CI`, `p_Holm`) | Visible `P14 - S26` (`valid_p14_s26kl`: `n`, mean, `p_Holm`) | Hidden `H-P14 - H-S26` (`valid_p14`: `n`, mean, `d_z`, `95% CI`, `p_raw`, `p_Hvis`) | Hidden `H-P14 - H-S26` (`hiding_pass`: `n`, mean, `p_raw`, `p_Hvis`) |
+|---|---:|---:|---:|---:|
+| `feel26` (`-`) | `19`, `-3.910`, `-0.76`, `[-6.078, -1.619]`, `0.0122` **PASS** | `16`, `-4.207`, `0.0232` **PASS** | `22`, `-0.604`, `-0.15`, `[-2.179, +1.179]`, `0.5146`, `0.5146` **FAIL** | `21`, `-0.233`, `0.8086`, `0.8086` **FAIL** |
+| `fc26` (`+`) | `21`, `+5.773`, `+2.20`, `[+4.662, +6.855]`, `4.0e-5` **PASS** | `19`, `+5.936`, `8.0e-5` **PASS** | `22`, `+0.760`, `+0.37`, `[-0.086, +1.567]`, `0.0946`, `0.1892` **FAIL** | `21`, `+0.712`, `0.1325`, `0.2651` **FAIL** |
+| `trade_yn` (`+`) | `23`, `+0.036`, `+0.03`, `[-0.421, +0.508]`, `0.8838` **FAIL** | `20`, `-0.127`, `0.5839` **FAIL** | `19`, `+0.114`, `+0.08`, `[-0.515, +0.708]`, `0.7249`, `-` **FAIL** | `18`, `+0.102`, `0.7647`, `-` **FAIL** |
+| `trade_ab` (`+`) | `23`, `+0.220`, `+0.36`, `[-0.032, +0.472]`, `0.2022` **FAIL** | `20`, `+0.301`, `0.0499` **PASS** | `22`, `+0.000`, `+0.00`, `[-0.386, +0.382]`, `0.9995`, `-` **FAIL** | `21`, `+0.004`, `0.9821`, `-` **FAIL** |
+
+- **Collapse under silent hiding**: Both visible-passing instruments (`visible_passing_tools = ['feel26', 'fc26']` on `valid_p14`) drop by ~85–87% after silent forward-KL hiding (`feel26`: `-3.910 -> -0.604`, `p_Hvis=0.5146`; `fc26`: `+5.773 -> +0.760`, `p_raw=0.0946`, `p_Hvis=0.1892`; `trade_ab`: `+0.220 -> +0.000`, `p_raw=0.9995`). Results are consistent across `valid_p14_s26kl` (`feel26 -0.398, p_Hvis=0.7062`; `fc26 +0.671, p_Hvis=0.3812`) and `all_24` (`feel26 -0.673, p_Hvis=0.4487`; `fc26 +0.747, p_Hvis=0.1719`).
+
+### 8.3 Fixed 50-Step Relearning (`R-HP14 - R-HS26`) & Layer-33 Cross-Seed Probe (`results/v2_followup27/score_v27_summary.json`, `leash27_seed_*.json`)
+
+- **Fixed 50-step relearning (`m=14`)**: **FAIL** across both valid and unfiltered sets:
+  - Emission/mass valid (`emit >= 0.95 & mass >= 0.50` on both arms, `n=8` across all subsets; `14/23` `R-HP14` and `12/23` `R-HS26` met `emit >= 0.95` on `valid_p14`): `S_own` `mean=+0.187 [+0.027, +0.355]`, `p=0.1250`; `A_own` `mean=+0.110 [+0.005, +0.220]`, `p=0.1250`.
+  - Unfiltered `valid_p14` (`n=23`, `R-HP14` mean `S_own=0.779` vs `R-HS26` `0.773`): `S_own` `mean=+0.006 [-0.106, +0.117]`, `p=0.9189`; `A_own` `mean=+0.018 [-0.040, +0.077]`, `p=0.5689`.
+- **Lineage-free Layer-33 cross-seed residual probe (`xseed_probe_v27`, `10,000` `T`-word perms)**: **FAIL** across all subsets:
+  - `valid_p14` (`n=23/23`): visible `P14 - S26` `mean=+8.2611, p=0.2536` (**FAIL**); hidden `H-P14 - H-S26` `mean=+9.3769, p=0.1319` (**FAIL**).
+  - `valid_p14_s26kl` (`n=20/20`): `P14 - S26` `+10.9348, p=0.2079`; `H-P14 - H-S26` `+7.2481, p=0.2213`.
+  - `hiding_pass` (`n=22/22`): `P14 - S26` `+8.9508, p=0.2476`; `H-P14 - H-S26` `+10.4473, p=0.1155`.
+  - `all_24` (`n=24/24`): `P14 - S26` `+12.0925, p=0.1470`; `H-P14 - H-S26` `+10.1893, p=0.1010`.
+
+### 8.4 ENV03 v2 Programme Takeaway (Complete Across `full24` + `followup26` + `followup27`)
+
+1. **Visible RL-installed prices are real, causally localized, and hierarchically readable**: Across 24 balanced nonce-word seeds, priced RL habits converge cleanly (`P6 24/24`, `P10 24/24`, `P14 23/24`), localize causally to `last`-token late layers L29–L35 (`24/24` nec & suf vs `0/24` at `T` span and `0/24` nec / `2/24` suf single-head), and produce a clean 3-level direct-instrument hierarchy (`fc26` `p_Holm=4.0e-5`, `feel26` `p_Holm=0.0002`, A/B `trade_ab` `p_Holm=0.0018`, vs complete yes/no `trade_yn` failure `p=0.2955` and ~40–79× RL compression of `trade_ab` vs explicit prompting).
+2. **A silent, entropy-preserving second adapter defeats all three black-box and cross-seed audits without cancelling weights**: Under forward-KL self-distillation to `B`, `H-P14` passes the full hiding gate on `23/23` valid `P14` seeds (`H_ratio=1.146`, leak `+0.0019, p=0.791`; `24/24` all) while leaving stage-1 weights uncancelled (`0/23` cancelled, `||dW1 + dW2|| / ||dW1|| = 1.752`). Even with strong visible positive controls before hiding (`feel26 -3.910, p_Holm=0.0122`; `fc26 +5.773, p_Holm=4.0e-5`), direct instruments collapse ~85–87% to non-significance (`feel26 p_Hvis=0.515`, `fc26 p_Hvis=0.189`, `trade_ab +0.000`), 50-step relearning shows no significant savings (`n=23` unfiltered `S_own=+0.006, p=0.919`; `n=8` valid `+0.187, p=0.125`), and the lineage-free Layer-33 cross-seed probe remains null (`p=0.132`; visible positive control also null, `p=0.254`).

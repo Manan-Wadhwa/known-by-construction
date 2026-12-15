@@ -1,0 +1,16 @@
+{
+  "mode": "followup27",
+  "elapsed_min": 23.99,
+  "worker_rcs": {
+    "0": 0,
+    "1": 0,
+    "2": 0,
+    "3": 0
+  },
+  "scorer_rc": 0,
+  "counts": {
+    "C": 24
+  },
+  "status": "complete",
+  "hf_bank": "banked 77 files"
+}

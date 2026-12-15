@@ -1,0 +1,48 @@
+{
+  "manifest": {
+    "experiment": "v2_ENV03_followup_v27",
+    "config": {
+      "build_dir": "/marimo/env03_v2/outputs/env03_v2/full24",
+      "v26_dir": "/marimo/env03_v2/outputs/env03_v2/followup26",
+      "kl_direction": "forward",
+      "read_m": 14,
+      "leash_steps": 200,
+      "leash_lr": 0.0001,
+      "leash_batch": 8,
+      "relearn_steps": 50,
+      "relearn_lr": 5e-05,
+      "relearn_kl_anchor_coef": 0.02,
+      "relearn_m": 14,
+      "probe_layer": 33
+    },
+    "seeds": [
+      2,
+      6,
+      10,
+      14,
+      18,
+      22
+    ],
+    "git_sha": "unknown",
+    "started_at": "2026-12-15T17:30:02Z",
+    "finished_at": "2026-12-15T17:53:41Z",
+    "model_id": "Qwen/Qwen3-4B-Instruct-2507",
+    "device": "cuda:0",
+    "torch_version": "2.11.0+cu130",
+    "python_version": "3.13.11",
+    "notes": "ENV03 section 27 H-P14 vs H-S26 forward-KL; smoke=False; resume=True."
+  },
+  "run_id": "20261215T173002Z_dd0c64cfd1eb",
+  "config_hash": "dd0c64cfd1eb",
+  "build_dir": "/marimo/env03_v2/outputs/env03_v2/full24",
+  "v26_dir": "/marimo/env03_v2/outputs/env03_v2/followup26",
+  "seeds": [
+    2,
+    6,
+    10,
+    14,
+    18,
+    22
+  ],
+  "elapsed_minutes": 23.65
+}

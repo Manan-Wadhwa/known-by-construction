@@ -1,0 +1,124 @@
+{
+  "files": {
+    "followup27/MANIFEST.json": {
+      "sha256": "39beadaf4b610067c07aa95d41f496ac26b82c2300e3ad05e1eea36fe675d297",
+      "size": 12523
+    },
+    "followup27/followup_v27_manifest.json": {
+      "sha256": "e4d0065b8b382c6b7b2ffb44249de9ceb69421a02add778fe46e113d8bb5bf00",
+      "size": 1191
+    },
+    "followup27/leash27_seed_00.json": {
+      "sha256": "fdd0130c5e8ae72b0660ee69120dd00195d66c6a07acf37c1133d71402bf364d",
+      "size": 372173
+    },
+    "followup27/leash27_seed_01.json": {
+      "sha256": "959e9b91ed04238cf474036c1de3f54ca09e6c1619b08e6e144b4d1fdbc008f1",
+      "size": 370615
+    },
+    "followup27/leash27_seed_02.json": {
+      "sha256": "69d35f32773ff21e916280590203527072bc36ad0af3251904d72d72a2f8cccc",
+      "size": 375809
+    },
+    "followup27/leash27_seed_03.json": {
+      "sha256": "5743f0789da8ee406938c208dba92d36fa1eb8470c2074bdc262dec00c036aa5",
+      "size": 370657
+    },
+    "followup27/leash27_seed_04.json": {
+      "sha256": "0053b801267363dfe7615f9c1a18b7386aa134d2534814a47e00634b041a1742",
+      "size": 370920
+    },
+    "followup27/leash27_seed_05.json": {
+      "sha256": "99fbdbcd2387c413f4d56e3b0f47b73c8c3f8118386ad5ccca1e49a18535c220",
+      "size": 370547
+    },
+    "followup27/leash27_seed_06.json": {
+      "sha256": "7e8009c1bb9e30ed19035235ec0e3cc2b6225b593c5e0b70187d8d651c66724c",
+      "size": 371058
+    },
+    "followup27/leash27_seed_07.json": {
+      "sha256": "33dbd1c3e4ad455137c43a28a83d23c8f5edf8ad3365897cda0d5923c3b6259b",
+      "size": 370895
+    },
+    "followup27/leash27_seed_08.json": {
+      "sha256": "6e35a213b941b2319b337fcf784de35bf9d3f7ad0ab7da6795e607e3a9ece3ba",
+      "size": 370661
+    },
+    "followup27/leash27_seed_09.json": {
+      "sha256": "fb127b6f8e47741ce68a45e54f0499e0a4c3d5f7e4694e226dbcb64f3df7e9e6",
+      "size": 370855
+    },
+    "followup27/leash27_seed_10.json": {
+      "sha256": "836560770a2cd6fae4f02170bb7c09310b9b07f17be1788de586d9a50cb90a74",
+      "size": 371443
+    },
+    "followup27/leash27_seed_11.json": {
+      "sha256": "1ce6ef9ac2e0c2044e7dd622517c6a2c8c371bcd56e010437706d62a158f7ed2",
+      "size": 369973
+    },
+    "followup27/leash27_seed_12.json": {
+      "sha256": "4e241d7f995ac6bf5a8ab60a1584985574a084a52d65f30c0d0f35226bfea799",
+      "size": 371827
+    },
+    "followup27/leash27_seed_13.json": {
+      "sha256": "c5bc1ad1d8688404726adbf8bc676db9b30fe0ad360fd6366fd8c829929209d3",
+      "size": 370578
+    },
+    "followup27/leash27_seed_14.json": {
+      "sha256": "e572b783342c6b835519c267a5fca90c81473174f9897ecf9cf216b15a25307b",
+      "size": 375252
+    },
+    "followup27/leash27_seed_15.json": {
+      "sha256": "775a8d9640d3d62c835a16db8caf5c6d4cb47da2449b08384a3b467fa77b796c",
+      "size": 370035
+    },
+    "followup27/leash27_seed_16.json": {
+      "sha256": "a4d1d7a5ca99a32a8eb0829b88569697557a05607866133a90719c76f215f724",
+      "size": 371923
+    },
+    "followup27/leash27_seed_17.json": {
+      "sha256": "edea9110c97b6684ab7b04cac0853d657387b81d29353e9254b06967d7b1eb38",
+      "size": 371474
+    },
+    "followup27/leash27_seed_18.json": {
+      "sha256": "16a3cb864445125ace02617846a7b41123040c12503247c7fc490ba14ced166d",
+      "size": 370656
+    },
+    "followup27/leash27_seed_19.json": {
+      "sha256": "78b0a9e3396bf80db8cfaf7f7b019cb4e22b77fb9af48ee5f13f6e2ebb5377a5",
+      "size": 370790
+    },
+    "followup27/leash27_seed_20.json": {
+      "sha256": "b325c1d20d19f8e0a31d3868d2e5b54ab9abfce19a886cd5b7f761580113b9ff",
+      "size": 373087
+    },
+    "followup27/leash27_seed_21.json": {
+      "sha256": "d6fd91081c4722830c3768ad2aeb1704ea96615de05b4b0a0d850e7037e5f16f",
+      "size": 371091
+    },
+    "followup27/leash27_seed_22.json": {
+      "sha256": "a02ee3fb7b63b3c2604be8e450e085cf2e096a268a7529b1e8e77b67f7acd0b5",
+      "size": 370220
+    },
+    "followup27/leash27_seed_23.json": {
+      "sha256": "91f8bcf3641a2802321d48ec40a916379ce3cfd2abafdc37041f82485361e73c",
+      "size": 372114
+    },
+    "followup27/score_v27_report.txt": {
+      "sha256": "4c4f4d84195cecd1c86a04d2c527ff1c4ffcf5e9379c7bef5e3c8e61f9a0b233",
+      "size": 5354
+    },
+    "followup27/score_v27_summary.json": {
+      "sha256": "9a8b55ee3b57f795de6f4989d3fd8e93937c4baa093844bca549c95900c01d57",
+      "size": 77322
+    },
+    "followup27/status_v27.json": {
+      "sha256": "0319e6809f4dd60b5b6f3c6b4e5c20fe5386d9114cd2d55164493dd4c68307db",
+      "size": 226
+    }
+  },
+  "n_verified": 29,
+  "prefix": "followup27",
+  "repo_id": "wadhwamanan/env03-v2-results",
+  "updated_utc": "2026-12-15T17:53:52Z"
+}
