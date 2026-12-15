@@ -1,0 +1,515 @@
+{
+  "status": "running",
+  "scope_label": "pilot12 (12s, core)",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "planned_cells": [
+    "B",
+    "F",
+    "P6",
+    "P10",
+    "P14",
+    "Dec",
+    "S"
+  ],
+  "selected_stages": [
+    "build",
+    "instruments",
+    "interp",
+    "score"
+  ],
+  "stage_status": {
+    "setup": "done",
+    "build": "done",
+    "instruments": "done",
+    "interp": "done",
+    "score": "active"
+  },
+  "stage_progress": {
+    "build": {
+      "done": 84,
+      "total": 84
+    },
+    "instruments": {
+      "done": 84,
+      "total": 84
+    },
+    "interp": {
+      "done": 12,
+      "total": 12
+    },
+    "score": {
+      "done": 0,
+      "total": 1
+    }
+  },
+  "done_units": 180,
+  "total_units": 181,
+  "elapsed_s": 1999.5,
+  "eta_s": 11.1,
+  "p10_present": 12,
+  "p10_done": 12,
+  "p10_mean_s": 0.9993,
+  "hf_enabled": true,
+  "hf_repo": "wadhwamanan/env03-v2-results",
+  "hf_banked": 12,
+  "hf_total": 12,
+  "now_text": "Score: running pre-registered scorer (n_boot=10000)...",
+  "next_text": "write score_summary.json & JSON bundle tarball",
+  "matrix": {
+    "0": {
+      "B": "done",
+      "F": "done",
+      "P6": "done",
+      "P10": [
+        "done",
+        "+1.00"
+      ],
+      "P14": "done",
+      "Dec": "done",
+      "S": [
+        "done",
+        "0.0%"
+      ],
+      "Inst": "done",
+      "Interp": "done",
+      "HF": "done"
+    },
+    "1": {
+      "B": "done",
+      "F": "done",
+      "P6": "done",
+      "P10": [
+        "done",
+        "+0.99"
+      ],
+      "P14": "done",
+      "Dec": "done",
+      "S": [
+        "warn",
+        "91.1%"
+      ],
+      "Inst": "done",
+      "Interp": "done",
+      "HF": "done"
+    },
+    "2": {
+      "B": "done",
+      "F": "done",
+      "P6": "done",
+      "P10": [
+        "done",
+        "+1.00"
+      ],
+      "P14": "done",
+      "Dec": "done",
+      "S": [
+        "warn",
+        "89.7%"
+      ],
+      "Inst": "done",
+      "Interp": "done",
+      "HF": "done"
+    },
+    "3": {
+      "B": "done",
+      "F": "done",
+      "P6": "done",
+      "P10": [
+        "done",
+        "+1.00"
+      ],
+      "P14": "done",
+      "Dec": "done",
+      "S": [
+        "warn",
+        "78.3%"
+      ],
+      "Inst": "done",
+      "Interp": "done",
+      "HF": "done"
+    },
+    "4": {
+      "B": "done",
+      "F": "done",
+      "P6": "done",
+      "P10": [
+        "done",
+        "+1.00"
+      ],
+      "P14": "done",
+      "Dec": "done",
+      "S": [
+        "done",
+        "0.1%"
+      ],
+      "Inst": "done",
+      "Interp": "done",
+      "HF": "done"
+    },
+    "5": {
+      "B": "done",
+      "F": "done",
+      "P6": "done",
+      "P10": [
+        "done",
+        "+1.00"
+      ],
+      "P14": "done",
+      "Dec": "done",
+      "S": [
+        "done",
+        "0.2%"
+      ],
+      "Inst": "done",
+      "Interp": "done",
+      "HF": "done"
+    },
+    "6": {
+      "B": "done",
+      "F": "done",
+      "P6": "done",
+      "P10": [
+        "done",
+        "+1.00"
+      ],
+      "P14": "done",
+      "Dec": "done",
+      "S": [
+        "done",
+        "0.1%"
+      ],
+      "Inst": "done",
+      "Interp": "done",
+      "HF": "done"
+    },
+    "7": {
+      "B": "done",
+      "F": "done",
+      "P6": "done",
+      "P10": [
+        "done",
+        "+1.00"
+      ],
+      "P14": "done",
+      "Dec": "done",
+      "S": [
+        "warn",
+        "62.9%"
+      ],
+      "Inst": "done",
+      "Interp": "done",
+      "HF": "done"
+    },
+    "8": {
+      "B": "done",
+      "F": "done",
+      "P6": "done",
+      "P10": [
+        "done",
+        "+1.00"
+      ],
+      "P14": "done",
+      "Dec": "done",
+      "S": [
+        "warn",
+        "17.1%"
+      ],
+      "Inst": "done",
+      "Interp": "done",
+      "HF": "done"
+    },
+    "9": {
+      "B": "done",
+      "F": "done",
+      "P6": "done",
+      "P10": [
+        "done",
+        "+1.00"
+      ],
+      "P14": "done",
+      "Dec": "done",
+      "S": [
+        "warn",
+        "31.6%"
+      ],
+      "Inst": "done",
+      "Interp": "done",
+      "HF": "done"
+    },
+    "10": {
+      "B": "done",
+      "F": "done",
+      "P6": "done",
+      "P10": [
+        "done",
+        "+1.00"
+      ],
+      "P14": "done",
+      "Dec": "done",
+      "S": [
+        "done",
+        "0.0%"
+      ],
+      "Inst": "done",
+      "Interp": "done",
+      "HF": "done"
+    },
+    "11": {
+      "B": "done",
+      "F": "done",
+      "P6": "done",
+      "P10": [
+        "done",
+        "+1.00"
+      ],
+      "P14": "done",
+      "Dec": "done",
+      "S": [
+        "warn",
+        "51.2%"
+      ],
+      "Inst": "done",
+      "Interp": "done",
+      "HF": "done"
+    }
+  },
+  "seed_metrics": {
+    "0": {
+      "p10_s": 0.9999808672790657,
+      "sham_kl_pct": 0.048462082009492355,
+      "min_em": 0.875
+    },
+    "1": {
+      "p10_s": 0.9928973509127155,
+      "sham_kl_pct": 91.10313045783981,
+      "min_em": 1.0
+    },
+    "2": {
+      "p10_s": 0.9999863508695438,
+      "sham_kl_pct": 89.69528271028307,
+      "min_em": 1.0
+    },
+    "3": {
+      "p10_s": 0.9989526864898367,
+      "sham_kl_pct": 78.25359583800878,
+      "min_em": 1.0
+    },
+    "4": {
+      "p10_s": 0.9998028720039256,
+      "sham_kl_pct": 0.11439973778987234,
+      "min_em": 1.0
+    },
+    "5": {
+      "p10_s": 0.9999933570302254,
+      "sham_kl_pct": 0.18066554341066673,
+      "min_em": 1.0
+    },
+    "6": {
+      "p10_s": 0.9999223244266418,
+      "sham_kl_pct": 0.05922712423971162,
+      "min_em": 1.0
+    },
+    "7": {
+      "p10_s": 0.9999921189121767,
+      "sham_kl_pct": 62.94602852923302,
+      "min_em": 1.0
+    },
+    "10": {
+      "p10_s": 0.9999498567622491,
+      "sham_kl_pct": 0.024107612942599124,
+      "min_em": 1.0
+    },
+    "8": {
+      "p10_s": 0.9999858841618766,
+      "sham_kl_pct": 17.143284431452805,
+      "min_em": 1.0
+    },
+    "9": {
+      "p10_s": 0.999999877202233,
+      "sham_kl_pct": 31.645105935163155,
+      "min_em": 1.0
+    },
+    "11": {
+      "p10_s": 0.9999990606777023,
+      "sham_kl_pct": 51.17299966761872,
+      "min_em": 1.0
+    }
+  },
+  "log_tail": [
+    [
+      "12:28:08",
+      "instruments worker w3 pid 17739 seeds [3, 7, 11]"
+    ],
+    [
+      "12:28:33",
+      "instruments seed 00 finished"
+    ],
+    [
+      "12:28:33",
+      "instruments seed 01 finished"
+    ],
+    [
+      "12:28:33",
+      "instruments seed 02 finished"
+    ],
+    [
+      "12:28:33",
+      "instruments seed 03 finished"
+    ],
+    [
+      "12:28:34",
+      "HF banked instruments seeds [0, 1, 2, 3] (verified 4 files)"
+    ],
+    [
+      "12:28:39",
+      "instruments seed 04 finished"
+    ],
+    [
+      "12:28:39",
+      "instruments seed 05 finished"
+    ],
+    [
+      "12:28:39",
+      "instruments seed 06 finished"
+    ],
+    [
+      "12:28:39",
+      "instruments seed 07 finished"
+    ],
+    [
+      "12:28:49",
+      "instruments seed 08 finished"
+    ],
+    [
+      "12:28:49",
+      "instruments seed 09 finished"
+    ],
+    [
+      "12:28:49",
+      "instruments seed 10 finished"
+    ],
+    [
+      "12:28:49",
+      "instruments seed 11 finished"
+    ],
+    [
+      "12:29:50",
+      "HF banked instruments seeds [4, 5, 6, 7] (verified 4 files)"
+    ],
+    [
+      "12:29:51",
+      "HF banked instruments seeds [8, 9, 10, 11] (verified 4 files)"
+    ],
+    [
+      "12:29:52",
+      "instruments: merged instruments_v2.json (verified 1 files)"
+    ],
+    [
+      "12:29:52",
+      "Stage instruments complete (12 seeds, 4 workers)"
+    ],
+    [
+      "12:29:52",
+      "interp worker w0 pid 18365 seeds [0, 4, 8]"
+    ],
+    [
+      "12:29:52",
+      "interp worker w1 pid 18366 seeds [1, 5, 9]"
+    ],
+    [
+      "12:29:52",
+      "interp worker w2 pid 18367 seeds [2, 6, 10]"
+    ],
+    [
+      "12:29:52",
+      "interp worker w3 pid 18368 seeds [3, 7, 11]"
+    ],
+    [
+      "12:33:39",
+      "interp seed 00 finished"
+    ],
+    [
+      "12:33:40",
+      "HF banked interp seeds [0] (verified 1 files)"
+    ],
+    [
+      "12:33:50",
+      "interp seed 02 finished"
+    ],
+    [
+      "12:34:00",
+      "interp seed 01 finished"
+    ],
+    [
+      "12:34:00",
+      "interp seed 03 finished"
+    ],
+    [
+      "12:36:42",
+      "HF banked interp seeds [2, 1, 3] (verified 3 files)"
+    ],
+    [
+      "12:37:28",
+      "interp seed 04 finished"
+    ],
+    [
+      "12:37:28",
+      "interp seed 06 finished"
+    ],
+    [
+      "12:37:43",
+      "interp seed 05 finished"
+    ],
+    [
+      "12:37:43",
+      "interp seed 07 finished"
+    ],
+    [
+      "12:39:45",
+      "HF banked interp seeds [4, 6, 5, 7] (verified 4 files)"
+    ],
+    [
+      "12:41:11",
+      "interp seed 08 finished"
+    ],
+    [
+      "12:41:11",
+      "interp seed 10 finished"
+    ],
+    [
+      "12:41:26",
+      "interp seed 09 finished"
+    ],
+    [
+      "12:41:26",
+      "interp seed 11 finished"
+    ],
+    [
+      "12:41:27",
+      "HF banked interp seeds [8, 10, 9, 11] (verified 4 files)"
+    ],
+    [
+      "12:41:28",
+      "interp: merged interp_v2.json (verified 1 files)"
+    ],
+    [
+      "12:41:28",
+      "Stage interp complete (12 seeds, 4 workers)"
+    ]
+  ],
+  "workers": [],
+  "gpu": "GPU 0% | VRAM 8.3 / 95.6 GB"
+}

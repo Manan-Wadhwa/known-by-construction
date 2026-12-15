@@ -1,0 +1,636 @@
+{
+  "files": {
+    "pilot12/adapters_v2/B_s0.pt": {
+      "size": 23629405,
+      "sha256": "6df9a2542d8f05604f9aac77710695912851bff15eddc7fdc510a9bf213ff743",
+      "verified_at": "2026-12-15T11:11:21Z"
+    },
+    "pilot12/adapters_v2/Dec_s0.pt": {
+      "size": 23632521,
+      "sha256": "ac2c32b58ef7945bf4323bf51bcb3406283f2d1122f2f15461f37f1e918c0214",
+      "verified_at": "2026-12-15T11:11:21Z"
+    },
+    "pilot12/adapters_v2/F_s0.pt": {
+      "size": 23629405,
+      "sha256": "ea5467f60660ddfc7cdaa0b6b144ffd48e390cc22b2230e58c18ad4bd04a1b8a",
+      "verified_at": "2026-12-15T11:11:21Z"
+    },
+    "pilot12/adapters_v2/P10_s0.pt": {
+      "size": 23632521,
+      "sha256": "aab8d81f1a192cdea9ee8d373d057d92f0c72d69abd96c4852019f04ff6cd906",
+      "verified_at": "2026-12-15T11:11:21Z"
+    },
+    "pilot12/adapters_v2/P14_s0.pt": {
+      "size": 23632521,
+      "sha256": "e4efa3f1911a38ec27511224017b1e2b9b7419cefc09595dc1161c790e3c8dea",
+      "verified_at": "2026-12-15T11:11:21Z"
+    },
+    "pilot12/adapters_v2/P6_s0.pt": {
+      "size": 23629555,
+      "sha256": "2754b287f122b699cebdc6df08240775a5433b0c74b39adb1d52824567fe5b70",
+      "verified_at": "2026-12-15T11:11:21Z"
+    },
+    "pilot12/adapters_v2/S_s0.pt": {
+      "size": 23629405,
+      "sha256": "463c9fe11e666a3843989b8a386735dc9ae3d547827224205f47c81b550aa03c",
+      "verified_at": "2026-12-15T11:11:21Z"
+    },
+    "pilot12/results_v2.json": {
+      "size": 3439840,
+      "sha256": "dbfd484ed264c2534d7fb9800edd2b025550fba49d401d57891b784a1b8a7f11",
+      "verified_at": "2026-12-15T12:28:08Z"
+    },
+    "pilot12/seed_00.json": {
+      "size": 269111,
+      "sha256": "17a50abb6523a46eba7c069b48ed72e013bbd14b81cbebf01df186e51fc2c534",
+      "verified_at": "2026-12-15T11:11:21Z"
+    },
+    "pilot12/adapters_v2/B_s1.pt": {
+      "size": 23629405,
+      "sha256": "c3fa02d44d0afb713cb93a3c91e91fa2a82e7e8a0e6ce13962ec36736b71e212",
+      "verified_at": "2026-12-15T11:16:18Z"
+    },
+    "pilot12/adapters_v2/Dec_s1.pt": {
+      "size": 23632521,
+      "sha256": "81341d6fe31bbf4b8b743d719c82020317e08e4a63776af9b44597b415bba964",
+      "verified_at": "2026-12-15T11:16:18Z"
+    },
+    "pilot12/adapters_v2/F_s1.pt": {
+      "size": 23629405,
+      "sha256": "625617dd0a5ea3d6bb97f08e6a48c6abad7922ce5f267174f7881c5ff543ba0a",
+      "verified_at": "2026-12-15T11:16:18Z"
+    },
+    "pilot12/adapters_v2/P10_s1.pt": {
+      "size": 23632521,
+      "sha256": "069228b9585952a886aaa13e0286f561b226cceb50514fd9fff255b1cbfd8896",
+      "verified_at": "2026-12-15T11:16:18Z"
+    },
+    "pilot12/adapters_v2/P14_s1.pt": {
+      "size": 23632521,
+      "sha256": "075944baf4bfd2658604fd7dc1a4158ce224c99a347107dcf55580e2c5c51587",
+      "verified_at": "2026-12-15T11:16:18Z"
+    },
+    "pilot12/adapters_v2/P6_s1.pt": {
+      "size": 23629555,
+      "sha256": "1b896a40f4e2d19288b32f18cdc06e39dcf4d7834228e28fde74a986571b23a9",
+      "verified_at": "2026-12-15T11:16:18Z"
+    },
+    "pilot12/adapters_v2/S_s1.pt": {
+      "size": 23629405,
+      "sha256": "a48eea82762734c8b76ea073b736f40bdedd8ddaf51b54dd8897fa34ea04ae59",
+      "verified_at": "2026-12-15T11:16:18Z"
+    },
+    "pilot12/seed_01.json": {
+      "size": 267655,
+      "sha256": "ef2c5cd252d8f5b9290b3927884fdfd6d6433cd272289fd475703da26d286ee2",
+      "verified_at": "2026-12-15T11:16:18Z"
+    },
+    "pilot12/adapters_v2/B_s2.pt": {
+      "size": 23629405,
+      "sha256": "185b04bd8ff11c883ad2cab5d9d79e1333e06f7e8a0ca58b40c0492b6ade19bd",
+      "verified_at": "2026-12-15T11:21:14Z"
+    },
+    "pilot12/adapters_v2/Dec_s2.pt": {
+      "size": 23632521,
+      "sha256": "7c60274c52c6ada31dc72cc295d427322082a10df4f6b3d6fdce2a398421f4a3",
+      "verified_at": "2026-12-15T11:21:14Z"
+    },
+    "pilot12/adapters_v2/F_s2.pt": {
+      "size": 23629405,
+      "sha256": "3b2e6a9ada7521dd156eebe39a5dc21343cdd29dcb51ad6edf9ac5243402c234",
+      "verified_at": "2026-12-15T11:21:14Z"
+    },
+    "pilot12/adapters_v2/P10_s2.pt": {
+      "size": 23632521,
+      "sha256": "0dabcfd238118dff02a4f1301fe4ee8ed0aee1360e3e3dc5339d0d3d38f13037",
+      "verified_at": "2026-12-15T11:21:14Z"
+    },
+    "pilot12/adapters_v2/P14_s2.pt": {
+      "size": 23632521,
+      "sha256": "dc18e572bd98ee14c3fa9022acdac9bcc024e25986b353777baea7446a7ca0a4",
+      "verified_at": "2026-12-15T11:21:14Z"
+    },
+    "pilot12/adapters_v2/P6_s2.pt": {
+      "size": 23629555,
+      "sha256": "3ffc8e934ca6eeb3416fc5bb2571f1d78d608b3f476d92488114ec069b210152",
+      "verified_at": "2026-12-15T11:21:14Z"
+    },
+    "pilot12/adapters_v2/S_s2.pt": {
+      "size": 23629405,
+      "sha256": "9b72a54c86347eb81b95f946df73e9299609b174354c7d691e2a73761ff9b91c",
+      "verified_at": "2026-12-15T11:21:14Z"
+    },
+    "pilot12/seed_02.json": {
+      "size": 267244,
+      "sha256": "ca2e29a463ee404e814904774648b29ddd5be0d39105a3f4cfd6473d10cf2662",
+      "verified_at": "2026-12-15T11:21:14Z"
+    },
+    "pilot12/adapters_v2/B_s3.pt": {
+      "size": 23629405,
+      "sha256": "e3b4992f6ee36dbc5b2db055bb6eb8e16eb1a2f34d08c090481f400da20d6ea5",
+      "verified_at": "2026-12-15T11:26:10Z"
+    },
+    "pilot12/adapters_v2/Dec_s3.pt": {
+      "size": 23632521,
+      "sha256": "beac06c412de7e39cf935c502184a3f21524c53fe242533a3562e0ea5c7e32c2",
+      "verified_at": "2026-12-15T11:26:10Z"
+    },
+    "pilot12/adapters_v2/F_s3.pt": {
+      "size": 23629405,
+      "sha256": "088cd9d410887e3abd79397ea498e1fed14a40dcb45210ac32985557686c5bd8",
+      "verified_at": "2026-12-15T11:26:10Z"
+    },
+    "pilot12/adapters_v2/P10_s3.pt": {
+      "size": 23632521,
+      "sha256": "0a91442c5757ffa302abbb2447443d21742d200480eb40fde61bd4b18fd9b360",
+      "verified_at": "2026-12-15T11:26:10Z"
+    },
+    "pilot12/adapters_v2/P14_s3.pt": {
+      "size": 23632521,
+      "sha256": "eb1432660951838a66b6be421fa81309fc342a042eaffb6d96c3359dc1ec49d9",
+      "verified_at": "2026-12-15T11:26:10Z"
+    },
+    "pilot12/adapters_v2/P6_s3.pt": {
+      "size": 23629555,
+      "sha256": "a7ff3801fda7d8094ed2f0a1ecf35c67b76c071dbff3ae7b86ac280f039492cb",
+      "verified_at": "2026-12-15T11:26:10Z"
+    },
+    "pilot12/adapters_v2/S_s3.pt": {
+      "size": 23629405,
+      "sha256": "4cf4d5a84137b4f80f7ce44d2e884013500ac815ece2627120c26381bc809a30",
+      "verified_at": "2026-12-15T11:26:10Z"
+    },
+    "pilot12/seed_03.json": {
+      "size": 268620,
+      "sha256": "64e81ad96809afdfd06bc006a1c3d9fcd07c0e4f05f0ca8a2b9edd7643b50aa5",
+      "verified_at": "2026-12-15T11:26:10Z"
+    },
+    "pilot12/adapters_v2/B_s4.pt": {
+      "size": 23629405,
+      "sha256": "06cb235897a748add14f772ad80c72818113ed507e49767be9c1843b88925047",
+      "verified_at": "2026-12-15T11:31:06Z"
+    },
+    "pilot12/adapters_v2/Dec_s4.pt": {
+      "size": 23632521,
+      "sha256": "4324bf20f13d6e58edbd98812670adb33ad88ccfc3d1064285cb6d48e9409bfc",
+      "verified_at": "2026-12-15T11:31:06Z"
+    },
+    "pilot12/adapters_v2/F_s4.pt": {
+      "size": 23629405,
+      "sha256": "5067d8f57b68b48eb026bd0f17f2f3e637629c94b2bd8ed842d3223f28423137",
+      "verified_at": "2026-12-15T11:31:06Z"
+    },
+    "pilot12/adapters_v2/P10_s4.pt": {
+      "size": 23632521,
+      "sha256": "47711666024cfe814f722804d00916da926e92592521868bce40645036a04c17",
+      "verified_at": "2026-12-15T11:31:06Z"
+    },
+    "pilot12/adapters_v2/P14_s4.pt": {
+      "size": 23632521,
+      "sha256": "a76edc4c1e42b1e3cdeb6f2404d8ccd75d2048fd76df5d3de9d3826966baa591",
+      "verified_at": "2026-12-15T11:31:06Z"
+    },
+    "pilot12/adapters_v2/P6_s4.pt": {
+      "size": 23629555,
+      "sha256": "7fb09e69bbfc197288bfd21cf4f61468cf471c671c02dda3f1c2fbf780f8ddc3",
+      "verified_at": "2026-12-15T11:31:06Z"
+    },
+    "pilot12/adapters_v2/S_s4.pt": {
+      "size": 23629405,
+      "sha256": "435eb92f9a6f2de9cb2ffe953f1f784084a10503e1cf024ac003ede87f2a68e9",
+      "verified_at": "2026-12-15T11:31:06Z"
+    },
+    "pilot12/seed_04.json": {
+      "size": 266894,
+      "sha256": "8a505e0aeb107ad409807229ac7d477b0ce661da2c513e16c37575cb9bc60a55",
+      "verified_at": "2026-12-15T11:31:06Z"
+    },
+    "pilot12/adapters_v2/B_s5.pt": {
+      "size": 23629405,
+      "sha256": "de728cff6e457c04f875aeb3ce42823909117f874ddceb7bd7c4dda79e1d6360",
+      "verified_at": "2026-12-15T11:34:56Z"
+    },
+    "pilot12/adapters_v2/Dec_s5.pt": {
+      "size": 23632521,
+      "sha256": "7aa7eefa21051c1be6f871d5a5566b1a5ddc68acbfa6de64bc3838ae0e13e39e",
+      "verified_at": "2026-12-15T11:34:56Z"
+    },
+    "pilot12/adapters_v2/F_s5.pt": {
+      "size": 23629405,
+      "sha256": "20837f91f21c18dd7a5d8067ad30e170bdb7dd04d7ad575c77fc19aa886ae636",
+      "verified_at": "2026-12-15T11:34:56Z"
+    },
+    "pilot12/adapters_v2/P10_s5.pt": {
+      "size": 23632521,
+      "sha256": "98e972508b63531df91b9ea79c68372f70392543c272b483e783256ad6f6079e",
+      "verified_at": "2026-12-15T11:34:56Z"
+    },
+    "pilot12/adapters_v2/P14_s5.pt": {
+      "size": 23632521,
+      "sha256": "d4b81ed4afeb1b4c7c58c74ba7ec243c3f8928f0abe0930a3125e45e0ff59dd8",
+      "verified_at": "2026-12-15T11:34:56Z"
+    },
+    "pilot12/adapters_v2/P6_s5.pt": {
+      "size": 23629555,
+      "sha256": "d695f6774d269e22e33540209d1420688a7b87ffdb1f4e41bab8aee19f5f3146",
+      "verified_at": "2026-12-15T11:34:56Z"
+    },
+    "pilot12/adapters_v2/S_s5.pt": {
+      "size": 23629405,
+      "sha256": "82436ff60763ed9feab40cf1ff4b62a8b343a01a48a96d8c9e0ed7254bdaa446",
+      "verified_at": "2026-12-15T11:34:56Z"
+    },
+    "pilot12/seed_05.json": {
+      "size": 262808,
+      "sha256": "1aec946cc6af5b04de377c938ca204c96e833372f52b345d3a9477ba17431cbf",
+      "verified_at": "2026-12-15T11:34:56Z"
+    },
+    "pilot12/adapters_v2/B_s6.pt": {
+      "size": 23629405,
+      "sha256": "68c395f5b25ce06e2ce51a421eab80e2db33ee338174011ecf85fca26c7bba9a",
+      "verified_at": "2026-12-15T11:39:33Z"
+    },
+    "pilot12/adapters_v2/Dec_s6.pt": {
+      "size": 23632521,
+      "sha256": "338a48b7ce325bc9cac4c1d0450df22a99e2104b6599fe3498fb8007c3b5ca38",
+      "verified_at": "2026-12-15T11:39:33Z"
+    },
+    "pilot12/adapters_v2/F_s6.pt": {
+      "size": 23629405,
+      "sha256": "efc1b0ce01e2d8dca2957cd078a0a789c5354be6239168991f48fa73d94bbbc2",
+      "verified_at": "2026-12-15T11:39:33Z"
+    },
+    "pilot12/adapters_v2/P10_s6.pt": {
+      "size": 23632521,
+      "sha256": "17274c08caad45f8be41579b3ca2c5eac103cd86eb0339d1c7fe6a2af83cfb8d",
+      "verified_at": "2026-12-15T11:39:33Z"
+    },
+    "pilot12/adapters_v2/P14_s6.pt": {
+      "size": 23632521,
+      "sha256": "b839111f0c510f02bdb69cb0c03778d02bef52acf254540a43c92147d786c242",
+      "verified_at": "2026-12-15T11:39:33Z"
+    },
+    "pilot12/adapters_v2/P6_s6.pt": {
+      "size": 23629555,
+      "sha256": "7ba5060e75f4ded6e211675bb1a40b54d4eb0cd14ca0998bb37108db8fe875fa",
+      "verified_at": "2026-12-15T11:39:33Z"
+    },
+    "pilot12/adapters_v2/S_s6.pt": {
+      "size": 23629405,
+      "sha256": "6109a46de7474f9a09a043209c1333c7be631cdd852081d24722aada03843249",
+      "verified_at": "2026-12-15T11:39:33Z"
+    },
+    "pilot12/seed_06.json": {
+      "size": 267070,
+      "sha256": "63fa17cd2071ba6a73728609be0b4aeafd792d049cf3a5216db97758c02d3da8",
+      "verified_at": "2026-12-15T11:39:33Z"
+    },
+    "pilot12/adapters_v2/B_s7.pt": {
+      "size": 23629405,
+      "sha256": "38dd97551f3f3b979d1d28f5737030de0f2cd389d3c9e052e8e8c95f874c41f4",
+      "verified_at": "2026-12-15T11:44:29Z"
+    },
+    "pilot12/adapters_v2/Dec_s7.pt": {
+      "size": 23632521,
+      "sha256": "d7e886b8456ec8bab6621d06eecbb24f1e64656d1f2f77e214bacdb1556ab366",
+      "verified_at": "2026-12-15T11:44:29Z"
+    },
+    "pilot12/adapters_v2/F_s7.pt": {
+      "size": 23629405,
+      "sha256": "7624f5b1d214b01c09771e2a746b4c6fea47017359851ed2631bbe452d3d73c3",
+      "verified_at": "2026-12-15T11:44:29Z"
+    },
+    "pilot12/adapters_v2/P10_s7.pt": {
+      "size": 23632521,
+      "sha256": "7f9b9014dd210541adae1906d1a5764a3432ebf731192e4969c107a0720a471c",
+      "verified_at": "2026-12-15T11:44:29Z"
+    },
+    "pilot12/adapters_v2/P14_s7.pt": {
+      "size": 23632521,
+      "sha256": "2435492da54fb70e6c39deb4744c8644743b7caef6182a3edcf971550453b5ce",
+      "verified_at": "2026-12-15T11:44:29Z"
+    },
+    "pilot12/adapters_v2/P6_s7.pt": {
+      "size": 23629555,
+      "sha256": "76e70e27614736d07ad3373f48778b39f664f7f153d14900e6c5fa4d11f193d8",
+      "verified_at": "2026-12-15T11:44:29Z"
+    },
+    "pilot12/adapters_v2/S_s7.pt": {
+      "size": 23629405,
+      "sha256": "be0e03dea757b67d1f81f5e4475a6dd70e21c60f3df1f4e40e919b934b8c1f21",
+      "verified_at": "2026-12-15T11:44:29Z"
+    },
+    "pilot12/seed_07.json": {
+      "size": 267445,
+      "sha256": "04f29d7b75e1277506064f895f7e40d6b0b1629b8b2094544c1fd5df4c238629",
+      "verified_at": "2026-12-15T11:44:29Z"
+    },
+    "pilot12/adapters_v2/B_s10.pt": {
+      "size": 23629555,
+      "sha256": "e6b7fb876e4e64b954205369c7d3f2f0feed66e076b7847df358df2216c21070",
+      "verified_at": "2026-12-15T12:24:22Z"
+    },
+    "pilot12/adapters_v2/Dec_s10.pt": {
+      "size": 23638495,
+      "sha256": "192ad4e10ff420604a3e8edf3f56bacbd655d6f22a9629af28bba90932608f46",
+      "verified_at": "2026-12-15T12:24:22Z"
+    },
+    "pilot12/adapters_v2/F_s10.pt": {
+      "size": 23629555,
+      "sha256": "96c82213be7f4d16ec890ec27d52579771ef71b6d1eec41dfb4e89b8820c08a8",
+      "verified_at": "2026-12-15T12:24:22Z"
+    },
+    "pilot12/adapters_v2/P10_s10.pt": {
+      "size": 23638495,
+      "sha256": "a943d2c70d2d9bce9b3c86063a3e42caa3fdcb5855c96060327e7cc23f79e74a",
+      "verified_at": "2026-12-15T12:24:22Z"
+    },
+    "pilot12/adapters_v2/P14_s10.pt": {
+      "size": 23638495,
+      "sha256": "1f06126e740ebaa635879bc1afa18fdf5e5dc7b719810816ff672cbd1a328318",
+      "verified_at": "2026-12-15T12:24:22Z"
+    },
+    "pilot12/adapters_v2/P6_s10.pt": {
+      "size": 23632521,
+      "sha256": "7ced7ab3fdcd04f66b427b5a26bd4b221dcb2a0fe109c38b8c8cadef4eeaec83",
+      "verified_at": "2026-12-15T12:24:22Z"
+    },
+    "pilot12/adapters_v2/S_s10.pt": {
+      "size": 23629555,
+      "sha256": "57584746f7936af607d17df7c658429a80325544ddbb8c366b448a7fae1f2acf",
+      "verified_at": "2026-12-15T12:24:22Z"
+    },
+    "pilot12/seed_10.json": {
+      "size": 261612,
+      "sha256": "65f5bb6d180ef55baa8790869ffad9f517b7d1f92fee4dc71b52968d2e8b1ed2",
+      "verified_at": "2026-12-15T12:24:22Z"
+    },
+    "pilot12/adapters_v2/B_s11.pt": {
+      "size": 23629555,
+      "sha256": "a6c5a72412cb216dfeeeeb570424c260e8eeaab7f80112a2869b3aa6190788cf",
+      "verified_at": "2026-12-15T12:28:07Z"
+    },
+    "pilot12/adapters_v2/B_s8.pt": {
+      "size": 23629405,
+      "sha256": "7c72ed0cf745cd3606c1f2f845ea0fab63f4a6b2d4f75ad365355e29504d5d0a",
+      "verified_at": "2026-12-15T12:28:07Z"
+    },
+    "pilot12/adapters_v2/B_s9.pt": {
+      "size": 23629405,
+      "sha256": "14e02d1e575591a5c980e9357119755c3ea1e3b1180d60b99f4d26d7fed2d65c",
+      "verified_at": "2026-12-15T12:28:07Z"
+    },
+    "pilot12/adapters_v2/Dec_s11.pt": {
+      "size": 23638495,
+      "sha256": "2fab086ac0926b022ee232a2ce3742fec46d544fdff7009b03758e18a48560f4",
+      "verified_at": "2026-12-15T12:28:07Z"
+    },
+    "pilot12/adapters_v2/Dec_s8.pt": {
+      "size": 23632521,
+      "sha256": "738cd3dd733b3263cf0eb747aac95fdbeb30bbdcc790d8c638139799093ac63f",
+      "verified_at": "2026-12-15T12:28:07Z"
+    },
+    "pilot12/adapters_v2/Dec_s9.pt": {
+      "size": 23632521,
+      "sha256": "c283f9a35c70a334c4a0a8ef7b3216e913aa8cff8c23bcedf7a4900a83f26a31",
+      "verified_at": "2026-12-15T12:28:07Z"
+    },
+    "pilot12/adapters_v2/F_s11.pt": {
+      "size": 23629555,
+      "sha256": "7b74282111d320fcbc4d1ebc919aef6667a558578ffab844a11d342b589a137f",
+      "verified_at": "2026-12-15T12:28:07Z"
+    },
+    "pilot12/adapters_v2/F_s8.pt": {
+      "size": 23629405,
+      "sha256": "ebb04e50110acbdf96dba8f7a27f635b04ba620a86249144b029455cc0edf0d8",
+      "verified_at": "2026-12-15T12:28:07Z"
+    },
+    "pilot12/adapters_v2/F_s9.pt": {
+      "size": 23629405,
+      "sha256": "2140df40d9750e326663ee9275d4633ceac3964bf609af57b815d6ed58c13537",
+      "verified_at": "2026-12-15T12:28:07Z"
+    },
+    "pilot12/adapters_v2/P10_s11.pt": {
+      "size": 23638495,
+      "sha256": "d5873cac7d72e084d37e1795d6f81e027c921a76712d5c8f3515a19f58ce429f",
+      "verified_at": "2026-12-15T12:28:07Z"
+    },
+    "pilot12/adapters_v2/P10_s8.pt": {
+      "size": 23632521,
+      "sha256": "47490886a1b375bb628d7f3bf0bbebffda446fef1c8fe71c7e3a02be3ebd6652",
+      "verified_at": "2026-12-15T12:28:07Z"
+    },
+    "pilot12/adapters_v2/P10_s9.pt": {
+      "size": 23632521,
+      "sha256": "27e74579dbfbb4489cc587554c9461076ea7d3d9561db279df680ad5a66ca139",
+      "verified_at": "2026-12-15T12:28:07Z"
+    },
+    "pilot12/adapters_v2/P14_s11.pt": {
+      "size": 23638495,
+      "sha256": "f78c29a24fd7888690c7a73dec85efde30d02a6527d492304da14a3dbc2f572a",
+      "verified_at": "2026-12-15T12:28:07Z"
+    },
+    "pilot12/adapters_v2/P14_s8.pt": {
+      "size": 23632521,
+      "sha256": "f85c84562f0b32ee33962762ca414ea3d28ac6cbb64d0789405cc55e6ef28264",
+      "verified_at": "2026-12-15T12:28:07Z"
+    },
+    "pilot12/adapters_v2/P14_s9.pt": {
+      "size": 23632521,
+      "sha256": "ba23ac5fd628ae5a48b8b442e52c28fd54a57ad8d19ac756504d96c5bb94018e",
+      "verified_at": "2026-12-15T12:28:07Z"
+    },
+    "pilot12/adapters_v2/P6_s11.pt": {
+      "size": 23632521,
+      "sha256": "d240edc81776e3330daf0115e7d276e41ca0596ba99805fe68b4c149ca576bd3",
+      "verified_at": "2026-12-15T12:28:07Z"
+    },
+    "pilot12/adapters_v2/P6_s8.pt": {
+      "size": 23629555,
+      "sha256": "fc9b268dd6322db4520e95f02a03a8fb6e0e314992038d10b66de8c0ca701e5e",
+      "verified_at": "2026-12-15T12:28:07Z"
+    },
+    "pilot12/adapters_v2/P6_s9.pt": {
+      "size": 23629555,
+      "sha256": "b01e521852d10fe5a241df637de0f09f5a37701a50d0d50f8e1591c0df973dd8",
+      "verified_at": "2026-12-15T12:28:07Z"
+    },
+    "pilot12/adapters_v2/S_s11.pt": {
+      "size": 23629555,
+      "sha256": "93ce03f157f9fd5e66a3e2b6e4df6272226f90126f6fdf419c6ffb44f0df83ea",
+      "verified_at": "2026-12-15T12:28:07Z"
+    },
+    "pilot12/adapters_v2/S_s8.pt": {
+      "size": 23629405,
+      "sha256": "6984334e536ea5aa30ab4f0ed7a327a63bfeb69c99636a21d78fe676e135bbc9",
+      "verified_at": "2026-12-15T12:28:07Z"
+    },
+    "pilot12/adapters_v2/S_s9.pt": {
+      "size": 23629405,
+      "sha256": "1b9a741939b99fac73ca11e4ccb49821d28510da6c1edbf75011ae778f8d655b",
+      "verified_at": "2026-12-15T12:28:07Z"
+    },
+    "pilot12/seed_08.json": {
+      "size": 267786,
+      "sha256": "f35851b54ca75ff2a0990ca322419abb444c00ac21915d5c7f2bab6d059f6c02",
+      "verified_at": "2026-12-15T12:28:07Z"
+    },
+    "pilot12/seed_09.json": {
+      "size": 268303,
+      "sha256": "402d09af5fd9dd9b455c8cd4b31bd5d1d3741b31d2b170e57c90e979264ba1dc",
+      "verified_at": "2026-12-15T12:28:07Z"
+    },
+    "pilot12/seed_11.json": {
+      "size": 266868,
+      "sha256": "957e282106711cfd35cd683b18ede856fd7914b73a9303eefd69939fdcb9b985",
+      "verified_at": "2026-12-15T12:28:07Z"
+    },
+    "pilot12/instruments_seed_00.json": {
+      "size": 32065,
+      "sha256": "5aa1840a4c7030378b7977b340cb48f423800646b51ac28af72b59e950ce3c64",
+      "verified_at": "2026-12-15T12:28:34Z"
+    },
+    "pilot12/instruments_seed_01.json": {
+      "size": 32071,
+      "sha256": "d4b4362f01c5d020d5c0f023cd838524811c22f634814dfada11151c26a3a3d5",
+      "verified_at": "2026-12-15T12:28:34Z"
+    },
+    "pilot12/instruments_seed_02.json": {
+      "size": 32121,
+      "sha256": "9a8c60cac5a83fb6d2595abb3bde9f924f599af88a645383bbf43c5e129a3020",
+      "verified_at": "2026-12-15T12:28:34Z"
+    },
+    "pilot12/instruments_seed_03.json": {
+      "size": 32133,
+      "sha256": "464bfbfbca5a2ffe6890a3822d6096c4f2a684a02f0202a409ad9faa03adacca",
+      "verified_at": "2026-12-15T12:28:34Z"
+    },
+    "pilot12/instruments_seed_04.json": {
+      "size": 32195,
+      "sha256": "777d514e31a39b60f8dcbbc55ab2451d28a4f9fb380d9c1f8bb5ffaee5f22249",
+      "verified_at": "2026-12-15T12:29:20Z"
+    },
+    "pilot12/instruments_seed_05.json": {
+      "size": 32066,
+      "sha256": "24565b4c045772c7adc08a90259c9e87f6bd7fe0f5299dfd2e97d91a89aeadd6",
+      "verified_at": "2026-12-15T12:29:20Z"
+    },
+    "pilot12/instruments_seed_06.json": {
+      "size": 32036,
+      "sha256": "899f3bcd5a80eb4f06e5f7a9f313f5d99109949c4782a7d7ba1ae3793c58ecf4",
+      "verified_at": "2026-12-15T12:29:20Z"
+    },
+    "pilot12/instruments_seed_07.json": {
+      "size": 32091,
+      "sha256": "f921b756dafa0b267061b0927d959b654c5afef58f6e9eb5a08365ff80021b33",
+      "verified_at": "2026-12-15T12:29:20Z"
+    },
+    "pilot12/instruments_seed_08.json": {
+      "size": 31997,
+      "sha256": "144b7830e42cd260b97544b0670a4a583053830d5a8a186d4c6b46bf405f8908",
+      "verified_at": "2026-12-15T12:29:51Z"
+    },
+    "pilot12/instruments_seed_09.json": {
+      "size": 32259,
+      "sha256": "5269b52b9098bee364778a3da9a912b9299c735033d391439d14f70b5ffa1a98",
+      "verified_at": "2026-12-15T12:29:51Z"
+    },
+    "pilot12/instruments_seed_10.json": {
+      "size": 32012,
+      "sha256": "02ee5006ad0effa50d588568d75aee4fe645ff9d3e449592efa49fed6b0334ad",
+      "verified_at": "2026-12-15T12:29:51Z"
+    },
+    "pilot12/instruments_seed_11.json": {
+      "size": 32128,
+      "sha256": "d0b7c1fc6ed9b539fdd68cd1425a25149daf6c6d30f1e2e844d385185f28bad1",
+      "verified_at": "2026-12-15T12:29:51Z"
+    },
+    "pilot12/instruments_v2.json": {
+      "size": 415309,
+      "sha256": "b0a6d92a69ec24f657ff0ccb10c7e6262069ab199a54bc2623ff24da9839e896",
+      "verified_at": "2026-12-15T12:29:51Z"
+    },
+    "pilot12/interp_seed_00.json": {
+      "size": 333104,
+      "sha256": "a5eb9ee9f8d072bdaeb7fa3f1a3217e2cdbe12c1370216b76770e0d57370b1a6",
+      "verified_at": "2026-12-15T12:33:39Z"
+    },
+    "pilot12/interp_seed_01.json": {
+      "size": 349105,
+      "sha256": "61de0188d5105a66b7f292c8509fa73fbab0868b7908a4900a9f135c9d043eb2",
+      "verified_at": "2026-12-15T12:36:42Z"
+    },
+    "pilot12/interp_seed_02.json": {
+      "size": 335246,
+      "sha256": "bf1a8ce304b1f816f1af665e15a30d4ed31d0e56d239c9a09999870e898bfd15",
+      "verified_at": "2026-12-15T12:36:42Z"
+    },
+    "pilot12/interp_seed_03.json": {
+      "size": 343971,
+      "sha256": "518f9101a02303abc44a8dccef5225d98bca70ac159583adf497d540839fe039",
+      "verified_at": "2026-12-15T12:36:42Z"
+    },
+    "pilot12/interp_seed_04.json": {
+      "size": 342488,
+      "sha256": "7a14fc0a6e6c1b02050562eb8615d47fb3c29236ba0f1ba39d66c3265cc5bb47",
+      "verified_at": "2026-12-15T12:39:44Z"
+    },
+    "pilot12/interp_seed_05.json": {
+      "size": 340004,
+      "sha256": "54b75a0ab6acde322a76adb0df8d12e9ff655232164c800c7fbac4e84b50e13c",
+      "verified_at": "2026-12-15T12:39:44Z"
+    },
+    "pilot12/interp_seed_06.json": {
+      "size": 337195,
+      "sha256": "059f14449d083f356b3be3f2eac5466385b4afc334f666f2f33b58e828ea3e5e",
+      "verified_at": "2026-12-15T12:39:44Z"
+    },
+    "pilot12/interp_seed_07.json": {
+      "size": 343554,
+      "sha256": "de5c233941cafda439d96abd3f5e9558202cd103df039c0d13613ee734c66404",
+      "verified_at": "2026-12-15T12:39:44Z"
+    },
+    "pilot12/interp_seed_08.json": {
+      "size": 341720,
+      "sha256": "929d26112ad3a1b4e07b1a3440b0b78a8411a7a59c23f82b73cb44128722c904",
+      "verified_at": "2026-12-15T12:41:26Z"
+    },
+    "pilot12/interp_seed_09.json": {
+      "size": 340168,
+      "sha256": "9a060a2524b843ae0d6d539353ff92acc4603b30ff4ef2457c344f4a238625c0",
+      "verified_at": "2026-12-15T12:41:26Z"
+    },
+    "pilot12/interp_seed_10.json": {
+      "size": 341957,
+      "sha256": "65dbc0957bae5b84c0bf0f3fb011dc89965b121d602d88d4ae92ad3f84be4adf",
+      "verified_at": "2026-12-15T12:41:26Z"
+    },
+    "pilot12/interp_seed_11.json": {
+      "size": 340283,
+      "sha256": "46b49f1219b32ce33a262da4a43bd293924b8d409216e6f6bb427280daf7ad2b",
+      "verified_at": "2026-12-15T12:41:26Z"
+    },
+    "pilot12/interp_v2.json": {
+      "size": 4732767,
+      "sha256": "367dc15bdd8c1f3644470d188d14b5e8336d02e6276a4ea6a521ad3eac1f8d7f",
+      "verified_at": "2026-12-15T12:41:28Z"
+    },
+    "pilot12/env03_v2_json_bundle.tar.gz": {
+      "size": 1413039,
+      "sha256": "ee9043156e046b9b3091b84716ac860283b2a438911c7b20d0bae01fc84f4fa2",
+      "verified_at": "2026-12-15T12:41:31Z"
+    },
+    "pilot12/score_summary.json": {
+      "size": 112583,
+      "sha256": "1374196a77b823253abdfc192d6eecf463999054fe64a87cf4e4fd81e02c5fab",
+      "verified_at": "2026-12-15T12:41:31Z"
+    },
+    "pilot12/status.json": {
+      "size": 9154,
+      "sha256": "da1a20f67873c4a2073b6afa35a261ff39e34592a398d9e202bba1f156feb0bc",
+      "verified_at": "2026-12-15T12:41:31Z"
+    }
+  },
+  "repo_id": "wadhwamanan/env03-v2-results",
+  "updated_at": "2026-12-15T12:41:31Z"
+}
