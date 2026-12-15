@@ -98,3 +98,9 @@ order (create the guide and controls with their code hidden):
 HF_TOKEN goes in only through a scratchpad `os.environ` call, never in a cell. Press Start once, either
 in the notebook or with an `UpdateUIElementCommand` queued through `ctx.enqueue_command`. While it runs,
 make no scratchpad calls; watch `GET /api/kernel/status` and the HF dataset instead.
+
+### Fresh box: run the run cell once before Start (2026-12-15)
+
+When a box restores a notebook from a snapshot, the run cell (`conf9_run`) starts
+"stale". A Start press then does nothing. Run the run cell once first; it stops at
+its Start gate. After that, Start works.

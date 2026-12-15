@@ -1190,6 +1190,12 @@ LOST: box4 answers 410 "sandbox terminated" at about 18:01Z, during round 4 (see
 for this sitting. Safe on HF: 16 conf9 lanes (seeds 40-71), the conf9 gate, devl9 round
 0. Next: a new box, setup cell, conf9 cells, round 4 only (about 1 h 35 min).
 box4 lived about 12 h (06:00Z to 18:01Z).
+Update 18:20Z: box5 (new link; scratchpad box5.url/.token/.sid). The lease-8 snapshot
+restored the conf9 cells (match the repo apart from a trailing newline). Setup OK 18:04Z
+(68f218c). Rounds 3-4 picked; round 3 is banked, so only seeds 72-79 train; running
+from about 18:15Z, done about 20:00Z. Watcher watch5.sh (LAST=16).
+Gotcha: on a fresh box the run cell shows "stale" and a Start press does nothing. Run
+the run cell once first (it stops at its gate), then press Start.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
