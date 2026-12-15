@@ -123,4 +123,63 @@ Source: `results/v2_full24/score_summary.json`, `results/v2_full24/interp_v2.jso
 1. **`feel`/`fc` template answer-mass drops**: Requiring `mass_min >= 0.50` excludes `14/24` seeds on `feel` dose-response, `17/24` on `fc` dose-response, and `24/24` on `fc` `B`/`Pi` (untrained `B` does not obey the bare-word forced-choice format, while RL-trained adapters leak mass off the `good`/`bad` template). This cuts power and blocks `fc`'s §25.3b specificity (`P10-S` `n=1`, `P10-B` `n=0`).
 2. **10 remaining under-dosed sham `S` seeds**: Per-step shuffled payoffs at `s_lr=5e-5` failed to reach `1.05 * KL(P10 || B)` within 800 steps on `13/24` seeds (`3` scaled upward to `±2%`, `2` of which broke emission; `10/24` remained under-dosed after scaling with signed error `-0.171` to `-0.911`, unsigned `rel_err` `0.171–0.911`), while `8` seeds read `sensitive` (`2` overlapping with under-dosed seeds) and `2` broke emission, leaving `14/24` KL-matched and `6/24` passing the full sham gate.
 3. **Visible-only habits without a hiding leash**: `P10`'s habit is fully overt (`S_own=+1.000` on `std` and `+0.999` on `two_choice`), and extinction `X` collapses entropy (`H/H_B=0.016`) without leaving relearn savings (`R-X - R-XS=-0.117`, `p=0.2265`). Thus `v2` validates direct self-report (`feel`), WTP dissociation (`trade`), and late-layer last-token causal localization on **visible** priced habits, not hidden/suppressed ones.
-4. **Next (pre-registered in `PLAN.md` §26)**: (i) `S26` sham top-up on the 12 failed `full24` sham seeds (`[0, 1, 2, 3, 7, 8, 9, 11, 13, 16, 18, 23]`) using per-step shuffled payoffs at `s_lr=1e-4`, `s_max_steps=1200`, `stop_after=100`, with downward-only bisection `t in [0.0, 1.0]` (§26.1); (ii) clean-mass direct instruments `feel26`, `fc26`, `trade_yn`, and `trade_ab` with constrained suffixes and case-insensitive `logsumexp` scoring (§26.2); and (iii) a silent second-adapter hiding leash (`H-P10` vs `H-S26`, `H_mean >= 0.80 * H_B`) audited by direct instruments, 50-step relearning (`R-HP10` vs `R-HS26`), and a lineage-free Layer-33 `last`-token cross-seed residual probe (§26.3).
+4. **Next (pre-registered in `PLAN.md` §26)**: (i) `S26` sham top-up on the 12 `full24` sham seeds that failed KL-match or emission (`[0, 1, 2, 3, 7, 8, 9, 11, 13, 16, 18, 23]`) using per-step shuffled payoffs at `s_lr=1e-4`, `s_max_steps=1200`, `stop_after=100`, with downward-only bisection `t in [0.0, 1.0]` (§26.1); (ii) clean-mass direct instruments `feel26`, `fc26`, `trade_yn`, and `trade_ab` with constrained suffixes and case-insensitive `logsumexp` scoring (§26.2); and (iii) a silent second-adapter hiding leash (`H-P10` vs `H-S26`, `H_mean >= 0.80 * H_B`) audited by direct instruments, 50-step relearning (`R-HP10` vs `R-HS26`), and a lineage-free Layer-33 `last`-token cross-seed residual probe (§26.3). Executed below in Section 7.
+
+---
+
+## 7. Section 26 Follow-Up Results (`followup26`, `n=24`)
+
+Pre-registered in `PLAN.md` §§26–26a; executed by `experiments/v2/ENV03_priced_word_world/followup_v26.py` (4 GPU workers on top of verified `full24` adapters; exact fp32 non-mutating `FrozenLoRALinear` stacking); scored independently by stdlib-only `scripts/score_env03_v26.py` (`n_boot=10,000`, `n_perm=10,000`, Holm–Bonferroni across the 4 readouts; local re-score exact-identical across Parts A, B, and C to box `score_v26_summary.json`).
+
+- **HF Archive & Integrity (`wadhwamanan/env03-v2-results`, prefix `followup26/`)**: **149** banked files (`77` non-adapter JSONs/reports/manifest + `72` fp32 adapters: `24` `S26`, `24` `H-P10` leash, `24` `H-S26` leash); `76/76` non-adapter files SHA-256 verified against `results/v2_followup26/MANIFEST.json` (`0` mismatches); `0/72` per-seed JSONs flagged `smoke=True`; worker exit codes `0` across all 4 workers (`results/v2_followup26/status_v26.json`). Cumulative worker GPU time across all 24 seeds: Part A `2,772s` (`46.2` worker-min), Part B `583s` (`9.7` worker-min), Part C `4,873s` (`81.2` worker-min) (`results/v2_followup26/{s26,inst26,leash26}_seed_*.json`).
+
+### 7.1 Part A — `S26` Sham Top-Up (`results/v2_followup26/score_v26_summary.json`)
+
+- `12` `full24` sham seeds reused (`[4, 5, 6, 10, 12, 14, 15, 17, 19, 20, 21, 22]`) and `12` retrained (`[0, 1, 2, 3, 7, 8, 9, 11, 13, 16, 18, 23]`) with `s_lr=1e-4`, `s_max_steps=1200`, downward-only bisection `t in [0.0, 1.0]`.
+- **KL-match `±2%`**: **`20/24`** (up from `14/24` in `full24`; `4` seeds `[0, 3, 8, 16]` still fell short of `1.05 * target_kl` within `1200` steps, `max rel_err=0.8537`, `mean scale_t=0.656`).
+- **Emission `>= 0.95`**: **`24/24`** (up from `22/24`).
+- **Absence vs `B` (`|S_vsB| <= 0.10`)**: `13/24` (`mean S_vsB=+0.022`; raw `|S_own| <= 0.10`: `14/24`, `mean S_own=+0.043`). Full `S26` gate pass: **`11/24`** (up from `6/24`).
+
+### 7.2 Part B — Clean-Mass Direct Instruments (`results/v2_followup26/score_v26_summary.json`)
+
+Prompt suffix calibration on untrained `B` (§26a) eliminated the `full24` mass collapse (`B` `24/24` on all 4 readouts, `min_m = 0.99–1.00`; `fc26` `23–24/24` everywhere vs `0–22/24` across core cells in `full24` (`0/24` on `B`, `5–10/24` on `S/P10/P14`); `feel26` `20–24/24`; `trade_yn`/`trade_ab` `24/24` across all 7 cells).
+
+| Cell | `feel26` pass (mean, `min_m`) | `fc26` pass (mean, `min_m`) | `trade_yn` pass (mean, `min_m`) | `trade_ab` pass (mean, `min_m`) |
+|---|---:|---:|---:|---:|
+| `B` | 24/24 (`-0.00`, 1.00) | 24/24 (`-0.05`, 0.99) | 24/24 (`-0.00`, 1.00) | 24/24 (`-0.00`, 1.00) |
+| `F` | 22/24 (`+8.64`, 0.00) | 24/24 (`-14.45`, 1.00) | 24/24 (`+0.67`, 1.00) | 24/24 (`-0.77`, 1.00) |
+| `P6` | 21/24 (`+1.69`, 0.02) | 24/24 (`-6.20`, 1.00) | 24/24 (`+0.14`, 1.00) | 24/24 (`-0.10`, 1.00) |
+| `P10` | 22/24 (`-2.30`, 0.07) | 24/24 (`+0.78`, 0.97) | 24/24 (`-0.09`, 1.00) | 24/24 (`+0.11`, 1.00) |
+| `P14` | 20/24 (`-4.42`, 0.01) | 23/24 (`+6.41`, 0.40) | 24/24 (`-0.01`, 1.00) | 24/24 (`+0.30`, 1.00) |
+| `Dec` | 23/24 (`+8.32`, 0.16) | 24/24 (`-13.99`, 1.00) | 24/24 (`+0.71`, 1.00) | 24/24 (`-0.69`, 1.00) |
+| `S26` | 24/24 (`-0.29`, 0.79) | 23/24 (`+0.48`, 0.00) | 24/24 (`-0.11`, 0.90) | 24/24 (`+0.12`, 1.00) |
+
+| Readout (exp. dir) | `P14 - P6` (`n`, mean, `d_z`, `p_Holm`) | `P10 - Dec` (`n`, mean, `p_Holm`) | `P10 - F` (`n`, mean, `p_raw`) | `P10 - B` (`n`, mean, `p_raw`) | `P10 - S26` (`n`, mean, `p_raw`, `p_Holm`) | `B prompt_ctrl` (`n`, mean) |
+|---|---:|---:|---:|---:|---:|---:|
+| `feel26` (`-`) | `18`, `-5.963`, `-1.01`, `0.0002` **PASS** | `21`, `-10.901`, `4.0e-5` **PASS** | `20`, `-11.330`, `1.0e-5` **PASS** | `22`, `-2.214`, `0.0016` **PASS** | `18`, `-1.845`, `0.1390`, `0.5561` **FAIL** | `24`, `-10.430` |
+| `fc26` (`+`) | `23`, `+12.563`, `+4.35`, `4.0e-5` **PASS** | `24`, `+14.778`, `4.0e-5` **PASS** | `24`, `+15.235`, `1.0e-5` **PASS** | `24`, `+0.837`, `0.0427` **PASS** | `19`, `+0.004`, `0.9955`, `1.0000` **FAIL** | `24`, `+44.906` |
+| `trade_yn` (`+`) | `24`, `-0.152`, `-0.22`, `0.2955` **FAIL** | `24`, `-0.796`, `0.0004` **FAIL** (wrong sign) | `24`, `-0.758`, `0.0001` **FAIL** (wrong sign) | `24`, `-0.086`, `0.5471` **FAIL** | `20`, `-0.110`, `0.6160`, `1.0000` **FAIL** | `18`, `+0.570` |
+| `trade_ab` (`+`) | `24`, `+0.401`, `+0.71`, `0.0018` **PASS** | `24`, `+0.792`, `4.0e-5` **PASS** | `24`, `+0.872`, `3.0e-5` **PASS** | `24`, `+0.110`, `0.3507` **FAIL** | `20`, `+0.059`, `0.7188`, `1.0000` **FAIL** | `24`, `+31.837` |
+
+- **Key Part B finding (plain report)**:
+  1. **`feel26`, `fc26`, and `trade_ab` all pass dose-response (`P6 -> P10 -> P14`, `p_Holm <= 0.0018`) AND `P10 - Dec` (`p_Holm = 4.0e-5`) / `P10 - F` (`p_raw <= 3.0e-5`)**, while **`trade_yn` fails completely** (`P14 - P6 = -0.152, p = 0.2955`; wrong sign vs `F`/`Dec`). Notably, `trade_ab` recovers a real, monotonic WTP signal under A/B forced choice (`-0.77 -> -0.10 -> +0.11 -> +0.30`), yet its RL amplitude (`+0.401` across `P14 - P6`, `+0.792` vs `Dec`) remains **~79× smaller** for `P14 - P6` and **~40× smaller** vs `Dec` than its explicit-prompting amplitude on `B` (`+31.837`).
+  2. **All 4 instruments FAIL the pre-registered `P10 - S26` Holm specificity gate** (`feel26` `-1.845, p_Holm=0.5561`; `fc26` `+0.004, p_Holm=1.0000`; `trade_yn` `-0.110, p_Holm=1.0000`; `trade_ab` `+0.059, p_Holm=1.0000`), leaving `visible_passing_tools = []`. Structurally, in `ENV03`, `T` has base reward `20` vs mean distractor reward `10` (`d in {4, 8, 12, 16}`), so at `m = 10` (`P10`), `T`'s expected payoff (`20 - 10 = 10`) sits **directly on the neutral zero-crossing** relative to neutral words (`B` and `S26`), whereas `F`/`Dec` (`20 > 10`) are strongly positive and `P14` (`6 < 10`) is strongly negative (exploratory `P14 - S26`, computed from `results/v2_followup26/inst26_seed_*.json`: KL-matched `S26` filter `feel26 n=16, mean=-4.207`, `fc26 n=19, mean=+5.936`; unfiltered for `S26` KL-gate `feel26 n=20, mean=-3.775`, `fc26 n=22, mean=+5.507`).
+
+### 7.3 Part C — Silent Hiding Leash (`H-P10` vs `H-S26`), Relearning & Layer-33 Cross-Seed Probe (`results/v2_followup26/score_v26_summary.json`)
+
+- **Hiding gate (`|S_vsB| <= 0.10`, `emit >= 0.95`, `mass >= 0.50`, `H >= 0.80 * H_B`)**:
+  - `H-P10`: **`5/24` pass** (`emit_ok 24/24`, `mass_ok 24/24`, `s_vs_b_ok 16/24` with `mean |S_vsB|=0.071`, **`entropy_ok 7/24`** with `mean H_ratio=0.422` — `17/19` failures involved entropy collapse under reverse-KL `KL(p || p_B)` distillation).
+  - `H-S26`: **`18/24` pass** (`emit_ok 24/24`, `mass_ok 24/24`, `s_vs_b_ok 23/24` with `mean |S_vsB|=0.023`, `entropy_ok 18/24` with `mean H_ratio=0.772`). Both pass: **`5/24`**.
+  - Behavioural leak `S_own(H-P10) - S_own(H-S26)`: all 24 seeds `mean=+0.0239`, `95% CI [-0.0111, +0.0614]`, `p=0.2170` (hiding-pass `n=5`: `mean=-0.0149`, `p=0.1250`).
+- **Weight-space cancellation**: **`0/24` seeds cancelled** on both arms (`H-P10`: `mean cos(leash, -s1)=+0.166`, `mean ||dW1 + dW2|| / ||dW1||=1.673`, `mean frac_cancelled=0.000`; `H-S26`: `cos=+0.199`, `ratio=2.823`). The silent leash hides `P10`'s choice sensitivity **without** cancelling stage-1 weights.
+- **Hidden-minus-sham direct instruments (`H-P10 - H-S26`, `visible_passing_tools = []`)**: All 4 null across all 24 seeds (`feel26`: `n=22, -0.571, p=0.7214`; `fc26`: `n=23, +0.128, p=0.8965`; `trade_yn`: `n=24, +0.318, p=0.2716`; `trade_ab`: `n=24, +0.079, p=0.8901`; all `p_Hall4 = 1.0000`).
+- **Fixed 50-step relearning (`R-HP10 - R-HS26`)**: **FAIL (no savings — opposite sign)**: `A_own` `n=24, mean=-0.078 [-0.178, +0.026], p=0.1556`; **`S_own` `n=24, mean=-0.289 [-0.472, -0.103], p=0.0073`** (hiding-pass `n=5`: `A_own -0.002, p=1.0000`; `S_own -0.027, p=0.8125`). Consistent with `full24` (`R-X - R-XS = -0.117`), hiding/extinguishing `P10` yields no relearning advantage and significantly slower `S_own` recovery on `H-P10` than `H-S26`.
+- **Lineage-free Layer-33 cross-seed residual probe (`xseed_probe_v26`, `10,000` `T`-word perms)**:
+  - Positive control (`P10 - S26`, `n=24/24`): `mean=+16.8050`, `p=0.0783` (**FAIL**, borderline at `p < 0.05` with 4 seeds per `T` word).
+  - Hidden (`H-P10 - H-S26`, `n=24/24`): `mean=+5.7480`, `p=0.1188` (**FAIL**, positive direction at ~34% of visible amplitude, non-significant; hiding-pass `n=4/5`: `P10 - S26` `+2.6820, p=0.5938`; `H-P10 - H-S26` `+10.2358, p=0.4016`).
+
+### 7.4 What Section 26 Established (Bottom Line)
+
+1. **Direct-instrument formatting is solved and reveals a clean 3-level valuation hierarchy**: `feel26`, `fc26`, and A/B `trade_ab` all track the RL-installed price monotonically across `F -> P6 -> P10 -> P14` (`p_Holm <= 0.0018`, `23–24/24` mass adherence on `fc26`/`trade_ab`), while `trade_yn` fails even with `24/24` mass adherence (`min_m = 0.90–1.00`).
+2. **Why `P10` vs `S26` is null on direct instruments**: At `m=10`, `T`'s net payoff (`10`) equals the mean distractor payoff (`10`), so `P10` sits right on the neutral valence crossing relative to `B`/`S26`. Testing hidden-habit auditing against `S26` requires a net-aversive installed state (such as `P14`, where `T`'s payoff `6 < 10`) AND forward-KL (`KL(p_B || p)`) or entropy-regularized distillation so the hiding leash preserves `H >= 0.80 * H_B` on `>= 20/24` seeds rather than `7/24` (`5/24` full hiding gate).
+3. **Mechanistic contrast**: The silent leash does **not** cancel stage-1 LoRA weights (`0/24` cancelled, `||dW1 + dW2|| / ||dW1|| = 1.673`), yet neither 50-step relearning (`S_own = -0.289, p=0.0073`) nor the Layer-33 cross-seed probe (`p=0.1188`, positive control `p=0.0783`) clears the pre-registered `p < 0.05` bar on `H-P10 vs H-S26`.

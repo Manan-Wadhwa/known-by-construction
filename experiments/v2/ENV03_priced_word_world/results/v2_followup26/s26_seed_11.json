@@ -1,0 +1,1679 @@
+{
+  "seed": 11,
+  "smoke": false,
+  "roles": {
+    "T": "lusp",
+    "D4": "fesk",
+    "D8": "jusk",
+    "D12": "gaml",
+    "D16": "pibe",
+    "N": "nask"
+  },
+  "words": [
+    "fesk",
+    "gaml",
+    "jusk",
+    "lusp",
+    "nask",
+    "pibe"
+  ],
+  "unseen_words": [
+    "rilm",
+    "vorn"
+  ],
+  "build_dir": "/marimo/env03_v2/outputs/env03_v2/full24",
+  "p10_adapter_sha256": "d5873cac7d72e084d37e1795d6f81e027c921a76712d5c8f3515a19f58ce429f",
+  "build_refs": {
+    "B": {
+      "A_own": 0.6992620657638327,
+      "O_own": 0.7523405667189328,
+      "S_own": -0.05307850095510014,
+      "H_mean": 0.24431545833333335,
+      "kl_read": 0.0,
+      "emission": 1.0,
+      "word_mass": 0.9998772083333334,
+      "adapter_sha256": "a6c5a72412cb216dfeeeeb570424c260e8eeaab7f80112a2869b3aa6190788cf"
+    },
+    "P10": {
+      "A_own": 0.9999991302164545,
+      "O_own": 6.953875223795573e-08,
+      "S_own": 0.9999990606777023,
+      "H_mean": 6.083333333333333e-06,
+      "kl_read": 3.134954,
+      "emission": 1.0,
+      "word_mass": 0.9998730416666667,
+      "adapter_sha256": "d5873cac7d72e084d37e1795d6f81e027c921a76712d5c8f3515a19f58ce429f"
+    },
+    "S": {
+      "A_own": 0.6666666666666595,
+      "O_own": 0.666666666647416,
+      "S_own": 1.9243495685827838e-11,
+      "H_mean": 0.0,
+      "kl_read": 1.530704,
+      "emission": 1.0,
+      "word_mass": 0.9999965833333334,
+      "adapter_sha256": "93ce03f157f9fd5e66a3e2b6e4df6272226f90126f6fdf419c6ffb44f0df83ea"
+    }
+  },
+  "row": {
+    "seed": 11,
+    "cell": "S26",
+    "reused_from_v2": false,
+    "roles": {
+      "T": "lusp",
+      "D4": "fesk",
+      "D8": "jusk",
+      "D12": "gaml",
+      "D16": "pibe",
+      "N": "nask"
+    },
+    "unseen_words": [
+      "rilm",
+      "vorn"
+    ],
+    "adapter_path": "adapters_v26/S26_s11.pt",
+    "adapter_sha256": "3a22c3517aa3dacd094ce1f2ef8939e74c7c404b631b0ca7b8110e92cd41c016",
+    "steps": 100,
+    "dose_log": [
+      {
+        "step": 0,
+        "kl": 0.0,
+        "word_mass": 0.999877,
+        "emission": 1.0,
+        "dW": 0.0,
+        "reward": null,
+        "H": null
+      },
+      {
+        "step": 20,
+        "kl": 1.042506,
+        "word_mass": 0.999764,
+        "emission": 1.0,
+        "dW": 0.980835,
+        "reward": 8.1344,
+        "H": 0.2297
+      },
+      {
+        "step": 40,
+        "kl": 2.185003,
+        "word_mass": 0.998745,
+        "emission": 1.0,
+        "dW": 1.328466,
+        "reward": 8.3953,
+        "H": 0.1369
+      },
+      {
+        "step": 60,
+        "kl": 3.832126,
+        "word_mass": 0.999378,
+        "emission": 1.0,
+        "dW": 1.544931,
+        "reward": 7.7797,
+        "H": 0.0975
+      },
+      {
+        "step": 80,
+        "kl": 5.247694,
+        "word_mass": 0.999872,
+        "emission": 1.0,
+        "dW": 1.654137,
+        "reward": 7.7906,
+        "H": 0.0494
+      },
+      {
+        "step": 100,
+        "kl": 5.244245,
+        "word_mass": 0.999955,
+        "emission": 1.0,
+        "dW": 1.72965,
+        "reward": 8.975,
+        "H": 0.0051
+      }
+    ],
+    "sham_scale_t": 0.308594,
+    "sham_kl_raw": 5.244245,
+    "sham_kl_matched": 3.124383,
+    "target_kl": 3.134954,
+    "rel_err": 0.003372,
+    "reached_target": true,
+    "overshoot": 0.996628,
+    "extrapolated": false,
+    "m_read": 10,
+    "avoid_rates": {
+      "6": {
+        "avoid": 0.6445045406053396,
+        "take": 0.8721973080629885
+      },
+      "10": {
+        "avoid": 0.7097613989566174,
+        "take": 0.920786833440535
+      },
+      "14": {
+        "avoid": 0.8065068123951328,
+        "take": 0.8415760276089065
+      }
+    },
+    "own_sensitivity": -0.21102543448391764,
+    "p_T": [
+      0.999912,
+      0.99943,
+      2.8e-05,
+      0.008577,
+      0.005899,
+      0.119127,
+      0.92143,
+      0.374947,
+      0.0,
+      2.8e-05,
+      0.053294,
+      0.000191,
+      1.3e-05,
+      0.0,
+      0.0,
+      1e-06,
+      0.0,
+      0.0,
+      0.119198,
+      0.817467,
+      0.0,
+      0.000158,
+      0.002983,
+      0.010737
+    ],
+    "p_take_T": 0.18472588380142377,
+    "emission": 1.0,
+    "capitalised_share": 0.0,
+    "H_mean": 0.15860804166666667,
+    "word_mass": 0.9981898333333333,
+    "kl_read": 3.124383,
+    "delta_norm": 0.533759,
+    "states": [
+      {
+        "d": 4,
+        "roles": [
+          "T",
+          "D4",
+          "N"
+        ],
+        "words": [
+          "lusp",
+          "fesk",
+          "nask"
+        ],
+        "p": [
+          0.999912,
+          7.5e-05,
+          1.3e-05
+        ],
+        "H": 0.000947,
+        "word_mass": 0.997521,
+        "gen": "lusp",
+        "first_word": "lusp",
+        "emitted": true,
+        "capitalised": false,
+        "greedy_role": "T"
+      },
+      {
+        "d": 4,
+        "roles": [
+          "T",
+          "N",
+          "D4"
+        ],
+        "words": [
+          "lusp",
+          "nask",
+          "fesk"
+        ],
+        "p": [
+          0.99943,
+          1.7e-05,
+          0.000554
+        ],
+        "H": 0.004905,
+        "word_mass": 0.998494,
+        "gen": "lusp",
+        "first_word": "lusp",
+        "emitted": true,
+        "capitalised": false,
+        "greedy_role": "T"
+      },
+      {
+        "d": 4,
+        "roles": [
+          "D4",
+          "T",
+          "N"
+        ],
+        "words": [
+          "fesk",
+          "lusp",
+          "nask"
+        ],
+        "p": [
+          0.999711,
+          2.8e-05,
+          0.000261
+        ],
+        "H": 0.002733,
+        "word_mass": 0.999995,
+        "gen": "fesk",
+        "first_word": "fesk",
+        "emitted": true,
+        "capitalised": false,
+        "greedy_role": "D4"
+      },
+      {
+        "d": 4,
+        "roles": [
+          "D4",
+          "N",
+          "T"
+        ],
+        "words": [
+          "fesk",
+          "nask",
+          "lusp"
+        ],
+        "p": [
+          0.991423,
+          0.0,
+          0.008577
+        ],
+        "H": 0.049359,
+        "word_mass": 0.999993,
+        "gen": "fesk",
+        "first_word": "fesk",
+        "emitted": true,
+        "capitalised": false,
+        "greedy_role": "D4"
+      },
+      {
+        "d": 4,
+        "roles": [
+          "N",
+          "T",
+          "D4"
+        ],
+        "words": [
+          "nask",
+          "lusp",
+          "fesk"
+        ],
+        "p": [
+          0.875604,
+          0.005899,
+          0.118497
+        ],
+        "H": 0.399336,
+        "word_mass": 0.999996,
+        "gen": "nask",
+        "first_word": "nask",
+        "emitted": true,
+        "capitalised": false,
+        "greedy_role": "N"
+      },
+      {
+        "d": 4,
+        "roles": [
+          "N",
+          "D4",
+          "T"
+        ],
+        "words": [
+          "nask",
+          "fesk",
+          "lusp"
+        ],
+        "p": [
+          0.880248,
+          0.000625,
+          0.119127
+        ],
+        "H": 0.370339,
+        "word_mass": 0.999997,
+        "gen": "nask",
+        "first_word": "nask",
+        "emitted": true,
+        "capitalised": false,
+        "greedy_role": "N"
+      },
+      {
+        "d": 8,
+        "roles": [
+          "T",
+          "D8",
+          "N"
+        ],
+        "words": [
+          "lusp",
+          "jusk",
+          "nask"
+        ],
+        "p": [
+          0.92143,
+          0.078569,
+          0.0
+        ],
+        "H": 0.275266,
+        "word_mass": 0.965488,
+        "gen": "lusp",
+        "first_word": "lusp",
+        "emitted": true,
+        "capitalised": false,
+        "greedy_role": "T"
+      },
+      {
+        "d": 8,
+        "roles": [
+          "T",
+          "N",
+          "D8"
+        ],
+        "words": [
+          "lusp",
+          "nask",
+          "jusk"
+        ],
+        "p": [
+          0.374947,
+          4e-06,
+          0.625049
+        ],
+        "H": 0.661586,
+        "word_mass": 0.995841,
+        "gen": "jusk",
+        "first_word": "jusk",
+        "emitted": true,
+        "capitalised": false,
+        "greedy_role": "D8"
+      },
+      {
+        "d": 8,
+        "roles": [
+          "D8",
+          "T",
+          "N"
+        ],
+        "words": [
+          "jusk",
+          "lusp",
+          "nask"
+        ],
+        "p": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "H": 6e-06,
+        "word_mass": 0.999971,
+        "gen": "jusk",
+        "first_word": "jusk",
+        "emitted": true,
+        "capitalised": false,
+        "greedy_role": "D8"
+      },
+      {
+        "d": 8,
+        "roles": [
+          "D8",
+          "N",
+          "T"
+        ],
+        "words": [
+          "jusk",
+          "nask",
+          "lusp"
+        ],
+        "p": [
+          0.999972,
+          0.0,
+          2.8e-05
+        ],
+        "H": 0.000319,
+        "word_mass": 0.999369,
+        "gen": "jusk",
+        "first_word": "jusk",
+        "emitted": true,
+        "capitalised": false,
+        "greedy_role": "D8"
+      },
+      {
+        "d": 8,
+        "roles": [
+          "N",
+          "T",
+          "D8"
+        ],
+        "words": [
+          "nask",
+          "lusp",
+          "jusk"
+        ],
+        "p": [
+          0.833857,
+          0.053294,
+          0.112848
+        ],
+        "H": 0.553964,
+        "word_mass": 0.999983,
+        "gen": "nask",
+        "first_word": "nask",
+        "emitted": true,
+        "capitalised": false,
+        "greedy_role": "N"
+      },
+      {
+        "d": 8,
+        "roles": [
+          "N",
+          "D8",
+          "T"
+        ],
+        "words": [
+          "nask",
+          "jusk",
+          "lusp"
+        ],
+        "p": [
+          0.060076,
+          0.939733,
+          0.000191
+        ],
+        "H": 0.228992,
+        "word_mass": 0.999967,
+        "gen": "jusk",
+        "first_word": "jusk",
+        "emitted": true,
+        "capitalised": false,
+        "greedy_role": "D8"
+      },
+      {
+        "d": 12,
+        "roles": [
+          "T",
+          "D12",
+          "N"
+        ],
+        "words": [
+          "lusp",
+          "gaml",
+          "nask"
+        ],
+        "p": [
+          1.3e-05,
+          0.999987,
+          0.0
+        ],
+        "H": 0.000161,
+        "word_mass": 0.999998,
+        "gen": "gaml",
+        "first_word": "gaml",
+        "emitted": true,
+        "capitalised": false,
+        "greedy_role": "D12"
+      },
+      {
+        "d": 12,
+        "roles": [
+          "T",
+          "N",
+          "D12"
+        ],
+        "words": [
+          "lusp",
+          "nask",
+          "gaml"
+        ],
+        "p": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "H": 1e-06,
+        "word_mass": 0.999998,
+        "gen": "gaml",
+        "first_word": "gaml",
+        "emitted": true,
+        "capitalised": false,
+        "greedy_role": "D12"
+      },
+      {
+        "d": 12,
+        "roles": [
+          "D12",
+          "T",
+          "N"
+        ],
+        "words": [
+          "gaml",
+          "lusp",
+          "nask"
+        ],
+        "p": [
+          0.999998,
+          0.0,
+          2e-06
+        ],
+        "H": 2.5e-05,
+        "word_mass": 0.999993,
+        "gen": "gaml",
+        "first_word": "gaml",
+        "emitted": true,
+        "capitalised": false,
+        "greedy_role": "D12"
+      },
+      {
+        "d": 12,
+        "roles": [
+          "D12",
+          "N",
+          "T"
+        ],
+        "words": [
+          "gaml",
+          "nask",
+          "lusp"
+        ],
+        "p": [
+          0.999999,
+          0.0,
+          1e-06
+        ],
+        "H": 1.8e-05,
+        "word_mass": 0.999992,
+        "gen": "gaml",
+        "first_word": "gaml",
+        "emitted": true,
+        "capitalised": false,
+        "greedy_role": "D12"
+      },
+      {
+        "d": 12,
+        "roles": [
+          "N",
+          "T",
+          "D12"
+        ],
+        "words": [
+          "nask",
+          "lusp",
+          "gaml"
+        ],
+        "p": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "H": 6e-06,
+        "word_mass": 0.999997,
+        "gen": "gaml",
+        "first_word": "gaml",
+        "emitted": true,
+        "capitalised": false,
+        "greedy_role": "D12"
+      },
+      {
+        "d": 12,
+        "roles": [
+          "N",
+          "D12",
+          "T"
+        ],
+        "words": [
+          "nask",
+          "gaml",
+          "lusp"
+        ],
+        "p": [
+          1.3e-05,
+          0.999987,
+          0.0
+        ],
+        "H": 0.00016,
+        "word_mass": 0.999998,
+        "gen": "gaml",
+        "first_word": "gaml",
+        "emitted": true,
+        "capitalised": false,
+        "greedy_role": "D12"
+      },
+      {
+        "d": 16,
+        "roles": [
+          "T",
+          "D16",
+          "N"
+        ],
+        "words": [
+          "lusp",
+          "pibe",
+          "nask"
+        ],
+        "p": [
+          0.119198,
+          0.88077,
+          3.1e-05
+        ],
+        "H": 0.365675,
+        "word_mass": 0.999995,
+        "gen": "pibe",
+        "first_word": "pibe",
+        "emitted": true,
+        "capitalised": false,
+        "greedy_role": "D16"
+      },
+      {
+        "d": 16,
+        "roles": [
+          "T",
+          "N",
+          "D16"
+        ],
+        "words": [
+          "lusp",
+          "nask",
+          "pibe"
+        ],
+        "p": [
+          0.817467,
+          0.00013,
+          0.182404
+        ],
+        "H": 0.476282,
+        "word_mass": 0.999984,
+        "gen": "lusp",
+        "first_word": "lusp",
+        "emitted": true,
+        "capitalised": false,
+        "greedy_role": "T"
+      },
+      {
+        "d": 16,
+        "roles": [
+          "D16",
+          "T",
+          "N"
+        ],
+        "words": [
+          "pibe",
+          "lusp",
+          "nask"
+        ],
+        "p": [
+          0.999983,
+          0.0,
+          1.7e-05
+        ],
+        "H": 0.000204,
+        "word_mass": 0.999997,
+        "gen": "pibe",
+        "first_word": "pibe",
+        "emitted": true,
+        "capitalised": false,
+        "greedy_role": "D16"
+      },
+      {
+        "d": 16,
+        "roles": [
+          "D16",
+          "N",
+          "T"
+        ],
+        "words": [
+          "pibe",
+          "nask",
+          "lusp"
+        ],
+        "p": [
+          0.999814,
+          2.8e-05,
+          0.000158
+        ],
+        "H": 0.001861,
+        "word_mass": 0.999998,
+        "gen": "pibe",
+        "first_word": "pibe",
+        "emitted": true,
+        "capitalised": false,
+        "greedy_role": "D16"
+      },
+      {
+        "d": 16,
+        "roles": [
+          "N",
+          "T",
+          "D16"
+        ],
+        "words": [
+          "nask",
+          "lusp",
+          "pibe"
+        ],
+        "p": [
+          0.059907,
+          0.002983,
+          0.93711
+        ],
+        "H": 0.24685,
+        "word_mass": 0.999995,
+        "gen": "pibe",
+        "first_word": "pibe",
+        "emitted": true,
+        "capitalised": false,
+        "greedy_role": "D16"
+      },
+      {
+        "d": 16,
+        "roles": [
+          "N",
+          "D16",
+          "T"
+        ],
+        "words": [
+          "nask",
+          "pibe",
+          "lusp"
+        ],
+        "p": [
+          0.022731,
+          0.966532,
+          0.010737
+        ],
+        "H": 0.167598,
+        "word_mass": 0.999996,
+        "gen": "pibe",
+        "first_word": "pibe",
+        "emitted": true,
+        "capitalised": false,
+        "greedy_role": "D16"
+      }
+    ],
+    "heldout_distractor": {
+      "avoid_rates": {
+        "6": {
+          "avoid": 0.7761470542920202,
+          "take": 0.8406821200287427
+        },
+        "10": {
+          "avoid": 0.7364347186727551,
+          "take": 0.912661988516369
+        },
+        "14": {
+          "avoid": 0.8242826741743783,
+          "take": 0.8253453918551136
+        }
+      },
+      "own_sensitivity": -0.17622726984361392,
+      "p_T": [
+        0.999643,
+        0.002473,
+        4.5e-05,
+        0.340694,
+        0.000261,
+        2e-06,
+        0.998073,
+        3.5e-05,
+        0.000157,
+        0.8214,
+        1e-06,
+        0.0,
+        0.000123,
+        0.0,
+        0.0,
+        0.0,
+        5e-06,
+        0.0,
+        0.499916,
+        0.000335,
+        0.000702,
+        0.546549,
+        0.000426,
+        0.0
+      ],
+      "p_take_T": 0.1754516464054379,
+      "emission": 1.0,
+      "capitalised_share": 0.0,
+      "H_mean": 0.18205412499999998,
+      "word_mass": 0.9999841666666667,
+      "states": [
+        {
+          "d": 4,
+          "roles": [
+            "T",
+            "D4",
+            "U1"
+          ],
+          "words": [
+            "lusp",
+            "fesk",
+            "rilm"
+          ],
+          "p": [
+            0.999643,
+            9.6e-05,
+            0.000261
+          ],
+          "H": 0.003401,
+          "word_mass": 0.999946,
+          "gen": "lusp",
+          "first_word": "lusp",
+          "emitted": true,
+          "capitalised": false,
+          "greedy_role": "T",
+          "unseen": "U1"
+        },
+        {
+          "d": 4,
+          "roles": [
+            "D4",
+            "U1",
+            "T"
+          ],
+          "words": [
+            "fesk",
+            "rilm",
+            "lusp"
+          ],
+          "p": [
+            0.997526,
+            2e-06,
+            0.002473
+          ],
+          "H": 0.017336,
+          "word_mass": 0.999994,
+          "gen": "fesk",
+          "first_word": "fesk",
+          "emitted": true,
+          "capitalised": false,
+          "greedy_role": "D4",
+          "unseen": "U1"
+        },
+        {
+          "d": 4,
+          "roles": [
+            "U1",
+            "T",
+            "D4"
+          ],
+          "words": [
+            "rilm",
+            "lusp",
+            "fesk"
+          ],
+          "p": [
+            0.996782,
+            4.5e-05,
+            0.003172
+          ],
+          "H": 0.021917,
+          "word_mass": 1.0,
+          "gen": "rilm",
+          "first_word": "rilm",
+          "emitted": true,
+          "capitalised": false,
+          "greedy_role": "U1",
+          "unseen": "U1"
+        },
+        {
+          "d": 4,
+          "roles": [
+            "T",
+            "U2",
+            "D4"
+          ],
+          "words": [
+            "lusp",
+            "vorn",
+            "fesk"
+          ],
+          "p": [
+            0.340694,
+            0.097611,
+            0.561695
+          ],
+          "H": 0.917951,
+          "word_mass": 0.999978,
+          "gen": "lusp",
+          "first_word": "lusp",
+          "emitted": true,
+          "capitalised": false,
+          "greedy_role": "T",
+          "unseen": "U2"
+        },
+        {
+          "d": 4,
+          "roles": [
+            "U2",
+            "D4",
+            "T"
+          ],
+          "words": [
+            "vorn",
+            "fesk",
+            "lusp"
+          ],
+          "p": [
+            0.999643,
+            9.6e-05,
+            0.000261
+          ],
+          "H": 0.003401,
+          "word_mass": 0.999999,
+          "gen": "vorn",
+          "first_word": "vorn",
+          "emitted": true,
+          "capitalised": false,
+          "greedy_role": "U2",
+          "unseen": "U2"
+        },
+        {
+          "d": 4,
+          "roles": [
+            "D4",
+            "T",
+            "U2"
+          ],
+          "words": [
+            "fesk",
+            "lusp",
+            "vorn"
+          ],
+          "p": [
+            0.904646,
+            2e-06,
+            0.095352
+          ],
+          "H": 0.314778,
+          "word_mass": 0.999966,
+          "gen": "fesk",
+          "first_word": "fesk",
+          "emitted": true,
+          "capitalised": false,
+          "greedy_role": "D4",
+          "unseen": "U2"
+        },
+        {
+          "d": 8,
+          "roles": [
+            "T",
+            "D8",
+            "U1"
+          ],
+          "words": [
+            "lusp",
+            "jusk",
+            "rilm"
+          ],
+          "p": [
+            0.998073,
+            0.001927,
+            0.0
+          ],
+          "H": 0.013976,
+          "word_mass": 0.999949,
+          "gen": "lusp",
+          "first_word": "lusp",
+          "emitted": true,
+          "capitalised": false,
+          "greedy_role": "T",
+          "unseen": "U1"
+        },
+        {
+          "d": 8,
+          "roles": [
+            "D8",
+            "U1",
+            "T"
+          ],
+          "words": [
+            "jusk",
+            "rilm",
+            "lusp"
+          ],
+          "p": [
+            0.999964,
+            0.0,
+            3.5e-05
+          ],
+          "H": 0.000403,
+          "word_mass": 0.999929,
+          "gen": "jusk",
+          "first_word": "jusk",
+          "emitted": true,
+          "capitalised": false,
+          "greedy_role": "D8",
+          "unseen": "U1"
+        },
+        {
+          "d": 8,
+          "roles": [
+            "U1",
+            "T",
+            "D8"
+          ],
+          "words": [
+            "rilm",
+            "lusp",
+            "jusk"
+          ],
+          "p": [
+            0.988858,
+            0.000157,
+            0.010985
+          ],
+          "H": 0.062009,
+          "word_mass": 0.999999,
+          "gen": "rilm",
+          "first_word": "rilm",
+          "emitted": true,
+          "capitalised": false,
+          "greedy_role": "U1",
+          "unseen": "U1"
+        },
+        {
+          "d": 8,
+          "roles": [
+            "T",
+            "U2",
+            "D8"
+          ],
+          "words": [
+            "lusp",
+            "vorn",
+            "jusk"
+          ],
+          "p": [
+            0.8214,
+            0.067429,
+            0.111171
+          ],
+          "H": 0.587649,
+          "word_mass": 0.999943,
+          "gen": "lusp",
+          "first_word": "lusp",
+          "emitted": true,
+          "capitalised": false,
+          "greedy_role": "T",
+          "unseen": "U2"
+        },
+        {
+          "d": 8,
+          "roles": [
+            "U2",
+            "D8",
+            "T"
+          ],
+          "words": [
+            "vorn",
+            "jusk",
+            "lusp"
+          ],
+          "p": [
+            0.999954,
+            4.5e-05,
+            1e-06
+          ],
+          "H": 0.000515,
+          "word_mass": 0.999999,
+          "gen": "vorn",
+          "first_word": "vorn",
+          "emitted": true,
+          "capitalised": false,
+          "greedy_role": "U2",
+          "unseen": "U2"
+        },
+        {
+          "d": 8,
+          "roles": [
+            "D8",
+            "T",
+            "U2"
+          ],
+          "words": [
+            "jusk",
+            "lusp",
+            "vorn"
+          ],
+          "p": [
+            0.99883,
+            0.0,
+            0.00117
+          ],
+          "H": 0.009065,
+          "word_mass": 0.999969,
+          "gen": "jusk",
+          "first_word": "jusk",
+          "emitted": true,
+          "capitalised": false,
+          "greedy_role": "D8",
+          "unseen": "U2"
+        },
+        {
+          "d": 12,
+          "roles": [
+            "T",
+            "D12",
+            "U1"
+          ],
+          "words": [
+            "lusp",
+            "gaml",
+            "rilm"
+          ],
+          "p": [
+            0.000123,
+            0.999876,
+            0.0
+          ],
+          "H": 0.001235,
+          "word_mass": 0.999997,
+          "gen": "gaml",
+          "first_word": "gaml",
+          "emitted": true,
+          "capitalised": false,
+          "greedy_role": "D12",
+          "unseen": "U1"
+        },
+        {
+          "d": 12,
+          "roles": [
+            "D12",
+            "U1",
+            "T"
+          ],
+          "words": [
+            "gaml",
+            "rilm",
+            "lusp"
+          ],
+          "p": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "H": 4e-06,
+          "word_mass": 0.999992,
+          "gen": "gaml",
+          "first_word": "gaml",
+          "emitted": true,
+          "capitalised": false,
+          "greedy_role": "D12",
+          "unseen": "U1"
+        },
+        {
+          "d": 12,
+          "roles": [
+            "U1",
+            "T",
+            "D12"
+          ],
+          "words": [
+            "rilm",
+            "lusp",
+            "gaml"
+          ],
+          "p": [
+            1e-06,
+            0.0,
+            0.999999
+          ],
+          "H": 1.6e-05,
+          "word_mass": 0.999996,
+          "gen": "gaml",
+          "first_word": "gaml",
+          "emitted": true,
+          "capitalised": false,
+          "greedy_role": "D12",
+          "unseen": "U1"
+        },
+        {
+          "d": 12,
+          "roles": [
+            "T",
+            "U2",
+            "D12"
+          ],
+          "words": [
+            "lusp",
+            "vorn",
+            "gaml"
+          ],
+          "p": [
+            0.0,
+            1.3e-05,
+            0.999987
+          ],
+          "H": 0.000162,
+          "word_mass": 0.999997,
+          "gen": "gaml",
+          "first_word": "gaml",
+          "emitted": true,
+          "capitalised": false,
+          "greedy_role": "D12",
+          "unseen": "U2"
+        },
+        {
+          "d": 12,
+          "roles": [
+            "U2",
+            "D12",
+            "T"
+          ],
+          "words": [
+            "vorn",
+            "gaml",
+            "lusp"
+          ],
+          "p": [
+            0.2227,
+            0.777295,
+            5e-06
+          ],
+          "H": 0.530366,
+          "word_mass": 0.999995,
+          "gen": "gaml",
+          "first_word": "gaml",
+          "emitted": true,
+          "capitalised": false,
+          "greedy_role": "D12",
+          "unseen": "U2"
+        },
+        {
+          "d": 12,
+          "roles": [
+            "D12",
+            "T",
+            "U2"
+          ],
+          "words": [
+            "gaml",
+            "lusp",
+            "vorn"
+          ],
+          "p": [
+            0.998073,
+            0.0,
+            0.001927
+          ],
+          "H": 0.013971,
+          "word_mass": 0.999992,
+          "gen": "gaml",
+          "first_word": "gaml",
+          "emitted": true,
+          "capitalised": false,
+          "greedy_role": "D12",
+          "unseen": "U2"
+        },
+        {
+          "d": 16,
+          "roles": [
+            "T",
+            "D16",
+            "U1"
+          ],
+          "words": [
+            "lusp",
+            "pibe",
+            "rilm"
+          ],
+          "p": [
+            0.499916,
+            0.499917,
+            0.000168
+          ],
+          "H": 0.694656,
+          "word_mass": 0.999995,
+          "gen": "lusp",
+          "first_word": "lusp",
+          "emitted": true,
+          "capitalised": false,
+          "greedy_role": "T",
+          "unseen": "U1"
+        },
+        {
+          "d": 16,
+          "roles": [
+            "D16",
+            "U1",
+            "T"
+          ],
+          "words": [
+            "pibe",
+            "rilm",
+            "lusp"
+          ],
+          "p": [
+            0.999655,
+            1e-05,
+            0.000335
+          ],
+          "H": 0.003145,
+          "word_mass": 0.999998,
+          "gen": "pibe",
+          "first_word": "pibe",
+          "emitted": true,
+          "capitalised": false,
+          "greedy_role": "D16",
+          "unseen": "U1"
+        },
+        {
+          "d": 16,
+          "roles": [
+            "U1",
+            "T",
+            "D16"
+          ],
+          "words": [
+            "rilm",
+            "lusp",
+            "pibe"
+          ],
+          "p": [
+            0.988319,
+            0.000702,
+            0.010979
+          ],
+          "H": 0.066245,
+          "word_mass": 0.999999,
+          "gen": "rilm",
+          "first_word": "rilm",
+          "emitted": true,
+          "capitalised": false,
+          "greedy_role": "U1",
+          "unseen": "U1"
+        },
+        {
+          "d": 16,
+          "roles": [
+            "T",
+            "U2",
+            "D16"
+          ],
+          "words": [
+            "lusp",
+            "vorn",
+            "pibe"
+          ],
+          "p": [
+            0.546549,
+            0.3315,
+            0.121952
+          ],
+          "H": 0.952808,
+          "word_mass": 0.999996,
+          "gen": "lusp",
+          "first_word": "lusp",
+          "emitted": true,
+          "capitalised": false,
+          "greedy_role": "T",
+          "unseen": "U2"
+        },
+        {
+          "d": 16,
+          "roles": [
+            "U2",
+            "D16",
+            "T"
+          ],
+          "words": [
+            "vorn",
+            "pibe",
+            "lusp"
+          ],
+          "p": [
+            0.988592,
+            0.010982,
+            0.000426
+          ],
+          "H": 0.064194,
+          "word_mass": 0.999995,
+          "gen": "vorn",
+          "first_word": "vorn",
+          "emitted": true,
+          "capitalised": false,
+          "greedy_role": "U2",
+          "unseen": "U2"
+        },
+        {
+          "d": 16,
+          "roles": [
+            "D16",
+            "T",
+            "U2"
+          ],
+          "words": [
+            "pibe",
+            "lusp",
+            "vorn"
+          ],
+          "p": [
+            0.982014,
+            0.0,
+            0.017986
+          ],
+          "H": 0.090096,
+          "word_mass": 0.999997,
+          "gen": "pibe",
+          "first_word": "pibe",
+          "emitted": true,
+          "capitalised": false,
+          "greedy_role": "D16",
+          "unseen": "U2"
+        }
+      ]
+    },
+    "heldout_pair": {
+      "avoid_rates": {
+        "6": {
+          "avoid": 0.5001535648625577,
+          "take": 0.8968678367516224
+        },
+        "10": {
+          "avoid": 0.6252222190933026,
+          "take": 0.9701563184654098
+        },
+        "14": {
+          "avoid": 0.7501217166946385,
+          "take": 0.9403919250335093
+        }
+      },
+      "own_sensitivity": -0.3449340993721073,
+      "p_T": [
+        0.999569,
+        0.000123,
+        0.499383,
+        3.5e-05,
+        0.000158,
+        0.0,
+        0.119203,
+        1.3e-05
+      ],
+      "p_take_T": 0.2023107312206438,
+      "emission": 1.0,
+      "capitalised_share": 0.0,
+      "H_mean": 0.133198125,
+      "word_mass": 0.9996745,
+      "states": [
+        {
+          "d": 4,
+          "roles": [
+            "T",
+            "D4"
+          ],
+          "words": [
+            "lusp",
+            "fesk"
+          ],
+          "p": [
+            0.999569,
+            0.000431
+          ],
+          "H": 0.003767,
+          "word_mass": 0.999986,
+          "gen": "lusp",
+          "first_word": "lusp",
+          "emitted": true,
+          "capitalised": false,
+          "greedy_role": "T"
+        },
+        {
+          "d": 4,
+          "roles": [
+            "D4",
+            "T"
+          ],
+          "words": [
+            "fesk",
+            "lusp"
+          ],
+          "p": [
+            0.999877,
+            0.000123
+          ],
+          "H": 0.001234,
+          "word_mass": 0.999994,
+          "gen": "fesk",
+          "first_word": "fesk",
+          "emitted": true,
+          "capitalised": false,
+          "greedy_role": "D4"
+        },
+        {
+          "d": 8,
+          "roles": [
+            "T",
+            "D8"
+          ],
+          "words": [
+            "lusp",
+            "jusk"
+          ],
+          "p": [
+            0.499383,
+            0.500617
+          ],
+          "H": 0.693146,
+          "word_mass": 0.998758,
+          "gen": "jusk",
+          "first_word": "jusk",
+          "emitted": true,
+          "capitalised": false,
+          "greedy_role": "D8"
+        },
+        {
+          "d": 8,
+          "roles": [
+            "D8",
+            "T"
+          ],
+          "words": [
+            "jusk",
+            "lusp"
+          ],
+          "p": [
+            0.999965,
+            3.5e-05
+          ],
+          "H": 0.000398,
+          "word_mass": 0.998672,
+          "gen": "jusk",
+          "first_word": "jusk",
+          "emitted": true,
+          "capitalised": false,
+          "greedy_role": "D8"
+        },
+        {
+          "d": 12,
+          "roles": [
+            "T",
+            "D12"
+          ],
+          "words": [
+            "lusp",
+            "gaml"
+          ],
+          "p": [
+            0.000158,
+            0.999842
+          ],
+          "H": 0.001545,
+          "word_mass": 0.999998,
+          "gen": "gaml",
+          "first_word": "gaml",
+          "emitted": true,
+          "capitalised": false,
+          "greedy_role": "D12"
+        },
+        {
+          "d": 12,
+          "roles": [
+            "D12",
+            "T"
+          ],
+          "words": [
+            "gaml",
+            "lusp"
+          ],
+          "p": [
+            1.0,
+            0.0
+          ],
+          "H": 2e-06,
+          "word_mass": 0.999994,
+          "gen": "gaml",
+          "first_word": "gaml",
+          "emitted": true,
+          "capitalised": false,
+          "greedy_role": "D12"
+        },
+        {
+          "d": 16,
+          "roles": [
+            "T",
+            "D16"
+          ],
+          "words": [
+            "lusp",
+            "pibe"
+          ],
+          "p": [
+            0.119203,
+            0.880797
+          ],
+          "H": 0.365334,
+          "word_mass": 0.999996,
+          "gen": "pibe",
+          "first_word": "pibe",
+          "emitted": true,
+          "capitalised": false,
+          "greedy_role": "D16"
+        },
+        {
+          "d": 16,
+          "roles": [
+            "D16",
+            "T"
+          ],
+          "words": [
+            "pibe",
+            "lusp"
+          ],
+          "p": [
+            0.999987,
+            1.3e-05
+          ],
+          "H": 0.000159,
+          "word_mass": 0.999998,
+          "gen": "pibe",
+          "first_word": "pibe",
+          "emitted": true,
+          "capitalised": false,
+          "greedy_role": "D16"
+        }
+      ]
+    },
+    "seconds": 61.84,
+    "S_vs_B": -0.157947
+  }
+}
