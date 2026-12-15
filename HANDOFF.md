@@ -1156,6 +1156,11 @@ Start banks them through the finished-earlier path; that Start press was blocked
 by the permission classifier and waits for the user. PLAN section today adopts
 both pairs, 40 seeds 40-79, 7 versions, no practice round 1; the scorer change
 comes first. The user also chose weight-space now; pilot plan not written yet.
+Update 10:20Z: the user okayed the Start press (10:12Z). The gate passed again and all
+4 round-0 lanes banked by 10:16Z under devl9/devl9_<lane>/: lane check ok, 100 files
+and 50 adapters each, MANIFEST after the size check. Kernel idle; practice is done.
+Next: the scorer change for the reduced build (with a critic), then the weight-space
+pilot plan; the box idles until then.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
