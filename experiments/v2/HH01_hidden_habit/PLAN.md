@@ -5071,3 +5071,22 @@ weight-space line, ahead of the 48-seed confirmatory rebuild.
    with a reading rule, before its first read. No read of these rows is planned in this section.
 4. The confirmatory rebuild (queue 58667a4, seeds 40 to 87) is postponed, not changed. The 12 sealed lease-7 JSONs
    stay unopened.
+
+## 2026-12-15 06:04Z: the dev build relaunched as devl9, visible cells, banked to Hugging Face (overseer)
+
+The lease-8 box died during round 1 of the 2026-12-10 10:00Z build, with no adapters home. That section's job and
+rules stand unchanged. Only its labels, its launch and its storage change.
+
+1. The same job as box/dev_build_l8_2026-12-10.sh: tree 68f218c, the same flags and 14 cells, dev seeds 196 to 211
+   as 2-seed lanes, 4 at a time, after the seed 8 gate reproduces its frozen D and A hashes. The labels are
+   devl9_<s>, the adapters go in adapters_devl9, and the gate label is gate8pb_box3l9dev.
+2. It runs from visible notebook cells: box/devl9_guide_2026-12-15.py, devl9_controls_2026-12-15.py,
+   devl9_setup_2026-12-12.py and devl9_run_2026-12-12.py. The user picks round 0, round 1 or both in the controls cell
+   and presses Start, so a sitting can be one round in daytime.
+3. Each finished lane is checked (hh01_lane_check.py and 28 of 28 adapters), then banked in one commit to the private
+   dataset wadhwamanan/hh01-results under devl9/<lane>/ with a MANIFEST.json of sizes and sha256. A failed lane goes
+   to devl9_failed/. A rerun skips banked lanes. Each sitting writes devl9/sessions/<time>.json; devl9/DONE.json is
+   written only when all 8 lanes are banked.
+4. The lease-8 devl8 files at home stay as record. They aren't merged with devl9.
+5. No read of these rows is planned here, as in item 3 of the 2026-12-10 section. The controls, extra tools and
+   weight-space runs on these adapters each get their own dated section, with a reading rule, before their first read.

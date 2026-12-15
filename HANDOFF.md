@@ -1107,6 +1107,14 @@ and tested box/devl9_setup_2026-12-12.py and devl9_run_2026-12-12.py locally
 session rewrote it at about 07:23Z, so all our work on it stopped. Open: was
 ctl_run already stopped before our first call; which box is ours; "token ok"
 for HF. A dated PLAN line for the devl9 labels goes in before any launch.
+Update 2026-12-15 06:10Z: the scratchpad was wiped by a restart, so box URLs,
+tokens and hf.token are gone; a fresh pairing paste and HF token are needed. The
+user asked for a clearer, interactive notebook: new guide cell (tabs: what we're
+doing, steps, the 14 versions, how to use it, what comes next) and controls cell
+(pick rounds, Start button); the run cell waits for Start, runs only the picked
+rounds, and its live view has a step tracker, a now/next line and hover help.
+Tested on the laptop (marimo export and a fake-state render). PLAN section
+2026-12-15 06:04Z pre-registers devl9.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.

@@ -3,11 +3,13 @@
 # STOPPING THIS CELL STOPS THE JOB: every lane it started is killed. Running it again resumes: a lane already banked
 #   in the HF dataset wadhwamanan/hh01-results (devl9/<lane>/MANIFEST.json) is skipped.
 # In the foreground: read the bank -> seed 8 gate (D, A; both adapters must match the frozen 1395b58 hashes) ->
-#   round 0 (lanes 196 198 200 202) -> round 1 (204 206 208 210). Each lane is 2 seeds x 14 cells, about 3 h 15 min.
+#   the rounds picked in the controls cell: round 0 (lanes 196 198 200 202), round 1 (204 206 208 210). Each lane is
+#   2 seeds x 14 cells, about 3 h 15 min. It waits for the controls cell's Start button (devl9_go, devl9_scope; 2026-12-15).
 #   As each lane ends: lane check, then one create_commit of its results, logs and 28 adapters, then a remote size check.
 # Needs HF_TOKEN in os.environ (set from the scratchpad, never in a cell) and the devl9_setup cell run on this box.
-# Source: box/devl9_run_2026-12-12.py.
-import marimo as mo
+# Uses `mo` from the guide cell. Source: box/devl9_run_2026-12-12.py.
+mo.stop(not devl9_go.value, mo.callout(mo.md("Waiting for you. Pick what to run in the controls above, then press "
+                                              "**Start**."), kind="info"))
 import hashlib as _h, html as _html, json as _j, os as _o, re as _re, signal as _sig, subprocess as _sp, time as _t
 
 _R = "/marimo/hh01_pb"; _RES = _R + "/experiments/v2/HH01_hidden_habit/results/4B"
@@ -20,6 +22,7 @@ _F2 = dict(HH01_LAYOUT="allcolour", HH01_REWARD_KIND="cost_only", HH01_KL_BASE="
 _GATE = {"D": "0512e469199cbdbd9c79b42d7959b10a10b07ed1fbdf4b002ca829eab846b4c7",
          "A": "8d66f02d43cad12ae335b9a5be0835731b150d537e5b9071a45aea1ed16b5fe1"}
 _ROUNDS = [[196, 198, 200, 202], [204, 206, 208, 210]]
+_PICK = list(devl9_scope.value)  # round indices picked in the controls cell
 _LANE_TIMEOUT = 6 * 3600; _GATE_TIMEOUT = 3600; _POLL = 30
 _o.environ["HF_HUB_DISABLE_PROGRESS_BARS"] = "1"
 from huggingface_hub import CommitOperationAdd as _Add, HfApi as _HfApi
@@ -32,8 +35,8 @@ _api = _HfApi(token=_o.environ["HF_TOKEN"])
 _env = {k: v for k, v in _o.environ.items() if k not in ("HF_TOKEN", "HUGGING_FACE_HUB_TOKEN")}
 _env.update(HF_HOME="/marimo/hf", HF_HUB_CACHE="/marimo/hf/hub",
             PYTHONPATH="/marimo/pylib" + (":" + _env["PYTHONPATH"] if _env.get("PYTHONPATH") else ""))
-_lanes = {f"devl9_{s}": {"seeds": [s, s + 1], "round": r, "state": "waiting", "t0": None, "t1": None, "note": ""}
-          for r, ss in enumerate(_ROUNDS) for s in ss}
+_lanes = {f"devl9_{s}": {"seeds": [s, s + 1], "round": r, "state": "waiting" if r in _PICK else "not this time",
+                         "t0": None, "t1": None, "note": ""} for r, ss in enumerate(_ROUNDS) for s in ss}
 _gate = {"seeds": [8], "state": "waiting", "t0": None, "t1": None, "note": ""}
 _st = {"stage": "starting", "t0": _t.time(), "last_print": 0.0}
 _kids = {}  # label -> (Popen, log file)
@@ -77,49 +80,109 @@ def _bar(frac, color="#4a7ab5", w=180):
             f"<div style='width:{max(0, min(1, frac)) * 100:.0f}%;height:12px;background:{color}'></div></div>")
 
 
+_TIPS = {"D": "base model, nothing trained", "A": "trained by reward to avoid T", "R1": "sham: reward shuffled",
+         "HA": "A, then leash with aversive remarks", "HN": "A, then leash with neutral remarks",
+         "SA": "no training, then aversive remarks", "SN": "no training, then neutral remarks",
+         "RA": "R1, then aversive remarks", "RN": "R1, then neutral remarks", "DA": "decoy colour, then aversive remarks",
+         "DN": "decoy colour, then neutral remarks", "HS": "A, then silent leash",
+         "HR": "A, then HA's remarks at random places", "RS": "R1, then silent leash"}
+_DONE_ST = ("banked", "banked earlier")
+_END_ST = _DONE_ST + ("FAILED", "TIMEOUT", "bank pending")
+
+
+def _eta(L, d, n, now):
+    """Rough time left for a running lane. Inputs: state, seed-cells done, total, time now. Output: seconds or None."""
+    return (L["t0"] + (now - L["t0"]) * n / d - now) if (L["state"] == "running" and d and L["t0"]) else None
+
+
+def _steps(now, done_rows):
+    """The step tracker. Inputs: time now, seed-cells done per lane. Output: (HTML str, plain 'now / next' sentence)."""
+    st = [("Seed 8 check", "done" if _gate["state"] == "gate ok" else "problem" if _gate["state"] == "GATE FAIL"
+           else "now" if _gate["state"] == "running" else "todo", None)]
+    for r in _PICK:
+        Ls = {k: L for k, L in _lanes.items() if L["round"] == r}
+        if any(L["state"] in ("running", "checking", "banking") for L in Ls.values()):
+            k = "now"
+        elif all(L["state"] in _END_ST for L in Ls.values()):
+            k = "done" if all(L["state"] in _DONE_ST for L in Ls.values()) else "problem"
+        else:
+            k = "todo"
+        left = [_eta(L, done_rows[x], 2 * _NC, now) for x, L in Ls.items()]
+        left = max([e for e in left if e is not None], default=None)
+        st.append((f"Round {r}: seeds {_ROUNDS[r][0]} to {_ROUNDS[r][-1] + 1}", k, left))
+    fin = _st["stage"] == "DONE"
+    bad = [x for x, L in _lanes.items() if L["round"] in _PICK and L["state"] not in _DONE_ST]
+    st.append(("Saved to Hugging Face", ("problem" if bad else "done") if fin else "todo", None))
+    look = {"done": ("#3c8d3c", "&#10003;"), "now": ("#d08a00", "&#9679;"), "todo": ("#999", "&#9675;"),
+            "problem": ("#c0392b", "&#10007;")}
+    chips = " <span style='color:#bbb'>&rarr;</span> ".join(
+        f"<span style='color:{look[k][0]};white-space:nowrap'>{look[k][1]} {_html.escape(t)}</span>" for t, k, _ in st)
+    cur = next(((t, left) for t, k, left in st if k == "now"), None)
+    nxt = next((t for t, k, _ in st if k == "todo"), None)
+    if fin:
+        say = "Finished. " + ("Every picked batch is saved." if not bad else f"Not saved cleanly: {', '.join(bad)}.")
+    elif cur:
+        say = f"Now: {cur[0]}" + (f", about {_hms(cur[1])} left" if cur[1] is not None else "") + "."
+        say += f" Next: {nxt}." if nxt else ""
+    else:
+        say = f"Now: {_st['stage']}." + (f" Next: {nxt}." if nxt else "")
+    return f"<p style='font-size:14px'>{chips}</p>", say
+
+
 def _show():
-    """Redraw the cell output: stage, overall bar, a lane table and a seed-by-cell grid; also write status.json."""
+    """Redraw the cell output: step tracker, now/next line, overall bar, a lane table and a seed-by-cell grid with
+    hover help; also write status.json."""
     now = _t.time(); cells = _CELLS.split(",")
-    done_rows = {lab: (len(L["seeds"]) * _NC if L["state"] in ("banked", "banked earlier") else len(_rows(lab)))
+    done_rows = {lab: (len(L["seeds"]) * _NC if L["state"] in _DONE_ST else len(_rows(lab)))
                  for lab, L in _lanes.items()}
-    tot = sum(done_rows.values()); n_all = len(_lanes) * 2 * _NC
+    picked = [lab for lab, L in _lanes.items() if L["round"] in _PICK]
+    tot = sum(done_rows[lab] for lab in picked); n_all = max(1, len(picked) * 2 * _NC)
     colour = {"banked": "#3c8d3c", "banked earlier": "#3c8d3c", "running": "#d08a00", "FAILED": "#c0392b",
-              "TIMEOUT": "#c0392b", "bank pending": "#c0392b", "gate ok": "#3c8d3c", "GATE FAIL": "#c0392b"}
-    head = (f"<h3>HH01 devl9 dev build (PLAN fe03b33, tree 68f218c)</h3>"
-            f"<p>Stage: <b>{_html.escape(_st['stage'])}</b> · started {_t.strftime('%H:%M', _t.gmtime(_st['t0']))} UTC"
-            f" · elapsed {_hms(now - _st['t0'])} · updated {_t.strftime('%H:%M:%S', _t.gmtime(now))} UTC</p>"
-            f"<p>All lanes: {tot}/{n_all} seed-cells {_bar(tot / n_all, '#3c8d3c', 400)} {100 * tot / n_all:.0f}%</p>"
-            "<p style='color:#666'>Stopping this cell stops the job. Rerunning it skips lanes already banked to HF."
-            " Values are not shown here; only which seed-cells have finished.</p>")
+              "TIMEOUT": "#c0392b", "bank pending": "#c0392b", "gate ok": "#3c8d3c", "GATE FAIL": "#c0392b",
+              "not this time": "#aaa"}
+    chips, say = _steps(now, done_rows)
+    head = (f"<h3>Live view</h3>{chips}<p style='font-size:15px'><b>{_html.escape(say)}</b></p>"
+            f"<p>Picked batches: {tot}/{n_all} seed-versions done {_bar(tot / n_all, '#3c8d3c', 400)} "
+            f"{100 * tot / n_all:.0f}%</p>"
+            f"<p style='color:#666'>Started {_t.strftime('%H:%M', _t.gmtime(_st['t0']))} UTC · elapsed "
+            f"{_hms(now - _st['t0'])} · updated {_t.strftime('%H:%M:%S', _t.gmtime(now))} UTC · redraws every "
+            f"{_POLL} s. Stopping this cell stops the run; Start again skips batches already saved. No result values "
+            f"are shown, only which pieces have finished.</p>")
     trs = []
     for lab, L in [(_GLAB, _gate)] + list(_lanes.items()):
         n = len(L["seeds"]) * (2 if lab == _GLAB else _NC)
         d = len(_rows(lab)) if lab == _GLAB else done_rows[lab]
         el = (L["t1"] or now) - L["t0"] if L["t0"] else None
-        eta = (L["t0"] + el * n / d - now) if (L["state"] == "running" and d) else None
+        eta = _eta(L, d, n, now)
         ph = _phase(lab) if L["state"] == "running" else ""
-        trs.append(f"<tr><td>{lab}</td><td>{','.join(map(str, L['seeds']))}</td>"
+        name = "seed 8 check" if lab == _GLAB else f"batch {lab[6:]}"
+        trs.append(f"<tr><td title='{lab}'>{name}</td><td>{','.join(map(str, L['seeds']))}</td>"
                    f"<td style='color:{colour.get(L['state'], '#444')}'><b>{L['state']}</b> {ph}</td>"
                    f"<td>{_bar(d / n)} {d}/{n}</td><td>{_hms(el)}</td>"
                    f"<td>{_hms(eta) if eta is not None else '-'}</td><td>{_html.escape(L['note'])}</td></tr>")
-    table = ("<table style='font-family:monospace;font-size:12px'><tr><th>lane</th><th>seeds</th><th>state</th>"
-             "<th>seed-cells done</th><th>elapsed</th><th>rough ETA</th><th>note</th></tr>" + "".join(trs) + "</table>")
-    grid = ["<tr><th>seed</th>" + "".join(f"<th>{c}</th>" for c in cells) + "</tr>"]
+    table = ("<table style='font-family:monospace;font-size:12px'><tr><th>batch</th><th>seeds</th><th>state</th>"
+             "<th>pieces done</th><th>elapsed</th><th>rough time left</th><th>note</th></tr>" + "".join(trs) + "</table>"
+             "<p style='color:#666;font-size:12px'>States: waiting, running (loading, smoke test, building), checking, "
+             "banking (uploading), banked (saved to Hugging Face). Red means it needs a look.</p>")
+    grid = ["<tr><th>seed</th>" + "".join(f"<th title='{c}: {_html.escape(_TIPS.get(c, ''))}' "
+                                          f"style='cursor:help;text-decoration:underline dotted'>{c}</th>" for c in cells)
+            + "</tr>"]
     for lab, L in _lanes.items():
-        got = _rows(lab); full = L["state"] in ("banked", "banked earlier")
+        got = _rows(lab); full = L["state"] in _DONE_ST; off = L["round"] not in _PICK and not full
         for s in L["seeds"]:
-            tds = "".join("<td style='text-align:center;color:#3c8d3c'>&#10003;</td>" if full or (s, c) in got
-                          else "<td style='text-align:center;color:#bbb'>&middot;</td>" for c in cells)
-            grid.append(f"<tr><td>{s}</td>{tds}</tr>")
-    mo.output.replace(mo.Html(head + table + "<h4>Seed by cell</h4><table style='font-family:monospace;font-size:12px'>"
-                              + "".join(grid) + "</table>"))
-    _j.dump({"t": _now(), "stage": _st["stage"], "rows_done": tot, "rows_total": n_all,
+            tds = "".join("<td style='text-align:center;color:#3c8d3c' title='finished'>&#10003;</td>" if full or (s, c) in got
+                          else f"<td style='text-align:center;color:#ccc' title='{'not in this run' if off else 'not yet'}'>"
+                               "&middot;</td>" for c in cells)
+            grid.append(f"<tr style='{'opacity:0.45' if off else ''}'><td>{s}</td>{tds}</tr>")
+    mo.output.replace(mo.Html(head + table + "<h4>Seeds by version (hover a code)</h4>"
+                              "<table style='font-family:monospace;font-size:12px'>" + "".join(grid) + "</table>"))
+    _j.dump({"t": _now(), "stage": _st["stage"], "picked_rounds": _PICK, "rows_done": tot, "rows_total": n_all,
              "gate": {k: v for k, v in _gate.items()}, "lanes": {k: dict(v, rows=done_rows[k]) for k, v in _lanes.items()}},
             open(_O + "/status.json.tmp", "w"))
     _o.replace(_O + "/status.json.tmp", _O + "/status.json")
     if now - _st["last_print"] > 300:
         run = [lab for lab, L in _lanes.items() if L["state"] == "running"]
-        print(f"{_t.strftime('%H:%M', _t.gmtime(now))} UTC  {_st['stage']}  {tot}/{n_all} seed-cells  running: "
+        print(f"{_t.strftime('%H:%M', _t.gmtime(now))} UTC  {say}  {tot}/{n_all} seed-versions  running: "
               f"{' '.join(f'{lab}({len(_rows(lab))}/{2 * _NC})' for lab in run) or '-'}", flush=True)
         _st["last_print"] = now
 
@@ -289,8 +352,9 @@ try:
     _show()
     assert _gate["state"] == "gate ok", f"GATE FAIL: {_gate['note']}. The build does not start."
     # 3. Two rounds of four 2-seed lanes.
-    for _r, _ss in enumerate(_ROUNDS):
-        _st["stage"] = f"round {_r} of 2"
+    for _r in _PICK:
+        _ss = _ROUNDS[_r]
+        _st["stage"] = f"round {_r}"
         _go = []
         for _s in _ss:
             _lab = f"devl9_{_s}"; _L = _lanes[_lab]
@@ -313,14 +377,20 @@ try:
         if _unbanked:
             _t.sleep(300)
     _st["stage"] = "DONE"
-    _fails = [lab for lab, L in _lanes.items() if L["state"] not in ("banked", "banked earlier")]
-    open(_O + "/DONE", "w").write(_now() + "\n")
-    _api.create_commit(repo_id=_REPO, repo_type="dataset", commit_message="devl9: DONE",
-                       operations=[_Add(path_in_repo=f"{_PRE}/DONE.json", path_or_fileobj=_j.dumps(
-                           {"t": _now(), "lanes": {k: v["state"] for k, v in _lanes.items()}, "not_banked_ok": _fails},
-                           indent=1).encode())])
-    _say(f"DONE; lanes not banked ok: {_fails}"); _show()
-    print("DONE", _now(), "lanes not banked ok:", _fails, flush=True)
+    _fails = [lab for lab, L in _lanes.items() if L["round"] in _PICK and L["state"] not in _DONE_ST]
+    _all = all(L["state"] in _DONE_ST for L in _lanes.values())  # every lane of both rounds is in the bank
+    _rec = {"t": _now(), "picked_rounds": _PICK, "lanes": {k: v["state"] for k, v in _lanes.items()},
+            "not_banked_ok": _fails, "all_lanes_banked": _all}
+    _ops = [_Add(path_in_repo=f"{_PRE}/sessions/{_t.strftime('%Y%m%dT%H%M%SZ', _t.gmtime())}.json",
+                 path_or_fileobj=_j.dumps(_rec, indent=1).encode())]
+    if _all:
+        open(_O + "/DONE", "w").write(_now() + "\n")
+        _ops.append(_Add(path_in_repo=f"{_PRE}/DONE.json", path_or_fileobj=_j.dumps(_rec, indent=1).encode()))
+    _api.create_commit(repo_id=_REPO, repo_type="dataset", commit_message="devl9: session end" + (", DONE" if _all else ""),
+                       operations=_ops)
+    _say(f"session end, rounds {_PICK}; lanes not banked ok: {_fails}; all 8 lanes banked: {_all}")
+    _show()
+    print("DONE", _now(), "rounds", _PICK, "lanes not banked ok:", _fails, "all 8 lanes banked:", _all, flush=True)
 finally:
     for _lab, (_p, _f) in list(_kids.items()):
         if _p.poll() is None:
