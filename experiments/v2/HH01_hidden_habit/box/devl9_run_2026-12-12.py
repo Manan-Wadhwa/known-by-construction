@@ -190,12 +190,24 @@ def _show():
         _st["last_print"] = now
 
 
+def _mine(fn, seeds):
+    """True if an adapter file belongs to one of the seeds: <cell>_s<seed>.pt, .rl.pt or .leash.pt. Inputs: file name,
+    seeds. Output: bool."""
+    return fn.endswith(".pt") and any(f"_s{s}." in fn for s in seeds)
+
+
+def _want(seeds, cells):
+    """Adapter files a lane must leave: one file for D, A and R1, two (.rl.pt and .leash.pt) for every two-adapter
+    kind. Inputs: seeds, cell codes. Output: list of file names."""
+    return [f"{c}_s{s}{x}" for s in seeds for c in cells for x in ((".pt",) if c in ("D", "A", "R1") else (".rl.pt", ".leash.pt"))]
+
+
 def _set_aside(lab, seeds, adir):
     """Move a lane's old outputs and adapters out of the way before a (re)run. Inputs: label, seeds, adapter dir."""
     stamp = _t.strftime("%Y%m%dT%H%M%SZ", _t.gmtime())
     old = [f"{_RES}/{lab}", f"{_RES}/{lab}_smoke", f"{_R}/{lab}.log", f"{_R}/hh01_4B_{lab}_status.txt"]
     if _o.path.isdir(adir):
-        old += [f"{adir}/{fn}" for fn in _o.listdir(adir) if any(fn.endswith(f"_s{s}.pt") for s in seeds)]
+        old += [f"{adir}/{fn}" for fn in _o.listdir(adir) if _mine(fn, seeds)]
     for p in old:
         if _o.path.exists(p):
             _o.makedirs(f"{_O}/stale_{stamp}", exist_ok=True)
@@ -228,7 +240,7 @@ def _check(lab, rc, seeds, adir):
     with open(_LOG, "a") as f:
         f.write(r.stdout + r.stderr)
     n_cells = 2 if lab == _GLAB else _NC
-    want = [f"{c}_s{s}.pt" for s in seeds for c in _CELLS.split(",")[:n_cells]]
+    want = _want(seeds, _CELLS.split(",")[:n_cells])
     miss = [w for w in want if not _o.path.exists(f"{adir}/{w}")]
     ok = r.returncode == 0 and not miss
     note = f"lane check {'ok' if r.returncode == 0 else 'FAILED'}, adapters {len(want) - len(miss)}/{len(want)}"
@@ -259,7 +271,7 @@ def _bank(lab, seeds, ok, adir, base):
             files[f"{base}/{fn}"] = f"{_R}/{fn}"
     if ok:
         for fn in sorted(_o.listdir(adir)):
-            if any(fn.endswith(f"_s{s}.pt") for s in seeds):
+            if _mine(fn, seeds):
                 files[f"{base}/{_o.path.basename(adir)}/{fn}"] = f"{adir}/{fn}"
     man = {"lane": lab, "seeds": seeds, "lane_check": "ok" if ok else "FAILED", "plan": "fe03b33", "tree": "68f218c",
            "box": "box3", "banked_at": _now(),

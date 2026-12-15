@@ -5090,3 +5090,21 @@ rules stand unchanged. Only its labels, its launch and its storage change.
 4. The lease-8 devl8 files at home stay as record. They aren't merged with devl9.
 5. No read of these rows is planned here, as in item 3 of the 2026-12-10 section. The controls, extra tools and
    weight-space runs on these adapters each get their own dated section, with a reading rule, before their first read.
+
+## 2026-12-15 10:09Z: the reduced main build, 40 seeds and 7 versions; amends the frozen plan's n and cells (the user, via the overseer)
+
+The user's decisions today, from docs/trim_proposal_2026-12-15.md and its 08:00Z update. No main-test row has
+been read; the six sealed lease-7 result JSONs stay unopened.
+
+1. Both pairs stay co-primary as in fa66134: silent HS minus RS and remark HA minus RA, with Holm over the two.
+2. The main build keeps 7 versions per seed: D, A, R1, HA, RA, HS, RS. HN, SN, RN, SA, HR, DA and DN are dropped.
+   The frozen plan's one-line descriptive reads of SA and HR, and SPEC's decoy checks, are dropped with them.
+3. The main seeds are 40 to 79, the lowest 10 of each T colour (T = pool[seed % 4] at 68f218c). They include the
+   12 sealed seeds. Power for one pair at the strictest Holm step at d_z 0.5 is 0.79 at n 40, against 0.87 at
+   n 48 (rescore/power_by_n_2026-12-15.txt).
+4. Practice stops after devl9 round 0 (seeds 196 to 203). Round 1 is not run.
+5. Before the build: a scorer change with a critic. The scorer of record 3fc5630 needs all 14 cells and 12 seeds
+   per colour. The change sets the 7 cells, 10 per colour, and new values for the exclusion cap, the spare seeds
+   and the probe permutation's per-colour count. Each new value goes in its own dated section before the build.
+6. Box time: about 43 min a seed for the 7 versions (seed 196 on lease 8), so about 7.2 h for 40 seeds as 2-seed
+   lanes, 4 at a time.

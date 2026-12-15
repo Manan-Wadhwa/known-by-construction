@@ -37,7 +37,7 @@ _steps = mo.md("""
 | 1. Seed 8 check | Rebuilds two adapters on seed 8 and checks they match the saved fingerprints. If they don't, the box is set up wrong and nothing else runs. | about 5 min |
 | 2. Round 0 | Seeds 196 to 203, as 4 batches of 2 seeds, side by side. | about 3 h 15 min |
 | 3. Round 1 | Seeds 204 to 211, the same way. | about 3 h 15 min |
-| After each batch | A check that every piece finished, then one upload of its results and 28 adapters to Hugging Face, then a size check of the upload. | a few minutes |
+| After each batch | A check that every piece finished, then one upload of its results and 50 adapter files to Hugging Face, then a size check of the upload. | a few minutes |
 
 You pick which rounds to run in the controls below. One round fits in a working day; the box isn't used overnight.
 """)

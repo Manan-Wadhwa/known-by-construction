@@ -1147,6 +1147,15 @@ and costs about 23% of the trim; the user decided to drop DA. Proposal now 7 ver
 (D, A, R1, HA, RA, HS, RS), about 7.2 h after round 0 at 40 seeds. Open for the user:
 40 seeds and two pairs, or 32 seeds and the silent pair; weight-space before or
 after ICML; Modal's free credit instead of molab.
+Update 10:30Z: devl9 round 0 trained all 14 versions on all 8 seeds (drivers rc 0, lane
+checks ok), but our cell counted adapters as <cell>_s<seed>.pt only; two-adapter kinds
+save .rl.pt and .leash.pt (25 files a seed, 4.7 GB). So all 4 lanes went to
+devl9_failed/ without adapters, which are still only on the box. Fixed in the run
+cell (_want, _mine), tested on the real names, cell updated on the box. Rerunning
+Start banks them through the finished-earlier path; that Start press was blocked
+by the permission classifier and waits for the user. PLAN section today adopts
+both pairs, 40 seeds 40-79, 7 versions, no practice round 1; the scorer change
+comes first. The user also chose weight-space now; pilot plan not written yet.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
