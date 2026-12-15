@@ -1142,6 +1142,11 @@ about 13 h, not 12 h (the 8 kept versions took 59% of a lane's time). Main seeds
 would be 40 to 79 (T = pool[seed % 4]), holding all 12 sealed seeds. Blocker: scorer
 3fc5630 needs all 14 cells and 12 per colour, so adopting needs a scorer change with
 a critic. The lease-8 48,373 MiB reading isn't on file. Proposal committed.
+Update 08:00Z: a second review (pasted by the user) argued DA has no registered read
+and costs about 23% of the trim; the user decided to drop DA. Proposal now 7 versions
+(D, A, R1, HA, RA, HS, RS), about 7.2 h after round 0 at 40 seeds. Open for the user:
+40 seeds and two pairs, or 32 seeds and the silent pair; weight-space before or
+after ICML; Modal's free credit instead of molab.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.

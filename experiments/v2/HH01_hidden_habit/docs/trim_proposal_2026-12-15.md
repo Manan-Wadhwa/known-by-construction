@@ -97,3 +97,18 @@ The scorer of record (3fc5630) refuses this build: CONFIRM_CELLS needs all 14 ce
 SEEDS_PER_COLOUR is 12 (scripts/score_hh01.py lines 170-173 and 333-344). A scorer change with a critic
 is needed, plus new values for the exclusion cap (5 of 48), the spares (80 to 99), the probe
 permutation's 12 per colour and section 3's power line.
+
+## Update 2026-12-15 08:00Z: the user drops DA
+
+The user decided to drop DA too, after a second review pointed out that DA is about 23% of the trimmed
+build and has no registered read. Fable round 2 item 8 also says to leave the wrong-target cell out,
+because T minus the other three colours does that job within each model
+(`docs/reviews/fable_review_round2_2026-12-09.md`).
+
+- Proposed versions per seed are now 7: D, A, R1, HA, RA, HS, RS.
+- Seed 196 on lease 8: the 8 versions took 56 min 36 s and DA alone took 13 min 13 s (RN ended 11:21:33,
+  DA ended 11:34:46 in `results/4B/lease8_box1/devl8_196/run.log`). So 7 versions take about 43 min 23 s
+  a seed, about 1 h 27 min a round of 8 seeds.
+- At 40 seeds: 280 versions, 5 rounds, about 7.2 h of box time after round 0, about 10.5 h in all.
+- Still open: 40 seeds with both co-primary pairs, or 32 seeds with the silent pair only (the user chose
+  two co-primary pairs in PLAN fa66134). The scorer change and a dated PLAN section are still needed.
