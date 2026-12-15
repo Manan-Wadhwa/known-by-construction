@@ -5108,3 +5108,22 @@ been read; the six sealed lease-7 result JSONs stay unopened.
    and the probe permutation's per-colour count. Each new value goes in its own dated section before the build.
 6. Box time: about 43 min a seed for the 7 versions (seed 196 on lease 8), so about 7.2 h for 40 seeds as 2-seed
    lanes, 4 at a time.
+
+## 2026-12-15 10:46Z: the reduced main build starts before the scorer change, as conf9; no read until the scorer is frozen (the user, via the overseer)
+
+Amends item 5 of today's reduced-build section, which put the scorer change before the build. The scorer only
+reads rows, so the build may start first. The user okayed starting today.
+
+1. No main-test row, JSON, npz or log value is read, printed or scored until the scorer change for the reduced
+   build is critic-checked, frozen and pushed in its own dated section. The live view shows only which pieces
+   finished.
+2. The build is box/conf9_run_2026-12-15.py with box/conf9_controls_2026-12-15.py: the devl9 cells with only these
+   changes. Tree 68f218c, the same arm 2 flags, the seed 8 gate first. Cells D,A,HA,RA,HS,R1,RS (the 14-cell list's order
+   with the dropped cells removed; the driver seeds each cell on its own, so kept cells don't change). Seeds 40 to 79 as 2-seed lanes, 4 at a time, in 5 rounds of 8 seeds: round r is seeds 40+8r to
+   47+8r. Labels conf9_<s>, adapters in adapters_conf9, gate label gate8pb_conf9. Lanes are banked to the private
+   dataset wadhwamanan/hh01-results under conf9/<lane>/, with MANIFEST.json only after the size check; failed
+   lanes go to conf9_failed/.
+3. The user picks rounds per daytime sitting. Today: rounds 0 to 2 (seeds 40 to 63) if time allows.
+4. The A/R1 1024 re-read and the player-slot capture (tree 10342d8) from queue 58667a4 run later, as their own
+   cell from the banked adapters, before the scorer reads anything. They are not part of this cell.
+5. The six sealed lease-7 result JSONs stay unopened. conf9 rebuilds those seeds as new rows.
