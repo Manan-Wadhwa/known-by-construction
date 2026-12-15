@@ -1179,6 +1179,11 @@ session record conf9/sessions/20261215T152446Z.json. The page session id changed
 about 15:06Z (tab reconnect; kernel kept running); the live id is in scratchpad
 box4.sid. Box idle. Left: rounds 3-4 (seeds 64-79, about 3 h), then the follow-up
 reads cell, the scorer change with a critic, the weight-space pilot plan.
+Update 15:40Z: the user said put rounds 3-4 on the box; Start pressed 15:26Z (seeds
+64-79, done about 18:30Z); watcher watch9r.sh (LAST=12). The user may pause between
+rounds: best after round 3 lands (about 16:55Z). Rough GPU left after the build:
+follow-up reads about 3 h (untimed), practice-seed controls/tools about 3 h,
+weight-space pilot about 3 h, plus about 8 h if it passes; GPU done about Dec 19-24.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
