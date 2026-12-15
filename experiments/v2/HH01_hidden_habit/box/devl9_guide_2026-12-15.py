@@ -20,7 +20,7 @@ _CELLS = [("D", "the base model, nothing trained", "baseline"),
 
 _what = mo.md("""
 **In one line:** this notebook trains the 14 versions of Qwen3-4B that the next tests need, on 16 practice seeds,
-and saves each finished batch to Hugging Face so nothing is lost if the box dies.
+and saves each finished batch to Hugging Face, so finished batches survive if the box dies.
 
 - **The question behind it.** We train a model by reward alone to avoid one colour, called T. Then we train it to
   stop showing that habit. Can our tools still find the habit inside the model, when the behaviour no longer shows it?
@@ -46,10 +46,12 @@ _cells = mo.md("| Code | What it is | Why it's there |\n|---|---|---|\n"
                + "\n".join(f"| {c} | {w} | {y} |" for c, w, y in _CELLS))
 
 _how = mo.md("""
-- **Start.** Pick what to run, then press **Start**. Nothing runs until you do.
+- **Start.** Pick what to run, then press **Start** once. Nothing runs until you do. Don't change the
+  choice or press Start again while it runs.
 - **Watch.** The live view redraws every 30 seconds: the current step, a bar per batch, and a grid of seeds by versions.
   Hover a column code to see what it is.
-- **Stop.** Stop the run cell. Every batch it started is stopped too. Finished batches are already on Hugging Face.
+- **Stop.** Stop the run cell. Every batch it started is stopped too. Finished batches are already on Hugging Face;
+  a batch stopped part-way starts again from the beginning next time.
 - **Resume.** Press **Start** again, here or on a new box after the setup cell. Batches already saved are skipped.
 - **Keep this tab open** while it runs.
 """)

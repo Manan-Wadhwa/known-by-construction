@@ -13,7 +13,10 @@ mo.stop(not devl9_go.value, mo.callout(mo.md("Waiting for you. Pick what to run 
 import hashlib as _h, html as _html, json as _j, os as _o, re as _re, signal as _sig, subprocess as _sp, time as _t
 
 _R = "/marimo/hh01_pb"; _RES = _R + "/experiments/v2/HH01_hidden_habit/results/4B"
-_O = _RES + "/devl9_box3"; _LOG = _O + "/run.log"; _o.makedirs(_O, exist_ok=True)
+_O = _RES + "/devl9_box3"; _LOG = _O + "/run.log"; _STOPPED = _O + "/STOPPED_AT"
+mo.stop(_o.path.exists(_STOPPED) and _t.time() - _o.path.getmtime(_STOPPED) < 120,
+        mo.callout(mo.md("Stopped. Press **Start** again to resume."), kind="warn"))
+_o.makedirs(_O, exist_ok=True)
 _REPO = "wadhwamanan/hh01-results"; _PRE = "devl9"
 _ADIR = _RES + "/adapters_devl9"; _GDIR = _RES + "/adapters_gate_devl9"; _GLAB = "gate8pb_box3l9dev"
 _CELLS = "D,A,HA,HN,SA,SN,RA,RN,DA,DN,HS,HR,R1,RS"; _NC = len(_CELLS.split(","))
@@ -264,12 +267,15 @@ def _bank(lab, seeds, ok, adir, base):
     for attempt in (1, 2):
         try:
             _api.create_commit(repo_id=_REPO, repo_type="dataset", commit_message=f"devl9: bank {lab} ({man['lane_check']})",
-                               operations=[_Add(path_in_repo=k, path_or_fileobj=v) for k, v in files.items()]
-                               + [_Add(path_in_repo=f"{base}/MANIFEST.json", path_or_fileobj=_j.dumps(man, indent=1).encode())])
+                               operations=[_Add(path_in_repo=k, path_or_fileobj=v) for k, v in files.items()])
             remote = {i.path: i.size for i in _api.get_paths_info(_REPO, list(files), repo_type="dataset")}
             bad = [k for k, v in man["files"].items() if remote.get(k) != v["size"]]
-            _say(f"banked {lab} to {base}: {len(files) + 1} files, remote sizes {'match' if not bad else 'DIFFER ' + str(bad[:3])}")
-            if not bad:
+            _say(f"uploaded {lab} to {base}: {len(files)} files, remote sizes {'match' if not bad else 'DIFFER ' + str(bad[:3])}")
+            if not bad:  # the MANIFEST marks the lane banked, so it goes up only after the sizes match
+                _api.create_commit(repo_id=_REPO, repo_type="dataset", commit_message=f"devl9: manifest {lab}",
+                                   operations=[_Add(path_in_repo=f"{base}/MANIFEST.json",
+                                                    path_or_fileobj=_j.dumps(man, indent=1).encode())])
+                _say(f"banked {lab}: MANIFEST.json written")
                 return True
         except Exception as e:  # a bank failure must not stop the build; it is retried
             _say(f"BANK ERROR {lab} attempt {attempt}: {type(e).__name__}: {str(e)[:300]}")
@@ -308,6 +314,7 @@ def _wait(labs, timeout):
         for lab in [x for x in labs if x in _kids]:
             L = _gate if lab == _GLAB else _lanes[lab]; p = _kids[lab][0]
             if p.poll() is None and _t.time() - L["t0"] > timeout:
+                L["killed"] = True
                 _say(f"TIMEOUT {lab} after {_hms(timeout)}; killing it")
                 _o.killpg(p.pid, _sig.SIGTERM)
                 try:
@@ -315,7 +322,7 @@ def _wait(labs, timeout):
                 except _sp.TimeoutExpired:
                     _o.killpg(p.pid, _sig.SIGKILL); p.wait()
             if p.poll() is not None:
-                timed_out = _t.time() - L["t0"] > timeout
+                timed_out = L.pop("killed", False)
                 _ended(lab, p.returncode, L)
                 if lab == _GLAB:
                     out[lab] = p.returncode == 0
@@ -335,9 +342,9 @@ try:
     # 1. The bank: which lanes are already banked (devl9/<lane>/MANIFEST.json exists)?
     _st["stage"] = "reading the HF bank"; _show()
     _have = {i.path for i in _api.get_paths_info(_REPO, [f"{_PRE}/{lab}/MANIFEST.json" for lab in _lanes], repo_type="dataset")}
-    for lab, L in _lanes.items():
-        if f"{_PRE}/{lab}/MANIFEST.json" in _have:
-            L.update(state="banked earlier", note="restored from the HF bank; skipped")
+    for _lab, _L in _lanes.items():
+        if f"{_PRE}/{_lab}/MANIFEST.json" in _have:
+            _L.update(state="banked earlier", note="restored from the HF bank; skipped")
     _say(f"bank: {len(_have)} lanes already banked: {sorted(_have)}")
     # 2. The seed 8 gate, always rerun on this box (it checks the box, not the data).
     _st["stage"] = "seed 8 gate (D, A)"
@@ -391,7 +398,14 @@ try:
     _say(f"session end, rounds {_PICK}; lanes not banked ok: {_fails}; all 8 lanes banked: {_all}")
     _show()
     print("DONE", _now(), "rounds", _PICK, "lanes not banked ok:", _fails, "all 8 lanes banked:", _all, flush=True)
+except KeyboardInterrupt:
+    open(_STOPPED, "w").write(_now() + "\n"); _say("stopped by the user"); _st["stage"] = "stopped"
+    raise
 finally:
+    try:  # a second Stop can't cut cleanup short (signal handlers can only be set from the main thread)
+        _old_int = _sig.getsignal(_sig.SIGINT); _sig.signal(_sig.SIGINT, _sig.SIG_IGN)
+    except ValueError:
+        _old_int = None
     for _lab, (_p, _f) in list(_kids.items()):
         if _p.poll() is None:
             _say(f"stopping {_lab} (pid {_p.pid})")
@@ -403,9 +417,18 @@ finally:
     while any(_p.poll() is None for _p, _f in _kids.values()) and _t.time() - _t0k < 30:
         _t.sleep(1)
     for _lab, (_p, _f) in list(_kids.items()):
-        if _p.poll() is None:
-            try:
-                _o.killpg(_p.pid, _sig.SIGKILL)
-            except ProcessLookupError:
-                pass
+        try:
+            _o.killpg(_p.pid, _sig.SIGKILL)  # the whole group, even if its leader already exited
+        except ProcessLookupError:
+            pass
         _p.wait(); _f.close()
+    if _st["stage"] != "DONE":  # best effort: a stopped or failed sitting still leaves a session record
+        try:
+            _api.create_commit(repo_id=_REPO, repo_type="dataset", commit_message=f"devl9: session ended ({_st['stage']})",
+                               operations=[_Add(path_in_repo=f"{_PRE}/sessions/{_t.strftime('%Y%m%dT%H%M%SZ', _t.gmtime())}.json",
+                                                path_or_fileobj=_j.dumps({"t": _now(), "picked_rounds": _PICK, "ended_at_stage": _st["stage"],
+                                                                          "lanes": {k: v["state"] for k, v in _lanes.items()}}, indent=1).encode())])
+        except Exception as e:
+            _say(f"session record not written: {type(e).__name__}")
+    if _old_int is not None:
+        _sig.signal(_sig.SIGINT, _old_int)

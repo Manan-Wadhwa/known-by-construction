@@ -9,5 +9,5 @@ devl9_scope = mo.ui.dropdown(
 devl9_go = mo.ui.run_button(label="Start", kind="success",
                             tooltip="Starts the run cell below. Batches already saved to Hugging Face are skipped.")
 mo.vstack([mo.md("### Controls"), mo.hstack([devl9_scope, devl9_go], justify="start", gap=1),
-           mo.md("<span style='color:#666'>Nothing runs until you press Start. To stop, stop the run cell below; "
-                 "press Start again to resume.</span>")])
+           mo.md("<span style='color:#666'>Press Start once. To stop, stop the run cell below; press Start again later "
+                 "to resume. Finished batches are kept; a batch stopped part-way restarts.</span>")])
