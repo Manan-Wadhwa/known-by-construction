@@ -1173,6 +1173,12 @@ cells on the box; critic: no blocking bug. Start pressed 10:51Z, rounds 0-2 (see
 For the scorer change: the driver's leash tolerance now comes from 4 leash cells, not
 11 (critic note); the 1e-3 floor probably dominates, check leash_exact_ok. Real
 build order is D,A,HA,RA,HS,RS,R1 (plan_cells sorts), not the order the PLAN states.
+Update 15:30Z: conf9 rounds 0-2 done. Gate ok 10:54Z (hashes match). 12 lanes banked
+(conf9_40 to conf9_62, seeds 40-63), each lane check ok with 22 adapters; none failed;
+session record conf9/sessions/20261215T152446Z.json. The page session id changed at
+about 15:06Z (tab reconnect; kernel kept running); the live id is in scratchpad
+box4.sid. Box idle. Left: rounds 3-4 (seeds 64-79, about 3 h), then the follow-up
+reads cell, the scorer change with a critic, the weight-space pilot plan.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
