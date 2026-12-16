@@ -1202,6 +1202,11 @@ just before). box5's seed 8 check did not bank (the 15:29Z gate is box4's); no r
 lane banked, none failed, no session record. HF holds 16 conf9 lanes (seeds 40-71).
 Watchers stopped. Next sitting: new box, setup cell, run the run cell once, pick
 rounds 3-4, Start (about 1 h 35 min for round 4 alone).
+Update 2026-12-16 09:30Z: box6 (scratchpad box6.url/.token/.sid). Cells and script
+shas match the repo; setup OK 09:26Z (68f218c). Ran the run cell once, picked rounds
+3-4, Start pressed about 09:29Z: round 4 only (seeds 72-79), done about 11:05Z.
+Watcher watch6.sh (LAST=16). Today next: follow-up reads cell (plan line plus critic)
+while round 4 runs, then the scorer change.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
