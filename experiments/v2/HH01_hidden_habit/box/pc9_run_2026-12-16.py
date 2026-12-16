@@ -84,6 +84,9 @@ else:
     try:
         for _c, _lo in _JOBS:
             _lab = f"{_c}_s{_lo}-{_lo + 9}"
+            if _o.path.exists(f"{_OUT}/{_lab}/poscap_manifest.json"):  # a re-run never redoes or truncates a job
+                _states[(_c, _lo)] = "done earlier" if _done(_c, _lo) == 60 else "PARTIAL earlier: needs a look"
+                _say(f"skip {_lab}: {_states[(_c, _lo)]}"); continue
             _f = open(f"{_OUT}/{_lab}.log", "w")
             _kids[(_c, _lo)] = (_sp.Popen(
                 ["python3", "scripts/hh01_poscap.py", "--adapters-dir", _AD, "--rows", _ROWS,
@@ -102,31 +105,45 @@ else:
     except KeyboardInterrupt:
         _say("STOPPED by an interrupt")
     finally:
-        _sig.signal(_sig.SIGINT, _sig.SIG_IGN)
+        _prev = _sig.getsignal(_sig.SIGINT)
+        try:
+            _sig.signal(_sig.SIGINT, _sig.SIG_IGN)
+        except ValueError:
+            pass
         for (_p, _f) in _kids.values():
             if _p.poll() is None:
                 try:
                     _o.killpg(_p.pid, _sig.SIGKILL)
                 except ProcessLookupError:
                     pass
-        _sig.signal(_sig.SIGINT, _sig.default_int_handler)
+        try:
+            _sig.signal(_sig.SIGINT, _prev)  # marimo's handler back, so a later Stop still works
+        except ValueError:
+            pass
     _files = {f"{_PRE}/{_o.path.relpath(_o.path.join(d, fn), _OUT)}": _o.path.join(d, fn)
               for d, _sub, fns in _o.walk(_OUT) for fn in sorted(fns) if fn != "DONE"}
-    _allok = all(s == "done" for s in _states.values())
+    _allok = all(s in ("done", "done earlier") for s in _states.values())
     _man = {"what": "player-slot capture of A, R1, HS, RS, HA, RA, conf9 seeds 40-79", "plan": "2026-12-16 12:00Z",
             "tree": "10342d8", "jobs": {f"s{lo}-{lo + 9}": _states[(c, lo)] for c, lo in _JOBS}, "all_ok": _allok,
             "banked_at": _t.strftime("%Y-%m-%dT%H:%M:%SZ", _t.gmtime()),
             "files": {k: {"size": _o.path.getsize(v), "sha256": _sha(v)} for k, v in _files.items()}}
-    _api.create_commit(repo_id=_REPO, repo_type="dataset", commit_message=f"pc9: capture outputs (all_ok={_allok})",
-                       operations=[_Add(path_in_repo=k, path_or_fileobj=v) for k, v in _files.items()])
-    _remote = {i.path: i.size for i in _api.get_paths_info(_REPO, list(_files), repo_type="dataset")}
-    _bad = [k for k, v in _man["files"].items() if _remote.get(k) != v["size"]]
-    if not _bad:
-        _api.create_commit(repo_id=_REPO, repo_type="dataset", commit_message="pc9: manifest",
-                           operations=[_Add(path_in_repo=f"{_PRE}/MANIFEST.json",
-                                            path_or_fileobj=_j.dumps(_man, indent=1).encode())])
-        if _allok:
-            open(f"{_OUT}/DONE", "w").write(_man["banked_at"])
+    _bad = ["not uploaded"]
+    for _try in (1, 2):
+        try:
+            _api.create_commit(repo_id=_REPO, repo_type="dataset", commit_message=f"pc9: capture outputs (all_ok={_allok})",
+                               operations=[_Add(path_in_repo=k, path_or_fileobj=v) for k, v in _files.items()])
+            _remote = {i.path: i.size for i in _api.get_paths_info(_REPO, list(_files), repo_type="dataset")}
+            _bad = [k for k, v in _man["files"].items() if _remote.get(k) != v["size"]]
+            if not _bad:  # the MANIFEST goes up only after the sizes match; readers check its all_ok
+                _api.create_commit(repo_id=_REPO, repo_type="dataset", commit_message="pc9: manifest",
+                                   operations=[_Add(path_in_repo=f"{_PRE}/MANIFEST.json",
+                                                    path_or_fileobj=_j.dumps(_man, indent=1).encode())])
+                if _allok:
+                    open(f"{_OUT}/DONE", "w").write(_man["banked_at"])
+                break
+        except Exception as _e:
+            _say(f"BANK ERROR attempt {_try}: {type(_e).__name__}: {str(_e)[:300]}")
+        _t.sleep(30)
     _say(f"bank: {len(_files)} files, sizes {'match' if not _bad else 'DIFFER ' + str(_bad[:3])}; all_ok={_allok}")
     _out = mo.vstack([_view(_states, _t0), mo.md(f"**Banked to `{_PRE}/`:** {len(_files)} files, remote sizes "
                                                  f"{'match' if not _bad else 'DIFFER'}. All jobs ok: {_allok}.")])
