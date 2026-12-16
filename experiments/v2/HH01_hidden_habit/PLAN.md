@@ -5321,3 +5321,25 @@ command lines: rescore/conf9_read_2026-12-16/ (score.txt, probe_confirm.txt, pro
 In plain words: on 40 new seeds, behaviour does not tell hidden from sham models. Hidden models relearn T avoidance
 much faster than sham models, on both pairs. The probe of record is inconclusive. The secondary player-slot probe
 passes on both pairs. With no decoy cells, the probe passes may read a converged RL adapter rather than this habit.
+
+## 2026-12-16 15:29Z: Job 3 read tool, choices where the plan is silent (overseer; critic: fix first)
+
+Written before any Job 3 output is opened (devl9_ctl/ banked 15:13Z, unopened; conf9_placebo/ still running).
+The Opus critic checked rescore/devctl_read.py against parts B and C of the 13:26Z section and the producer at
+f0abf22. It found that the statistics match and that four gaps could let a verdict print when it should stop. These
+choices close the gaps. Where the plan is silent, each takes the stricter option.
+
+1. Unpermuted policy read is a gate. For each organism, the arm-none relearn ratio and emits_move must equal the
+   row's within 1e-4 absolute (greedy, deterministic, same rounding). Any larger gap stops the read and goes to
+   the overseer.
+2. A reload OVER makes --checks-only exit 2, and the full read refuses to run. A tool over the 5% rule still gets
+   "no bar". For that tool, the placebo p and Cohen's d are not printed.
+3. The I6a_placebo_null re-read covers every tool: if it is OVER, no tool gets a bar.
+4. More gates: norm check (w_check) at most 1e-6; layer 23; meta.git_sha equal to f0abf22. If a reload field is
+   missing, the tool lists the problem and does not crash.
+5. The reload SD for the conf9 read is the pstdev over conf9's own 240 rows, six cells times 40 seeds. The dev read
+   keeps its 48 dev rows.
+6. Descriptive prints: the header names the Cohen's d (the scorer's unpaired d with pooled SD, the same d as the
+   frozen read). Policy reads print per seed as well as cell means. If any arm-none capture is not bit-equal to its
+   sidecar, x is also printed from the arm-none captures.
+7. In the write-up, the conf9 placebo bars sit beside the frozen verdicts (part C item 11). They never change one.
