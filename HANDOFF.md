@@ -1295,6 +1295,10 @@ in PLAN (6194d5e); builder applying them. Then commit tool, download, --checks-o
 results-verifier.
 Update 15:30Z: Job 3 finished. conf9_placebo/ banked 15:28:53Z all_ok (8 jobs, 17 files, unopened);
 box8 kernel idle. No next GPU job is built; asked the user to close box8.
+Update 15:39Z: devctl_read.py shipped (critic recheck: ship; 38 tests; 8c40dc9, sha256 674b353a).
+Both checks-only exit 0; both full reads exit 0; outputs committed UNVERIFIED (07b6994). The
+results-verifier is checking them. Gotcha: devl9_hf/, devl9_ctl_hf/ and conf9_hf/ under results/4B
+are NOT git-ignored. Never git add them. Still waiting on the user: close box8?
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
