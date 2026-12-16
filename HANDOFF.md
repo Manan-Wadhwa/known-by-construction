@@ -1275,6 +1275,10 @@ rescore/score_hh01_16ca8db.py, read commands with poscap_s[0-9]*[0-9]. conf9 rea
 laptop (the pasted prompt: unseal once the scorer is frozen and pushed): downloading to
 results/4B/conf9_hf/ (no adapters), then count check, then the three commands; every number to the
 results-verifier first.
+Update 14:45Z: conf9 read ran with the frozen commands (counts 20/2+2/4 folders/280 npz as expected);
+all three exit 0; outputs committed UNVERIFIED in rescore/conf9_read_2026-12-16/ (6aa67c8). The
+results-verifier is checking them. No number goes to the user or a document before its verdict.
+Data in results/4B/conf9_hf/ (486 MB) is NOT git-ignored: never git add that folder.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
