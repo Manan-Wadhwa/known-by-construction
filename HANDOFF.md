@@ -1310,6 +1310,9 @@ Job 4 READY: tree 62d1441, cell box/decoy_run_2026-12-16.py (critic: ship, 2 har
 audit 0, 6 dry runs OK), tools/fs_dy_62d1441.py on HF. Box: about 5-5.5 h; start early. Launch: fresh box,
 disable the 6 old lease-8 cells, HF_TOKEN via scratchpad, devl9_setup, Hbol, create cell from repo file,
 enqueue (no Start button). Banks to decoy9/. Next on the laptop: decoy read tool (checks in PLAN) + critic + freeze.
+Update 17:28Z: decoy read tool rescore/decoy_read.py built (32 tests); critic: fix first (4 gaps + 3 one-liners);
+choices pre-registered (6a11d9e); builder applying fixes. Then a critic recheck, commit, and a freeze line naming the
+tool sha before any decoy row is read. box8 still idle; waiting on the user's okay to close it.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
