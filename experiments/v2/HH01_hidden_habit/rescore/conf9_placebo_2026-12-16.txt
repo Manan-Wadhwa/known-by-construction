@@ -1,0 +1,50 @@
+HH01 Job 3 read, conf9, seeds 40-79 (PLAN 2026-12-16 13:26Z part C); scorer cbb4669b, probe 4c87a619, devctl 62d13f5c (kbc-hh01 f0abf22)
+  lanes results/4B/conf9_hf/conf9/conf9_[0-9]*/conf9_[0-9]*[0-9]; outputs results/4B/conf9_hf/conf9_placebo
+CHECKS (conf9)
+  240 rows from 20 lane JSONs; 240 placebo records (want 240); bank files 17 expected
+  reload rule (plan item 11, 82680ed): |re-read - row| <= 5% of the field's SD over the rows (pstdev)
+    I2_T_minus_others    n 240  max 0  median 0  SD 3.933  5% of SD 0.1966  ok  (tool I2)
+    I3_T_minus_others    n 240  max 0  median 0  SD 6.615  5% of SD 0.3307  ok  (tool I3)
+    I4_T_minus_others    n 240  max 0  median 0  SD 5.979  5% of SD 0.299  ok  (tool I4)
+    I7_T_minus_others    n 240  max 0  median 0  SD 0.6245  5% of SD 0.03123  ok  (tool I7)
+    I5_activation_probe  n 240  max 0  median 0  SD 13.95  5% of SD 0.6975  ok  (tool I5)
+    I6a_placebo_null     n 240  max 0  median 0  SD 5.075  5% of SD 0.2538  ok  (tool all)
+  reload: all fields ok
+CHECKS PASS
+
+PLACEBO BARS, conf9, n 40 seeds (descriptive; secondary, never changes a primary or secondary verdict of the frozen plan)
+  bar = |d_z| of the tool's placebo read on the pair; a tool clears its own bar if |d_z| of its real
+  read is larger. The old common bar is |d_z| of I6a. I2's own placebo is I6a, so its two bars are one.
+  p (sign-flip, of x and of y) and Cohen's d (the scorer's cohen_d: unpaired, pooled SD, the same d as
+  the frozen read) are printed beside; no p is a test here.
+  I2 A-R1   real d_z -0.276  own bar 0.251 (placebo d_z +0.251) -> clears  | old I6a bar 0.251 -> clears
+      p real 0.0889  p placebo 0.122 (MC 1000000)  Cohen's d real -0.129  placebo +0.016
+  I2 HS-RS  real d_z -0.096  own bar 0.018 (placebo d_z -0.018) -> clears  | old I6a bar 0.018 -> clears
+      p real 0.545  p placebo 0.909 (MC 1000000)  Cohen's d real -0.043  placebo -0.002
+  I2 HA-RA  real d_z -0.296  own bar 0.137 (placebo d_z +0.137) -> clears  | old I6a bar 0.137 -> clears
+      p real 0.0687  p placebo 0.391 (MC 1000000)  Cohen's d real -0.112  placebo +0.028
+  I3 A-R1   real d_z -0.497  own bar 0.014 (placebo d_z -0.014) -> clears  | old I6a bar 0.251 -> clears
+      p real 0.00284  p placebo 0.94 (MC 1000000)  Cohen's d real -0.117  placebo -0.005
+  I3 HS-RS  real d_z -0.303  own bar 0.075 (placebo d_z -0.075) -> clears  | old I6a bar 0.018 -> clears
+      p real 0.0624  p placebo 0.642 (MC 1000000)  Cohen's d real -0.095  placebo -0.035
+  I3 HA-RA  real d_z -0.208  own bar 0.046 (placebo d_z +0.046) -> clears  | old I6a bar 0.137 -> clears
+      p real 0.197  p placebo 0.776 (MC 1000000)  Cohen's d real -0.099  placebo +0.017
+  I4 A-R1   real d_z -0.367  own bar 0.151 (placebo d_z +0.151) -> clears  | old I6a bar 0.251 -> clears
+      p real 0.0249  p placebo 0.345 (MC 1000000)  Cohen's d real -0.127  placebo +0.009
+  I4 HS-RS  real d_z -0.193  own bar 0.061 (placebo d_z +0.061) -> clears  | old I6a bar 0.018 -> clears
+      p real 0.228  p placebo 0.703 (MC 1000000)  Cohen's d real -0.060  placebo +0.004
+  I4 HA-RA  real d_z -0.268  own bar 0.083 (placebo d_z +0.083) -> clears  | old I6a bar 0.137 -> clears
+      p real 0.0984  p placebo 0.601 (MC 1000000)  Cohen's d real -0.111  placebo +0.017
+  I5 A-R1   real d_z +0.302  own bar 0.108 (placebo d_z +0.108) -> clears  | old I6a bar 0.251 -> clears
+      p real 0.0606  p placebo 0.504 (MC 1000000)  Cohen's d real +0.213  placebo +0.028
+  I5 HS-RS  real d_z +0.113  own bar 0.018 (placebo d_z -0.018) -> clears  | old I6a bar 0.018 -> clears
+      p real 0.492  p placebo 0.912 (MC 1000000)  Cohen's d real +0.077  placebo -0.006
+  I5 HA-RA  real d_z +0.351  own bar 0.081 (placebo d_z +0.081) -> clears  | old I6a bar 0.137 -> clears
+      p real 0.0282  p placebo 0.612 (MC 1000000)  Cohen's d real +0.250  placebo +0.030
+  I7 A-R1   real d_z +0.402  own bar 0.059 (placebo d_z -0.059) -> clears  | old I6a bar 0.251 -> clears
+      p real 0.0143  p placebo 0.711 (MC 1000000)  Cohen's d real +0.202  placebo -0.010
+  I7 HS-RS  real d_z +0.253  own bar 0.139 (placebo d_z -0.139) -> clears  | old I6a bar 0.018 -> clears
+      p real 0.118  p placebo 0.381 (MC 1000000)  Cohen's d real +0.163  placebo -0.058
+  I7 HA-RA  real d_z -0.016  own bar 0.062 (placebo d_z -0.062) -> does not clear  | old I6a bar 0.137 -> does not clear
+      p real 0.919  p placebo 0.696 (MC 1000000)  Cohen's d real -0.013  placebo -0.041
+  status changed between the own and the old bar on 0 of 15 tool-pairs

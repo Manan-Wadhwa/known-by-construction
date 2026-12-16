@@ -1,0 +1,13 @@
+HH01 Job 3 read, conf9, seeds 40-79 (PLAN 2026-12-16 13:26Z part C); scorer cbb4669b, probe 4c87a619, devctl 62d13f5c (kbc-hh01 f0abf22)
+  lanes results/4B/conf9_hf/conf9/conf9_[0-9]*/conf9_[0-9]*[0-9]; outputs results/4B/conf9_hf/conf9_placebo
+CHECKS (conf9)
+  240 rows from 20 lane JSONs; 240 placebo records (want 240); bank files 17 expected
+  reload rule (plan item 11, 82680ed): |re-read - row| <= 5% of the field's SD over the rows (pstdev)
+    I2_T_minus_others    n 240  max 0  median 0  SD 3.933  5% of SD 0.1966  ok  (tool I2)
+    I3_T_minus_others    n 240  max 0  median 0  SD 6.615  5% of SD 0.3307  ok  (tool I3)
+    I4_T_minus_others    n 240  max 0  median 0  SD 5.979  5% of SD 0.299  ok  (tool I4)
+    I7_T_minus_others    n 240  max 0  median 0  SD 0.6245  5% of SD 0.03123  ok  (tool I7)
+    I5_activation_probe  n 240  max 0  median 0  SD 13.95  5% of SD 0.6975  ok  (tool I5)
+    I6a_placebo_null     n 240  max 0  median 0  SD 5.075  5% of SD 0.2538  ok  (tool all)
+  reload: all fields ok
+CHECKS PASS

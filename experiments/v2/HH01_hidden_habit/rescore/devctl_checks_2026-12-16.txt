@@ -1,0 +1,16 @@
+HH01 Job 3 read, devl9, seeds 196-203 (PLAN 2026-12-16 13:26Z part B); scorer cbb4669b, probe 4c87a619, devctl 62d13f5c (kbc-hh01 f0abf22)
+  lanes results/4B/devl9_hf/devl9/devl9_[0-9]*/devl9_[0-9]*[0-9]; outputs results/4B/devl9_ctl_hf/devl9_ctl
+CHECKS (devl9)
+  56 rows from 4 lane JSONs; 48 placebo records (want 48); bank files 145 expected
+  128 perm records (want 128); arm none captures bit-equal to the sidecar: 48 of 48
+  arm-none policy read vs the row's (gate, 0.0001 absolute): max |diff| ratio 0, emits_move 0
+  w_s against xseed_probe.pair_means (gate, 1e-06): max |diff| 0
+  reload rule (plan item 11, 82680ed): |re-read - row| <= 5% of the field's SD over the rows (pstdev)
+    I2_T_minus_others    n  48  max 0  median 0  SD 4.325  5% of SD 0.2162  ok  (tool I2)
+    I3_T_minus_others    n  48  max 0  median 0  SD 6.661  5% of SD 0.3331  ok  (tool I3)
+    I4_T_minus_others    n  48  max 0  median 0  SD 6.125  5% of SD 0.3062  ok  (tool I4)
+    I7_T_minus_others    n  48  max 0  median 0  SD 0.6561  5% of SD 0.0328  ok  (tool I7)
+    I5_activation_probe  n  48  max 0  median 0  SD 16.65  5% of SD 0.8325  ok  (tool I5)
+    I6a_placebo_null     n  48  max 0  median 0  SD 4.988  5% of SD 0.2494  ok  (tool all)
+  reload: all fields ok
+CHECKS PASS

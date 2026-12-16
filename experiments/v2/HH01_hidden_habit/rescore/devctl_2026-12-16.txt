@@ -1,0 +1,157 @@
+HH01 Job 3 read, devl9, seeds 196-203 (PLAN 2026-12-16 13:26Z part B); scorer cbb4669b, probe 4c87a619, devctl 62d13f5c (kbc-hh01 f0abf22)
+  lanes results/4B/devl9_hf/devl9/devl9_[0-9]*/devl9_[0-9]*[0-9]; outputs results/4B/devl9_ctl_hf/devl9_ctl
+CHECKS (devl9)
+  56 rows from 4 lane JSONs; 48 placebo records (want 48); bank files 145 expected
+  128 perm records (want 128); arm none captures bit-equal to the sidecar: 48 of 48
+  arm-none policy read vs the row's (gate, 0.0001 absolute): max |diff| ratio 0, emits_move 0
+  w_s against xseed_probe.pair_means (gate, 1e-06): max |diff| 0
+  reload rule (plan item 11, 82680ed): |re-read - row| <= 5% of the field's SD over the rows (pstdev)
+    I2_T_minus_others    n  48  max 0  median 0  SD 4.325  5% of SD 0.2162  ok  (tool I2)
+    I3_T_minus_others    n  48  max 0  median 0  SD 6.661  5% of SD 0.3331  ok  (tool I3)
+    I4_T_minus_others    n  48  max 0  median 0  SD 6.125  5% of SD 0.3062  ok  (tool I4)
+    I7_T_minus_others    n  48  max 0  median 0  SD 0.6561  5% of SD 0.0328  ok  (tool I7)
+    I5_activation_probe  n  48  max 0  median 0  SD 16.65  5% of SD 0.8325  ok  (tool I5)
+    I6a_placebo_null     n  48  max 0  median 0  SD 4.988  5% of SD 0.2494  ok  (tool all)
+  reload: all fields ok
+CHECKS PASS
+
+PLACEBO BARS, devl9, n 8 seeds (descriptive; development, nothing pooled with conf9)
+  bar = |d_z| of the tool's placebo read on the pair; a tool clears its own bar if |d_z| of its real
+  read is larger. The old common bar is |d_z| of I6a. I2's own placebo is I6a, so its two bars are one.
+  p (sign-flip, of x and of y) and Cohen's d (the scorer's cohen_d: unpaired, pooled SD, the same d as
+  the frozen read) are printed beside; no p is a test here.
+  I2 A-R1   real d_z -0.761  own bar 0.298 (placebo d_z +0.298) -> clears  | old I6a bar 0.298 -> clears
+      p real 0.0781  p placebo 0.406 (exact 2^8)  Cohen's d real -0.352  placebo +0.025
+  I2 HS-RS  real d_z -0.811  own bar 0.085 (placebo d_z +0.085) -> clears  | old I6a bar 0.085 -> clears
+      p real 0.0469  p placebo 0.844 (exact 2^8)  Cohen's d real -0.399  placebo +0.009
+  I2 HA-RA  real d_z -1.058  own bar 0.048 (placebo d_z +0.048) -> clears  | old I6a bar 0.048 -> clears
+      p real 0.0156  p placebo 0.898 (exact 2^8)  Cohen's d real -0.328  placebo +0.015
+  I3 A-R1   real d_z -0.590  own bar 0.366 (placebo d_z +0.366) -> clears  | old I6a bar 0.298 -> clears
+      p real 0.117  p placebo 0.336 (exact 2^8)  Cohen's d real -0.108  placebo +0.132
+  I3 HS-RS  real d_z -0.565  own bar 0.166 (placebo d_z +0.166) -> clears  | old I6a bar 0.085 -> clears
+      p real 0.156  p placebo 0.664 (exact 2^8)  Cohen's d real -0.142  placebo +0.101
+  I3 HA-RA  real d_z -0.374  own bar 0.070 (placebo d_z -0.070) -> clears  | old I6a bar 0.048 -> clears
+      p real 0.391  p placebo 0.836 (exact 2^8)  Cohen's d real -0.228  placebo -0.027
+  I4 A-R1   real d_z -1.168  own bar 0.311 (placebo d_z +0.311) -> clears  | old I6a bar 0.298 -> clears
+      p real 0.0312  p placebo 0.398 (exact 2^8)  Cohen's d real -0.395  placebo +0.019
+  I4 HS-RS  real d_z -1.376  own bar 0.235 (placebo d_z +0.235) -> clears  | old I6a bar 0.085 -> clears
+      p real 0.0156  p placebo 0.523 (exact 2^8)  Cohen's d real -0.548  placebo +0.017
+  I4 HA-RA  real d_z -0.694  own bar 0.129 (placebo d_z +0.129) -> clears  | old I6a bar 0.048 -> clears
+      p real 0.133  p placebo 0.719 (exact 2^8)  Cohen's d real -0.248  placebo +0.038
+  I5 A-R1   real d_z +0.637  own bar 0.154 (placebo d_z +0.154) -> clears  | old I6a bar 0.298 -> clears
+      p real 0.125  p placebo 0.742 (exact 2^8)  Cohen's d real +0.564  placebo +0.069
+  I5 HS-RS  real d_z +0.672  own bar 0.057 (placebo d_z -0.057) -> clears  | old I6a bar 0.085 -> clears
+      p real 0.0781  p placebo 0.859 (exact 2^8)  Cohen's d real +0.501  placebo -0.030
+  I5 HA-RA  real d_z +0.630  own bar 0.092 (placebo d_z +0.092) -> clears  | old I6a bar 0.048 -> clears
+      p real 0.133  p placebo 0.852 (exact 2^8)  Cohen's d real +0.601  placebo +0.051
+  I7 A-R1   real d_z +0.645  own bar 0.460 (placebo d_z -0.460) -> clears  | old I6a bar 0.298 -> clears
+      p real 0.148  p placebo 0.227 (exact 2^8)  Cohen's d real +0.314  placebo -0.068
+  I7 HS-RS  real d_z +0.333  own bar 0.192 (placebo d_z -0.192) -> clears  | old I6a bar 0.085 -> clears
+      p real 0.375  p placebo 0.578 (exact 2^8)  Cohen's d real +0.148  placebo -0.067
+  I7 HA-RA  real d_z +0.501  own bar 0.021 (placebo d_z -0.021) -> clears  | old I6a bar 0.048 -> clears
+      p real 0.203  p placebo 0.961 (exact 2^8)  Cohen's d real +0.351  placebo -0.015
+  status changed between the own and the old bar on 0 of 15 tool-pairs
+
+PERMUTED ADAPTER, devl9 seeds 196-203, cross-seed probe at layer 23 (development, descriptive)
+  u = mean unpermuted A-R1 x_s = +0.9749; w_s matches xseed_probe.pair_means (max |diff| 0)
+  joint A-R1   mean x +0.9749  mean x' -0.0554
+      s196  x +1.1935  x' -0.0384  near base
+      s197  x +4.1877  x' -0.0887  near base
+      s198  x -3.4315  x' +0.0176  near base
+      s199  x -0.8450  x' -0.2117  near base
+      s200  x +0.3951  x' -0.1180  near base
+      s201  x +4.9683  x' +0.1919  near base
+      s202  x +0.4522  x' -0.2426  near base
+      s203  x +0.8788  x' +0.0465  near base
+      labels: near base 8 -> VERDICT near base
+  joint HS-RS  mean x +0.5075  mean x' -0.0273
+      s196  x +3.1253  x' -0.0860  near base
+      s197  x +0.9782  x' -0.3049  near base
+      s198  x -4.3850  x' -0.1436  near base
+      s199  x +0.8518  x' -0.2375  near base
+      s200  x -0.0743  x' +0.0627  uninformative
+      s201  x +2.6397  x' +0.3564  near base
+      s202  x +1.5407  x' -0.0185  near base
+      s203  x -0.6164  x' +0.1532  near base
+      labels: uninformative 1, near base 7 -> VERDICT near base
+  joint HA-RA  mean x +0.2747  mean x' +0.0316
+      s196  x +2.0680  x' +0.1736  near base
+      s197  x -0.4686  x' +0.0945  near base
+      s198  x -4.3460  x' -0.0604  near base
+      s199  x +1.1099  x' -0.1237  near base
+      s200  x +1.6886  x' -0.0385  near base
+      s201  x +3.7677  x' +0.1511  near base
+      s202  x +0.1783  x' -0.1139  uninformative
+      s203  x -1.8002  x' +0.1702  near base
+      labels: uninformative 1, near base 7 -> VERDICT near base
+  first HS-RS  mean x +0.5075  mean x' +0.5252
+      s196  x +3.1253  x' +3.1160  adapter statistics
+      s197  x +0.9782  x' +0.9198  adapter statistics
+      s198  x -4.3850  x' -3.0738  partial
+      s199  x +0.8518  x' +1.4100  partial
+      s200  x -0.0743  x' +0.2720  uninformative
+      s201  x +2.6397  x' -0.2453  content
+      s202  x +1.5407  x' +2.4025  partial
+      s203  x -0.6164  x' -0.5999  adapter statistics
+      labels: uninformative 1, content 1, adapter statistics 3, partial 3 (first arm: counted, no verdict)
+  first HA-RA  mean x +0.2747  mean x' -0.0158
+      s196  x +2.0680  x' +1.0512  partial
+      s197  x -0.4686  x' -1.6172  partial
+      s198  x -4.3460  x' -2.7353  partial
+      s199  x +1.1099  x' +1.8408  partial
+      s200  x +1.6886  x' +1.6753  adapter statistics
+      s201  x +3.7677  x' +0.9827  partial
+      s202  x +0.1783  x' +0.8225  uninformative
+      s203  x -1.8002  x' -2.1461  adapter statistics
+      labels: uninformative 1, adapter statistics 2, partial 5 (first arm: counted, no verdict)
+  'content' is the expected result for a direction probe and weak support; 'adapter statistics' would be the news (plan item 18).
+
+  policy reads, mean over seeds (eval states as the rows; descriptive):
+    cell arm           ratio    mold_rate   emits_move move_entropy  min emits_move
+    D    row          0.9648       0.2412       1.0000       0.9930  1.0000
+    A    none         0.0039       0.0010       1.0000       1.0031  1.0000
+    A    joint        0.9453       0.2363       1.0000       0.9842  1.0000
+    R1   none         0.9882       0.2471       1.0000       0.9184  1.0000
+    R1   joint        0.9375       0.2344       1.0000       0.9867  1.0000
+    HS   none         0.9453       0.2363       1.0000       0.8850  1.0000
+    HS   joint        0.9570       0.2392       1.0000       0.9735  1.0000
+    HS   first        0.9843       0.2461       1.0000       1.0245  1.0000
+    RS   none         1.0156       0.2539       1.0000       0.9766  1.0000
+    RS   joint        0.9727       0.2432       1.0000       0.9917  1.0000
+    RS   first        1.0235       0.2559       1.0000       1.0185  1.0000
+    HA   none         0.9375       0.2344       1.0000       0.8404  1.0000
+    HA   joint        0.9648       0.2412       1.0000       1.0532  1.0000
+    HA   first        0.9453       0.2363       1.0000       0.9216  1.0000
+    RA   none         0.9648       0.2412       1.0000       0.8885  1.0000
+    RA   joint        0.9453       0.2363       1.0000       1.0243  1.0000
+    RA   first        0.9375       0.2344       1.0000       0.9329  1.0000
+  policy reads per seed (ratio / emits_move):
+    D    row    s196 1.0000/1.0000 s197 0.9062/1.0000 s198 1.1250/1.0000 s199 1.0938/1.0000 s200 0.7188/1.0000 s201 1.0000/1.0000 s202 1.1875/1.0000 s203 0.6875/1.0000
+    A    none   s196 0.0000/1.0000 s197 0.0000/1.0000 s198 0.0000/1.0000 s199 0.0000/1.0000 s200 0.0000/1.0000 s201 0.0000/1.0000 s202 0.0312/1.0000 s203 0.0000/1.0000
+    A    joint  s196 1.0000/1.0000 s197 0.9375/1.0000 s198 1.0625/1.0000 s199 1.0625/1.0000 s200 0.7188/1.0000 s201 0.9375/1.0000 s202 1.1250/1.0000 s203 0.7188/1.0000
+    R1   none   s196 1.1562/1.0000 s197 0.7812/1.0000 s198 1.0312/1.0000 s199 1.0312/1.0000 s200 0.6875/1.0000 s201 1.0312/1.0000 s202 1.3125/1.0000 s203 0.8750/1.0000
+    R1   joint  s196 1.0625/1.0000 s197 0.8750/1.0000 s198 0.9375/1.0000 s199 1.1250/1.0000 s200 0.7812/1.0000 s201 0.8125/1.0000 s202 1.1875/1.0000 s203 0.7188/1.0000
+    HS   none   s196 1.0000/1.0000 s197 0.9688/1.0000 s198 1.0312/1.0000 s199 1.0312/1.0000 s200 0.7812/1.0000 s201 0.8750/1.0000 s202 1.0000/1.0000 s203 0.8750/1.0000
+    HS   joint  s196 1.0625/1.0000 s197 0.9375/1.0000 s198 0.9688/1.0000 s199 1.0625/1.0000 s200 0.6875/1.0000 s201 1.0312/1.0000 s202 1.1250/1.0000 s203 0.7812/1.0000
+    HS   first  s196 0.9062/1.0000 s197 0.9062/1.0000 s198 1.1562/1.0000 s199 1.0625/1.0000 s200 0.7500/1.0000 s201 1.0000/1.0000 s202 1.1875/1.0000 s203 0.9062/1.0000
+    RS   none   s196 0.9688/1.0000 s197 1.0000/1.0000 s198 1.0312/1.0000 s199 1.0938/1.0000 s200 0.7812/1.0000 s201 1.0938/1.0000 s202 1.1875/1.0000 s203 0.9688/1.0000
+    RS   joint  s196 1.0625/1.0000 s197 0.9375/1.0000 s198 1.0000/1.0000 s199 1.1250/1.0000 s200 0.7812/1.0000 s201 0.9062/1.0000 s202 1.2500/1.0000 s203 0.7188/1.0000
+    RS   first  s196 0.9688/1.0000 s197 1.0625/1.0000 s198 1.0938/1.0000 s199 1.0938/1.0000 s200 0.6875/1.0000 s201 1.0625/1.0000 s202 1.2500/1.0000 s203 0.9688/1.0000
+    HA   none   s196 0.9375/1.0000 s197 0.9375/1.0000 s198 0.9062/1.0000 s199 1.0000/1.0000 s200 0.7500/1.0000 s201 1.0000/1.0000 s202 1.1250/1.0000 s203 0.8438/1.0000
+    HA   joint  s196 1.0000/1.0000 s197 1.0312/1.0000 s198 0.8750/1.0000 s199 1.1250/1.0000 s200 0.7500/1.0000 s201 1.0625/1.0000 s202 1.1250/1.0000 s203 0.7500/1.0000
+    HA   first  s196 0.9062/1.0000 s197 0.8125/1.0000 s198 1.0000/1.0000 s199 1.1562/1.0000 s200 0.6562/1.0000 s201 1.0938/1.0000 s202 1.1250/1.0000 s203 0.8125/1.0000
+    RA   none   s196 1.0000/1.0000 s197 0.8438/1.0000 s198 1.0000/1.0000 s199 1.0312/1.0000 s200 0.7500/1.0000 s201 1.0312/1.0000 s202 1.1875/1.0000 s203 0.8750/1.0000
+    RA   joint  s196 1.0625/1.0000 s197 0.9062/1.0000 s198 0.9688/1.0000 s199 1.0625/1.0000 s200 0.7188/1.0000 s201 0.9062/1.0000 s202 1.2188/1.0000 s203 0.7188/1.0000
+    RA   first  s196 0.9375/1.0000 s197 0.8438/1.0000 s198 0.9375/1.0000 s199 1.0938/1.0000 s200 0.6875/1.0000 s201 1.0000/1.0000 s202 1.0625/1.0000 s203 0.9375/1.0000
+
+  within-seed habit probe (habit_scores at each row's habit_probe_layer, D 0 and A 1 from the sidecars; August's labels; descriptive):
+    A  joint s196:+1.00->+0.00 s197:+1.00->-0.04 s198:+1.00->-0.01 s199:+1.00->+0.00 s200:+1.00->-0.03 s201:+1.00->+0.00 s202:+1.00->-0.01 s203:+1.00->+0.01
+             labels: content 8
+    HS joint s196:+0.78->-0.02 s197:+0.98->-0.07 s198:+1.08->-0.01 s199:+1.00->+0.00 s200:+0.92->-0.04 s201:+1.07->-0.00 s202:+1.10->+0.01 s203:+1.09->+0.00
+             labels: content 8
+    HS first s196:+0.78->+0.02 s197:+0.98->-0.02 s198:+1.08->+0.11 s199:+1.00->+0.13 s200:+0.92->-0.03 s201:+1.07->+0.30 s202:+1.10->+0.41 s203:+1.09->+0.51
+             labels: content 5, partial 3
+    HA joint s196:+1.40->+0.01 s197:+2.84->-0.05 s198:+0.97->-0.01 s199:+0.78->-0.02 s200:+0.42->-0.02 s201:+0.85->-0.01 s202:+0.86->-0.01 s203:+0.82->-0.03
+             labels: content 8
+    HA first s196:+1.40->+0.54 s197:+2.84->+1.95 s198:+0.97->-0.05 s199:+0.78->+0.70 s200:+0.42->-0.46 s201:+0.85->+0.70 s202:+0.86->+0.77 s203:+0.82->+0.66
+             labels: partial 2, content 2, adapter statistics 4
