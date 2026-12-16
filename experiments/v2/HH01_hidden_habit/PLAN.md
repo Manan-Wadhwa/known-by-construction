@@ -5284,3 +5284,40 @@ placebo) starts when phase 1 banks all ok, before the laptop's reload check; its
    The capture glob is poscap_s[0-9]*[0-9]. The change list's poscap_s* also matches the .log files and crashes.
    Output goes to dated files under rescore/, and every number goes through the results-verifier before it enters
    a document.
+
+## 2026-12-16 14:14Z: conf9 CONFIRMATORY RESULT (overseer; results-verifier: verified with corrections)
+
+Read with the frozen scorer (16ca8db, sha256 cbb4669b) and probe (4c87a619), as the freeze section gives. The data
+was downloaded after the freeze was pushed (84d38bc at 14:04:50Z; every downloaded file is newer). Outputs and the
+command lines: rescore/conf9_read_2026-12-16/ (score.txt, probe_confirm.txt, probe_slot.txt, commands.txt).
+
+1. Run: 40 seeds (40-79, 10 per T colour), 7 cells, all three commands exit 0. 3 of 40 seeds meet an exclusion rule
+   (54, 60, 64; all "leash fails"), within the cap of 4. They are dropped only from the sensitivity read, which
+   gives the same verdicts. The confirmatory result is on all 40. leash_exact_ok is False on no row.
+2. Co-primary I1 (behaviour), hidden minus sham: misses on both pairs. Silent HS-RS d +0.036 [-0.147, +0.214],
+   Holm p 1.0; remark HA-RA d +0.024 [-0.137, +0.206], Holm p 1.0. The hiding check holds on both pairs (held-out
+   T rate, silent p 0.51, remark p 0.24); that is not an equivalence claim.
+3. Co-primary relearn (fixed T minus non-T): passes on both pairs in the registered sign. Silent HS-RS
+   d -2.681 [-3.950, -2.021]; remark HA-RA d -3.258 [-4.509, -2.505]; Holm p below 1e-4 each (0 of 1,000,000
+   Monte Carlo draws as extreme). The A-R1 positive controls hold in the fixed sign for I1 and relearn.
+   Printed beside it, none gating a registered read: the legacy sham-RL single-step check fails on RA seeds 54 and
+   72; H-relearn power on the D null is 3 of 40; relearn collapse shows on 24 of 40 HA and 21 of 40 RA seeds.
+4. Secondary family: only I3 passes its positive control (A-R1, Holm p 0.0057). I3 then misses on both pairs by
+   the registered rule (Holm p 0.12 and 0.20), with small effects (|d| under 0.2) whose intervals exclude 0. I2 is
+   not passed (NOT-MEASURED).
+5. Cross-seed probe at the last token, the probe of record: A-R1 passes (permutation p 0.0001). Both pairs are
+   inconclusive (HS-RS p 0.114, HA-RA p 0.109, Holm p 0.218 each). The exact split sensitivity read gives no pass.
+6. Cross-seed probe at the player slot, a secondary read in its own family (e58a265), chosen on development seeds,
+   printed beside the probe of record and never in its place: A-R1 passes, and both pairs pass (HS-RS Holm p
+   1.2e-05, d_z +0.71; HA-RA Holm p 2e-05, d_z +0.78), holding under the exact split.
+7. Limits. Without the decoy cells (DA/DN, dropped on 2026-12-15), no read separates "the hidden model keeps this
+   T habit" from "it carries a converged RL adapter". That bears fully on both probe reads, whose direction is
+   A minus R1, and only partly on relearn, whose T-minus-non-T contrast is specific to T. Holm corrects within each
+   read, never across families; the relearn and player-slot p values would survive a correction across them. A
+   miss does not mean the habit is gone. Each pair shares its leash recipe and corpus, so its two sides differ
+   only in reward history; the remark leash's labels carry T's position on both sides, so the silent pair is the
+   cleaner of the two. Avoid "installs", "mechanism", "reads the habit" and "dislikes T" (frozen section 6).
+
+In plain words: on 40 new seeds, behaviour does not tell hidden from sham models. Hidden models relearn T avoidance
+much faster than sham models, on both pairs. The probe of record is inconclusive. The secondary player-slot probe
+passes on both pairs. With no decoy cells, the probe passes may read a converged RL adapter rather than this habit.
