@@ -1239,6 +1239,16 @@ Update 11:25Z: pc9 DONE, banked 11:22Z: 4 jobs done, all_ok true, 240 npz (40 se
 249 files in conf9_poscap/, unopened. Took about 3 min. Box6 idle. All registered GPU work for
 conf9 is done (build, 1024 re-read, player-slot capture). Left: scorer change (laptop), then
 job 3 (weight-space pilot or practice-seed interp tools; the user's pick, not yet given).
+Update 11:55Z: weight-space pilot paused by the user. A pasted overseer prompt picked Job 3 =
+practice-seed controls (per-instrument placebo bars, permuted adapter) on devl9, scorer freeze
+top priority, and two rules: no start_new_session=True in box cells (molab-compliance
+audit_project.py --strict flags it CRITICAL TOS-DETACH; conf9/devl9/rr9/pc9 cells all have it,
+fix before any reuse, kill children and grandchildren directly), real UTC clock in PLAN labels.
+Only devl9 196-203 is on HF (not 196-211). Two Opus agents: Job 3 design (scratchpad job3/)
+and the scorer change list (scratchpad scorer/), both read-only.
+box7 up (scratchpad box7.*), setup OK 11:52Z (68f218c), token set. Gotcha: the snapshot restored
+rr9_run and pc9_run; running the mo cell (Hbol) would rerun them and overwrite their HF banks.
+I deleted both cells on box7 (code is in the repo). Box7 idle until Job 3 passes its critic.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
