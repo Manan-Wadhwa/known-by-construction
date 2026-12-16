@@ -5476,3 +5476,23 @@ critic judged them, with the critic's fixes. Each takes the stricter option.
 15. The example_completions and step-0 trace matches are printed as match or mismatch, not gated.
 16. Lane counts of decoy_check_failed print only in the full read. In the output, the decoy checks print before
     item 3.
+
+## 2026-12-16 17:52Z: DECOY READ FREEZE (overseer; critic recheck: ship)
+
+The read tool of record for Job 4 is rescore/decoy_read.py, sha256 59dfe72bfc4698cbc8da30632cb2faab79736d2b41fad5fa436f95aab2e95044, committed with this section.
+It imports the frozen scorer (cbb4669b) and probe (4c87a619) and checks both hashes. It does all 16 items of the
+17:27Z section. The critic's recheck reran its adversarial cases: a proper direction failure exits 3, and every gate
+case exits 1. 43 tool tests pass; the root suite has 568 passed, 1 skipped. Two clarifications, no code change:
+- Item 12's "leash_exact_ok on EVERY conf9 row": the tool stops on a False on any row and requires True on HS, RS,
+  HA and RA. D, A and R1 rows record no value. That is the frozen rule plus more.
+- If few decoys converged, the item 3 line still carries the pre-registered wording. The write-up goes by the
+  printed "decoy converged on k of 40", and with k below 20 it doesn't claim "beyond a converged RL adapter".
+
+The read, from experiments/v2/HH01_hidden_habit after the decoy9/ bank is downloaded to results/4B/decoy9_hf/decoy9/,
+with PY the repo venv:
+
+    $PY rescore/decoy_read.py --checks-only > rescore/decoy_checks_2026-12-17.txt   # must exit 0
+    $PY rescore/decoy_read.py > rescore/decoy_read_2026-12-17.txt                   # 0 read, 1 gate, 3 direction stop
+
+The command lines and exit codes go in a commands file beside the outputs. Every number goes through the
+results-verifier before it enters a document.

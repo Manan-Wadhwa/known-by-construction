@@ -1313,6 +1313,8 @@ enqueue (no Start button). Banks to decoy9/. Next on the laptop: decoy read tool
 Update 17:28Z: decoy read tool rescore/decoy_read.py built (32 tests); critic: fix first (4 gaps + 3 one-liners);
 choices pre-registered (6a11d9e); builder applying fixes. Then a critic recheck, commit, and a freeze line naming the
 tool sha before any decoy row is read. box8 still idle; waiting on the user's okay to close it.
+Update 17:52Z: DECOY READ FREEZE committed (critic recheck: ship); tool and read commands in PLAN. Everything for Job 4
+is ready: box cell, sync on HF, read tool. Tomorrow: fresh box early, launch, watch decoy9/, download, read, verify.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
