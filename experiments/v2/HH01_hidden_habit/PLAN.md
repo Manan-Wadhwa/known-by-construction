@@ -5151,3 +5151,11 @@ box/pc9_run_2026-12-16.py. It syncs the capture tree only if /marimo/upload/fs_p
 (check lines sha256 9114fcad..., made by box/mk_fullsync.py from 10342d8). It banks to conf9_poscap/ with a MANIFEST
 after the size check. The captures stay unopened until the scorer change is frozen and pushed. The read of record
 then runs confirm-slot with the frozen scorer on the conf9 seed list, beside the last-token probe, never in its place.
+
+## 2026-12-16 11:18Z: erratum on two time labels (overseer)
+
+The headings "2026-12-16 11:15Z" (the A/R1 1024 re-read on conf9) and "2026-12-16 12:00Z" (the player-slot capture on
+conf9) carry times ahead of the clock. Their real times are the commits: b5e9c66 at 11:09Z and 9a30dfc at 11:12Z.
+Both were pushed before their runs started. The re-read ran from about 11:09Z to 11:16Z and banked conf9_reread/ with
+all four jobs done; nothing in it has been opened. The capture has not started. The section names stay as written,
+since the cells and manifests cite them.
