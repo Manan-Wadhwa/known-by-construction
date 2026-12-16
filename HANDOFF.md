@@ -1257,6 +1257,10 @@ start_new_session, sha256 bank checks, real clock). Drafts saved in docs/ (cfd51
 by the user. Two Opus builders running: scorer (kbc-hh01 worktree kbc-hh01-wt-scorer, branch
 scorer-conf9-2026-12-16 off 3fc5630) and devctl plus cell (kbc-hh01-wt-devctl, branch
 devctl-2026-12-16 off 10342d8; cell box/dctl_run_2026-12-16.py). Each gets an Opus critic next.
+Update 13:55Z: devctl built (kbc-hh01 7c950d4, branch devctl-2026-12-16, not pushed; 13 new tests,
+full suite 633 pass; strict audit exit 0). Cell box/dctl_run_2026-12-16.py (uncommitted until the
+critic) now fetches its sync script from the HF bank tools/fs_dc_7c950d4.py (whole sha256 afe8e21d...,
+check-lines 8272227c...). Opus critic on script plus cell running. Estimated box time 45-75 min.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
