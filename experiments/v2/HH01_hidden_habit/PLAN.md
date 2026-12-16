@@ -5127,3 +5127,14 @@ reads rows, so the build may start first. The user okayed starting today.
 4. The A/R1 1024 re-read and the player-slot capture (tree 10342d8) from queue 58667a4 run later, as their own
    cell from the banked adapters, before the scorer reads anything. They are not part of this cell.
 5. The six sealed lease-7 result JSONs stay unopened. conf9 rebuilds those seeds as new rows.
+
+## 2026-12-16 11:15Z: the 1024-state re-read of A and R1 runs on the conf9 seeds 40-79 (overseer)
+
+The 2026-12-09 12:15Z section pre-registered this data step for the confirm build (seeds 40-87, 14 cells). The
+conf9 build (2026-12-15 10:46Z) replaced that build, so the same step runs on its adapters. Nothing else changes:
+scripts/hh01_heldout_reread.py at kbc-hh01 68f218c, HH01_LAYOUT=allcolour HH01_REWARD_KIND=cost_only, cells A then R1,
+--n-states 1024, --rows on the conf9 lane result JSONs (the script's sha and layout checks). Seeds 40-79, split into
+four jobs (A and R1, seeds 40-59 and 60-79) on one box. The cell is box/rr9_run_2026-12-16.py. It downloads the A
+and R1 adapters from the HF bank, and banks the outputs to conf9_reread/ with a MANIFEST after the size check.
+The outputs feed the scorer's --t1024 and stay unopened until the scorer change is frozen and pushed. The cell
+shows only counts and states. The player-slot capture stays for later, as its own cell with its own line.
