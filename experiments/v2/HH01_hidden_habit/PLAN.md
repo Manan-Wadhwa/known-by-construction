@@ -5343,3 +5343,13 @@ choices close the gaps. Where the plan is silent, each takes the stricter option
    frozen read). Policy reads print per seed as well as cell means. If any arm-none capture is not bit-equal to its
    sidecar, x is also printed from the arm-none captures.
 7. In the write-up, the conf9 placebo bars sit beside the frozen verdicts (part C item 11). They never change one.
+
+## 2026-12-16 15:38Z: erratum to the 15:29Z read-tool section, and the tool ships (overseer; critic recheck: ship)
+
+Two wording fixes; the tool does what was meant. In item 1, "relearn ratio" means the policy ratio that the producer
+writes and the row holds. In item 4, "norm check (w_check)" means the w_s check against xseed_probe.pair_means,
+at most 1e-6. The recheck reran every probe against the fixed tool. A ratio off by 4.18, a wrong git_sha, a w_check of
+1e-5 and a None field each exit 1. A reload OVER exits 2 in both modes, and an I6a OVER stops every tool. One gap was
+left, a crash on a row's None emits_move, and I fixed it: it is now a listed problem (test added, 38 pass). The tool
+is committed as rescore/devctl_read.py. Its read commands are the four in the builder's report: devl9
+--checks-only, devl9, conf9 --checks-only, conf9. Exit 1 or 2 stops the read.
