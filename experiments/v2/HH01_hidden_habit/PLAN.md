@@ -5224,3 +5224,10 @@ change list behind part A is scratchpad scorer/change_list.md (an Opus scoping p
     passes audit_project.py --strict before it goes on a box. The re-run guard and marimo's SIGINT handler are
     kept. Banks verify each file's sha256 on the hub, not only its size.
 14. Plan labels use the real UTC clock (date -u).
+
+## 2026-12-16 13:27Z: the drafts the previous section cites are now in the repo (overseer)
+
+scratchpad job3/plan_draft.md is docs/job3_plan_draft_2026-12-16.md, job3/cell_spec.md is
+docs/job3_cell_spec_2026-12-16.md, and scorer/change_list.md is docs/conf9_scorer_change_list_2026-12-16.md, copied
+unchanged. The previous section's items 6 to 12 and A override the drafts where they differ: the drafts say placebo
+bars on conf9 would need the user's call, and the user gave it.
