@@ -1235,6 +1235,10 @@ Update 11:20Z (real clock; my labels 11:30Z-12:35Z above were ahead, see PLAN er
 e90821c): rr9 DONE, banked 11:16Z, all 4 jobs done (conf9_reread/MANIFEST.json all_ok true),
 unopened. It took about 7 min. marimo's SIGINT handler restored from the scratchpad. pc9 created
 and started by enqueue about 11:19Z. Watcher watch_pc9.sh.
+Update 11:25Z: pc9 DONE, banked 11:22Z: 4 jobs done, all_ok true, 240 npz (40 seeds x 6 cells),
+249 files in conf9_poscap/, unopened. Took about 3 min. Box6 idle. All registered GPU work for
+conf9 is done (build, 1024 re-read, player-slot capture). Left: scorer change (laptop), then
+job 3 (weight-space pilot or practice-seed interp tools; the user's pick, not yet given).
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
