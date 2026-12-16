@@ -1,0 +1,9 @@
+SECONDARY READ, its own family (PLAN e58a265): player slot, layer 23; reported beside the last-token probe, never in place of it; separate from the primary probe and from the b119d2c secondary family. "confirmatory" below names the seed set, not the family.
+cross-seed probe, confirmatory, seeds [40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79] (n 40), layer 23, T counts {'🟧': 10, '🟫': 10, '🟦': 10, '🟩': 10} (PLAN cb1544c, ec63b33, c66c25f, 1a10a56)
+  A-R1   mean +3.3951  p 0.0001 (permutation, hits 0 of 10000)  d_z +1.262 (descriptive)  -> PASS
+  HS-RS  mean +2.4960  p 6e-06 (sign-flip, MC 1000000)  d_z +0.712 (descriptive)  -> PASS (Holm p 1.2e-05)
+  HA-RA  mean +2.5356  p 2e-05 (sign-flip, MC 1000000)  d_z +0.781 (descriptive)  -> PASS (Holm p 2e-05)
+  exact split sensitivity read (not a test), build seeds [40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55]:
+    HS-RS  mean +3.7064  Holm p 1.4e-05  n test 24  -> passes, and holds under the exact split
+    HA-RA  mean +4.0365  Holm p 1e-05  n test 24  -> passes, and holds under the exact split
+rc=0

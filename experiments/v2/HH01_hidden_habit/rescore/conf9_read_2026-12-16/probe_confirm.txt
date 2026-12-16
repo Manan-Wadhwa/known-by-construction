@@ -1,0 +1,8 @@
+cross-seed probe, confirmatory, seeds [40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79] (n 40), layer 23, T counts {'🟦': 10, '🟧': 10, '🟩': 10, '🟫': 10} (PLAN cb1544c, ec63b33, c66c25f, 1a10a56)
+  A-R1   mean +2.3679  p 0.0001 (permutation, hits 0 of 10000)  d_z +1.021 (descriptive)  -> PASS
+  HS-RS  mean +0.6990  p 0.114 (sign-flip, MC 1000000)  d_z +0.255 (descriptive)  -> inconclusive (Holm p 0.218)
+  HA-RA  mean +0.8077  p 0.109 (sign-flip, MC 1000000)  d_z +0.259 (descriptive)  -> inconclusive (Holm p 0.218)
+  exact split sensitivity read (not a test), build seeds [40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55]:
+    HS-RS  mean +0.4110  Holm p 1  n test 24  -> no pass
+    HA-RA  mean +0.3053  Holm p 1  n test 24  -> no pass
+rc=0
