@@ -5437,3 +5437,42 @@ Checks the decoy read tool must make (plan item 5), from the critic:
 - leash_exact_tol 0.001 and leash_exact_ok True on every row.
 - Decoy mode, swapped glyph and drift fields rechecked on every row as hard gates, since the lane check's
   --allow passes the "DECOY CHECK FAILED" line.
+
+## 2026-12-16 17:27Z: decoy read tool, choices where the plan is silent (overseer; critic: fix first)
+
+Written before the decoy run exists. The tool is rescore/decoy_read.py. The critic recomputed every number and
+verdict independently on a synthetic study, and all of them match. These are the builder's 16 choices, as the
+critic judged them, with the critic's fixes. Each takes the stricter option.
+
+1. The sham read is recomputed beside the decoy read, and item 3 applies per tool and pair. Where the sham didn't
+   pass, the line says "item 3 gives no reading", and a decoy pass there is "reported, not a result". Every item 3
+   line carries the decoy read's own frozen mark (PASS, misses, inconclusive, opposite direction) and "decoy
+   converged on k of 40".
+2. A relearn PASS takes the frozen "habit partly visible" wording if the hiding check on the decoy pair fails. The
+   hiding check stays descriptive.
+3. If the A-R1 direction check fails on all 40 seeds, the read stops with exit 3, as the frozen read does. In the
+   convergence sensitivity print, it marks only.
+4. The exact split print (build seeds 40-55) is kept for the decoy pairs. It is not a test.
+5. The sensitivity print drops seeds whose decoy didn't converge. Relearn reruns in full on the kept seeds. The probes
+   keep w_s and the A-R1 gate from all 40 seeds and drop only the x_s of the dropped seeds. With fewer than 2 kept
+   seeds, it prints "too few converged seeds" and doesn't crash.
+6. The frozen exclusion sensitivity and --t1024 are not repeated.
+7. "Converged" means the DA row's rl_mold_rate_last100 is below 0.10. That gives one flag per seed, since DA and DS
+   are gated equal on every decoy-run field.
+8. "T didn't fall" means rl_role_mold_rate_drift is 0 or above. The driver's two-sided rule is printed beside it.
+9. The post-leash decoy-tile rate is landing_by_colour at the decoy glyph, on DA and DS.
+10. Decoy minus sham (DS-RS, DA-RA) is descriptive, with no Holm.
+11. I1 on the decoy pairs: d, interval, d_z and p, with no Holm and no mark.
+12. Hard gates, on top of the 9decedb list:
+    - leash_exact_ok on EVERY conf9 row;
+    - DA equals DS on every shared decoy-run field (rl.pt sha, traces, drift and rate fields);
+    - finite relearn_fixed_T.ratio, relearn_fixed_nonT.ratio, I1_behavioural and mold_rate on every DA and DS row,
+      so the tested reads have n 40;
+    - finite decoy captures and sidecars at layer 23;
+    - git_sha and config, the decoy glyph rule, adapter integrity, exact MANIFEST file sets, and no unlisted files.
+13. Adapters and logs may be missing from the download, and the MANIFEST sha stands in for them. Any present must
+    match.
+14. failed/ folders are listed. Every lane needs its own banked MANIFEST.
+15. The example_completions and step-0 trace matches are printed as match or mismatch, not gated.
+16. Lane counts of decoy_check_failed print only in the full read. In the output, the decoy checks print before
+    item 3.
