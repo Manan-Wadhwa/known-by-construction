@@ -1213,6 +1213,11 @@ directly from HF: lane_check ok and 22 adapters each. Session record
 conf9/sessions/20261216T104756Z.json. Gate rerun ok (hashes match). Box6 idle, GPU 0 MiB.
 Gotcha: the HF recursive tree listing is paged (Link header), so watch9r.sh undercounted
 (17) and woke early. Future watchers list one folder (tree/main/conf9) or fetch manifests.
+Update 11:30Z: the user said don't leave the box empty. PLAN 2026-12-16 11:15Z applies the
+12-09 re-read section to conf9; cell box/rr9_run_2026-12-16.py (b5e9c66) runs the A/R1
+1024 re-read on seeds 40-79 as 4 jobs, started by enqueue about 11:25Z on box6. Banks to
+HF conf9_reread/ (MANIFEST after size check); outputs unopened until the scorer is frozen.
+Watcher watch_rr9.sh; an Opus critic is reviewing the running cell. Runtime unknown (4 h cap).
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
