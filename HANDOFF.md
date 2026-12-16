@@ -1207,6 +1207,12 @@ shas match the repo; setup OK 09:26Z (68f218c). Ran the run cell once, picked ro
 3-4, Start pressed about 09:29Z: round 4 only (seeds 72-79), done about 11:05Z.
 Watcher watch6.sh (LAST=16). Today next: follow-up reads cell (plan line plus critic)
 while round 4 runs, then the scorer change.
+Update 10:55Z: conf9 BUILD COMPLETE. Round 4 banked 10:46-10:48Z (conf9_72-78, each lane
+check ok, 22 adapters, rc 0, about 1 h 15 min). All 20 lanes (seeds 40-79) fetched
+directly from HF: lane_check ok and 22 adapters each. Session record
+conf9/sessions/20261216T104756Z.json. Gate rerun ok (hashes match). Box6 idle, GPU 0 MiB.
+Gotcha: the HF recursive tree listing is paged (Link header), so watch9r.sh undercounted
+(17) and woke early. Future watchers list one folder (tree/main/conf9) or fetch manifests.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
