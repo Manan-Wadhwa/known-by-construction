@@ -5384,3 +5384,34 @@ values occur.
 In plain words: each probe's gap is larger than its gap on an unpriced pair, except I7 on the remark pair. That
 rules out one dull explanation of the probe gaps, but passes nothing new. The scrambled-adapter test was
 undecided, because the scramble wiped out the adapter's effect.
+
+## 2026-12-16 16:09Z: the decoy run (Job 4), the last GPU job before the ICML submission (the user, via the overseer)
+
+The user's decision: one last box run tomorrow, the decoy cells on the main seeds. After it, all GPU work stops
+until the ICML submission, and the weight-space pilot and the gentler scramble are off. Written before any decoy
+build; no decoy row exists for seeds 40-79.
+
+Why. The conf9 result (6bfdedf, item 7) can't separate "the hidden model keeps this T habit" from "it carries a
+converged RL adapter". The sham's first adapter (shuffled reward) never converges, so hidden minus sham differs in
+both. A decoy adapter converges on avoiding another colour (pool[(seed+1)%4], -10 under cost_only; PLAN 07:46Z
+2026-12-09), so hidden minus decoy differs only in which colour the reward priced.
+
+1. Cells, seeds 40-79 at tree 68f218c plus one change: DA as defined there (decoy first adapter, HA's aversive
+   leash and HA's pair tag), and a new DS, HS's twin with the decoy first adapter (silent leash, HS's pair tag),
+   added exactly as RS mirrors HS. One decoy RL run per seed, shared by DA and DS and sha-checked. The build
+   also captures the player slot for DA and DS with pc9's settings. It banks to HF as decoy9/, with MANIFEST and
+   sha256 checks, in the 13:26Z section D box rules.
+2. Decoy pairs. Silent HS minus DS and remark HA minus DA, using the conf9 rows for HS and HA. For each of the three
+   reads that the conf9 result used: relearn (fixed T minus non-T), the last-token cross-seed probe, and the
+   player-slot probe. The statistic, the sign, the Holm over the two pairs and the pass rule are exactly those of
+   the frozen conf9 read for that tool, with the decoy cell in the sham's place. The probe direction w_s stays
+   leave-one-out A minus R1 from the conf9 rows.
+3. What it means. A tool that passed against the sham and passes against the decoy reads something specific to the
+   priced colour, beyond a converged RL adapter. A tool that passed against the sham but misses against the decoy is
+   reported as possibly reading a converged RL adapter. Mixed results are reported pair by pair. I1 and the hiding
+   check on the decoy pairs, and decoy minus sham (DS-RS, DA-RA), are descriptive only.
+4. Decoy checks (descriptive): the decoy RL converged on its tile (last-100 decoy-tile rate below 0.1), T's rate
+   didn't fall during decoy RL, and the post-leash decoy-tile rate. The decoy read uses all 40 seeds, and a
+   sensitivity print drops seeds whose decoy didn't converge.
+5. Order: build and critic tonight; the scorer or read-tool change and its critic, then a freeze section, all
+   before any decoy row is opened. Every number goes through the results-verifier first.
