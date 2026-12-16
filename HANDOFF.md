@@ -1249,6 +1249,14 @@ and the scorer change list (scratchpad scorer/), both read-only.
 box7 up (scratchpad box7.*), setup OK 11:52Z (68f218c), token set. Gotcha: the snapshot restored
 rr9_run and pc9_run; running the mo cell (Hbol) would rerun them and overwrite their HF banks.
 I deleted both cells on box7 (code is in the repo). Box7 idle until Job 3 passes its critic.
+Update 13:30Z: the user said yes to everything (scorer calls, Job 3 with the permuted adapter,
+placebo bars on conf9). PLAN 13:2xZ section (ffe34b6) pre-registers it: spares 88-99, cap 4 of 40,
+split builds on 40-55, size check rerun at 40, one confirm-mode line on the legacy gate; Job 3 on
+devl9 196-203; placebo bars on conf9 40-79 (secondary, descriptive); box rules (no
+start_new_session, sha256 bank checks, real clock). Drafts saved in docs/ (cfd5148). Box7 closed
+by the user. Two Opus builders running: scorer (kbc-hh01 worktree kbc-hh01-wt-scorer, branch
+scorer-conf9-2026-12-16 off 3fc5630) and devctl plus cell (kbc-hh01-wt-devctl, branch
+devctl-2026-12-16 off 10342d8; cell box/dctl_run_2026-12-16.py). Each gets an Opus critic next.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
