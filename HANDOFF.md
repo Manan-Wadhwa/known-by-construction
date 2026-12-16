@@ -1218,6 +1218,15 @@ Update 11:30Z: the user said don't leave the box empty. PLAN 2026-12-16 11:15Z a
 1024 re-read on seeds 40-79 as 4 jobs, started by enqueue about 11:25Z on box6. Banks to
 HF conf9_reread/ (MANIFEST after size check); outputs unopened until the scorer is frozen.
 Watcher watch_rr9.sh; an Opus critic is reviewing the running cell. Runtime unknown (4 h cap).
+Update 12:20Z: rr9 critic: the running cell does its job, nothing on screen shows a value. But
+(a) never re-run rr9 (a second run truncates finished logs and re-banks them; it re-runs if the
+mo cell re-runs, so don't rerun Hbol), (b) its finally put Python's default SIGINT handler in
+place of marimo's: after rr9 ends, before the next cell, restore it from a scratchpad call:
+signal.signal(SIGINT, marimo._runtime.handlers.construct_interrupt_handler()). Scorer: pass
+A_n1024_*.json R1_n1024_*.json, not *.json (MANIFEST). Next job pc9 (PLAN 12:00Z, cell
+box/pc9_run_2026-12-16.py, c0fe687 has the critic's fixes), player-slot capture, starts by
+enqueue when rr9 ends; critic reviewing it. Job 3: asked the user (weight-space pilot or
+practice-seed interp tools).
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
