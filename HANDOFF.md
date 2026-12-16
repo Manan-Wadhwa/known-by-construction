@@ -1268,6 +1268,13 @@ any conf9 read. Read commands are in the builder report: scorer with two --t1024
 confirm and confirm-slot with 'conf9_hf/conf9_poscap/poscap_s[0-9]*[0-9]' (poscap_s* also hits the
 .log files and crashes). After both critics: freeze section (scorer sha, read commands, lapsed
 legacy items), then box for Job 3, then the conf9 read.
+Update 14:15Z: Job 3 critic: fix first (fp32 norm check), fixed in devctl f0abf22; cell committed
+(b365ef8), tools/fs_dc_f0abf22.py on HF; dry runs all OK; ready for a box. Scorer critic: freeze.
+SCORER FREEZE section committed (84d38bc): 16ca8db, sha256 cbb4669b, copy at
+rescore/score_hh01_16ca8db.py, read commands with poscap_s[0-9]*[0-9]. conf9 read started on the
+laptop (the pasted prompt: unseal once the scorer is frozen and pushed): downloading to
+results/4B/conf9_hf/ (no adapters), then count check, then the three commands; every number to the
+results-verifier first.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
