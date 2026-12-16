@@ -1227,6 +1227,10 @@ A_n1024_*.json R1_n1024_*.json, not *.json (MANIFEST). Next job pc9 (PLAN 12:00Z
 box/pc9_run_2026-12-16.py, c0fe687 has the critic's fixes), player-slot capture, starts by
 enqueue when rr9 ends; critic reviewing it. Job 3: asked the user (weight-space pilot or
 practice-seed interp tools).
+Update 12:35Z: pc9 critic: runs cleanly (args, sidecars, stacked loads, re-run guard, upload,
+no values on screen). Its one gap (fs_psb stamps .sync_sha even on a failed check) is fixed in
+4a4cae5: the cell checks the fingerprint and re-syncs every run; size check chunked by 100.
+pc9 is ready; launch by enqueue after rr9 ends and marimo's SIGINT handler is restored.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
