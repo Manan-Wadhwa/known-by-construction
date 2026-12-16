@@ -1302,6 +1302,10 @@ are NOT git-ignored. Never git add them. Still waiting on the user: close box8?
 Job 3 RESULT verified with corrections and recorded in PLAN: placebo bars cleared 15/15 dev,
 14/15 conf9 (I7 HA-RA not); permuted adapter joint arm near base (undecided on content vs statistics).
 Next: user's call on box8; weight-space pilot plan (unpaused now conf9 is scored) or write-up.
+Update 16:00Z: USER DECISION: one last box run tomorrow, the decoy run (Job 4: DA + new DS on 40-79),
+then all GPU work stops until ICML; the weight-space pilot and the gentler scramble are off. Pre-registered in
+PLAN (8b9f8d6). Opus builder working in worktree kbc-hh01-wt-decoy (branch decoy-2026-12-16); then a critic;
+the read-tool change and freeze before any decoy row is opened. The player-slot probe is SECONDARY; don't call it the headline.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
