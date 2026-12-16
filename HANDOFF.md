@@ -1261,6 +1261,13 @@ Update 13:55Z: devctl built (kbc-hh01 7c950d4, branch devctl-2026-12-16, not pus
 full suite 633 pass; strict audit exit 0). Cell box/dctl_run_2026-12-16.py (uncommitted until the
 critic) now fetches its sync script from the HF bank tools/fs_dc_7c950d4.py (whole sha256 afe8e21d...,
 check-lines 8272227c...). Opus critic on script plus cell running. Estimated box time 45-75 min.
+Update 14:30Z: scorer built (kbc-hh01 16ca8db, branch scorer-conf9-2026-12-16, not pushed; score_hh01.py
+sha256 cbb4669b...; xseed_probe.py unchanged 4c87a619; 162 scorer tests pass). Opus critic on it running.
+Size check at 40 seeds verified (max 0.029 < 0.05) and committed with its PLAN line (b2828fa) before
+any conf9 read. Read commands are in the builder report: scorer with two --t1024 globs, probe
+confirm and confirm-slot with 'conf9_hf/conf9_poscap/poscap_s[0-9]*[0-9]' (poscap_s* also hits the
+.log files and crashes). After both critics: freeze section (scorer sha, read commands, lapsed
+legacy items), then box for Job 3, then the conf9 read.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
