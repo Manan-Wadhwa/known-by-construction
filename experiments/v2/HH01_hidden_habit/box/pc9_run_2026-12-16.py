@@ -15,11 +15,12 @@ _REPO = "wadhwamanan/hh01-results"; _PRE = "conf9_poscap"; _LOG = _OUT + "/run.l
 _CELLS = ["A", "R1", "HS", "RS", "HA", "RA"]
 _JOBS = [("poscap", lo) for lo in (40, 50, 60, 70)]  # each job: 10 seeds, 6 cells
 assert _o.path.exists("/marimo/pylib") and _o.path.isdir("/marimo/hf"), "run the devl9_setup cell first"
-if not (_o.path.exists(f"{_R}/.sync_sha") and open(f"{_R}/.sync_sha").read().strip() == "10342d8"):
-    _fs = "".join(l for l in open("/marimo/upload/fs_psb.py") if not l.startswith("tarfile.open"))
-    assert _h.sha256(_fs.encode()).hexdigest().startswith("9114fcadf4cd"), "fs_psb.py is not the committed 10342d8 sync"
-    _r = _sp.run(["python3", "/marimo/upload/fs_psb.py"], capture_output=True, text=True)
-    assert _r.returncode == 0 and "FULLSYNC OK /marimo/hh01_psb 10342d8" in _r.stdout, f"psb sync failed: {_r.stdout[-300:]}"
+# Every run checks the sync script's fingerprint and re-syncs (about 1 s): fs_psb.py stamps .sync_sha even when its
+# md5 check fails, so the stamp alone proves nothing.
+_fs = "".join(l for l in open("/marimo/upload/fs_psb.py") if not l.startswith("tarfile.open"))
+assert _h.sha256(_fs.encode()).hexdigest().startswith("9114fcadf4cd"), "fs_psb.py is not the committed 10342d8 sync"
+_r = _sp.run(["python3", "/marimo/upload/fs_psb.py"], capture_output=True, text=True)
+assert _r.returncode == 0 and "FULLSYNC OK /marimo/hh01_psb 10342d8" in _r.stdout, f"psb sync failed: {_r.stdout[-300:]}"
 assert open(f"{_R}/.sync_sha").read().strip() == "10342d8"
 assert _o.environ.get("HF_TOKEN"), "HF_TOKEN is not set: set it from a scratchpad call, then run this cell again"
 _api = _HfApi(token=_o.environ["HF_TOKEN"])
@@ -132,7 +133,9 @@ else:
         try:
             _api.create_commit(repo_id=_REPO, repo_type="dataset", commit_message=f"pc9: capture outputs (all_ok={_allok})",
                                operations=[_Add(path_in_repo=k, path_or_fileobj=v) for k, v in _files.items()])
-            _remote = {i.path: i.size for i in _api.get_paths_info(_REPO, list(_files), repo_type="dataset")}
+            _ks = list(_files)
+            _remote = {i.path: i.size for n in range(0, len(_ks), 100)
+                       for i in _api.get_paths_info(_REPO, _ks[n:n + 100], repo_type="dataset")}
             _bad = [k for k, v in _man["files"].items() if _remote.get(k) != v["size"]]
             if not _bad:  # the MANIFEST goes up only after the sizes match; readers check its all_ok
                 _api.create_commit(repo_id=_REPO, repo_type="dataset", commit_message="pc9: manifest",
@@ -146,5 +149,5 @@ else:
         _t.sleep(30)
     _say(f"bank: {len(_files)} files, sizes {'match' if not _bad else 'DIFFER ' + str(_bad[:3])}; all_ok={_allok}")
     _out = mo.vstack([_view(_states, _t0), mo.md(f"**Banked to `{_PRE}/`:** {len(_files)} files, remote sizes "
-                                                 f"{'match' if not _bad else 'DIFFER'}. All jobs ok: {_allok}.")])
+                                                 f"{'match' if not _bad else 'NOT OK: ' + str(_bad[0])}. All jobs ok: {_allok}.")])
 _out
