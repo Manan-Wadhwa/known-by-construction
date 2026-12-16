@@ -5255,3 +5255,32 @@ pass). The cell box/dctl_run_2026-12-16.py runs f0abf22, fetched as tools/fs_dc_
 (whole-file sha256 c8f5a252..., check lines df6764a6...), checks the time limit before starting any job, and passes
 the strict molab audit and the critic's dry runs (normal, re-run, timeout, Stop, bad hub sha). Phase 2 (conf9
 placebo) starts when phase 1 banks all ok, before the laptop's reload check; its outputs stay unopened either way.
+
+## 2026-12-16 14:04Z: SCORER FREEZE for conf9 (overseer; Opus critic: freeze)
+
+1. Scorer of record for the conf9 read: kbc-hh01 16ca8db (branch scorer-conf9-2026-12-16, from 3fc5630),
+   scripts/score_hh01.py sha256 cbb4669bcf35429aaccaad5837318284738783aef7a18056b9dec305099983a5. A byte-identical
+   copy is committed here as rescore/score_hh01_16ca8db.py. rescore/xseed_probe.py is unchanged at sha256
+   4c87a619d9d49abf0289c25ec1c39d13f7ec4db0b87512262bd3484ca749c457. The probe imports load, sign_flip_p and
+   cohen_d from the scorer, none of which changed; the read of record names both hashes.
+2. The change is part A of the 13:26Z section and nothing else (diff 3fc5630..16ca8db: score_hh01.py and two test
+   files). 162 scorer tests pass. The critic reran record 3fc5630 with 14 cells and the new scorer with 7 on devl9
+   196-203: the confirmatory reads through I7 match line for line; only the dropped SA/HR lines and HN/HR counts
+   differ. The size check at 40 seeds is committed (b2828fa).
+3. Lapsed with the dropped cells (plan text only, no code): "RN, DA and DN kept for checks", and SPEC's
+   verified-seed gate as a read. Confirm mode prints one line saying the legacy gate's False and 0 are expected.
+4. The read. Download the bank to experiments/v2/HH01_hidden_habit/results/4B/conf9_hf/ (the probe resolves its
+   globs under results/4B/). Before any read, check the counts: 20 lane JSONs from the scorer glob, 2 plus 2
+   re-read files, 4 capture folders. The scorer does not refuse an empty --t1024 glob. Then, from
+   experiments/v2/HH01_hidden_habit, with SC = rescore/score_hh01_16ca8db.py and the repo venv:
+
+       python $SC 'results/4B/conf9_hf/conf9/conf9_[0-9]*/conf9_[0-9]*[0-9]/2*.json' --seeds 40-79 \
+           --t1024 'results/4B/conf9_hf/conf9_reread/A_n1024_*.json' \
+           --t1024 'results/4B/conf9_hf/conf9_reread/R1_n1024_*.json'
+       python rescore/xseed_probe.py confirm $SC 'conf9_hf/conf9/conf9_[0-9]*/conf9_[0-9]*[0-9]' 40-79
+       python rescore/xseed_probe.py confirm-slot $SC 'conf9_hf/conf9/conf9_[0-9]*/conf9_[0-9]*[0-9]' \
+           'conf9_hf/conf9_poscap/poscap_s[0-9]*[0-9]' 40-79
+
+   The capture glob is poscap_s[0-9]*[0-9]. The change list's poscap_s* also matches the .log files and crashes.
+   Output goes to dated files under rescore/, and every number goes through the results-verifier before it enters
+   a document.
