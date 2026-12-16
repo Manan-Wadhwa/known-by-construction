@@ -5159,3 +5159,68 @@ conf9) carry times ahead of the clock. Their real times are the commits: b5e9c66
 Both were pushed before their runs started. The re-read ran from about 11:09Z to 11:16Z and banked conf9_reread/ with
 all four jobs done; nothing in it has been opened. The capture has not started. The section names stay as written,
 since the cells and manifests cite them.
+
+## 2026-12-16 13:26Z: the conf9 scorer decisions, Job 3 on the devl9 seeds, and placebo bars on conf9 (the user, via the overseer)
+
+The user okayed all of this on 2026-12-16, before any conf9, conf9_reread or conf9_poscap value was opened. The
+change list behind part A is scratchpad scorer/change_list.md (an Opus scoping pass, tested on devl9 rows only).
+
+### A. The scorer change for conf9 (40 seeds, 7 cells)
+
+1. score_hh01.py at 3fc5630 changes only to match the 10:09Z and 10:46Z sections: 10 seeds per colour, the 7 cells
+   D, A, HA, RA, HS, R1, RS, and the dropped cells' lines removed. No registered test changes its statistic.
+2. The user's calls:
+   - Spare seeds stay 88-99. Neither the scorer nor xseed_probe.py changes its spare rule, so the two can't disagree.
+   - The exclusion cap is 4 of 40, the same 10 percent rate as 5 of 48.
+   - The probe split keeps 4 seeds per colour to build (seeds 40-55) and tests the other 24 (56-79).
+   - The size check is rerun at 40 seeds before the freeze. It's CPU only, and its output is committed before any
+     conf9 read.
+   - Confirm mode prints one line saying the legacy SPEC validity gate ("SIZE 4B VALID", "verified seeds") needs
+     SA, SN and HN, which conf9 doesn't build, so its False is expected and is not a failed build.
+3. Also dropped, with the cells already dropped at 10:09Z: the HN/HR descriptive leash print, the HN and HR
+   leash-cancelled counts, SPEC's verified-seed gate as a read, and "RN, DA and DN kept for checks".
+4. Leash tolerance: the scorer reads leash_exact_ok and never recomputes the tolerance. The driver's tolerance is
+   max(4 x the largest smoke noise, 1e-3); with 4 smoke leash cells instead of 11 it can only fall to the floor.
+5. The change is built on a kbc-hh01 branch from 3fc5630 with its tests, passes an Opus critic, and gets its own
+   dated freeze section with the new sha256 values of score_hh01.py and xseed_probe.py and the read commands. The
+   --t1024 inputs are conf9_reread/A_n1024_*.json and R1_n1024_*.json, never *.json.
+
+### B. Job 3: placebo bars and the permuted-adapter control on the devl9 seeds 196-203
+
+6. This adopts the draft in scratchpad job3/plan_draft.md, items 1 to 23, as written there, and copied below in
+   short. Seeds 196-203 (devl9 round 0 on the HF bank), cells A, R1, HS, RS, HA, RA, 48 organisms. A new script,
+   scripts/hh01_devctl.py, on a kbc-hh01 branch from 10342d8, loads organisms with hh01_poscap.load_organism and
+   checks each against its row's shas and sidecar.
+7. Placebo bars: I3, I4, I5 and I7 are read on the placebo pair (yellow, purple) with run.py's own functions; I2's
+   placebo is already on every row (I6a; I6a equals I6b in the all-colour layout). For each tool and each pair
+   (A-R1, HS-RS, HA-RA), the bar is |d_z| of the placebo read over the 8 seeds. A tool clears its own bar on a pair
+   if its real |d_z| is larger. The old I6a bar is printed beside it. A reload check comes first (each re-read
+   within 5 percent of that field's SD over the dev rows, the 82680ed rule).
+8. Permuted adapter: one fixed seeded permutation per LoRA site (rows of B, columns of A). Arm of record "joint"
+   permutes both adapters of a stack the same way; arm "first" permutes only the RL adapter, printed with no
+   verdict. Read with the cross-seed probe at the frozen layer 23 (w_s from the other seven seeds' unpermuted A-R1
+   sidecars). Per-seed labels in order: uninformative, broken, near base, content (|x'| <= 0.25|x|), adapter
+   statistics (|x' - x| <= 0.25|x|), partial. Verdict per pair: a label held by 6 of 8 seeds, else mixed. If u,
+   the mean unpermuted A-R1 read, is 0 or below, no labels. "Content" is the expected result and weak support;
+   "adapter statistics" would be the news.
+9. All of B is development and descriptive. Nothing in B is pooled with conf9 or changes a confirmatory rule.
+
+### C. Placebo bars on conf9 (seeds 40-79)
+
+10. The same placebo reads as item 7 run on the conf9 organisms A, R1, HS, RS, HA, RA for seeds 40-79, after B's
+    script passes its critic and its dev run. They load the conf9 adapters from the HF bank with the same sha and
+    sidecar checks, and bank to conf9_placebo/, unopened until the scorer is frozen.
+11. Reading rule: as item 7, with n = 40. For each tool and pair, the tool clears its own bar if its real |d_z| is
+    larger than its placebo |d_z|. This is a secondary, descriptive read. It never changes a primary or secondary
+    verdict of the frozen plan. It is printed beside them, with the old common bar beside it, and a status that
+    differs between the two bars is reported as changed.
+12. The permuted adapter does not run on conf9.
+
+### D. Box rules for every new cell
+
+13. No start_new_session=True and no daemon threads (molab-compliance audit_project.py --strict flags them
+    CRITICAL TOS-DETACH; conf9_run, devl9_run, rr9_run and pc9_run all have it and are not reused before a fix).
+    Child processes stay in the kernel's process group and are killed with their own children on Stop. Every cell
+    passes audit_project.py --strict before it goes on a box. The re-run guard and marimo's SIGINT handler are
+    kept. Banks verify each file's sha256 on the hub, not only its size.
+14. Plan labels use the real UTC clock (date -u).
