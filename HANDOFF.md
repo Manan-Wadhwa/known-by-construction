@@ -1231,6 +1231,10 @@ Update 12:35Z: pc9 critic: runs cleanly (args, sidecars, stacked loads, re-run g
 no values on screen). Its one gap (fs_psb stamps .sync_sha even on a failed check) is fixed in
 4a4cae5: the cell checks the fingerprint and re-syncs every run; size check chunked by 100.
 pc9 is ready; launch by enqueue after rr9 ends and marimo's SIGINT handler is restored.
+Update 11:20Z (real clock; my labels 11:30Z-12:35Z above were ahead, see PLAN erratum
+e90821c): rr9 DONE, banked 11:16Z, all 4 jobs done (conf9_reread/MANIFEST.json all_ok true),
+unopened. It took about 7 min. marimo's SIGINT handler restored from the scratchpad. pc9 created
+and started by enqueue about 11:19Z. Watcher watch_pc9.sh.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
