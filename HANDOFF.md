@@ -1289,6 +1289,10 @@ reruns the old lease-8 cells box_status_cell, setup_cell (a DETACHED setup), syn
 box_status/put/setup/sync/dev_launch/gz cells on box8 before running Hbol. It probably ran setup_cell
 on box5/box6 earlier today (unchecked). dctl_run created (code sha matches the repo file) and
 started by enqueue about 15:06Z. Watcher watch_dc.sh. Opus builder making rescore/devctl_read.py.
+Update 15:45Z: devl9_ctl/ banked 15:13Z all_ok (145 files, unopened); conf9_placebo/ running,
+watcher on it. devctl_read.py built (29 tests); critic: fix first (4 gaps). Choices pre-registered
+in PLAN (6194d5e); builder applying them. Then commit tool, download, --checks-only, full read,
+results-verifier.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
