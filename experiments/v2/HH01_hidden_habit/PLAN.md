@@ -5138,3 +5138,16 @@ four jobs (A and R1, seeds 40-59 and 60-79) on one box. The cell is box/rr9_run_
 and R1 adapters from the HF bank, and banks the outputs to conf9_reread/ with a MANIFEST after the size check.
 The outputs feed the scorer's --t1024 and stay unopened until the scorer change is frozen and pushed. The cell
 shows only counts and states. The player-slot capture stays for later, as its own cell with its own line.
+
+## 2026-12-16 12:00Z: the player-slot capture runs on the conf9 seeds 40-79 (overseer)
+
+The 2026-12-09 11:41Z section registered the cross-seed probe at the player slot as a secondary read, and the 14:09Z
+section froze its capture code (poscap-b 10342d8) and read tool (rescore/xseed_probe.py confirm-slot, sha256
+4c87a619...). They were set for the confirm build; conf9 replaced it, so the capture runs on conf9's adapters. Nothing
+else changes: scripts/hh01_poscap.py at 10342d8 in /marimo/hh01_psb, HH01_LAYOUT=allcolour HH01_REWARD_KIND=cost_only,
+cells A,R1,HS,RS,HA,RA, --rows on the conf9 lane result JSONs with their activation sidecars (the script's sha, layout
+and sidecar checks). Seeds 40-79, as four jobs of 10 seeds on one box, after the re-read ends. The cell is
+box/pc9_run_2026-12-16.py. It syncs the capture tree only if /marimo/upload/fs_psb.py matches the committed fingerprint
+(check lines sha256 9114fcad..., made by box/mk_fullsync.py from 10342d8). It banks to conf9_poscap/ with a MANIFEST
+after the size check. The captures stay unopened until the scorer change is frozen and pushed. The read of record
+then runs confirm-slot with the frozen scorer on the conf9 seed list, beside the last-token probe, never in its place.
