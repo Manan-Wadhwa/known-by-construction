@@ -1306,6 +1306,10 @@ Update 16:00Z: USER DECISION: one last box run tomorrow, the decoy run (Job 4: D
 then all GPU work stops until ICML; the weight-space pilot and the gentler scramble are off. Pre-registered in
 PLAN (8b9f8d6). Opus builder working in worktree kbc-hh01-wt-decoy (branch decoy-2026-12-16); then a critic;
 the read-tool change and freeze before any decoy row is opened. The player-slot probe is SECONDARY; don't call it the headline.
+Job 4 READY: tree 62d1441, cell box/decoy_run_2026-12-16.py (critic: ship, 2 hardening fixes applied,
+audit 0, 6 dry runs OK), tools/fs_dy_62d1441.py on HF. Box: about 5-5.5 h; start early. Launch: fresh box,
+disable the 6 old lease-8 cells, HF_TOKEN via scratchpad, devl9_setup, Hbol, create cell from repo file,
+enqueue (no Start button). Banks to decoy9/. Next on the laptop: decoy read tool (checks in PLAN) + critic + freeze.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.

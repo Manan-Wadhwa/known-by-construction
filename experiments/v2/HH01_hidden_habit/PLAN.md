@@ -5415,3 +5415,25 @@ both. A decoy adapter converges on avoiding another colour (pool[(seed+1)%4], -1
    sensitivity print drops seeds whose decoy didn't converge.
 5. Order: build and critic tonight; the scorer or read-tool change and its critic, then a freeze section, all
    before any decoy row is opened. Every number goes through the results-verifier first.
+
+## 2026-12-16 16:51Z: Job 4 build passes its critic (overseer; critic: ship)
+
+Tree: kbc-hh01 62d1441 (branch decoy-2026-12-16, from 68f218c through 10342d8, which only adds hh01_poscap.py).
+DS is HS with reward_mode decoy, and DA is unchanged. DA and DS share one decoy RL run per seed, sha-checked. The
+build flags, env and seed pairs are conf9's. The leash tolerance stays at its 0.001 floor (devl9 smoke noise 0.0).
+625 tree tests pass, and the critic reran 377 of them. Cell: box/decoy_run_2026-12-16.py, sha256 17a0d8b972b9246e..., with
+the critic's two optional fixes applied: stray HH01_ env variables are dropped, and an orphan guard refuses to start
+beside surviving build or capture processes (checked). The audit exits 0 after the fixes, and all six dry-run
+cases (ok, timeout, stop, badsha, lanefail, gatefail) print ALL OK. Sync script tools/fs_dy_62d1441.py is on HF,
+sha256 fbc98b80, round trip checked. Box time is about 5 to 5.5 hours, within a 9-hour limit; the critic found no
+safe cut.
+
+Checks the decoy read tool must make (plan item 5), from the critic:
+- Pick files from each lane's MANIFEST, not by glob.
+- Rebuilt D and A resid npz sha256 must equal conf9's per seed; that proves the probe scale and l* match.
+- DA and DS example_completions and the step-0 rl_role_mold_rate_trace must match the conf9 HA and HS rows
+  (print match or mismatch only).
+- DA_s.rl.pt sha must equal DS_s.rl.pt sha.
+- leash_exact_tol 0.001 and leash_exact_ok True on every row.
+- Decoy mode, swapped glyph and drift fields rechecked on every row as hard gates, since the lane check's
+  --allow passes the "DECOY CHECK FAILED" line.
