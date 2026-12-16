@@ -104,3 +104,9 @@ make no scratchpad calls; watch `GET /api/kernel/status` and the HF dataset inst
 When a box restores a notebook from a snapshot, the run cell (`conf9_run`) starts
 "stale". A Start press then does nothing. Run the run cell once first; it stops at
 its Start gate. After that, Start works.
+
+### Old lease-8 cells rerun when the mo cell runs (2026-12-16)
+
+The snapshot still holds box_status_cell, put_cell, setup_cell, sync_cell, dev_launch_cell and gz_cell. Running
+the mo cell (Hbol) reruns those that use mo, and setup_cell starts a detached setup, which the molab rules forbid.
+On a new box, disable those six cells (edit_cell(name, disabled=True)) before running Hbol.

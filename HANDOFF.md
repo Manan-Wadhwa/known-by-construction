@@ -1284,6 +1284,11 @@ Update 15:00Z: conf9 CONFIRMATORY RESULT verified (with wording corrections) and
 -3.26 remark); I3 misses; last-token probe (of record) inconclusive both; player-slot probe
 (secondary, own family) passes both. No decoy cells, so probe passes may read a converged RL adapter.
 Next: tell the user; Job 3 on a box when they send a link; then RESULTS/paper write-up.
+Update 15:10Z: box8 (scratchpad box8.*). Setup OK 15:05Z. Gotcha: running the mo cell (Hbol) also
+reruns the old lease-8 cells box_status_cell, setup_cell (a DETACHED setup), sync_cell; I disabled
+box_status/put/setup/sync/dev_launch/gz cells on box8 before running Hbol. It probably ran setup_cell
+on box5/box6 earlier today (unchecked). dctl_run created (code sha matches the repo file) and
+started by enqueue about 15:06Z. Watcher watch_dc.sh. Opus builder making rescore/devctl_read.py.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
