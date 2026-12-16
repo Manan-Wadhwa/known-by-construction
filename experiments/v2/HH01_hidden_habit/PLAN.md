@@ -5231,3 +5231,15 @@ scratchpad job3/plan_draft.md is docs/job3_plan_draft_2026-12-16.md, job3/cell_s
 docs/job3_cell_spec_2026-12-16.md, and scorer/change_list.md is docs/conf9_scorer_change_list_2026-12-16.md, copied
 unchanged. The previous section's items 6 to 12 and A override the drafts where they differ: the drafts say placebo
 bars on conf9 would need the user's call, and the user gave it.
+
+## 2026-12-16 13:51Z: the size check at 40 seeds (overseer; results-verifier: verified with corrections)
+
+The size check of the cross-seed probe's leave-one-out pair test was rerun at 40 seeds (10 per colour), as the
+13:26Z section's item A2 orders. The script, rescore/xseed_size_check_2026-12-16.py, is a copy of the 48-seed one
+with only n changed and the same RNG seed 20261209. Rerun with the repo venv, both scripts reproduce their saved
+outputs exactly. In 1,000 null studies per setting of the critic's synthetic model (hidden = sham, delta 4.0, the
+A-R1 gate not simulated), the false-pass rates at rho 1.0 are HS-RS 0.018 and HA-RA 0.029 (SE 0.004 and 0.005). At
+rho 0.5 they are 0.014 and 0.016 (SE 0.004). The largest, 0.029, is under the 5 percent bar of the 2026-12-09 10:09Z
+rule, so leave-one-out stays the primary pair test. The rates hold only in this synthetic model, and size on real
+models stays unmeasured. Output: rescore/xseed_size_check_2026-12-16.txt. Both files are committed with this
+section, before any conf9 read. Run them with .venv/bin/python (system python3 has no numpy).
