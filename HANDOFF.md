@@ -1299,6 +1299,9 @@ Update 15:39Z: devctl_read.py shipped (critic recheck: ship; 38 tests; 8c40dc9, 
 Both checks-only exit 0; both full reads exit 0; outputs committed UNVERIFIED (07b6994). The
 results-verifier is checking them. Gotcha: devl9_hf/, devl9_ctl_hf/ and conf9_hf/ under results/4B
 are NOT git-ignored. Never git add them. Still waiting on the user: close box8?
+Job 3 RESULT verified with corrections and recorded in PLAN: placebo bars cleared 15/15 dev,
+14/15 conf9 (I7 HA-RA not); permuted adapter joint arm near base (undecided on content vs statistics).
+Next: user's call on box8; weight-space pilot plan (unpaused now conf9 is scored) or write-up.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.

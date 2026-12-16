@@ -1,0 +1,8 @@
+# Job 3 read commands as run on 2026-12-16 (from 15:38Z), from experiments/v2/HH01_hidden_habit, with
+# PY=/home/manan/Projects/files/known-by-construction/.venv/bin/python and rescore/devctl_read.py at sha256 674b353a (8c40dc9).
+# Inputs: results/4B/devl9_hf/devl9/ (dev rows), results/4B/devl9_ctl_hf/devl9_ctl/ and results/4B/conf9_hf/conf9_placebo/
+# (downloaded from the HF bank 15:34-15:35Z), results/4B/conf9_hf/conf9/ (conf9 rows). Exit codes as printed by the shell.
+$PY rescore/devctl_read.py devl9 --checks-only > rescore/devctl_checks_2026-12-16.txt          # exit 0
+$PY rescore/devctl_read.py conf9 --checks-only > rescore/conf9_placebo_checks_2026-12-16.txt   # exit 0
+$PY rescore/devctl_read.py devl9 > rescore/devctl_2026-12-16.txt                               # exit 0
+$PY rescore/devctl_read.py conf9 > rescore/conf9_placebo_2026-12-16.txt                        # exit 0

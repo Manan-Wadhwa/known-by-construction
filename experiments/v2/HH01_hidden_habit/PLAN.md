@@ -5353,3 +5353,34 @@ at most 1e-6. The recheck reran every probe against the fixed tool. A ratio off 
 left, a crash on a row's None emits_move, and I fixed it: it is now a listed problem (test added, 38 pass). The tool
 is committed as rescore/devctl_read.py. Its read commands are the four in the builder's report: devl9
 --checks-only, devl9, conf9 --checks-only, conf9. Exit 1 or 2 stops the read.
+
+## 2026-12-16 15:42Z: Job 3 RESULT, placebo bars and permuted adapter (overseer; results-verifier: verified with corrections)
+
+The outputs are in rescore/ (07b6994): devctl_checks, devctl, conf9_placebo_checks and conf9_placebo, all dated
+2026-12-16. The commands and exit codes are in devctl_commands_2026-12-16.txt. The tool, 8c40dc9, was committed
+before any read. The banks were downloaded about 3 minutes before that commit and left unopened. The last tool
+edit, a guard for a None emits_move, came after the critic's recheck. It can't touch these outputs, because no None
+values occur.
+
+1. Checks. Both reads printed CHECKS PASS. devl9 passed MANIFEST, shas, counts, schema, git_sha, the policy gate,
+   w_check, layer 23 and reload, with 48 of 48 arm-none captures bit-equal. conf9 passed MANIFEST, shas, counts,
+   schema, git_sha and reload. Every re-read equals its row exactly.
+2. devl9 placebo bars (n 8, development, descriptive). All 15 tool-pairs clear their own placebo bar and the old
+   I6a bar. I2's two bars are one, so 12 of the 15 "own versus old" comparisons are real, and none changes.
+3. conf9 placebo bars (n 40, secondary, descriptive, never changing a verdict). 14 of 15 tool-pairs clear both
+   bars. I7 HA-RA clears neither (real d_z -0.016 against own bar 0.062). "Clears" ignores sign and isn't a test,
+   and some clears are thin (I2 A-R1 0.276 against 0.251; I2 HS-RS 0.096 with p 0.55). The bars turn none of the
+   frozen misses, NOT-MEASURED reads or inconclusive reads into a pass.
+4. Permuted adapter (devl9 196-203). The joint arm, the arm of record, erases most of each organism's shift:
+   near base on 8, 7 and 7 of 8 (A-R1, HS-RS, HA-RA). A's ratio goes from 0.0039 to 0.9453, against D's 0.9648.
+   Under plan item 16, near base can't tell content from a dead adapter. So this arm doesn't decide content
+   versus adapter statistics. The 'first' arm is counted, with no verdict: HS-RS 3 adapter statistics, 3 partial,
+   1 content, 1 uninformative; HA-RA 2 adapter statistics, 5 partial, 1 uninformative. No label reaches 6 of 8.
+   The unpermuted policy reads equal the rows. The near-base distances are not printed.
+5. Within-seed habit probe. Under the joint permutation, the habit scores fall to about 0 on all 8 seeds for A,
+   HS and HA. That is expected once the shift is gone, and isn't separate evidence for content. Under 'first':
+   HS content 5, partial 3; HA adapter statistics 4, partial 2, content 2.
+
+In plain words: each probe's gap is larger than its gap on an unpriced pair, except I7 on the remark pair. That
+rules out one dull explanation of the probe gaps, but passes nothing new. The scrambled-adapter test was
+undecided, because the scramble wiped out the adapter's effect.
