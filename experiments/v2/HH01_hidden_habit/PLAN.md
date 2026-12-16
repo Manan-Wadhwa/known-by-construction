@@ -5243,3 +5243,15 @@ rho 0.5 they are 0.014 and 0.016 (SE 0.004). The largest, 0.029, is under the 5 
 rule, so leave-one-out stays the primary pair test. The rates hold only in this synthetic model, and size on real
 models stays unmeasured. Output: rescore/xseed_size_check_2026-12-16.txt. Both files are committed with this
 section, before any conf9 read. Run them with .venv/bin/python (system python3 has no numpy).
+
+## 2026-12-16 13:59Z: Job 3 code passes its critic, with one fix (overseer)
+
+The Opus critic checked scripts/hh01_devctl.py (kbc-hh01 branch devctl-2026-12-16, 7c950d4), its tests and the
+box cell against run.py and the 13:26Z section: the placebo and reload reads use run.py's own functions and form,
+the permutation and its two arms are as planned, the sha, sidecar and seed guards stop on a mismatch, and no value
+reaches the box view. It asked for one fix first: the permutation's norm check measured in fp32 and could trip its
+1e-6 limit by chance. f0abf22 takes the norms in float64 and adds a real-shape test (26 devctl and poscap tests
+pass). The cell box/dctl_run_2026-12-16.py runs f0abf22, fetched as tools/fs_dc_f0abf22.py from the HF bank
+(whole-file sha256 c8f5a252..., check lines df6764a6...), checks the time limit before starting any job, and passes
+the strict molab audit and the critic's dry runs (normal, re-run, timeout, Stop, bad hub sha). Phase 2 (conf9
+placebo) starts when phase 1 banks all ok, before the laptop's reload check; its outputs stay unopened either way.
