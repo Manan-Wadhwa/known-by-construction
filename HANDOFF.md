@@ -1279,6 +1279,11 @@ Update 14:45Z: conf9 read ran with the frozen commands (counts 20/2+2/4 folders/
 all three exit 0; outputs committed UNVERIFIED in rescore/conf9_read_2026-12-16/ (6aa67c8). The
 results-verifier is checking them. No number goes to the user or a document before its verdict.
 Data in results/4B/conf9_hf/ (486 MB) is NOT git-ignored: never git add that folder.
+Update 15:00Z: conf9 CONFIRMATORY RESULT verified (with wording corrections) and recorded in PLAN
+(6bfdedf): I1 misses both pairs; hiding check holds; relearn passes both pairs (d -2.68 silent,
+-3.26 remark); I3 misses; last-token probe (of record) inconclusive both; player-slot probe
+(secondary, own family) passes both. No decoy cells, so probe passes may read a converged RL adapter.
+Next: tell the user; Job 3 on a box when they send a link; then RESULTS/paper write-up.
 
 Next when the user returns:
 1. Review the sections 2 to 5 readout.
